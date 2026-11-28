@@ -32,7 +32,7 @@ logseq-entity:: [[Logseq/Entity/Definition]]
 	- ## Tasks
 		- `mise run ableton:filter:install`, once per clone: sets the `ableton` filter and checks out the project Sets through it. A clone without it holds plain XML.
 		- `mise run ableton:project:add <owner>`: checks the owner page, the Set names and the sample references, writes `Ableton Project Info/.gitkeep` and the `Samples.dvc` stub, runs `dvc add` and stages the project.
-		- `mise run ableton:project:push`, `ableton:project:fetch` and `ableton:project:offload`: move a project's `Samples/` to and from the private remote. They need the private bucket `logseq-encode-garden-private`, which [[Ableton/Live/Idea/Store-Ableton-in-the-Garden/Plan]] still has to create.
+		- `mise run ableton:project:push`, `ableton:project:fetch` and `ableton:project:offload`: move a project's `Samples/` to and from the private remote. They use the private bucket `logseq-encode-garden-private` through the [[fnox]] profile `private-assets`.
 		- `mise run ableton:set:import --als <Set> --performance <owner>`: writes the Set and Track pages.
 		- A pre-commit check, `mise run ableton:filter:check`, refuses a Live file stored as gzip or holding the home folder or username, and a `Samples.dvc` without `remote: private`. CI runs it on every tracked project file.
 	- ## Examples
