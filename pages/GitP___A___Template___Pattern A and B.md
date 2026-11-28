@@ -7,6 +7,7 @@
 		- Arm the active Pattern audio/MIDI pair to capture a loop. Keep Performance Audio, Performance MIDI, commentary, and the MIDI bridges armed for Arrangement recording. Disarm the completed Pattern pair before recording the other.
 		- Audio and MIDI monitoring follow the existing template. Check the interface inputs before recording.
 	- [Live 11 base Set](../assets/.remote/logseq-encode-garden/GitP___A___Template___Pattern-A-and-B___Asset___Set.als)
+	- [[GitP/A/Template/Pattern A and B/Set]] — the tracks and routing of the copy kept as a Live project in `assets/Ableton/Project/GitP___A___Template___Pattern-A-and-B/`.
 	- ## Declare and compile
 		- An episode selects this setup with the page property `ableton-template::` linking here. Its Ableton Session block overrides tempo or replaces a complete Tracks, Scenes, Locators, or Controls section.
 		- [[GitP/mise/Task/ableton/sync]] compiles the declaration into a new Live Set.

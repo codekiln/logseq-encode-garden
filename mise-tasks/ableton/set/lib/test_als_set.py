@@ -6,7 +6,7 @@ import xml.etree.ElementTree as ET
 from contextlib import redirect_stdout, redirect_stderr
 from pathlib import Path
 
-from als_set import SetError, file_name, main, plan_pages, read_set, time_signature
+from als_set import SetError, file_name, main, plan_pages, read_set, set_title, time_signature
 
 PERFORMANCE = 'GitP/A/Session/26/11/01-Sun'
 
@@ -223,13 +223,36 @@ class FileTests(unittest.TestCase):
             self.assertNotIn('update', out)
             self.assertIn('  color:: red\n', audio.read_text())
 
+    def test_project_set_names_its_path_from_the_garden_root(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = garden(directory)
+            project = root / 'assets' / 'Ableton' / 'Project' / 'GitP___A___Template___Demo-Set'
+            project.mkdir(parents=True)
+            als = write_als(project, fixture(), 'GitP___A___Template___Demo-Set___Set.als')
+            args = ['--als', str(als), '--performance', 'GitP/A/Template/Demo Set', '--garden', str(root), '--apply']
+            self.assertEqual(run(*args)[0], 0)
+            text = (root / 'pages' / 'GitP___A___Template___Demo Set___Set.md').read_text()
+            self.assertIn('- # Demo Set Set\n', text)
+            self.assertIn('  source:: assets/Ableton/Project/GitP___A___Template___Demo-Set/'
+                          'GitP___A___Template___Demo-Set___Set.als\n', text)
+
+    def test_set_title(self):
+        self.assertEqual(set_title('GitP/A/Session/26/11/01-Sun', '26.11.01.als'), '26.11.01')
+        self.assertEqual(set_title('GitP/A/Template/LPP-Seq', 'assets/Ableton/Project/GitP___A___Template___LPP-Seq/'
+                                   'GitP___A___Template___LPP-Seq___Set.als'), 'LPP-Seq Set')
+        self.assertEqual(set_title('GitP/A/Template/LPP-Seq', 'assets/Ableton/Project/GitP___A___Template___LPP-Seq/'
+                                   'GitP___A___Template___LPP-Seq___Set___Long-Take.als'), 'LPP-Seq Set Long Take')
+
     def test_bad_inputs_fail_with_a_message(self):
         with tempfile.TemporaryDirectory() as directory:
             plain = Path(directory) / 'plain.als'
             plain.write_text('not gzip')
             code, _, err = run('--als', str(plain), '--performance', PERFORMANCE, '--garden', directory)
             self.assertEqual(code, 1)
-            self.assertIn('not a gzip', err)
+            self.assertIn('neither a gzip', err)
+            xml = Path(directory) / 'xml.als'
+            xml.write_bytes(b'<?xml version="1.0"?>\n' + ET.tostring(fixture()))
+            self.assertEqual(run('--als', str(xml), '--performance', PERFORMANCE, '--garden', str(garden(directory)))[0], 0)
             notset = write_als(directory, ET.Element('Other'), 'other.als')
             self.assertEqual(run('--als', str(notset), '--performance', PERFORMANCE, '--garden', directory)[0], 1)
             als = write_als(directory, fixture())

@@ -23,10 +23,14 @@ class SetError(ValueError):
 
 
 def read_set(path):
-    try:
-        data = gzip.decompress(Path(path).read_bytes())
-    except (OSError, EOFError) as error:
-        raise SetError(f'{path}: not a gzip-compressed Live Set ({error})') from error
+    data = Path(path).read_bytes()
+    # A Set in a garden project is plain XML wherever the ableton filter hasn't
+    # smudged it, such as a new worktree; Live opens both.
+    if not data.lstrip().startswith(b'<?xml'):
+        try:
+            data = gzip.decompress(data)
+        except (OSError, EOFError) as error:
+            raise SetError(f'{path}: neither a gzip-compressed Live Set nor its XML ({error})') from error
     try:
         root = ET.fromstring(data)
     except ET.ParseError as error:
@@ -240,10 +244,29 @@ def update_page(text, props, children, owned_prefix, public=False):
     return '\n'.join(lines) + '\n'
 
 
+def set_title(performance, source_name):
+    """The Set page's heading: the file's stem, or for a garden project Set
+    named <owner>___Set[___<Name>].als, the owner's last segment and "Set"."""
+    stem = Path(source_name).stem
+    match = re.fullmatch(r'.+___Set(?:___(.+))?', stem)
+    if '/' in source_name and match:
+        name = performance.rsplit('/', 1)[-1] + ' Set'
+        return f'{name} {match.group(1).replace("-", " ")}' if match.group(1) else name
+    return stem
+
+
+def source_path(als, garden):
+    """The Set's path from the garden root when it is inside the garden, else its file name."""
+    try:
+        return als.resolve().relative_to(Path(garden).resolve()).as_posix()
+    except ValueError:
+        return als.name
+
+
 def plan_pages(root, performance, source_name, garden, public=False):
     """Map each page file to (action, text); action is create, update or unchanged."""
     props, top, entries = plan_set(root, performance, source_name)
-    title = Path(source_name).stem
+    title = set_title(performance, source_name)
     pages = {}
     set_page = f'{performance}/Set'
     pages[set_page] = ('set', title, props, top, f'{performance}/Set/Track/')
@@ -274,7 +297,7 @@ def main(argv=None):
     try:
         if not args.performance or args.performance.strip('/') != args.performance or '//' in args.performance:
             raise SetError(f'Not a page name: {args.performance!r}')
-        plan = plan_pages(read_set(args.als), args.performance, args.als.name, args.garden, args.public)
+        plan = plan_pages(read_set(args.als), args.performance, source_path(args.als, args.garden), args.garden, args.public)
     except SetError as error:
         print(f'error: {error}', file=sys.stderr)
         return 1
