@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+#MISE description="Configure the ableton clean/smudge filter in this clone, then check out the Live files under assets/Ableton/Project through it"
+#USAGE flag "--check" help="Report whether the filter is configured, and change nothing"
+#
+# The filter scripts live in this repository, so the filter is configured per
+# clone after checkout, never in the global gitconfig: a global filter would
+# run during `git clone` before the scripts exist and fail. Until this task
+# runs, a clone checks out plain XML, which Live also opens.
+#
+# Git runs filter commands from the top of the working tree, so the relative
+# paths below work in the primary checkout and in every linked worktree.
+#
+# `git worktree add` writes assets/ before mise-tasks/, so while a new worktree
+# is checked out the smudge script doesn't exist yet. The smudge command then
+# passes the stored XML through unchanged, which Live opens too, instead of
+# failing once per file. Run this task inside the worktree to smudge them.
+set -euo pipefail
+
+cd "$(git rev-parse --show-toplevel)"
+clean='sh mise-tasks/ableton/filter/lib/clean.sh'
+smudge='f=mise-tasks/ableton/filter/lib/smudge.sh; if [ -f "$f" ]; then sh "$f"; else cat; fi'
+
+current_clean=$(git config --get filter.ableton.clean || true)
+current_smudge=$(git config --get filter.ableton.smudge || true)
+
+if [ "${usage_check:-false}" = true ]; then
+  if [ "$current_clean" = "$clean" ] && [ "$current_smudge" = "$smudge" ]; then
+    echo "ableton filter: configured"
+    exit 0
+  fi
+  echo "ableton filter: not configured (run mise run ableton:filter:install)"
+  exit 1
+fi
+
+git config filter.ableton.clean "$clean"
+git config filter.ableton.smudge "$smudge"
+echo "ableton filter: configured"
+
+# Check out each tracked Live file again so smudge writes the gzip file Live
+# saves, with this checkout's home folder in its paths. A file with local
+# changes is left alone: `git add` it to store it through the clean filter.
+pathspecs=()
+for ext in als alc adg adv ALS ALC ADG ADV; do
+  pathspecs+=(":(glob)assets/Ableton/Project/**/*.$ext")
+done
+
+rewritten=0
+skipped=0
+while IFS= read -r -d '' path; do
+  if ! git diff --quiet -- "$path" 2>/dev/null; then
+    echo "skipped (local changes): $path"
+    skipped=$((skipped + 1))
+    continue
+  fi
+  rm -f -- "$path"
+  git checkout -- "$path"
+  rewritten=$((rewritten + 1))
+done < <(git ls-files -z -- "${pathspecs[@]}")
+
+echo "checked out $rewritten Live file(s) through the filter, skipped $skipped"

@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+#MISE description="Check that Live files under assets/Ableton/Project are stored as XML with no home folder or username, and that each .dvc file there names the private remote"
+#USAGE flag "--staged" help="Check the staged blobs (pre-commit)"
+#USAGE flag "--all" help="Check every tracked file (CI)"
+set -euo pipefail
+if [ "${usage_all:-false}" = true ]; then mode=--all; else mode=--staged; fi
+cd "$(git rev-parse --show-toplevel)"
+exec python3 mise-tasks/ableton/filter/lib/check_sets.py "$mode"

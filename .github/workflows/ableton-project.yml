@@ -1,0 +1,34 @@
+name: Ableton project files
+
+on:
+  pull_request:
+    paths:
+      - "assets/Ableton/Project/**"
+      - "mise-tasks/ableton/filter/**"
+      - ".gitattributes"
+      - ".github/workflows/ableton-project.yml"
+  push:
+    branches: [main]
+    paths:
+      - "assets/Ableton/Project/**"
+      - "mise-tasks/ableton/filter/**"
+      - ".gitattributes"
+      - ".github/workflows/ableton-project.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test the filter and the check
+        run: python3 -m unittest discover -s mise-tasks/ableton/filter/lib -v
+      # The runner is another user, so it sees a username only through the
+      # optional SET_LEAK_NAMES secret. Gzip, non-XML and .dvc files without
+      # the private remote fail with or without it.
+      - name: Check tracked Live project files
+        env:
+          SET_LEAK_NAMES: ${{ secrets.SET_LEAK_NAMES }}
+        run: python3 mise-tasks/ableton/filter/lib/check_sets.py --all

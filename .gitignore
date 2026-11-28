@@ -119,3 +119,10 @@ repomix-*.xml
 /assets/.remote/**
 !/assets/.remote/**/
 !/assets/.remote/**/*.dvc
+
+# Live projects: samples go to the private DVC remote through Samples.dvc;
+# Backup/ and analysis files are rebuilt by Live. See mise-tasks/ableton/filter/.
+/assets/Ableton/Project/*/Samples/
+/assets/Ableton/Project/*/Backup/
+/assets/Ableton/Project/**/*.asd
+/assets/Ableton/Project/**/Icon?

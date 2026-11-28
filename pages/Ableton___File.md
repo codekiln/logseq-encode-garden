@@ -30,7 +30,8 @@ tags:: [[Diataxis/Explanation]]
 	- ## Recommendations for Git
 		- **Store with filters**: `.als`, `.alc`, `.adg`, `.adv`, `.amxd`, `.ask`.
 		- **Ignore**: `.asd` (auto-regenerated).
-		- **Store as binary**: `.alp`, `.ams`, `.agr` (no useful diffs).
+		- **Store as binary**: `.alp`, `.ams` (no useful diffs).
+		- **Store as is, outside the filter**: `.agr`. Some grooves are plain XML and diff as text; others are Live's binary format.
 		- **Use custom diff drivers**:
 			- `.als`/`.alc`/`.adg`/`.adv`: `gzip -cd`.
 			- `.amxd`: strip header, parse JSON.

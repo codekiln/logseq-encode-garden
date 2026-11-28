@@ -1,0 +1,149 @@
+#!/usr/bin/env python3
+"""Refuse Live files under assets/Ableton/Project/ that git would store wrongly.
+
+Modes:
+  --staged  check the staged blob (`git show :<path>`) of every staged file (pre-commit)
+  --all     check the index blob of every tracked file (CI)
+
+Live files are .als, .alc, .adg and .adv (any case). Checks on each blob:
+  1. not gzip (starts with 1f 8b): the ableton clean filter did not run
+  2. starts with `<?xml` (after an optional BOM and whitespace)
+  3. does not contain the current $HOME
+  4. no attribute value contains the current username, or a name listed in
+     SET_LEAK_NAMES (comma separated), as a whole word
+
+Other people's home folders, such as those in Ableton's factory presets, pass.
+
+Each .dvc file under the same folder must name `remote: private`, so a
+project's Samples/ never goes to the public bucket.
+
+Output names the file, line and check, never the matched text, so CI logs stay clean.
+Exit status: 0 if every file passes, 1 if any fails, 2 on usage or git errors.
+"""
+
+import getpass
+import os
+import re
+import subprocess
+import sys
+from xml.sax.saxutils import unescape
+
+PROJECT_ROOT = "assets/Ableton/Project/"
+SET_EXTENSIONS = (".als", ".alc", ".adg", ".adv")
+GZIP_MAGIC = b"\x1f\x8b"
+ATTR_VALUE = re.compile(r'=\s*"([^"]*)"|=\s*\'([^\']*)\'')
+PRIVATE_REMOTE = re.compile(r"^\s*remote:\s*['\"]?private['\"]?\s*$", re.MULTILINE)
+
+
+def git(*args):
+    result = subprocess.run(["git", *args], capture_output=True)
+    if result.returncode != 0:
+        sys.stderr.write(result.stderr.decode(errors="replace"))
+        sys.exit(2)
+    return result.stdout
+
+
+def in_scope(path):
+    return path.startswith(PROJECT_ROOT)
+
+
+def is_set(path):
+    return in_scope(path) and path.lower().endswith(SET_EXTENSIONS)
+
+
+def is_dvc(path):
+    return in_scope(path) and path.endswith(".dvc")
+
+
+def staged_paths():
+    out = git("diff", "--cached", "--name-only", "--diff-filter=ACMR", "-z")
+    return [p for p in out.decode().split("\0") if p]
+
+
+def tracked_paths():
+    out = git("ls-files", "-z", "--", PROJECT_ROOT)
+    return [p for p in out.decode().split("\0") if p]
+
+
+def leak_names():
+    names = set()
+    for candidate in (os.environ.get("USER"), os.environ.get("LOGNAME")):
+        if candidate:
+            names.add(candidate)
+    try:
+        names.add(getpass.getuser())
+    except Exception:
+        pass
+    for extra in os.environ.get("SET_LEAK_NAMES", "").split(","):
+        if extra.strip():
+            names.add(extra.strip())
+    return sorted(n for n in names if n)
+
+
+def word_pattern(name):
+    return re.compile(
+        r"(?<![A-Za-z0-9])" + re.escape(name) + r"(?![A-Za-z0-9])", re.IGNORECASE
+    )
+
+
+def check_set(blob, home, name_patterns):
+    """Return a list of (line, message) problems for one Live file blob."""
+    if blob.startswith(GZIP_MAGIC):
+        return [(0, "blob is gzip; the ableton clean filter did not run "
+                    "(run `mise run ableton:filter:install`, then `git add` again)")]
+    text = blob.decode("utf-8", errors="replace")
+    if not text.lstrip(" \t\r\n").startswith("<?xml"):
+        return [(0, "blob is not XML (no <?xml declaration)")]
+
+    problems = []
+    home = home.rstrip("/")
+    for lineno, line in enumerate(text.splitlines(), start=1):
+        if home and home in line:
+            problems.append((lineno, "contains $HOME"))
+        for match in ATTR_VALUE.finditer(line):
+            value = unescape(match.group(1) if match.group(1) is not None else match.group(2),
+                             {"&quot;": '"', "&apos;": "'"})
+            if home and home in value:
+                continue  # already reported for this line
+            if any(p.search(value) for p in name_patterns):
+                problems.append((lineno, "attribute value contains the username"))
+    return problems
+
+
+def check_dvc(blob):
+    if PRIVATE_REMOTE.search(blob.decode("utf-8", errors="replace")):
+        return []
+    return [(0, ".dvc file does not name `remote: private`")]
+
+
+def main(argv):
+    if len(argv) != 2 or argv[1] not in ("--staged", "--all"):
+        sys.stderr.write("usage: check_sets.py --staged | --all\n")
+        return 2
+    paths = staged_paths() if argv[1] == "--staged" else tracked_paths()
+    sets = [p for p in paths if is_set(p)]
+    dvcs = [p for p in paths if is_dvc(p)]
+    home = os.environ.get("HOME", "")
+    if home.rstrip("/") in ("", "/"):
+        home = ""
+    name_patterns = [word_pattern(n) for n in leak_names()]
+
+    failed = 0
+    for path in sets + dvcs:
+        blob = git("show", ":" + path)
+        problems = check_set(blob, home, name_patterns) if path in sets else check_dvc(blob)
+        if problems:
+            failed += 1
+            for lineno, message in problems:
+                where = f"{path}:{lineno}" if lineno else path
+                print(f"{where}: {message}")
+    total = len(sets) + len(dvcs)
+    if failed:
+        print(f"{failed} of {total} Live project file(s) failed the check", file=sys.stderr)
+        return 1
+    print(f"{len(sets)} Live file(s) and {len(dvcs)} .dvc file(s) passed the check")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))
