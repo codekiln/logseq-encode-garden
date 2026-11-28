@@ -63,9 +63,9 @@ see-also:: [[Ableton/Live/Idea/Store-Ableton-in-the-Garden/Plan/Discussion]]
 				- TODO Add a check that every `.dvc` file under `assets/Ableton/Project/` names `remote: private`, as a lefthook command and in the tasks' tests. A `Samples.dvc` without it goes to the public bucket on the next `dvc push`.
 				- TODO Add `*.asd` to `.dvcignore`.
 			- ### Garden pages
-				- TODO Write [[Logseq/Entity/Ableton/Project]] for the folder convention above, linked from [[Logseq/Entity/Ableton/Set]].
-				- TODO Add Live projects to [[My/AI/Rule/Logseq/Store binary files in B2 through DVC]]: Sets and presets go in git as XML, `Samples/` goes to the private bucket.
-				- TODO Fix [[Ableton/File/.agr]], which calls every groove binary.
+				- DONE Write [[Logseq/Entity/Ableton/Project]] for the folder convention above, linked from [[Logseq/Entity/Ableton/Set]].
+				- DONE Add Live projects to [[My/AI/Rule/Logseq/Store binary files in B2 through DVC]]: Sets and presets go in git as XML, `Samples/` goes to the private bucket.
+				- DONE Fix [[Ableton/File/.agr]], which calls every groove binary.
 			- ### Pilot
 				- TODO Move [[GitP/A/Template/Pattern A and B]] into `assets/Ableton/Project/GitP___A___Template___Pattern-A-and-B/`. Open the smudged Set in Live 12 from the garden checkout, save it, and read the XML diff.
 				- TODO Move [[GitP/A/Template/LPP-Seq]] the same way, then `dvc remove` both `GitP___A___Template___*___Asset___Set.als.dvc` files and update their asset pages.

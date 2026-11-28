@@ -36,3 +36,4 @@ entity-proxy-source-properties:: public
 	- ## Related
 		- [[Logseq/Entity/Podcast/Episode/GitP/A/Layer]] names the parts of a GitP performance and links each part to the track that recorded it.
 		- [[Ableton/Live/Idea/Declare a Live Set in Logseq]] explores compiling such pages back into a Set.
+		- [[Logseq/Entity/Ableton/Project]] names the folder that holds a Set file, its presets and its samples.
