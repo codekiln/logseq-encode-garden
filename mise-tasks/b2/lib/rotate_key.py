@@ -97,7 +97,7 @@ def suffix(key_id):
     return "..." + key_id[-4:]
 
 
-def rotate(vault, item_name, dry_run):
+def rotate(vault, item_name, dry_run, confirm):
     item = op_get(vault, item_name)
     old_id = field(item, ID_FIELD)["value"]
     old_key = field(item, KEY_FIELD)["value"]
@@ -105,10 +105,17 @@ def rotate(vault, item_name, dry_run):
     old = find_key(old_auth, old_id)
     if "writeKeys" not in old["capabilities"] or "deleteKeys" not in old["capabilities"]:
         raise RotateError("the key can't create and delete keys, so it can't rotate itself")
-    print(f"key {old['keyName']} ({suffix(old_id)}): {len(old['capabilities'])} capabilities,"
-          f" bucket {old.get('bucketId') or 'any'}, prefix {old.get('namePrefix') or 'none'}")
+    print(f"1Password item: {item['title']!r} in vault {vault!r}")
+    print(f"B2 key name:    {old['keyName']}")
+    print(f"B2 key ID:      {suffix(old_id)}")
+    print(f"bucket:         {old.get('bucketId') or 'all buckets'}")
+    print(f"prefix:         {old.get('namePrefix') or 'none'}")
+    print(f"capabilities:   {', '.join(sorted(old['capabilities']))}")
     if dry_run:
         print("dry run: nothing changed")
+        return
+    if not confirm():
+        print("not rotated")
         return
 
     body = {"accountId": old_auth["accountId"], "keyName": old["keyName"],
@@ -162,16 +169,15 @@ def main(argv):
         print("b2:rotate-key: run this in a terminal; it doesn't rotate when stdin or stdout"
               " is a pipe (use --dry-run to check the key)", file=sys.stderr)
         return 2
-    if not args.dry_run:
+    def confirm():
         try:
-            answer = input(f"Rotate the B2 key in 1Password item {args.item!r}? Type 'rotate': ")
+            answer = input("Replace this key with a new one and delete it? Type 'rotate': ")
         except EOFError:
             answer = ""
-        if answer.strip() != "rotate":
-            print("not rotated")
-            return 1
+        return answer.strip() == "rotate"
+
     try:
-        rotate(args.vault, args.item, args.dry_run)
+        rotate(args.vault, args.item, args.dry_run, confirm)
     except RotateError as error:
         print(f"b2:rotate-key: {error}", file=sys.stderr)
         return 1
