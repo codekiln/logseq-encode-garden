@@ -5,6 +5,7 @@ on:
     paths:
       - "assets/Ableton/Project/**"
       - "mise-tasks/ableton/filter/**"
+      - "mise-tasks/ableton/project/**"
       - ".gitattributes"
       - ".github/workflows/ableton-project.yml"
   push:
@@ -12,6 +13,7 @@ on:
     paths:
       - "assets/Ableton/Project/**"
       - "mise-tasks/ableton/filter/**"
+      - "mise-tasks/ableton/project/**"
       - ".gitattributes"
       - ".github/workflows/ableton-project.yml"
 
@@ -25,6 +27,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: Test the filter and the check
         run: python3 -m unittest discover -s mise-tasks/ableton/filter/lib -v
+      # The DVC test skips here; it runs locally under uv with mise-tasks/asset.
+      - name: Test ableton:project:add
+        run: python3 -m unittest discover -s mise-tasks/ableton/project/lib -v
       # The runner is another user, so it sees a username only through the
       # optional SET_LEAK_NAMES secret. Gzip, non-XML and .dvc files without
       # the private remote fail with or without it.
