@@ -40,6 +40,14 @@ see-also:: [[Ableton/Live/Idea/Store-Ableton-in-the-Garden/Plan/Discussion]]
 				- With one key per bucket, a plain `dvc push` or `dvc pull` fails with a 403 on the other bucket. Every task names its `.dvc` targets and its remote. An untargeted `dvc pull -r public` still reads the private `.dir` object and fails.
 				- `dvc status -c` reports a private object in sync when it is missing. `dvc data status --not-in-remote --granular` with `-r private` finds it.
 				- B2 keeps a deleted object as a hidden version, so deleting from a bucket means deleting every version.
+			- ### Tests in Live
+				- [making-music#5 Open filtered Sets in Live](https://github.com/codekiln/making-music/issues/5), in Live 12.4.16 on scratch copies.
+				- The LPP-Seq Set checked out through the filter opened with no missing files, and Producer Pal answered from it, so `Producer_Pal.amxd` loaded.
+				- Live refuses to save a Set whose folder has no `Ableton Project Info` folder: "The Live Set you are about to save is located outside of a Project folder." Git doesn't keep an empty folder, so each project needs a file inside `Ableton Project Info/`.
+				- After a tempo change and back, a save rewrote 42 lines of the stored XML: view state such as `SelectedToolPanel` and `CurrentTime`, renumbered `NamedRemoteableKeyMidi` ids, the Producer Pal device's stored state, and the type 1 `RelativePath` of factory presets, recomputed because the scratch folder sat at another depth. No home folder came back into the stored XML.
+				- The save also wrote `Backup/` and an empty `.aif` in `Samples/Recorded/` for the armed track. Both folders are ignored.
+				- A copy of a session project with every home-folder `Path` rewritten to a folder that doesn't exist still found all its type 3, 5 and 6 references: Live reads `RelativePath` for those. The 85 missing files were all type 1 references, relative to the Set's own folder, which break whenever the project sits somewhere else. Collect All and Save turns them into type 3.
+				- Live opens an uncompressed `.als` and writes gzip again when it saves.
 		- ## Steps
 			- ### Private bucket and credentials
 				- TODO Create the B2 bucket `logseq-encode-garden-private` with private access, and an application key restricted to it. Store the key in [[1Password]] and add a [[fnox]] profile for it beside `assets` in `fnox.toml`.
@@ -50,7 +58,7 @@ see-also:: [[Ableton/Live/Idea/Store-Ableton-in-the-Garden/Plan/Discussion]]
 				- TODO Add a [[lefthook]] pre-commit check that every staged blob for those four extensions starts with `<?xml`. A clone without the filter would otherwise commit gzip.
 				- TODO Point the identity guard in `lefthook.yml` at the staged XML (`git show :<path>`). It reads the working file, which is gzip, so it misses the home-folder paths each `<Path Value=...>` holds.
 			- ### Project tasks
-				- TODO Write `ableton:project:add <owner>`. It checks that the owner page exists, that the folder name matches it, and that every sample reference in each Set is relative to the project, which Collect All and Save does ([[Ableton/Live/UG/05 Managing Files and Sets/07 Collecting External Files]]). Then it writes the project `.gitignore`, writes a stub `Samples.dvc` holding `path: Samples` and `remote: private`, runs `dvc add`, and stages the Sets.
+				- TODO Write `ableton:project:add <owner>`. It checks that the owner page exists, that the folder name matches it, and that every sample reference in each Set is relative to the project, which Collect All and Save does ([[Ableton/Live/UG/05 Managing Files and Sets/07 Collecting External Files]]). Then it writes the project `.gitignore`, adds a file inside `Ableton Project Info/` so git keeps the folder Live needs to save, writes a stub `Samples.dvc` holding `path: Samples` and `remote: private`, runs `dvc add`, and stages the Sets.
 				- TODO Write `ableton:project:push`, `ableton:project:fetch` and `ableton:project:offload`, running DVC with `-r private` under the private fnox profile. `offload` checks `dvc data status --not-in-remote` before deleting `Samples/` and its cache entries; `dvc status -c` skips outputs routed to their own remote.
 				- TODO Add a check that every `.dvc` file under `assets/Ableton/Project/` names `remote: private`, as a lefthook command and in the tasks' tests. A `Samples.dvc` without it goes to the public bucket on the next `dvc push`.
 				- TODO Add `*.asd` to `.dvcignore`.
@@ -59,12 +67,12 @@ see-also:: [[Ableton/Live/Idea/Store-Ableton-in-the-Garden/Plan/Discussion]]
 				- TODO Add Live projects to [[My/AI/Rule/Logseq/Store binary files in B2 through DVC]]: Sets and presets go in git as XML, `Samples/` goes to the private bucket.
 				- TODO Fix [[Ableton/File/.agr]], which calls every groove binary.
 			- ### Pilot
-				- TODO Move [[GitP/A/Template/Pattern A and B]] into `assets/Ableton/Project/GitP___A___Template___Pattern-A-and-B/`. Open the smudged Set in Live 12, save it without changes, and read the XML diff to see how much view state a plain save rewrites. In the same sitting, check whether Live opens an uncompressed `.als`.
+				- TODO Move [[GitP/A/Template/Pattern A and B]] into `assets/Ableton/Project/GitP___A___Template___Pattern-A-and-B/`. Open the smudged Set in Live 12 from the garden checkout, save it, and read the XML diff.
 				- TODO Move [[GitP/A/Template/LPP-Seq]] the same way, then `dvc remove` both `GitP___A___Template___*___Asset___Set.als.dvc` files and update their asset pages.
 				- TODO Move one session project out of `~/Documents/ableton/GitP/`, run `ableton:project:add` and `ableton:set:import`, and push its samples.
 		- ## Open questions
-			- The clean filter swaps the home folder for `~` and the smudge filter restores it, per [[Ableton/Live/Idea/Store-Ableton-in-the-Garden/Plan/Discussion/Analysis/Opus/26/11/28/0738 ET Swap the home folder for a tilde in the filter and restore it on checkout]]. Two Live tests on that page remain.
-			- Should `Ableton Project Info/` be tracked? It was empty in the temporary projects on this Mac and held one `.cfg` file in a third-party pack project.
+			- The clean filter swaps the home folder for `~` and the smudge filter restores it, per [[Ableton/Live/Idea/Store-Ableton-in-the-Garden/Plan/Discussion/Analysis/Opus/26/11/28/0738 ET Swap the home folder for a tilde in the filter and restore it on checkout]]. The tests in Live passed.
+			- Does Live accept a placeholder file such as `.gitkeep` in `Ableton Project Info/`, or does it need the `.cfg` file a third-party pack project carries there?
 			- Should samples imported from factory packs go to the private bucket, or stay ignored, since Live can restore them from the pack?
 			- Does the loose-recording private mount on [[dvc/Q/Can DVC keep files with certain extensions in a different remote from the rest, so lossless audio goes to a private B2 bucket?]] still need building once projects carry their own samples? The WAV behind the `dvc.yaml` MP3 stage is the one file that needs it today.
 			- The plan follows [[My/Principle/Balance/Risk vs Reward/wrt Privacy - Make Things As Public As They Can Be]]: Sets and pages are public, uncompressed audio is private. A `.dvc` file still publishes each sample folder's size and hash.

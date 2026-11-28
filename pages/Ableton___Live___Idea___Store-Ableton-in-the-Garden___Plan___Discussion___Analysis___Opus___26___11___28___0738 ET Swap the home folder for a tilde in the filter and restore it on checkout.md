@@ -24,7 +24,7 @@ see-also:: [[Ableton/File/.als]], [[Ableton/Live/UG/05 Managing Files and Sets/0
 	- ## How Live finds a file
 		- [abletoolz](https://github.com/elixirbeats/abletoolz)'s `sample_ref.py` reports that Live tries `RelativePath` first, and that a stale `RelativePath` next to a new `Path` loads the old sample. It also reports Live calling a type 3 reference missing when the project file was gone and the absolute file still existed. The two observations point the same way: for a sample inside the Project, `RelativePath` decides.
 		- A third-party pack on this Mac ships type 3 references whose `Path` names its author's home folder, and a sold pack has to open for buyers. That also points to `RelativePath` doing the work, though nobody here has opened it in Live to check.
-		- What Live does with a blank or rewritten `Path` is untested. Whether Live stores a symlinked folder's path or the resolved path is also untested.
+		- A test in Live 12.4.16 on [[2026-11-28 Sat]] settled it for types 3, 5 and 6: with every home-folder `Path` rewritten to a folder that doesn't exist, Live still found every Project, Pack and User Library file through `RelativePath`. Type 1 references, relative to the Set's own folder, broke because the copy sat elsewhere. Whether Live stores a symlinked folder's path or the resolved path is untested.
 	- ## Options
 		- ### Swap the home folder in the filter (recommended)
 			- The clean filter replaces the home folder with `~` wherever it starts a path in an attribute value: `Value="$HOME/` becomes `Value="~/`, and `userfolder:$HOME/` becomes `userfolder:~/`. The smudge filter puts the checkout's own `$HOME` back before compressing.
@@ -40,12 +40,14 @@ see-also:: [[Ableton/File/.als]], [[Ableton/Live/UG/05 Managing Files and Sets/0
 			- `Library.cfg` in `~/Library/Preferences/Ableton/Live 12.4.16/` stores the User Library and Packs locations as plain absolute paths, and `/Users/Shared` is writable by every user. Moving the User Library, the Packs and the garden checkout there would keep the username out of most paths.
 			- It changes where [[ghq/root]] lives, it doesn't cover Cloud Manager or Downloads, and Live accepting a User Library outside the home folder is untested. The filter covers every one of those cases with no change to the Mac.
 		- ### Blank the `Path` of project references
-			- Dropping `Path` from type 3 references depends on the untested behavior above, and loses information that the smudge filter can't restore.
+			- Live finds type 3 references through `RelativePath` alone, as tested above, but dropping `Path` loses information that the smudge filter can't restore.
 	- ## Checks
 		- A pre-commit check refuses a staged Set, clip, rack or device preset whose XML still contains the home folder or the username, read from the staged blob with `git show :<path>`. The identity guard in `lefthook.yml` reads the gzip working file and can't see either.
 		- The same check runs in CI on every `.als` under `assets/Ableton/Project/`, since the Publish workflow's clone has no filter and reads the stored XML directly.
 	- ## Tests in Live
-		- TODO Copy the [[GitP/A/Template/LPP-Seq]] project into a scratch clone with the swap filter, check it out, open the smudged Set in Live 12 and check that every sample and `Producer_Pal.amxd` load. Save it unchanged and check that `git diff` shows no `Path` lines.
-		- TODO Open the same scratch Set with `~/` left in every `Path`, to learn whether Live finds type 3 and type 6 references through `RelativePath` alone.
+		- DONE Copy the [[GitP/A/Template/LPP-Seq]] project into a scratch clone with the swap filter, check it out, open the smudged Set in Live 12 and check that every sample and `Producer_Pal.amxd` load. Save it unchanged and check that `git diff` shows no `Path` lines.
+			- Everything loaded. The save needed an `Ableton Project Info` folder, and its diff held view state and renumbered ids but no `Path` lines and no home folder. [making-music#5](https://github.com/codekiln/making-music/issues/5)
+		- DONE Open the same scratch Set with `~/` left in every `Path`, to learn whether Live finds type 3 and type 6 references through `RelativePath` alone.
+			- No missing files. A second copy, with each `Path` pointing to a folder that doesn't exist, also found its type 3, 5 and 6 files.
 		- TODO Rename the folder under `~/Documents/ableton` whose name contains the username, before any project that references it is collected.
 		- TODO Replace the LPP-Seq Set in the public bucket with a filtered copy, then delete the old object from the bucket by its MD5 path under `dvc/files/md5/`, along with any named copy at the bucket root. `dvc gc -c` would also delete the old versions of every other asset.
