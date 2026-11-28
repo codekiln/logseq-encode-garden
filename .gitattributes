@@ -1,0 +1,8 @@
+# Live files in a project folder are stored as plain XML with the home folder
+# replaced by ~. See mise-tasks/ableton/filter/ and run
+# `mise run ableton:filter:install` once per clone. -merge makes git stop with a
+# conflict instead of merging lines, since a line merge can break the XML.
+assets/Ableton/Project/**/*.als filter=ableton -merge
+assets/Ableton/Project/**/*.alc filter=ableton -merge
+assets/Ableton/Project/**/*.adg filter=ableton -merge
+assets/Ableton/Project/**/*.adv filter=ableton -merge

@@ -16,3 +16,9 @@ pre-commit:
       glob: "*.md"
       run: mise run logseq:fix-wikilink-labels {staged_files}
       stage_fixed: true
+    # Live files under assets/Ableton/Project must be stored as XML through the
+    # ableton clean filter, with no home folder or username, and each .dvc file
+    # there must name the private remote. See mise-tasks/ableton/filter/.
+    ableton-project:
+      glob: "assets/Ableton/Project/**"
+      run: mise run ableton:filter:check --staged
