@@ -6,3 +6,9 @@ vault = "codekiln"
 [profiles.assets.secrets]
 AWS_ACCESS_KEY_ID = { provider = "asset-vault", value = "op://codekiln/backblaze-b2-logseq-encode-garden-publish-key/keyID", if_missing = "error" }
 AWS_SECRET_ACCESS_KEY = { provider = "asset-vault", value = "op://codekiln/backblaze-b2-logseq-encode-garden-publish-key/password", if_missing = "error" }
+
+# Private bucket for Ableton project samples; the 1Password item is backblaze-b2-logseq-encode-garden-private-key,
+# referred to by ID, and its key is restricted to logseq-encode-garden-private.
+[profiles.private-assets.secrets]
+AWS_ACCESS_KEY_ID = { provider = "asset-vault", value = "op://codekiln/ttaenex3vzg5ye5gh6bk6thtqq/username", if_missing = "error" }
+AWS_SECRET_ACCESS_KEY = { provider = "asset-vault", value = "op://codekiln/ttaenex3vzg5ye5gh6bk6thtqq/credential", if_missing = "error" }
