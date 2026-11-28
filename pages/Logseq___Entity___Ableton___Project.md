@@ -9,7 +9,6 @@ logseq-entity:: [[Logseq/Entity/Definition]]
 	- ## Folder
 		- ~~~
 		  assets/Ableton/Project/GitP___A___Session___26___11___06-Fri/
-		    .gitignore                              /Samples, /Backup, *.asd, Icon?
 		    Ableton Project Info/.gitkeep           empty
 		    GitP___A___Session___26___11___06-Fri___Set.als       -> GitP/A/Session/26/11/06-Fri/Set
 		    GitP___A___Session___26___11___06-Fri___Set___Alt.als -> GitP/A/Session/26/11/06-Fri/Set/Alt
@@ -22,15 +21,22 @@ logseq-entity:: [[Logseq/Entity/Definition]]
 		- Git, as is: `.agr`, `.ask` and `.xmp` files. Some `.agr` grooves are binary ([[Ableton/File/.agr]]).
 		- Git, `Ableton Project Info/.gitkeep`: an empty file that keeps the folder in git. Live refuses to save a Set whose folder has no `Ableton Project Info` folder, and with only the `.gitkeep` inside it, Live saves without asking.
 		- DVC, private [[Backblaze/B2]] bucket: the `Samples/` folder, as one directory output. `Samples.dvc` names `remote: private`; without that line the next `dvc push` sends the samples to the public bucket.
-		- Ignored: `Backup/`, since git history replaces Live's timestamped copies; `*.asd` analysis files, which Live rebuilds; and the macOS `Icon?` file.
+		- Ignored, by the garden's root `.gitignore`: `Samples/`, which DVC tracks; `Backup/`, since git history replaces Live's timestamped copies; `*.asd` analysis files, which Live rebuilds; and the macOS `Icon?` file. Live writes an empty `.aif` into `Samples/Recorded/` for each armed track when it opens a Set.
 		- Rendered MP3s and images of a project stay asset pages in the public bucket, as [[Logseq/Entity/Asset/B2]] describes.
 	- ## Before adding a project
 		- In Live, run Collect All and Save ([[Ableton/Live/UG/05 Managing Files and Sets/07 Collecting External Files]]) on each Set.
 		- Live stores a `RelativePathType` with each file reference. Type 1 references are relative to the Set's own folder and break when the project sits in another folder. Type 3 (Project), 5 (Pack) and 6 (User Library) references resolve through `RelativePath` wherever the project sits. Collect All and Save turns type 1 references into type 3.
 	- ## Working with a project
-		- Live saves only into the primary checkout. A linked worktree holds the Sets but no `Samples/`, so a Set's XML can change on a branch and the pull request shows the diff.
+		- Live saves only into the primary checkout. A linked worktree holds the Sets as plain XML and no `Samples/`, so a Set's XML can change on a branch and the pull request shows the diff. Live opens plain XML too.
 		- A Set page names its file in `source::` as text, the path from the repository root. A Markdown link to a git-tracked `.als` under `assets/` would make [[Logseq/Entity/Proxy/Page/mise/Task/sync]] copy the gzip working file into gitpa.
-	- ## Planned
-		- [[Ableton/Live/Idea/Store-Ableton-in-the-Garden/Plan]] plans the `ableton` filter in this garden, the private bucket `logseq-encode-garden-private`, and the tasks `ableton:filter:install`, `ableton:project:add`, `ableton:project:push`, `ableton:project:fetch` and `ableton:project:offload`. Until those land, no project lives under `assets/Ableton/Project/`.
+	- ## Tasks
+		- `mise run ableton:filter:install`, once per clone: sets the `ableton` filter and checks out the project Sets through it. A clone without it holds plain XML.
+		- `mise run ableton:project:add <owner>`: checks the owner page, the Set names and the sample references, writes `Ableton Project Info/.gitkeep` and the `Samples.dvc` stub, runs `dvc add` and stages the project.
+		- `mise run ableton:project:push`, `ableton:project:fetch` and `ableton:project:offload`: move a project's `Samples/` to and from the private remote. They need the private bucket `logseq-encode-garden-private`, which [[Ableton/Live/Idea/Store-Ableton-in-the-Garden/Plan]] still has to create.
+		- `mise run ableton:set:import --als <Set> --performance <owner>`: writes the Set and Track pages.
+		- A pre-commit check, `mise run ableton:filter:check`, refuses a Live file stored as gzip or holding the home folder or username, and a `Samples.dvc` without `remote: private`. CI runs it on every tracked project file.
+	- ## Examples
+		- [[GitP/A/Template/Pattern A and B/Set]]
+		- [[GitP/A/Template/LPP-Seq/Set]]
 	- ## Related
 		- [[Ableton/File]] lists the file types a project holds.
