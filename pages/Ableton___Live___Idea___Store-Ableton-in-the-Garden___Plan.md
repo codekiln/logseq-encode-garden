@@ -67,7 +67,10 @@ see-also:: [[Ableton/Live/Idea/Store-Ableton-in-the-Garden/Plan/Discussion]]
 				- DONE Add Live projects to [[My/AI/Rule/Logseq/Store binary files in B2 through DVC]]: Sets and presets go in git as XML, `Samples/` goes to the private bucket.
 				- DONE Fix [[Ableton/File/.agr]], which calls every groove binary.
 			- ### Pilot
-				- TODO Move [[GitP/A/Template/Pattern A and B]] into `assets/Ableton/Project/GitP___A___Template___Pattern-A-and-B/`. Open the smudged Set in Live 12 from the garden checkout, save it, and read the XML diff.
+				- DONE Copy [[GitP/A/Template/Pattern A and B]] into `assets/Ableton/Project/GitP___A___Template___Pattern-A-and-B/`. Open the smudged Set in Live 12 from the garden checkout, save it, and read the XML diff.
+					- On [[2026-11-28 Sat]] the Set went in through the filter as 19,079 lines of XML. Live 12.4.16 opened it from the garden with no missing files and recognized the folder as a Project.
+					- Live 12 doesn't enable Save after a change that is then reversed, so the diff came from Save a Copy. It differed from the stored XML on 2,659 lines: Live 12 upgrading a Live 11 Set, with new elements such as `MpePitchBendUsesTuning` and `LomId`, `NeedRefreeze` dropped, and Core Library paths moved from Live 11 to Live 12. No home folder or username appeared. The first commit after a Live 12 save carries that upgrade once; the LPP-Seq test showed a later save rewrites about 40 lines.
+					- The DVC asset stays, since [[GitP/mise/Task/ableton/sync]] copies it for each episode. Opening the Set wrote empty `.aif` files into `Samples/Recorded/` for its armed tracks, which `.gitignore` covers.
 				- TODO Move [[GitP/A/Template/LPP-Seq]] the same way, then `dvc remove` both `GitP___A___Template___*___Asset___Set.als.dvc` files and update their asset pages.
 				- TODO Move one session project out of `~/Documents/ableton/GitP/`, run `ableton:project:add` and `ableton:set:import`, and push its samples.
 		- ## Open questions
