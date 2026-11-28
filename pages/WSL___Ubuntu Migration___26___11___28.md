@@ -1,0 +1,14 @@
+- # Ubuntu 24.04 WSL migration and Codex permissions
+	- ## Migration notes for November 28, 2026
+		- Ubuntu 24.04 runs under WSL 2. Ubuntu 20.04 remains the default WSL distribution; preserve it and its data during further migration work.
+		- GitHub SSH was verified. The dotfiles checkout and both Logseq gardens were checked out with `ghq`.
+		- The dotfiles use chezmoi and mise. Linux and WSL use an additive overlay. [Dotfiles issue #217](https://github.com/codekiln/dotfiles/issues/217) and [PR #218](https://github.com/codekiln/dotfiles/pull/218) added `ghq` to that overlay. After applying it, chezmoi reported no remaining changes and mise reported no missing tools.
+		- Project directories were present in both distributions and their reported sizes matched, but their contents were not compared byte for byte. The old distribution also has conda installations that were not migrated or audited.
+	- ## Codex permission friction
+		- During this session, repeated permission prompts interrupted unattended work even though auto mode was enabled. The session involved a Windows-mounted workspace and work in the Linux home directory.
+		- The observations do not establish whether WSL, the app, or its configuration caused the prompts. Test a new session and inspect the effective workspace and permission settings before drawing a conclusion.
+	- ## Handoff for a future Codex session
+		- Preserve Ubuntu 20.04, its data, and its default-distribution setting. Check `wsl.exe -l -v` before and after WSL changes; do not unregister or reset a distribution as part of this migration.
+		- Verify GitHub SSH, `ghq list -p`, `mise ls --missing`, and `chezmoi diff`. GitHub's successful SSH greeting still exits nonzero because it does not provide shell access.
+		- Review old project worktrees for uncommitted and untracked work and compare data before copying or replacing anything. Inventory conda environments and dependencies before deciding whether to recreate them on 24.04.
+		- If permission prompts persist, record the client, permission mode, and effective settings in an appropriate private location. Do not publish credentials or sensitive machine-specific details.
