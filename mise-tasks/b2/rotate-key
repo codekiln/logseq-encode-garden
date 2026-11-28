@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+#MISE description="Rotate the Backblaze B2 application key held in a 1Password item, keeping the new secret out of the terminal, arguments and files"
+#MISE tools={python="3.13.16"}
+#USAGE flag "--item <item>" default="Backblaze" help="1Password item with application-key-id, application-key and application-key-name fields"
+#USAGE flag "--vault <vault>" default="codekiln" help="1Password vault"
+#USAGE flag "--dry-run" help="Check the key and show what would be copied, without changing anything"
+set -euo pipefail
+args=(--item "$usage_item" --vault "$usage_vault")
+if [ "${usage_dry_run:-false}" = true ]; then args+=(--dry-run); fi
+exec python3 "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)/mise-tasks/b2/lib/rotate_key.py" "${args[@]}"
