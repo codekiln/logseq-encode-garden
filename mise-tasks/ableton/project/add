@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+#MISE description="Check a Live project folder under assets/Ableton/Project, give its Samples/ to DVC with the private remote, and stage it"
+#MISE tools={uv="0.12.22", python="3.13.16"}
+#USAGE arg "<owner>" help="The garden page the project documents, such as 'GitP/A/Template/Pattern A and B'"
+#USAGE flag "--dry-run" help="Print what would be written, run and staged, and change nothing"
+set -euo pipefail
+root=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)
+args=("${usage_owner:-$1}")
+if [ "${usage_dry_run:-false}" = true ]; then args+=(--dry-run); fi
+cd "$(git rev-parse --show-toplevel)"
+exec uv run --python 3.13 --project "$root/mise-tasks/asset" python "$root/mise-tasks/ableton/project/lib/project_add.py" "${args[@]}"
