@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+#MISE description="Push the Samples/ of Live projects to the private DVC remote"
+#MISE tools={uv="0.12.22", python="3.13.16"}
+#USAGE arg "[owner]" var=#true help="Garden pages whose projects to use (default: every project with a Samples.dvc)"
+set -euo pipefail
+root=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)
+if [ -n "${usage_owner:-}" ]; then eval "set -- $usage_owner"; fi
+cd "$(git rev-parse --show-toplevel)"
+exec uv run -q --python 3.13 --project "$root/mise-tasks/asset" python "$root/mise-tasks/ableton/project/lib/project_sync.py" push "$@"

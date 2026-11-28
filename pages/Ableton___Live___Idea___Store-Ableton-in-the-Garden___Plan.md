@@ -50,7 +50,7 @@ see-also:: [[Ableton/Live/Idea/Store-Ableton-in-the-Garden/Plan/Discussion]]
 				- Live opens an uncompressed `.als` and writes gzip again when it saves.
 		- ## Steps
 			- ### Private bucket and credentials
-				- TODO Create the B2 bucket `logseq-encode-garden-private` with private access, and an application key restricted to it. Store the key in [[1Password]] and add a [[fnox]] profile for it beside `assets` in `fnox.toml`.
+				- TODO Create the B2 bucket `logseq-encode-garden-private` with private access, and an application key restricted to it. Store the key in [[1Password]] and add a [[fnox]] profile for it, `private-assets`, beside `assets` in `fnox.toml`.
 				- TODO Add the remote to `.dvc/config`: `['remote "private"']`, `url = s3://logseq-encode-garden-private/dvc/`, `endpointurl = https://s3.us-east-005.backblazeb2.com`. Leave `core.remote = garden`; the 835 existing `.dvc` files rely on it.
 			- ### The `ableton` filter
 				- DONE Add a root `.gitattributes`: `assets/Ableton/Project/**/*.als filter=ableton -merge`, and the same line for `.alc`, `.adg` and `.adv`. `-merge` makes two branches that both changed a Set stop with a conflict, since a line merge can produce XML Live can't load.
@@ -60,7 +60,8 @@ see-also:: [[Ableton/Live/Idea/Store-Ableton-in-the-Garden/Plan/Discussion]]
 			- ### Project tasks
 				- DONE Write `ableton:project:add <owner>`. It checks that the owner page exists, that the folder name matches it, and that every sample reference in each Set is relative to the project, which Collect All and Save does ([[Ableton/Live/UG/05 Managing Files and Sets/07 Collecting External Files]]). Then it writes the project `.gitignore`, adds an empty `Ableton Project Info/.gitkeep` so git keeps the folder Live needs to save, writes a stub `Samples.dvc` holding `path: Samples` and `remote: private`, runs `dvc add`, and stages the Sets.
 					- Built as `mise run ableton:project:add <owner>`, with `--dry-run`. It refuses a sample referenced relative to the Set's own folder or by an absolute path alone, and accepts Project, Pack, User Library and built-in references. On the 26.11.09 session Set it named the same 85 samples Live reported missing when the project sat in another folder. Empty `.aif` files Live writes for armed tracks don't count as samples.
-				- TODO Write `ableton:project:push`, `ableton:project:fetch` and `ableton:project:offload`, running DVC with `-r private` under the private fnox profile. `offload` checks `dvc data status --not-in-remote` before deleting `Samples/` and its cache entries; `dvc status -c` skips outputs routed to their own remote.
+				- DONE Write `ableton:project:push`, `ableton:project:fetch` and `ableton:project:offload`, running DVC with `-r private` under the private fnox profile. `offload` checks `dvc data status --not-in-remote` before deleting `Samples/` and its cache entries; `dvc status -c` skips outputs routed to their own remote.
+					- They run DVC under the fnox profile `private-assets` with `-r private` and each project's `Samples.dvc` as targets. `offload` deletes the `Samples/` working folder only, and the local DVC cache keeps its copy. On [[2026-11-28 Sat]], in a scratch repository whose `private` remote pointed at the logseq-garden bucket's `experiments/` prefix, `offload` refused before `push` and again after a new take was added, `push` sent 3 files, and `fetch` restored the folder with the cache deleted. The test objects were purged afterward, hidden versions included.
 				- DONE Add a check that every `.dvc` file under `assets/Ableton/Project/` names `remote: private`. `ableton:filter:check` does it in the lefthook command and in CI.
 				- DONE Add `*.asd` to `.dvcignore`.
 			- ### Garden pages
