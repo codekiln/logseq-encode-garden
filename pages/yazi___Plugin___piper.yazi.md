@@ -21,7 +21,7 @@ see-also:: [[yazi/Plugin/fr.yazi]]
 			- Only someone with push access to `yazi-rs/plugins` could create such a tag, and that person could change `main` anyway. The repository has no tags today.
 		- ### A small crafted file can make `bat` use about 1 GB of memory
 			- piper reads whole lines, and so does `bat`. A 0.29 MB `.als` that expands to one 300 MB line with no newline drove `bat` to 994 MB of memory in one second, and piper would hold the same line again.
-			- Inserting `fold -b -w 4096` between `gzip` and `bat` held the same file to 13 MB, because every line is cut at 4,096 characters before `bat` reads it. Ableton XML lines are much shorter than that, so real Sets preview the same.
+			- Inserting `fold -b -w 4096` between `gzip` and `bat` held the same file to 13 MB, because every line is cut at 4,096 characters before `bat` reads it. Ableton XML lines are much shorter than that, so real Sets preview the same. The longest line across 228 GitP Sets is 2,469 characters. PR #233 adds the `fold` in [471c674 🔒 fix(yazi): cut Ableton XML lines at 4,096 characters before bat](https://github.com/codekiln/dotfiles/pull/233/commits/471c674).
 			- The risk needs a crafted file in a folder codekiln browses. Moving off the file stops the preview.
 		- ### Upstream activity
 			- [[yazi]]'s author maintains the repository, which has 637 stars and was last pushed 2026-11-10. The last change to `piper.yazi` is [f703392 feat: support new `stat` and `lstat`](https://github.com/yazi-rs/plugins/commit/f703392) from 2026-09-18.
