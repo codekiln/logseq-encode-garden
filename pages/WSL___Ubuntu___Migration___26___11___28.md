@@ -1,4 +1,4 @@
-- # Ubuntu 24.04 WSL migration and Codex permissions
+# Ubuntu 24.04 WSL migration and Codex permissions
 	- ## Migration notes for November 28, 2026
 		- Ubuntu 24.04 runs under WSL 2. Ubuntu 20.04 remains the default WSL distribution; preserve it and its data during further migration work.
 		- GitHub SSH was verified. The dotfiles checkout and both Logseq gardens were checked out with `ghq`.
