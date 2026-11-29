@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "powerspec-guide",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": ["-c", "exec mise -C \"$(ghq list --full-path --exact github.com/codekiln/logseq-garden)\" run powerspec:watch --no-open"],
+      "port": 8769
+    }
+  ]
+}
