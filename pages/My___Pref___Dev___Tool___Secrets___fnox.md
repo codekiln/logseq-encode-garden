@@ -3,3 +3,6 @@
 	- In settings where the stakes are lower and/or the product is nascent, I tolerate the use of [[1Password]] for secrets storage. This has a big drawback: there are very few plans of 1Password that provide access to only certain secrets at a time.
 		- For example, 1Password enterprise does enable admins to create service users, but your enterprise may or may not have worked out the operational complexity of that process to the point where those service users are a practical option for your team, given the need to do regular [[Secret/Rotation]].
 		- As a result, in practice, using 1Password means using the 1Password CLI, whose level of access is the Vault, a big surface are and a violation of the [[Law/Demeter]]
+	- Option, not yet a preference: the fnox daemon caches resolved secrets in memory for an idle timeout, so repeated `fnox exec` calls against [[1Password]] stop asking for Touch ID after the first. It's off unless `fnox.toml` has `[daemon] enabled = true`.
+		- The cost: while the cache lives, any process running as codekiln, AI agents included, reads the secrets without a prompt, so the prompt no longer shows which agent is asking. See [[My/AI/Rule/Tell me before you ask 1Password for a secret]].
+		- Prototyping it for the B2 profiles in this garden is [codekiln/logseq-encode-garden#528](https://github.com/codekiln/logseq-encode-garden/issues/528).
