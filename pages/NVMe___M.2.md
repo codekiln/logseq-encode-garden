@@ -4,7 +4,7 @@ logseq-entity:: [[Logseq/Entity/Concept]]
 - # M.2
 	- ## Overview
 		- **M.2** is a specification for small internal expansion cards and the slot they plug into. It is the most common way an [[NVMe]] drive connects to a laptop or desktop motherboard.
-		- M.2 describes the card's shape and the connector's pins. Which protocol runs over those pins, NVMe over PCIe or AHCI over SATA, depends on the card and on how the motherboard wired the slot.
+		- M.2 describes the card's shape and the connector's pins. Which protocol runs over those pins, NVMe over PCIe or AHCI over SATA, depends on the card and on how the [[Motherboard]] wired the slot. An M.2 [[SSD]] uses SATA or PCIe depending on the model, and a socket may support one or both. [^1]
 		- PCI-SIG and SATA-IO introduced it in 2013 under the name Next Generation Form Factor (NGFF), as a replacement for mSATA and Mini PCIe cards.
 	- ## Key Principles
 		- **Size codes**
@@ -25,6 +25,10 @@ logseq-entity:: [[Logseq/Entity/Concept]]
 	- ## Examples
 		- A drive labeled "M.2 2280 PCIe 4.0 x4 NVMe" is 22 by 80 mm, has an M key, and uses four PCIe 4.0 lanes.
 		- A drive labeled "M.2 2280 SATA" has the same shape but a B+M key, and is limited to SATA speed, about 550 MB/s.
+		- The MSI PRO Z690-A WIFI DDR4 desktop motherboard lists four M.2 slots in its specifications. [^2]
 	- ## Misconceptions
 		- **"M.2 is a speed."** M.2 sets the shape. The protocol and the PCIe generation set the speed.
 		- **"If it fits, it works."** Keys prevent some wrong pairings, but a B+M key SATA card fits an M-key slot that may have no SATA wiring.
+	- ## Footnotes
+		- [^1]: https://www.kingston.com/unitedkingdom/en/ssd/ssd-faq
+		- [^2]: https://www.msi.com/Motherboard/PRO-Z690-A-WIFI-DDR4/Specification

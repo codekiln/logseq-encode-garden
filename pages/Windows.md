@@ -1,1 +1,4 @@
-# Windows (Operating System)
+- # Windows (Operating System)
+	- **Windows** is the operating system [[Microsoft]] makes for personal computers. [^1]
+	- ## Footnotes
+		- [^1]: https://www.microsoft.com/windows
