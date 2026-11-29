@@ -41,8 +41,11 @@ REF = """\t\t<SampleRef>
 \t\t</SampleRef>"""
 
 
-def live_set(*refs):
+def live_set(*refs, take_lane=()):
     body = "\n".join(REF.format(kind=k, relative=r, path=p) for k, r, p in refs)
+    if take_lane:
+        lane = "\n".join(REF.format(kind=k, relative=r, path=p) for k, r, p in take_lane)
+        body += f"\n\t\t<TakeLanes>\n{lane}\n\t\t</TakeLanes>"
     return gzip.compress(SET.format(refs=body).encode())
 
 
@@ -69,8 +72,13 @@ class ProjectCase(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def write_set(self, name, *refs):
-        (self.project / name).write_bytes(live_set(*refs))
+    def write_set(self, name, *refs, take_lane=()):
+        (self.project / name).write_bytes(live_set(*refs, take_lane=take_lane))
+
+    def write_sample(self, relative, data=b"audio"):
+        path = self.project / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
 
     def staged(self):
         out = subprocess.run(["git", "diff", "--cached", "--name-only"], cwd=self.root,
@@ -159,10 +167,42 @@ class Checks(ProjectCase):
         self.add()
         self.assertFalse((self.project / "Samples.dvc").exists())
 
+    def test_unreferenced_sample_fails(self):
+        self.write_set(f"{FOLDER}___Set.als", PROJECT_SAMPLE)
+        self.write_sample("Samples/Recorded/take.aif")
+        self.write_sample("Samples/Recorded/deleted take.aif")
+        with self.assertRaisesRegex(project_add.CheckFailed, r"(?s)1 file.*Samples/Recorded/deleted take.aif"):
+            self.add(dry_run=True)
+
+    def test_sample_referenced_by_a_second_set_passes(self):
+        self.write_set(f"{FOLDER}___Set.als", PROJECT_SAMPLE)
+        self.write_set(f"{FOLDER}___Set___B.als", ("3", "Samples/Recorded/other.aif", ""))
+        self.write_sample("Samples/Recorded/take.aif")
+        self.write_sample("Samples/Recorded/other.aif")
+        self.add(dry_run=True)
+
+    def test_set_folder_reference_into_samples_counts(self):
+        self.write_set(f"{FOLDER}___Set.als", PROJECT_SAMPLE)
+        self.assertEqual(project_add.sample_uses(gzip.decompress(live_set(
+            ("1", "Samples/Recorded/take.aif", ""))).decode()), {"Samples/Recorded/take.aif": {"clip"}})
+
+    def test_take_lane_only_sample_is_listed_and_passes(self):
+        self.write_set(f"{FOLDER}___Set.als", PROJECT_SAMPLE,
+                       take_lane=[("3", "Samples/Recorded/old take.aif", "")])
+        self.write_sample("Samples/Recorded/take.aif")
+        self.write_sample("Samples/Recorded/old take.aif")
+        from contextlib import redirect_stdout
+        import io
+        out = io.StringIO()
+        with redirect_stdout(out):
+            self.add(dry_run=True)
+        self.assertIn("1 of 2 file(s) in Samples/ are used only in take lanes", out.getvalue())
+        self.assertIn("Samples/Recorded/old take.aif", out.getvalue())
+
     def test_pointer_without_private_remote_fails(self):
         self.write_set(f"{FOLDER}___Set.als", PROJECT_SAMPLE)
-        (self.project / "Samples").mkdir()
-        (self.project / "Samples" / "take.aif").write_bytes(b"audio")
+        (self.project / "Samples" / "Recorded").mkdir(parents=True)
+        (self.project / "Samples" / "Recorded" / "take.aif").write_bytes(b"audio")
         (self.project / "Samples.dvc").write_text("outs:\n- path: Samples\n")
         with self.assertRaisesRegex(project_add.CheckFailed, "remote: private"):
             self.add()

@@ -6,7 +6,7 @@ see-also:: [[Ableton/Live/Idea/Store-Ableton-in-the-Garden/Plan/Discussion]]
 		- ## Storage by file
 			- Git, through the `ableton` filter, stored as XML: `.als` Sets, `.alc` clips, `.adg` rack presets and `.adv` device presets. All four are gzip-compressed XML; one factory `.adv` uses Live's binary format, and `gzip -dcf` passes it through unchanged.
 			- Git, as is: `.agr`, `.ask` and `.xmp` files. Some `.agr` grooves are binary, so they stay out of the filter.
-			- DVC, private bucket: the `Samples/` folder of each project, as one directory output whose `.dvc` file names `remote: private`. Recordings on this Mac are `.aif`, so this covers every audio format.
+			- DVC, private bucket: the `Samples/` folder of each project, as one directory output whose `.dvc` file names `remote: private`. Only files a Set references, per [[Logseq/Entity/Ableton/Project]]; files used only in take lanes are kept. Recordings on this Mac are `.aif`, so this covers every audio format.
 			- DVC, public bucket: MP3s, PNGs and other published outputs, through the existing `asset:*` tasks and the `logseq-encode-garden` mount.
 			- Not decided: Max for Live `.amxd` devices. See the open question below.
 			- Ignored: `Backup/` (git history replaces Live's timestamped copies), `*.asd` analysis files, which Live rebuilds, and the macOS `Icon\r` file.
@@ -83,6 +83,8 @@ see-also:: [[Ableton/Live/Idea/Store-Ableton-in-the-Garden/Plan/Discussion]]
 					- On [[2026-11-29 Sun]] [[GitP/A/Session/26/11/23-Mon]] went in as `assets/Ableton/Project/GitP___A___Session___26___11___23-Mon/`. It's a copy: the original in `~/Documents` is untouched, and the exported episode WAV at the project's top level wasn't copied.
 					- 133 of its 272 sample references pointed at 35 recordings, 445 MB, in `User Library/Samples/Recorded/`. They were MicroFreak takes from 2026-09-25 to 2026-11-18, carried into the Set from earlier Sets. Collect All and Save, with Files from User Library set to Yes and Factory Packs left at No, copied them into the project's `Samples/Recorded/`. All 272 references now point inside the project, and Live opened it with no missing files.
 					- `ableton:project:push` sent `Samples/` to the private bucket: 63 files, 1.4 GB.
+						- 8 of the 63 were Monday takes that no clip referenced any more. On [[2026-11-29 Sun]] `ableton:project:add` started refusing such files, the 8 were removed from the project and their objects deleted from the bucket, leaving 55 files, 1.37 GB.
+						- 36 of the 55 are used only in take lanes: 2 Monday takes and 34 older takes carried in from earlier Sets. About 19 recordings play in the episode.
 					- Collect All and Save also copied the [[Ableton/Live/ProducerPal]] device, 11 MB, into `Presets/`. It isn't committed. A clone without it opens the Set with that one device missing.
 					- The Set pages are [[GitP/A/Session/26/11/23-Mon/Set]].
 		- ## Open questions
