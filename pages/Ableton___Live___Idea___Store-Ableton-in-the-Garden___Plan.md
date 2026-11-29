@@ -87,6 +87,12 @@ see-also:: [[Ableton/Live/Idea/Store-Ableton-in-the-Garden/Plan/Discussion]]
 						- 36 of the 55 are used only in take lanes: 2 Monday takes and 34 older takes carried in from earlier Sets. About 19 recordings play in the episode.
 					- Collect All and Save also copied the [[Ableton/Live/ProducerPal]] device, 11 MB, into `Presets/`. It isn't committed. A clone without it opens the Set with that one device missing.
 					- The Set pages are [[GitP/A/Session/26/11/23-Mon/Set]].
+		- ## Templates
+			- On [[2026-11-29 Sun]] `mise run ableton:template:clean` cleared the take lanes of the eight templates in `User Library/Templates/` that had recordings hidden there: GitP-LPP-Seq, GitP-Forever-Veteral-Template, GitP-LPP-4track-ab-crossfade, GitP, GitP.Usb.Novation and micFreak, GitPYY.MM.DD-1, TMF Live in Ableton with MIDI and Untitled. It removed 414 clips. Their `silence` clips now play one beat of digital silence. Each opened in Live 12.4.16 afterwards. The originals are backed up in `~/Documents/ableton/template-backups/2026-11-29/`.
+			- Recordings in visible clips stayed:
+				- GitP 2026-10-07 Wed Template, GitP 2026-10-09 Fri Template and GitP basic each have a Session clip `microfreak 1`, playing the same 2026-09-25 recording the old `silence` clips used.
+				- Clav + H5 bare has a Session clip `3-Audio 3`, a recording from 2024-09-21.
+				- GitP-Forever-Veteral-Template keeps 124: its drum racks' samples, and Session clips on the commentary and Audio tracks that play recorder imports from 2024-06-29, 2024-06-30 and 2026-11-11. Its Pool Cue Strikes Refined rack looks for `Pool Cue 46 curated.wav` in the Refined folder, which holds `Pool Cue 46 exp decay classic.wav` instead, so Live reports that one file missing. That was the case before the cleanup.
 		- ## Open questions
 			- How should Max for Live devices be stored?
 				- On [[2026-11-29 Sun]] the 51 session Sets under `~/Documents/ableton/GitP/` used three devices: `Producer_Pal.amxd` in 3 Sets and `MF Number Pad.amxd` in 1, both from the User Library, and `MIDI Monitor.amxd` in 1, built into Live.
