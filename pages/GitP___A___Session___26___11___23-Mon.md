@@ -83,5 +83,7 @@ date-created:: [[2026-11-23 Mon]]
 				- [[Microfreak/Preset/245 GivemeSub]] · The Harm oscillator through a nearly closed low-pass filter that the Cycling Envelope opens. [Download the saved slot 245 capture](https://s3.us-east-005.backblazeb2.com/logseq-encode-garden/Microfreak___Preset___245-GivemeSub___Asset___Device-Read-2026-10-25.bin)
 				- [[Microfreak/Preset/247 Laity]] · A paraphonic SawX lead whose filter cutoff and resonance rise with expression. [Download the saved slot 247 capture](https://s3.us-east-005.backblazeb2.com/logseq-encode-garden/Microfreak___Preset___247-Laity___Asset___Device-Read-2026-10-25.bin)
 				- [[Microfreak/Preset/248 GrowLing]] · A SawX oscillator through a band-pass filter, with the Cycling Envelope sweeping Wave. [Download the saved slot 248 capture](https://s3.us-east-005.backblazeb2.com/logseq-encode-garden/Microfreak___Preset___248-GrowLing___Asset___Device-Read-2026-10-25.bin)
+		- ### Live Set
+			- [[GitP/A/Session/26/11/23-Mon/Set]] — the tracks and routing of the Set kept as a Live project in `assets/Ableton/Project/GitP___A___Session___26___11___23-Mon/`. Its 63 recordings are in the private bucket.
 		- ### MIDI
 			- [Download the session MIDI](https://s3.us-east-005.backblazeb2.com/logseq-encode-garden/GitP___A___Session___26___11___23-Mon___Asset___MIDI___Session.mid) · [[GitP/A/Session/26/11/23-Mon/Asset/MIDI/Session/mid]]
