@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+#MISE description="Remove recordings hidden in a Live template's take lanes and point its silence clips at one beat of digital silence"
+#USAGE arg "<file>" help="The template .als, gzip or plain XML; changed in place"
+#USAGE flag "--dry-run" help="Report what would change, without writing"
+set -euo pipefail
+lib="$(dirname "$0")/lib"
+f="${usage_file:-$1}"
+if [ "${usage_dry_run:-false}" = true ]; then exec python3 "$lib/clear_takes.py" "$f" --dry-run; fi
+python3 "$lib/clear_takes.py" "$f"
+python3 "$lib/silence_clip.py" "$f"

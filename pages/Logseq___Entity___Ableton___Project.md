@@ -29,6 +29,11 @@ logseq-entity:: [[Logseq/Entity/Definition]]
 	- ## Before adding a project
 		- In Live, run Collect All and Save ([[Ableton/Live/UG/05 Managing Files and Sets/07 Collecting External Files]]) on each Set.
 		- Live stores a `RelativePathType` with each file reference. Type 1 references are relative to the Set's own folder and break when the project sits in another folder. Type 3 (Project), 5 (Pack) and 6 (User Library) references resolve through `RelativePath` wherever the project sits. Collect All and Save turns type 1 references into type 3.
+	- ## Templates
+		- A template carries no recordings except a short `silence` clip. Every Set made from a template inherits its clips and their files, and the files get copied and backed up with each new project, so a recording left in a template turns up in every session after it.
+		- Take lanes are where they hide. A track's earlier takes stay in its take lanes after recording, out of sight, and a template saved from a Set keeps them.
+		- `mise run ableton:template:clean <file>` removes the audio clips in a template's take lanes and points each Session clip named `silence` at `User Library/Samples/Imported/silence.aif`, one beat of digital silence. Clips on the main lanes, MIDI takes and devices stay. It works on the garden copy and on the template in the User Library alike.
+		- The commit check refuses a Set in a template project, a folder with `___Template___` in its name, that has an audio clip in a take lane.
 	- ## Working with a project
 		- Live saves only into the primary checkout. A linked worktree holds the Sets as plain XML and no `Samples/`, so a Set's XML can change on a branch and the pull request shows the diff. Live opens plain XML too.
 		- A Set page names its file in `source::` as text, the path from the repository root. A Markdown link to a git-tracked `.als` under `assets/` would make [[Logseq/Entity/Proxy/Page/mise/Task/sync]] copy the gzip working file into gitpa.
@@ -37,6 +42,7 @@ logseq-entity:: [[Logseq/Entity/Definition]]
 		- `mise run ableton:project:add <owner>`: checks the owner page, the Set names and the sample references, refuses files in `Samples/` that no Set references, writes `Ableton Project Info/.gitkeep` and the `Samples.dvc` stub, runs `dvc add` and stages the project.
 		- `mise run ableton:project:push`, `ableton:project:fetch` and `ableton:project:offload`: move a project's `Samples/` to and from the private remote. They use the private bucket `logseq-encode-garden-private` through the [[fnox]] profile `private-assets`.
 		- `mise run ableton:set:import --als <Set> --performance <owner>`: writes the Set and Track pages.
+		- `mise run ableton:template:clean <file>`: clears a template's take lanes and fixes its silence clips, per Templates above.
 		- A pre-commit check, `mise run ableton:filter:check`, refuses a Live file stored as gzip or holding the home folder or username, and a `Samples.dvc` without `remote: private`. CI runs it on every tracked project file.
 	- ## Examples
 		- [[GitP/A/Template/Pattern A and B/Set]]

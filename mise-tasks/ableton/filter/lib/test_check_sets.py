@@ -102,6 +102,36 @@ class RepoCase(unittest.TestCase):
         self.assertNotIn(FAKE_USER, result.stdout + result.stderr)
 
 
+TAKES = b"""<?xml version="1.0" encoding="UTF-8"?>
+<Ableton>
+\t<TakeLanes>
+\t\t<TakeLanes>
+\t\t\t<AudioClip Id="0" Time="0">
+\t\t\t</AudioClip>
+\t\t</TakeLanes>
+\t</TakeLanes>
+</Ableton>
+"""
+T = "assets/Ableton/Project/GitP___A___Template___Demo/"
+
+
+class TemplateTakes(RepoCase):
+    def test_template_with_take_lane_recording_fails(self):
+        self.stage(T + "GitP___A___Template___Demo___Set.als", TAKES)
+        self.assert_fails(self.check("--staged"), "hidden in a take lane")
+
+    def test_template_with_empty_take_lanes_passes(self):
+        self.stage(T + "GitP___A___Template___Demo___Set.als", TAKES.replace(
+            b"\t\t\t<AudioClip Id=\"0\" Time=\"0\">\n\t\t\t</AudioClip>\n", b""))
+        result = self.check("--staged")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_session_project_may_keep_take_lanes(self):
+        self.stage(P + "Demo___Set.als", TAKES)
+        result = self.check("--staged")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+
 class StagedMode(RepoCase):
     def test_clean_set_passes(self):
         self.stage(P + "Demo Project/Demo.als", make_set())
