@@ -1,13 +1,18 @@
 tags:: [[Diataxis/Explanation]]
 alias:: [[Non-Volatile Memory Express]]
-logseq-entity:: [[Logseq/Entity/Concept]], [[Logseq/Entity/Term/Acronym]]
+logseq-entity:: [[Logseq/Entity/Standard]], [[Logseq/Entity/Concept]], [[Logseq/Entity/Term/Acronym]]
 see-also:: [[NVMe/M.2]]
 
 - # Non-Volatile Memory Express (NVMe)
 	- ## Overview
 		- **NVMe** is the command protocol a computer uses to talk to flash storage over [[PCIe]]. It defines how the operating system queues reads and writes, how the drive reports completions, and how errors and power states work.
 		- NVMe is a protocol, not a plug. The same NVMe drive can sit in an M.2 slot, a U.2 bay, a PCIe add-in card, or a USB enclosure; [[NVMe/M.2]] covers the most common of those form factors.
-		- The specification comes from NVM Express, Inc., an industry consortium. Version 1.0 was published in 2011.
+	- ## Maintainer
+		- NVM Express, Inc., an industry consortium, publishes the specification. Version 1.0 was published in 2011.
+	- ## Normative links
+		- The NVM Express specifications page lists the NVM Express Base Specification and the transport specifications, such as the one for PCIe. [^4]
+	- ## Related standards
+		- [[NVMe/M.2]] is the card and slot most NVMe drives use.
 	- ## Context
 		- Before NVMe, solid-state drives spoke AHCI over SATA, the same interface built for spinning hard disks. A hard disk has one read head moving across a platter, so AHCI offered one command queue holding 32 commands, and SATA III tops out at 6 Gb/s, about 550 MB/s of real throughput.
 		- Flash has no moving parts and can serve many requests at once, so the old interface became the slowest part of the path. NVMe was designed from scratch for flash and attaches the drive directly to PCIe lanes, the same lanes a graphics card uses. An NVMe [[SSD]] is faster than a SATA SSD. [^1]
@@ -38,3 +43,4 @@ see-also:: [[NVMe/M.2]]
 		- [^1]: https://www.kingston.com/en/ssd/what-is-nvme-ssd-technology
 		- [^2]: https://pcisig.com/faq?keys=3.0&page=1
 		- [^3]: https://www.kingston.com/unitedkingdom/en/ssd/ssd-faq
+		- [^4]: https://nvmexpress.org/specifications/
