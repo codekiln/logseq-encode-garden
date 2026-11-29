@@ -21,6 +21,9 @@ logseq-entity:: [[Logseq/Entity/Definition]]
 		- Git, as is: `.agr`, `.ask` and `.xmp` files. Some `.agr` grooves are binary ([[Ableton/File/.agr]]).
 		- Git, `Ableton Project Info/.gitkeep`: an empty file that keeps the folder in git. Live refuses to save a Set whose folder has no `Ableton Project Info` folder, and with only the `.gitkeep` inside it, Live saves without asking.
 		- DVC, private [[Backblaze/B2]] bucket: the `Samples/` folder, as one directory output. `Samples.dvc` names `remote: private`; without that line the next `dvc push` sends the samples to the public bucket.
+			- Only recordings a Set uses go to the bucket. A file in `Samples/` that no Set in the project references stays out: Live keeps the recording after its clip is deleted, so `Samples/` collects takes nothing plays. `ableton:project:add` refuses the project and lists those files until they're deleted or used in a Set.
+			- A file a Set references only from a take lane does go to the bucket. A take lane holds a track's earlier takes, which don't play but can be swapped back in while editing. `ableton:project:add` lists those files, so a project with many of them can be trimmed in Live first.
+			- Empty `.aif` files, `.asd` analysis files and `.DS_Store` don't count as recordings.
 		- Ignored, by the garden's root `.gitignore`: `Samples/`, which DVC tracks; `Backup/`, since git history replaces Live's timestamped copies; `*.asd` analysis files, which Live rebuilds; and the macOS `Icon?` file. Live writes an empty `.aif` into `Samples/Recorded/` for each armed track when it opens a Set.
 		- Rendered MP3s and images of a project stay asset pages in the public bucket, as [[Logseq/Entity/Asset/B2]] describes.
 	- ## Before adding a project
@@ -31,7 +34,7 @@ logseq-entity:: [[Logseq/Entity/Definition]]
 		- A Set page names its file in `source::` as text, the path from the repository root. A Markdown link to a git-tracked `.als` under `assets/` would make [[Logseq/Entity/Proxy/Page/mise/Task/sync]] copy the gzip working file into gitpa.
 	- ## Tasks
 		- `mise run ableton:filter:install`, once per clone: sets the `ableton` filter and checks out the project Sets through it. A clone without it holds plain XML.
-		- `mise run ableton:project:add <owner>`: checks the owner page, the Set names and the sample references, writes `Ableton Project Info/.gitkeep` and the `Samples.dvc` stub, runs `dvc add` and stages the project.
+		- `mise run ableton:project:add <owner>`: checks the owner page, the Set names and the sample references, refuses files in `Samples/` that no Set references, writes `Ableton Project Info/.gitkeep` and the `Samples.dvc` stub, runs `dvc add` and stages the project.
 		- `mise run ableton:project:push`, `ableton:project:fetch` and `ableton:project:offload`: move a project's `Samples/` to and from the private remote. They use the private bucket `logseq-encode-garden-private` through the [[fnox]] profile `private-assets`.
 		- `mise run ableton:set:import --als <Set> --performance <owner>`: writes the Set and Track pages.
 		- A pre-commit check, `mise run ableton:filter:check`, refuses a Live file stored as gzip or holding the home folder or username, and a `Samples.dvc` without `remote: private`. CI runs it on every tracked project file.

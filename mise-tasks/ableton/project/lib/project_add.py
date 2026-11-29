@@ -13,16 +13,20 @@ Steps:
      and no other .als at its top level
   2. refuse a Set with a sample referenced relative to the Set's own folder
      (RelativePathType 1) or only by an absolute path: run Collect All and Save
-  3. write `Ableton Project Info/.gitkeep`, which Live needs to save
-  4. if `Samples/` holds files, write a stub `Samples.dvc` naming
+  3. refuse a file in `Samples/` that no Set references, so only used
+     recordings reach the private bucket; list the files a Set references
+     only from take lanes, which don't play
+  4. write `Ableton Project Info/.gitkeep`, which Live needs to save
+  5. if `Samples/` holds files, write a stub `Samples.dvc` naming
      `remote: private` and run `dvc add` on it
-  5. stage the Sets, presets, `.gitkeep` and `Samples.dvc`
+  6. stage the Sets, presets, `.gitkeep` and `Samples.dvc`
 
 Exit status: 0 on success, 1 when a check fails, 2 on usage errors.
 """
 
 import gzip
 import re
+import xml.etree.ElementTree as ET
 import subprocess
 import sys
 from pathlib import Path
@@ -94,6 +98,47 @@ def unportable_samples(xml):
     return sorted(set(problems))
 
 
+def sample_uses(xml):
+    """Map each project-relative sample path to where the Set uses it.
+
+    Places are "take lane" for a clip inside a track's TakeLanes and "clip"
+    for anything else (Arrangement, Session, Simpler and other devices).
+    Only Project (3) and Set-folder (1) references are mapped, since only
+    those can point into this project's Samples/.
+    """
+    uses = {}
+
+    def walk(element, in_take_lane):
+        if element.tag == "TakeLanes":
+            in_take_lane = True
+        if element.tag == "SampleRef":
+            kind = element.find("FileRef/RelativePathType")
+            relative = element.find("FileRef/RelativePath")
+            if kind is not None and relative is not None and kind.get("Value") in ("1", "3"):
+                path = relative.get("Value").lstrip("./")
+                if path:
+                    uses.setdefault(path, set()).add("take lane" if in_take_lane else "clip")
+        for child in element:
+            walk(child, in_take_lane)
+
+    walk(ET.fromstring(xml), False)
+    return uses
+
+
+def sample_files(project):
+    """Files in Samples/ that count as recordings.
+
+    Skips Live's .asd analysis files and the empty .aif Live writes for each
+    armed track when it opens a Set.
+    """
+    samples = project / "Samples"
+    if not samples.is_dir():
+        return []
+    return sorted(p.relative_to(project).as_posix() for p in samples.rglob("*")
+                  if p.is_file() and p.suffix.lower() != ".asd" and p.name != ".DS_Store"
+                  and p.stat().st_size > 0)
+
+
 def run(command, root, dry_run):
     print("$ " + " ".join(str(c) for c in command))
     if not dry_run:
@@ -123,6 +168,25 @@ def add(root, owner, dry_run=False):
                 f"{live_set.name} uses samples outside the project ({listed}{more}). "
                 "Open it in Live and run File > Collect All and Save."
             )
+
+    uses = {}
+    for live_set in sets:
+        for path, places in sample_uses(read_xml(live_set)).items():
+            uses.setdefault(path, set()).update(places)
+    files = sample_files(project)
+    unreferenced = [f for f in files if f not in uses]
+    if unreferenced:
+        listed = "\n  ".join(unreferenced)
+        raise CheckFailed(
+            f"{len(unreferenced)} file(s) in Samples/ that no Set references; only used "
+            f"recordings go to the private bucket. Delete them, or use them in a Set:\n  {listed}"
+        )
+    take_lane_only = [f for f in files if uses.get(f) == {"take lane"}]
+    if take_lane_only:
+        print(f"{len(take_lane_only)} of {len(files)} file(s) in Samples/ are used only "
+              "in take lanes, which don't play; they go to the private bucket too:")
+        for f in take_lane_only:
+            print(f"  {f}")
 
     stage = [p.relative_to(root) for p in sets]
     keep = project / "Ableton Project Info" / ".gitkeep"
