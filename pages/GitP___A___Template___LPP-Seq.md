@@ -14,6 +14,8 @@ see-also:: [[GitP/A/Template/Pattern A and B]], [[Launchpad/UI/Mode/5-Sequencer/
 		- A `utility` group holds `LPP to MF`, `MF to LPP`, which records the MicroFreak's own MIDI output, and a SonoBus bridge.
 		- A `Producer Pal` MIDI track holds the Producer Pal device that lets Claude read and change the Set.
 		- Returns A-Reverb and B-Delay. Twelve scenes. The tempo is 58.39 BPM.
+		- A Session clip named `silence` on each mf track plays one beat of digital silence, `User Library/Samples/Imported/silence.aif`. Until [[2026-11-29 Sun]] it played a 2.2-second piece of a MicroFreak recording from 2026-09-25.
+		- On [[2026-11-29 Sun]] `mise run ableton:template:clean` removed 42 clips hidden in the take lanes of mf1 to mf3, which referenced 17 old recordings. The garden copy and the User Library template `GitP-LPP-Seq.als` now reference only the silence file. The old User Library template is backed up in `~/Documents/ableton/template-backups/2026-11-29/`.
 	- ## Making the episode mix
 		- Mix from mf1 to mf4. They replay the loops and takes Live wrote into the Arrangement, with their volume, pan and send automation, and the reverb and delay returns are part of the mix.
 		- The first mix of [[GitP/A/Session/26/11/23-Mon]] soloed the four recording tracks together. Its second mix was made from mf1 to mf3.

@@ -86,7 +86,29 @@ def word_pattern(name):
     )
 
 
-def check_set(blob, home, name_patterns):
+TAKE_TOKEN = re.compile(r"<TakeLanes>|</TakeLanes>|<AudioClip ")
+
+
+def is_template(path):
+    """A project that documents a template page, such as GitP/A/Template/LPP-Seq."""
+    return "___Template___" in path
+
+
+def take_lane_clips(text):
+    """Line numbers of audio clips inside take lanes."""
+    depth, lines = 0, []
+    for lineno, line in enumerate(text.splitlines(), start=1):
+        for token in TAKE_TOKEN.findall(line):
+            if token == "<TakeLanes>":
+                depth += 1
+            elif token == "</TakeLanes>":
+                depth -= 1
+            elif depth > 0:
+                lines.append(lineno)
+    return lines
+
+
+def check_set(blob, home, name_patterns, template=False):
     """Return a list of (line, message) problems for one Live file blob."""
     if blob.startswith(GZIP_MAGIC):
         return [(0, "blob is gzip; the ableton clean filter did not run "
@@ -107,6 +129,10 @@ def check_set(blob, home, name_patterns):
                 continue  # already reported for this line
             if any(p.search(value) for p in name_patterns):
                 problems.append((lineno, "attribute value contains the username"))
+    if template:
+        for lineno in take_lane_clips(text):
+            problems.append((lineno, "template has a recording hidden in a take lane "
+                                     "(run `mise run ableton:template:clean <file>`)"))
     return problems
 
 
@@ -131,7 +157,8 @@ def main(argv):
     failed = 0
     for path in sets + dvcs:
         blob = git("show", ":" + path)
-        problems = check_set(blob, home, name_patterns) if path in sets else check_dvc(blob)
+        problems = (check_set(blob, home, name_patterns, template=is_template(path))
+                    if path in sets else check_dvc(blob))
         if problems:
             failed += 1
             for lineno, message in problems:
