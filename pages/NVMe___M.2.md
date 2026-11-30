@@ -14,8 +14,12 @@ logseq-entity:: [[Logseq/Entity/Standard]], [[Logseq/Entity/Concept]]
 	- ## Key Principles
 		- **Size codes**
 			- The four or five digits in a size code give width then length in millimeters. A 2280 card is 22 mm wide and 80 mm long.
+			- ![M.2 cards in several lengths](https://upload.wikimedia.org/wikipedia/commons/a/a0/SSD_size_variations.jpg)
+				- Image: Sayeen, CC BY-SA 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:SSD_size_variations.jpg)
 			- Common sizes are 2230 (handhelds such as the Steam Deck, and many thin laptops), 2242, 2260, 2280 (most desktops and laptops) and 22110 (some servers and workstations).
 			- A motherboard lists the lengths it accepts by where it places standoff screws.
+			- ![Empty M.2 socket and its standoffs](../assets/.remote/logseq-encode-garden/NVMe___M.2___Asset___Photo___Empty-Socket-and-Standoffs.jpg)
+				- The empty M2_3 socket on an MSI PRO Z690-A WIFI DDR4, between two PCIe slots. A card plugs into the socket at right and lies flat to the left, where a screw at one of the standoffs holds its far end. Each standoff sits at a different distance for a different card length.
 		- **Keys**
 			- A key is a notch in the card's edge connector that matches a ridge in the slot, so a card only fits a slot meant for it.
 			- **M key** — up to four PCIe lanes, or SATA. NVMe SSDs use this key.
@@ -24,6 +28,8 @@ logseq-entity:: [[Logseq/Entity/Standard]], [[Logseq/Entity/Concept]]
 			- **A and E keys** — used for Wi-Fi and Bluetooth cards rather than storage.
 		- **Slot wiring decides the protocol**
 			- A slot can be wired for PCIe only, SATA only, or both. A SATA M.2 drive in a PCIe-only slot is not detected, even though it fits.
+			- ![M.2 socket wired to the chipset for PCIe and SATA](../assets/.remote/logseq-encode-garden/NVMe___M.2___Asset___Photo___Chipset-Socket-Support-Table.jpg)
+				- The board prints a table beside each socket. M2_3 reads CHIPSET, PCIE V, SATA V: its lanes come from the chipset, and it takes both PCIe and SATA cards. M2_1 on the same board reads SATA X, as [[NVMe]] shows.
 			- On many desktop boards, using a particular M.2 slot disables one or two SATA ports or splits PCIe lanes with another slot. The board manual lists these trade-offs.
 		- **Thickness and sides**
 			- Single-sided cards carry chips on one face only and fit thin laptops. Double-sided cards hold more flash but need clearance under the card.

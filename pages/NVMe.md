@@ -7,6 +7,8 @@ see-also:: [[NVMe/M.2]]
 	- ## Overview
 		- **NVMe** is the command protocol a computer uses to talk to flash storage over [[PCIe]]. It defines how the operating system queues reads and writes, how the drive reports completions, and how errors and power states work.
 		- NVMe is a protocol, not a plug. The same NVMe drive can sit in an M.2 slot, a U.2 bay, a PCIe add-in card, or a USB enclosure; [[NVMe/M.2]] covers the most common of those form factors.
+		- ![Samsung 980 PRO, a PCIe 4.0 NVMe drive on an M.2 2280 card](https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Samsung_980_PRO_PCIe_4.0_NVMe_SSD_1TB-top_PNr%C2%B00915.jpg/1280px-Samsung_980_PRO_PCIe_4.0_NVMe_SSD_1TB-top_PNr%C2%B00915.jpg)
+			- A Samsung 980 PRO, a PCIe 4.0 NVMe drive on an M.2 2280 card. Image: D-Kuru, CC BY-SA 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Samsung_980_PRO_PCIe_4.0_NVMe_SSD_1TB-top_PNr%C2%B00915.jpg)
 	- ## Maintainer
 		- NVM Express, Inc., an industry consortium, publishes the specification. Version 1.0 was published in 2011.
 	- ## Normative links
@@ -21,6 +23,8 @@ see-also:: [[NVMe/M.2]]
 			- NVMe allows up to 65,535 I/O queues, each holding up to 65,536 commands. In practice the driver creates one queue pair per CPU core, so cores submit work without waiting on each other or sharing a lock.
 		- **Direct PCIe attachment**
 			- The drive connects to PCIe lanes from the CPU or chipset with no SATA controller in between. Bandwidth follows the PCIe generation and lane count: a four-lane (x4) drive reaches about 3.5 GB/s on PCIe 3.0, about 7 GB/s on PCIe 4.0, and about 14 GB/s on PCIe 5.0. PCIe 4.0 runs at 16 GT/s, double the bandwidth of PCIe 3.0. [^2]
+			- ![M.2 socket wired to the CPU for PCIe only](../assets/.remote/logseq-encode-garden/NVMe___Asset___Photo___CPU-Socket-Support-Table.jpg)
+				- The M2_1 socket on an MSI PRO Z690-A WIFI DDR4, under its heatsink. The table printed beside it reads CPU, PCIE V, SATA X: its lanes come from the CPU, and it takes PCIe drives but not SATA ones.
 		- **Shorter software path**
 			- Submitting a command is a write to a queue in memory plus one register write, called a doorbell. Fewer steps per command means lower latency, which matters more than peak bandwidth for small random reads.
 		- **Transport independence**
