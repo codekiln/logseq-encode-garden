@@ -1,0 +1,3 @@
+- # My Air Purifier
+	- [[Coway/Airmega/AP-1512HH]], the white Airmega Mighty, bought [[2026-11-27 Fri]] and delivered [[2026-11-29 Sun]].
+	- Manual: [[Coway/Airmega/AP-1512HH/UG]]
