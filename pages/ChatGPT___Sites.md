@@ -17,3 +17,4 @@ see-also:: [[OpenAI/Dev/Day/26]], [[ChatGPT/Plugin/Extension]], [[Claude/Artifac
 	- Questions
 		- [[ChatGPT/Sites/Q/Can ChatGPT Sites be served from a custom domain?]]
 		- [[ChatGPT/Sites/Q/To what extent is it possible, either using Claude artifacts or using ChatGPT sites, to have a database that backs the site?]]
+		- [[ChatGPT/Sites/Q/Why does ChatGPT Desktop's built-in browser ask me to sign in to ChatGPT when I open one of my Sites, even though I'm already signed in to ChatGPT Desktop?]]
