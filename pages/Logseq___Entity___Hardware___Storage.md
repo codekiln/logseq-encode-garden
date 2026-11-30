@@ -1,0 +1,26 @@
+logseq-entity:: [[Logseq/Entity/Definition]]
+
+- # Storage
+	- In this garden, **Storage** pages model one storage drive model: an internal [[SSD]] or hard drive, or an external USB drive.
+	- ## What counts as an instance
+		- A drive with a named maker and model, as the maker sells it or the drive reports it.
+		- Not this type: a partition or volume on a drive, a disk image, an empty enclosure, or the [[SSD]] and [[NVMe]] terms themselves.
+		- Capacities of one model share a page; the page names the capacity and part number of the unit [[Person/codekiln]] owns.
+	- ## Naming
+		- `Maker/Storage/<Model>`, following the creator-namespace rule on [[Logseq/Pref/Page/Name]]: [[MSI/Storage/SPATIUM M470 PRO]].
+		- The model segment is the model as the maker writes it, including its product line name, such as MSI's SPATIUM. Capacity goes in the body, not the title, unless the maker's model name contains it.
+		- Search the maker's namespace and the part number before creating a page.
+	- ## Frontmatter
+		- The page carries `logseq-entity:: [[Logseq/Entity/Hardware/Storage]]`. A drive that was bought adds [[Logseq/Entity/Purchase]] after it and takes that type's properties too.
+		- `vendor-url::` — the maker's page for the model.
+		- Shared frontmatter conventions live on [[Logseq/Frontmatter]].
+	- ## Page shape
+		- H1 is the model as the maker writes it, then one sentence on what the drive is and the unit owned: capacity and part number.
+		- **Model** — interface and protocol, form factor and size, capacity, flash or recording type, controller and cache, and rated speeds, from the maker's datasheet.
+		- **Endurance and warranty** — terabytes written or yearly workload, MTBF, and the warranty terms in the maker's words.
+		- **Observed** — optional, one dated block per inspection of the unit: link speed, SMART status, power-on hours.
+		- **Source** — the maker's datasheet or specification page. Where a seller's listing disagrees with the maker, say so and follow the maker.
+	- ## Privacy
+		- Leave serial numbers, volume names, order numbers and delivery details off the page.
+	- ## Examples in this garden
+		- [[MSI/Storage/SPATIUM M470 PRO]].

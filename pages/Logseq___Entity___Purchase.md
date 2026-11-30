@@ -17,5 +17,7 @@ logseq-entity:: [[Logseq/Entity/Definition]]
 		- Shared frontmatter conventions live on [[Logseq/Frontmatter]].
 	- ## Page shape
 		- The acquisition lives in frontmatter. The body is the item's, and follows the item's own entity type.
+	- ## Privacy
+		- Leave order numbers, tracking numbers, addresses and payment details off the page.
 	- ## Examples in this garden
-		- [[IK Multimedia/iLoud Micro Monitors]], [[Coway/Airmega/AP-1512HH]].
+		- [[IK Multimedia/iLoud Micro Monitors]], [[Coway/Airmega/AP-1512HH]], [[UGREEN/Adapter/USB 3.0 to Gigabit Ethernet]], [[MSI/Storage/SPATIUM M470 PRO]].
