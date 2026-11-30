@@ -12,8 +12,12 @@ next:: [[Coway/Airmega/AP-1512HH/UG/10-Troubleshooting]]
 		- Each interval assumes 8 hours a day at maximum speed, and varies with the room.
 	- ## Resetting the filter replacement indicator
 		- The reset indicator blinks when a filter is due. The Odor LED stands for the deodorization filter and the HEPA LED for the True HEPA filter.
+			- Filter replacement indicator
+				- ![Filter replacement indicator](../assets/.remote/logseq-encode-garden/Coway___Airmega___AP-1512HH___UG___09-Filter-Replacement___Asset___01-Reset-indicator.png)
 		- The air quality lamp stays off while a replacement indicator is on.
 		- After replacing the filter, hold Reset for 2 seconds.
+			- Holding Reset for 2 seconds
+				- ![Holding Reset for 2 seconds](../assets/.remote/logseq-encode-garden/Coway___Airmega___AP-1512HH___UG___09-Filter-Replacement___Asset___02-Hold-reset.png)
 	- ## Forcible reset mode
 		- Restarts a filter's cycle after replacing it early.
 		- 1. With no reset pending, hold Reset for 2 seconds.
