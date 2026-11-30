@@ -1,0 +1,26 @@
+logseq-entity:: [[Logseq/Entity/Definition]]
+
+- # Air Purifier
+	- In this garden, **Air Purifier** pages model one air-purifier model: the filters it pulls air through, the air it moves, the room it covers, and the controls on its panel.
+	- ## What counts as an instance
+		- A named model from a named maker, such as a tower or box purifier with a fan and replaceable filters.
+		- Not this type: a replacement filter sold on its own, an HVAC furnace filter, or a humidifier with no filtration stage.
+		- A color or connectivity variant that shares the model number's base, such as `AP-1512HH(W)` beside `AP-1512HH`, stays on the base model's page. A model with a new number gets its own page.
+	- ## Naming
+		- `Maker/<Series>/<Model>` when the maker sells the model inside a named series, following the creator-namespace rule on [[Logseq/Pref/Page/Name]]: [[Coway/Airmega/AP-1512HH]]. Without a series, `Maker/Air-Purifier/<Model>`.
+		- The model segment is the model number as the maker prints it. A marketing name, such as Coway's "Mighty", goes in the H1.
+	- ## Frontmatter
+		- The page carries `logseq-entity:: [[Logseq/Entity/Hardware/Air-Purifier]]`. A purifier that was bought adds [[Logseq/Entity/Purchase]] after it and takes that type's properties too.
+		- `vendor-url::` — the maker's page for the model.
+		- Shared frontmatter conventions live on [[Logseq/Frontmatter]].
+	- ## Page shape
+		- H1 is the model name as the maker writes it, including any marketing name.
+		- **Filtration** — each stage in the order air passes through it.
+		- **Filters** — each replaceable or washable part with its service interval.
+		- **Airflow and Coverage** — the maximum airflow and each room-size figure with the time or air-change rate it was quoted at. Makers quote several, and the figures disagree without it.
+		- **Controls** — the buttons, modes and indicators.
+		- **Power and Dimensions** — rated voltage, power draw, size and weight.
+		- A link to the model's [[Logseq/Entity/Book/User Guide]] at `<Model>/UG` when one is imported.
+		- Figures come from the maker's manual or specification page.
+	- ## Examples in this garden
+		- [[Coway/Airmega/AP-1512HH]].
