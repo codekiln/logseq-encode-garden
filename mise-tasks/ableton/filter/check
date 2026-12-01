@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-#MISE description="Check that Live files under assets/Ableton/Project are stored as XML with no home folder or username, and that each .dvc file there names the private remote"
+#MISE description="Check that Live files under assets/Ableton/Project are stored as XML and Max devices as unfrozen amxd text, with no home folder or username, and that each .dvc file there names the private remote"
 #USAGE flag "--staged" help="Check the staged blobs (pre-commit)"
 #USAGE flag "--all" help="Check every tracked file (CI)"
 set -euo pipefail

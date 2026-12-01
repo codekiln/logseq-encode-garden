@@ -100,7 +100,7 @@ class Install(FilterCase):
     def test_install_smudges_working_file_to_gzip_with_home(self):
         result = self.install()
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn("checked out 1 Live file(s)", result.stdout)
+        self.assertIn("checked out 1 file(s)", result.stdout)
         data = self.working()
         self.assertEqual(data[:2], b"\x1f\x8b")
         self.assertEqual(gzip.decompress(data), xml(home=FAKE_HOME))
@@ -166,7 +166,7 @@ class RoundTrip(FilterCase):
         tree = self.root / "tree"
         self.git("worktree", "add", "-q", str(tree), "-b", "side")
         result = self.install(cwd=tree)
-        self.assertIn("checked out 1 Live file(s)", result.stdout)
+        self.assertIn("checked out 1 file(s)", result.stdout)
         self.assertEqual(gzip.decompress((tree / SET_PATH).read_bytes()), xml(home=FAKE_HOME))
 
 
