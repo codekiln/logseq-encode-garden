@@ -1,20 +1,19 @@
 #!/usr/bin/env bash
 #MISE description="Configure the ableton and amxd clean/smudge filters in this clone, then check out the Live files and Max devices under assets/Ableton/Project through them"
-#USAGE flag "--check" help="Report whether the filters are configured, and change nothing"
+#USAGE flag "--check" help="Report whether the filters are configured and list devices still in text form, and change nothing"
 #
-# The filter scripts live in this repository, so the filters are configured per
-# clone after checkout, never in the global gitconfig: a global filter would
-# run during `git clone` before the scripts exist and fail. Until this task
-# runs, a clone checks out Sets as plain XML, which Live also opens, and Max
-# devices as the amxd text form, which Live can't load.
+# Until this task runs, a clone checks out Sets as plain XML, which Live also
+# opens, and Max devices as the amxd text form, which Live can't load. Linked
+# worktrees read the clone's git config, so one run sets the filters for all.
 #
 # Git runs filter commands from the top of the working tree, so the relative
-# paths below work in the primary checkout and in every linked worktree.
+# paths below reach the scripts in the primary checkout and in every linked
+# worktree, whether they are set here or in the global gitconfig.
 #
-# `git worktree add` writes assets/ before mise-tasks/, so while a new worktree
-# is checked out the smudge scripts don't exist yet. Each smudge command then
-# passes the stored text through unchanged instead of failing once per file.
-# Run this task inside the worktree to smudge them.
+# `git clone` and `git worktree add` write assets/ before mise-tasks/, so on
+# that first checkout the smudge scripts don't exist yet. Each smudge command
+# then passes the stored text through unchanged instead of failing once per
+# file. Run this task inside the new clone or worktree to smudge them.
 set -euo pipefail
 
 cd "$(git rev-parse --show-toplevel)"
@@ -28,6 +27,11 @@ configured() {
     [ "$(git config --get "filter.$1.smudge" || true)" = "$3" ]
 }
 
+pathspecs=()
+for ext in als alc adg adv amxd ALS ALC ADG ADV AMXD; do
+  pathspecs+=(":(glob)assets/Ableton/Project/**/*.$ext")
+done
+
 if [ "${usage_check:-false}" = true ]; then
   status=0
   for name in ableton amxd; do
@@ -39,6 +43,20 @@ if [ "${usage_check:-false}" = true ]; then
       status=1
     fi
   done
+  # A device still in the text form the clean filter stores won't load in Live.
+  text_devices=0
+  while IFS= read -r -d '' path; do
+    case "$path" in *.amxd | *.AMXD) ;; *) continue ;; esac
+    if [ "$(head -c 12 -- "$path" 2>/dev/null)" = "amxd-text v1" ]; then
+      echo "still text, which Live can't load: $path"
+      text_devices=$((text_devices + 1))
+    fi
+  done < <(git ls-files -z -- "${pathspecs[@]}")
+  if [ "$text_devices" -gt 0 ]; then
+    echo "run mise run ableton:filter:install to check them out through the filter;" \
+      "\`git add\` a device with local changes first"
+    status=1
+  fi
   exit "$status"
 fi
 
@@ -53,11 +71,6 @@ echo "amxd filter: configured"
 # files Live reads: gzip Sets with this checkout's home folder in their paths,
 # and .amxd devices. A file with local changes is left alone: `git add` it to
 # store it through the clean filter.
-pathspecs=()
-for ext in als alc adg adv amxd ALS ALC ADG ADV AMXD; do
-  pathspecs+=(":(glob)assets/Ableton/Project/**/*.$ext")
-done
-
 rewritten=0
 skipped=0
 while IFS= read -r -d '' path; do

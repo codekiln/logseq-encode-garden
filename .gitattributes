@@ -10,5 +10,7 @@ assets/Ableton/Project/**/*.adv filter=ableton -merge
 # Max for Live devices in a project folder are stored as text: a manifest, then
 # the patcher JSON and any other files the device holds. Smudge rebuilds the
 # .amxd Live loads. `mise run ableton:filter:install` configures this filter
-# too; a clone without it holds the text form, which Live can't load.
-assets/Ableton/Project/**/*.amxd filter=amxd -merge
+# too; a clone without it holds the text form, which Live can't load. -text
+# keeps core.autocrlf from turning CRLF in a patcher into LF, which would
+# change the device.
+assets/Ableton/Project/**/*.amxd filter=amxd -merge -text
