@@ -3,6 +3,10 @@ tags:: [[c74/M4L/Idea/Alits]]
 
 - for the summary of the idea, see [[c74/M4L/Idea/Alits]]
 - Work Log
+	- [[2026-12-01 Tue]]
+		- The committed `.amxd` devices, such as `apps/kebricide/Project/kebricide.amxd`, begin partway into the patcher JSON and have no `ampf` header, so Live can't load them. The `amxd-strip` filter in `.gitattributes`, added on [[2025-09-23 Tue]], cleaned with `awk 'NR>1'` and smudged with `cat`, so every commit dropped the first line of each device.
+		- The last commit to touch the devices is [9e9246e clean up persistent AMXD filter issue](https://github.com/codekiln/alits/commit/9e9246e), on [[2025-10-03 Fri]]. Uncommitted work from that morning is still in the checkout, including `docs/brief-ableton-git-filter-incident-analysis.md` and a change to `.gitattributes`.
+		- Repairing the devices means finding the last good version of each in git history. A filter that rebuilds an `.amxd` exactly is on [[Ableton/Live/Idea/Store-Ableton-in-the-Garden/Plan/Discussion/Analysis/Opus/26/12/01/0547 ET Store own devices as text through a filter and leave third-party frozen devices in the User Library]].
 	- [[2025-09-09 Tue]]
 		- A list of special topics related to [[c74/M4L]]
 			- https://docs.cycling74.com/legacy/max8/vignettes/jsliveapi
@@ -210,7 +214,7 @@ tags:: [[c74/M4L/Idea/Alits]]
 					  :END:
 						- I tried creating `apps/maxmsp-test/maxmsp-test.amxd` with a [[c74/max/obj/js]] as `js ./Code/Main.js`, and got `js: can't find file ./Code/Main.js`, even though `apps/maxmsp-test/Code/Main.js` exists
 							- I also tried `js Code/Main.js` which also did not work
-						- I wish there was a way to open [[c74/M4L/.amxd]] files ... there probably is because [[Person/Zack Steinkamp/blog/posts/2022-02-15-git-diff-amxd-max]] says > `.amxd` files are basically JSON, but with a non-JSON file header. This binary part at the beginning makes git fall back to binary file mode when trying to show diffs. Usualy that's not very helpful.
+						- I wish there was a way to open [[c74/M4L/.amxd]] files ... there probably is because [[Person/Zack Steinkamp/blog/posts/2022-02-15-git-diff-amxd-max]] says > `.amxd` files are basically JSON, but with a non-JSON file header. This binary part at the beginning makes git fall back to binary file mode when trying to show diffs. Usualy that's not very helpful.
 							- I imagine it might be able to adjust the paths if I was able to adjust the .amxd directly ...
 						- #Discovered that if I go to [[c74/max/Menu/File/Show File Browser]] I'm taken to [[c74/max/File Browser]] window, which lets one create [[c74/max/Collections]] of files. interesting. I tried adding `apps/maxmsp-test/Code/Main.js` to the file paths, but got "no new files have been added to the search path" because the extension is invalid. So that probably won't work.
 					- DONE is there some way that the [[c74/M4L/.amxd]] could be extracted into [[json]], and then we could add the multiple file paths into the .amxd directly? see [[c74/M4L/.amxd/How To/Decompile .amxd into json]]
@@ -340,8 +344,8 @@ tags:: [[c74/M4L/Idea/Alits]]
 								- #Observation when I open the gear icon for [[c74/max/Project/Window]] I'm given the ability to choose between Project Inspector, Search Paths, Open Actions. When I do Search Paths, I can see a `project default` with path that includes has the `subfolders` checked. **I wonder if I could do this for max for live?**
 								  id:: 67a89ce8-b922-4e9e-9f02-43cab5a93eb1
 				- I see that the README from [[GitHub/aptrn/maxmsp-ts-example]] has a [Bundle Dependencies for Max](https://github.com/aptrn/maxmsp-ts-example?tab=readme-ov-file#bundle-dependencies-for-max) section
-					- > You can install dependencies using `pnpm i -D <package-name>`. If you're sure the dependency is [**compatible with Max**](https://github.com/aptrn/maxmsp-ts-example?tab=readme-ov-file#dependencies), you can add it to the config file.
-					- > The configuration file `maxmsp.config.json` determines which dependencies are included in the compiled output. The default `output_path` is `lib`, placed as a subdirectory of the `outDir` found in the `tsconfig.json` file.
+					- > You can install dependencies using `pnpm i -D <package-name>`. If you're sure the dependency is [**compatible with Max**](https://github.com/aptrn/maxmsp-ts-example?tab=readme-ov-file#dependencies), you can add it to the config file.
+					- > The configuration file `maxmsp.config.json` determines which dependencies are included in the compiled output. The default `output_path` is `lib`, placed as a subdirectory of the `outDir` found in the `tsconfig.json` file.
 					-
 	- [[2025-02-08 Sat]]
 	  collapsed:: true
@@ -431,17 +435,17 @@ tags:: [[c74/M4L/Idea/Alits]]
 			- tried this
 				- https://github.com/npm/cli/issues/8075#issuecomment-2627424610
 					- Relevant/related issues:
-					- [Newly published versions of package managers distributed from npm cannot be installed due to key id mismatch nodejs/corepack#612](https://github.com/nodejs/corepack/issues/612)
-					- [Installing pnpm 10.1.0 on windows fails with `cannot find matching keyid` pnpm/pnpm#9014](https://github.com/pnpm/pnpm/issues/9014)
+					- [Newly published versions of package managers distributed from npm cannot be installed due to key id mismatch nodejs/corepack#612](https://github.com/nodejs/corepack/issues/612)
+					- [Installing pnpm 10.1.0 on windows fails with `cannot find matching keyid` pnpm/pnpm#9014](https://github.com/pnpm/pnpm/issues/9014)
 					  
-					  See also this [nodejs/corepack#616 (comment)](https://github.com/nodejs/corepack/issues/616#issuecomment-2622079955) for the rundown. In particular:
+					  See also this [nodejs/corepack#616 (comment)](https://github.com/nodejs/corepack/issues/616#issuecomment-2622079955) for the rundown. In particular:
 					  
-					  > The workarounds are to set the environment variable `COREPACK_INTEGRITY_KEYS=0`, to manually update to `corepack@0.31.0` or to install it using knowledge of the release's hash.
+					  > The workarounds are to set the environment variable `COREPACK_INTEGRITY_KEYS=0`, to manually update to `corepack@0.31.0` or to install it using knowledge of the release's hash.
 					  
-					  You can manually update corepack by running `npm install -g corepack@latest`.
+					  You can manually update corepack by running `npm install -g corepack@latest`.
 					  
-					  (If you'd rather "install it using knowledge of the release's hash", see his other comment here: [nodejs/corepack#612 (comment)](https://github.com/nodejs/corepack/issues/612#issuecomment-2622669686) : run `npm view npm@11.1.0 dist.shasum` to get the hash.)
-					- [Newly published versions of package managers distributed from npm cannot be installed due to key id mismatch nodejs/corepack#612](https://github.com/nodejs/corepack/issues/612)
+					  (If you'd rather "install it using knowledge of the release's hash", see his other comment here: [nodejs/corepack#612 (comment)](https://github.com/nodejs/corepack/issues/612#issuecomment-2622669686) : run `npm view npm@11.1.0 dist.shasum` to get the hash.)
+					- [Newly published versions of package managers distributed from npm cannot be installed due to key id mismatch nodejs/corepack#612](https://github.com/nodejs/corepack/issues/612)
 					-
 				- https://github.com/pnpm/pnpm/issues/7727#issuecomment-2377433810
 			- I keep getting `node-1  | ? The modules directories will be removed and reinstalled from scratch. Proceed? (Y/n) ‣ • Packages in scope: @my-username/my-library, maxmsp-test` when I try to do docker-compose up
