@@ -23,9 +23,9 @@ ableton-traits:: [[Ableton/Live/Trait/Arrangement-Controls]], [[Ableton/Live/Tra
 		- TODO Add the `LPP CM2 to MF` MIDI track with MF Number Pad on it, to meet [[Ableton/Live/Trait/MF-Number-Pad]].
 		- TODO Add a top-row `silence` clip to `SONOBUS BRIDGE` and an empty MIDI clip to `Producer Pal`, each in its track's color, to meet [[Ableton/Live/Trait/Track-Color-Top-Row]]. The `commentary` and `LPP CM2 to MF` tracks need top-row clips too.
 		- The `Producer Pal` track meets [[Ableton/Live/Trait/Producer-Pal]].
-	- ## Making the episode mix
-		- Mix from mf1 to mf4. They replay the loops and takes Live wrote into the Arrangement, with their volume, pan and send automation, and the reverb and delay returns are part of the mix.
-		- The first mix of [[GitP/A/Session/26/11/23-Mon]] soloed the four recording tracks together. Its second mix was made from mf1 to mf3.
+	- ## Exporting the episode recording
+		- Export the Arrangement from Main with File › Export Audio/Video. The sound comes from mf1 to mf4: the loops Live wrote into the Arrangement as they were launched, and the MicroFreak takes recorded between loops, with their volume, pan and send automation. The reverb and delay returns reach Main through the sends.
+		- The MIDI tracks pass no audio, so no track needs soloing or muting first.
 	- ## Ideas
 		- TODO Reserve the top Session row for empty clips in each track's color, so the layout reads from the Launchpad with the laptop lid closed. Record loops in the rows below. From [[Music/Making/Log/26/10/29 Thu - GitP Halloween event prep]].
 			- [[Ableton/Live/Trait/Track-Color-Top-Row]]
