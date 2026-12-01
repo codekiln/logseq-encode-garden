@@ -31,6 +31,12 @@ prev:: [[GitP/A/Log/26/11/28-Sat]]
 	- ## Track colors on the Launchpad
 		- [[My Notes]] I'd like every Session clip moved down one row, with a clip in the track's color at the top of each track: a silence clip on audio tracks and an empty clip on MIDI tracks. Then the Launchpad's Session view shows from the colors which track is which. Most of my Sets should have this, so it's a trait: [[Ableton/Live/Trait/Track-Color-Top-Row]].
 		- [[AI/Response]] Added to the 25-Wed Set in Live with [[Ableton/Live/ProducerPal]]: a new scene at the top, which moved every Session clip down a row. It holds a looped one-beat `silence` clip on TALK-AUDIO, mf1 and MF2-AUDIO, and an empty one-bar MIDI clip on each MIDI track, each in its track's color.
+	- ## Storing the Set's Max for Live devices
+		- [[My Notes]] Can the Max for Live devices that power this Set be stored in the garden, through git clean and smudge filters like the Sets? I'm not certain it will work. To keep them in the project folder we might need something odd, like a symlink in Ableton.
+		- [[AI/Response]] [[Ableton/Live/Idea/Store-Ableton-in-the-Garden/Plan/Discussion/Analysis/Opus/26/12/01/0547 ET Store own devices as text through a filter and leave third-party frozen devices in the User Library]]
+			- A prototype `amxd` filter stores a device as text and rebuilds it byte for byte. It did so for MF Number Pad, Producer Pal and every other unencrypted device on this Mac.
+			- Frozen third-party devices such as Producer Pal diff badly as text, so they stay in the User Library, and the Set points there.
+			- Symlinks would put the home folder into git, or break in worktrees. The tests that need Live are TODOs on that page.
 	- ## Naming a Set after its template
 		- [[My Notes]] I wish the template a Set was made from could be shown prominently, either on the Set's Logseq page or by some code in the template that becomes part of the Set's name, the way each raga has its own name.
 		- [[AI/Response]] Live doesn't record which template a Set came from, and a garden Set file is named after its owner page, so the code has to travel inside the Set.
