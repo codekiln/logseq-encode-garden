@@ -14,6 +14,23 @@ prev:: [[GitP/A/Log/26/11/28-Sat]]
 	- ## Changing MicroFreak presets from the Launchpad
 		- [[My Notes]] My goal for today is to use the custom modes we made last weekend, [[Launchpad/Custom/Available/2-MF-Presets]] and [[Launchpad/Custom/Available/3-MF-Number-Pad]], to change MicroFreak presets while I play.
 		- [[AI/Response]] In the 25-Wed Set, [[GitP/A/Session/26/11/25-Wed/Set/Track/LPP CM2 to MF]] carries MF Number Pad. It listens to the Launchpad's MIDI port on channel 16 with Monitor set to In, and sends to the MicroFreak on channel 1. With Custom Mode 3 on the Launchpad, type a preset number and press Enter.
+	- ## Traits for GitP templates
+		- [[My Notes]]
+			- I think this Set needed Max for Live devices, such as MF Number Pad on `LPP CM2 to MF`, and I don't see them as tracks in [[GitP/A/Template/LPP-Seq]]. They might need to be added to the template.
+			- Following on from the traits idea in [[Ableton/Live/Idea/Store-Ableton-in-the-Garden]], I'd like a trait-based description of this Set. For example:
+				- It needs a track for the Launchpad Custom Mode that lets me type a preset number and send it to the MicroFreak.
+				- My default GitP template should have a commentary track right after the buffer track, for recording my comments about the sounds.
+		- [[AI/Response]] [[Logseq/Entity/Ableton/Trait]] defines a trait page, and five traits are written:
+			- [[Ableton/Live/Trait/MF-Number-Pad]]: the `LPP CM2 to MF` track. It carries both [[Launchpad/Custom/Available/3-MF-Number-Pad]] and [[Launchpad/Custom/Available/2-MF-Presets]], since both send on channel 16 of the Launchpad's MIDI port.
+			- [[Ableton/Live/Trait/Commentary]]: an armed `commentary` audio track directly after `buffer`, set up like [[GitP/A/Session/26/11/06-Fri/Set/Track/commentary]].
+			- [[Ableton/Live/Trait/Arrangement-Controls]]: the record, stop and locator mappings for [[Launchpad/Custom/Available/1-Ableton-Ctrl]]. No Set meets it yet: Stop listens for the wrong CC in every Set checked.
+			- [[Ableton/Live/Trait/Producer-Pal]]: the Producer Pal device on its own track.
+			- [[Ableton/Live/Trait/Track-Color-Top-Row]], below.
+			- [[GitP/A/Template/LPP-Seq]] lists all five in `ableton-traits::`, with a TODO under Traits for each one it doesn't meet yet.
+			- [[GitP/A/Session/26/11/25-Wed]] was started from `GitP.als`, Live's default Set, according to Live's log for the evening of [[2026-11-25 Wed]]. None of the template's tracks remain.
+	- ## Track colors on the Launchpad
+		- [[My Notes]] I'd like every Session clip moved down one row, with a clip in the track's color at the top of each track: a silence clip on audio tracks and an empty clip on MIDI tracks. Then the Launchpad's Session view shows from the colors which track is which. Most of my Sets should have this, so it's a trait: [[Ableton/Live/Trait/Track-Color-Top-Row]].
+		- [[AI/Response]] Added to the 25-Wed Set in Live with [[Ableton/Live/ProducerPal]]: a new scene at the top, which moved every Session clip down a row. It holds a looped one-beat `silence` clip on TALK-AUDIO, mf1 and MF2-AUDIO, and an empty one-bar MIDI clip on each MIDI track, each in its track's color.
 	- ## Naming a Set after its template
 		- [[My Notes]] I wish the template a Set was made from could be shown prominently, either on the Set's Logseq page or by some code in the template that becomes part of the Set's name, the way each raga has its own name.
 		- [[AI/Response]] Live doesn't record which template a Set came from, and a garden Set file is named after its owner page, so the code has to travel inside the Set.

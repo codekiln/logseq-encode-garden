@@ -1,0 +1,37 @@
+logseq-entity:: [[Logseq/Entity/Definition]]
+
+- # Ableton Trait
+	- In this garden, **Ableton Trait** pages describe one set of expectations for an [[Ableton/Live]] Set: the tracks, clips and MIDI mappings the Set must contain, and the setup outside the Set that they need. A Set template adopts traits, several templates can adopt the same trait, and a saved Set can be checked against each trait it adopts, much as a type implements a [[Rust/Trait]] or matches a [[Py/Protocol]].
+	- ## Names
+		- `Ableton/Live/Trait/<Name>`, with the words joined by hyphens: [[Ableton/Live/Trait/Arrangement-Controls]].
+		- Search `pages/Ableton___Live___Trait___*` before creating a page. One page per trait.
+	- ## Frontmatter
+		- Set `logseq-entity` to [[Logseq/Entity/Ableton/Trait]].
+		- Shared conventions live on [[Logseq/Frontmatter]].
+	- ## Page shape
+		- H1 with the trait's name, then a sentence or two on what a Set with the trait lets codekiln do.
+		- An `Ableton Trait` block with `trait-key::`, the trait's name in lowercase, holding what the Set file must contain in one or more of these children:
+			- `Tracks` — one child per track, named as the track appears in Live, with the settings [[Logseq/Entity/Ableton/Set]] writes on track pages: `type::`, `audio-from::`, `audio-to::`, `midi-from::`, `midi-to::`, `monitor::`, `arm::` and `devices::`. `after::` names the track it sits directly after. A track without `after::` can sit anywhere, and a setting the trait leaves open stays off.
+			- `Clips` — one child per kind of track, with `type::`, `scene::` for the Session row counted from 1 at the top, and the clip every such track holds in that row.
+			- `Controls` — one child per mapping, written like the `Controls` section [[GitP/mise/Task/ableton/sync]] reads: `action::`, `cc::` and `channel::`, with channels counted from 1 as Live shows them, and `key::` for a computer-key mapping. `controller::` on the `Ableton Trait` block links the [[Logseq/Entity/Launchpad/Custom/Mode]] page whose pads send those messages.
+		- `devices::` names each device as Live's browser lists it. For a Max for Live device that is its `.amxd` file name without the extension, such as `MF Number Pad`. Track pages written from a Set file show such a device as `MxDeviceMidiEffect`.
+		- `## Outside the Set` — what the trait needs that no Set file holds: a Custom Mode in a [[Logseq/Entity/Launchpad/Custom/Slot]], a device or sample in Live's User Library, a Live setting such as Remote on a MIDI input, or a Live version.
+		- `## Sets and templates` — the date of the last check, then one child per Set or template checked, linking its Set page and saying whether it meets the trait. For one that falls short, the child says what differs.
+	- ## Adopting traits
+		- A template page lists the traits it adopts in `ableton-traits::`, comma-separated: `ableton-traits:: [[Ableton/Live/Trait/Arrangement-Controls]], [[Ableton/Live/Trait/Commentary]]`.
+		- The template page's `## Traits` section holds a TODO for each adopted trait its Set doesn't meet yet, saying what to change in Live.
+	- ## Checking a Set
+		- A Set meets a trait when its file holds every track, clip and mapping the trait lists. `gzip -dcf <Set>.als` prints a Set's XML, whether the file is gzip or already XML.
+		- A trait's `Tracks` use the settings and wording of the track pages `mise run ableton:set:import` writes, so the two can be compared line by line.
+		- Session clips sit in each track's `ClipSlotList`, one slot per scene. A clip's `Color` and its track's `Color` hold the same palette index when the two share a color.
+		- Mappings sit in the Set file's `Transport` and `Locators` blocks, with channels counted from 0, as [[Ableton/File/.als]] describes.
+		- What lies outside the Set is checked on its own page, such as the slot page that names the Custom Mode a slot holds.
+	- ## Examples
+		- [[Ableton/Live/Trait/Arrangement-Controls]] — mappings for Launchpad Custom Mode 1.
+		- [[Ableton/Live/Trait/Commentary]] — a microphone track after `buffer`.
+		- [[Ableton/Live/Trait/MF-Number-Pad]] — a track that carries Custom Modes 2 and 3 to the MicroFreak.
+		- [[Ableton/Live/Trait/Producer-Pal]] — the Producer Pal device on its own track.
+		- [[Ableton/Live/Trait/Track-Color-Top-Row]] — a top Session row of silent clips in the track colors.
+	- ## Related
+		- [[GitP/A/Template]] holds the GitP Set templates.
+		- [[Ableton/Live/Idea/Store-Ableton-in-the-Garden]] holds the first proposal for traits, from [[2026-11-26 Thu]].
