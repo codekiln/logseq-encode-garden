@@ -126,5 +126,7 @@ repomix-*.xml
 /assets/Ableton/Project/*/Backup/
 /assets/Ableton/Project/**/*.asd
 /assets/Ableton/Project/**/Icon?
+# Exported mixes beside a Set stay on the Mac; their MP3 is a page-named asset.
+/assets/Ableton/Project/*/*.wav
 # Collect All and Save leaves an empty .amxd_devpath beside the devices it copies.
 /assets/Ableton/Project/**/.amxd_devpath
