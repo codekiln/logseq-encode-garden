@@ -4,9 +4,10 @@ tags:: [[c74/M4L/Idea/Alits]]
 - for the summary of the idea, see [[c74/M4L/Idea/Alits]]
 - Work Log
 	- [[2026-12-01 Tue]]
-		- The committed `.amxd` devices, such as `apps/kebricide/Project/kebricide.amxd`, begin partway into the patcher JSON and have no `ampf` header, so Live can't load them. The `amxd-strip` filter in `.gitattributes`, added on [[2025-09-23 Tue]], cleaned with `awk 'NR>1'` and smudged with `cat`, so every commit dropped the first line of each device.
-		- The last commit to touch the devices is [9e9246e clean up persistent AMXD filter issue](https://github.com/codekiln/alits/commit/9e9246e), on [[2025-10-03 Fri]]. Uncommitted work from that morning is still in the checkout, including `docs/brief-ableton-git-filter-incident-analysis.md` and a change to `.gitattributes`.
-		- Repairing the devices means finding the last good version of each in git history. A filter that rebuilds an `.amxd` exactly is on [[Ableton/Live/Idea/Store-Ableton-in-the-Garden/Plan/Discussion/Analysis/Opus/26/12/01/0547 ET Store own devices as text through a filter and leave third-party frozen devices in the User Library]].
+		- [Max for Live devices on the story-1.1 branches lost their ampf header to the amxd-strip filter · Issue #137 · codekiln/alits](https://github.com/codekiln/alits/issues/137)
+		- On the `feature/story-1.1-*` branches, the committed `.amxd` devices, such as `apps/kebricide/Project/kebricide.amxd`, have lost their `ampf` header line, so Live can't load them. `main` is unaffected. The `amxd-strip` filter in `.gitattributes`, added on [[2025-09-23 Tue]], cleans with `awk 'NR>1'` and smudges with `cat`, so every commit drops a device's first line.
+		- Four local commits that were never pushed, the last on [[2025-10-03 Fri]], cut one more line. Uncommitted work from that morning is still in the checkout, including `docs/brief-ableton-git-filter-incident-analysis.md`.
+		- A filter that rebuilds an `.amxd` exactly is on [[Ableton/Live/Idea/Store-Ableton-in-the-Garden/Plan/Discussion/Analysis/Opus/26/12/01/0547 ET Store own devices as text through a filter and leave third-party frozen devices in the User Library]].
 	- [[2025-09-09 Tue]]
 		- A list of special topics related to [[c74/M4L]]
 			- https://docs.cycling74.com/legacy/max8/vignettes/jsliveapi
