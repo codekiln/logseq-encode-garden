@@ -61,11 +61,12 @@ see-also:: [[Ableton/File/.amxd]], [[Ableton/Live/UG/05 Managing Files and Sets/
 			- DVC, private bucket: each project keeps the device version its session used, and DVC stores one object per version however many projects hold it. Each Set then loads its own copy after Producer Pal is upgraded on the Mac, the redundant copy Ableton warns about.
 			- Git, through the filter or as is: 11 MB of another author's code per release in a public repository's history, with no useful diff. Producer Pal's MIT license allows it.
 	- ## Changes to the garden
-		- `.gitattributes`: `assets/Ableton/Project/**/*.amxd filter=amxd -merge`.
-		- The filter script beside the `ableton` filter in `mise-tasks/ableton/filter/lib/`, configured by `ableton:filter:install`.
-		- `ableton:filter:check`: refuse a staged `.amxd` under `assets/Ableton/Project/` that isn't the text form, is frozen, or holds the home folder or username.
-		- `.gitignore`: `/assets/Ableton/Project/**/.amxd_devpath`.
-		- `ableton:project:add`: for a frozen device in `Presets/`, set the Set's reference back to the User Library and delete the copy, once the tests below pass.
+		- DONE `.gitattributes`: `assets/Ableton/Project/**/*.amxd filter=amxd -merge`.
+		- DONE The filter script, `amxd_filter.py`, beside the `ableton` filter in `mise-tasks/ableton/filter/lib/`, configured by `ableton:filter:install`. `test_amxd_filter.py` runs the round trip in CI.
+		- DONE `ableton:filter:check`: refuse a staged `.amxd` under `assets/Ableton/Project/` that isn't the text form, is frozen, or holds the home folder or username.
+		- DONE `.gitignore`: `/assets/Ableton/Project/**/.amxd_devpath`.
+		- DONE Commit `MF Number Pad.amxd` to the [[GitP/A/Session/26/11/25-Wed]] project's `Presets/` through the filter. `Producer_Pal.amxd` stays uncommitted.
+		- TODO `ableton:project:add`: for a frozen device in `Presets/`, set the Set's reference back to the User Library and delete the copy, once the tests below pass.
 	- ## Tests in Live
 		- Run each test on a copy of the [[GitP/A/Session/26/11/25-Wed]] project in a scratch folder outside the garden, except the last.
 		- TODO Point Producer Pal back at the User Library.
