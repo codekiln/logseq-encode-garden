@@ -39,7 +39,7 @@ logseq-entity:: [[Logseq/Entity/Definition]]
 		- Live saves only into the primary checkout. A linked worktree holds the Sets as plain XML, the devices as text, and no `Samples/`, so a Set's XML or a device's patcher JSON can change on a branch and the pull request shows the diff. Live opens plain XML too.
 		- A Set page names its file in `source::` as text, the path from the repository root. A Markdown link to a git-tracked `.als` under `assets/` would make [[Logseq/Entity/Proxy/Page/mise/Task/sync]] copy the gzip working file into gitpa.
 	- ## Tasks
-		- `mise run ableton:filter:install`, once per clone: sets the `ableton` and `amxd` filters and checks out the project Sets and devices through them. A clone without it holds plain XML, which Live opens, and devices as text, which Live can't load.
+		- `mise run ableton:filter:install`, once per clone: sets the `ableton` and `amxd` filters and checks out the project Sets and devices through them. A clone without it holds plain XML, which Live opens, and devices as text, which Live can't load. `--check` lists any device still in text form.
 		- `mise run ableton:project:add <owner>`: checks the owner page, the Set names and the sample references, refuses files in `Samples/` that no Set references, writes `Ableton Project Info/.gitkeep` and the `Samples.dvc` stub, runs `dvc add` and stages the project.
 		- `mise run ableton:project:push`, `ableton:project:fetch` and `ableton:project:offload`: move a project's `Samples/` to and from the private remote. They use the private bucket `logseq-encode-garden-private` through the [[fnox]] profile `private-assets`.
 		- `mise run ableton:set:import --als <Set> --performance <owner>`: writes the Set and Track pages.

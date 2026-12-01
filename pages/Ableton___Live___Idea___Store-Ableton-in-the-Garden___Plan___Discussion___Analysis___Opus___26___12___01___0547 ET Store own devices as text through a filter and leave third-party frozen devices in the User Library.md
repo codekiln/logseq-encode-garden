@@ -61,12 +61,25 @@ see-also:: [[Ableton/File/.amxd]], [[Ableton/Live/UG/05 Managing Files and Sets/
 			- DVC, private bucket: each project keeps the device version its session used, and DVC stores one object per version however many projects hold it. Each Set then loads its own copy after Producer Pal is upgraded on the Mac, the redundant copy Ableton warns about.
 			- Git, through the filter or as is: 11 MB of another author's code per release in a public repository's history, with no useful diff. Producer Pal's MIT license allows it.
 	- ## Changes to the garden
-		- DONE `.gitattributes`: `assets/Ableton/Project/**/*.amxd filter=amxd -merge`.
+		- DONE `.gitattributes`: `assets/Ableton/Project/**/*.amxd filter=amxd -merge -text`. `-text` keeps codekiln's `core.autocrlf = input` from changing a device that holds CRLF.
 		- DONE The filter script, `amxd_filter.py`, beside the `ableton` filter in `mise-tasks/ableton/filter/lib/`, configured by `ableton:filter:install`. `test_amxd_filter.py` runs the round trip in CI.
 		- DONE `ableton:filter:check`: refuse a staged `.amxd` under `assets/Ableton/Project/` that isn't the text form, is frozen, or holds the home folder or username.
 		- DONE `.gitignore`: `/assets/Ableton/Project/**/.amxd_devpath`.
+		- DONE `ableton:filter:install --check`: list each device still in text form in the working tree.
 		- DONE Commit `MF Number Pad.amxd` to the [[GitP/A/Session/26/11/25-Wed]] project's `Presets/` through the filter. `Producer_Pal.amxd` stays uncommitted.
 		- TODO `ableton:project:add`: for a frozen device in `Presets/`, set the Set's reference back to the User Library and delete the copy, once the tests below pass.
+	- ## A clone without the filter
+		- A clone without the `amxd` filter checks out each device as text, which Live can't load. `mise run ableton:filter:install` sets the `amxd` and `ableton` filters in one step, then checks the project's devices and Sets out again through them. Linked worktrees read the clone's git config, so one run sets the filters for every worktree. A new worktree still holds text until the task runs inside it.
+		- `mise run ableton:filter:install --check` lists each device under `assets/Ableton/Project/` that is still text in the working tree, and says to run the task.
+		- ### The filters in the global gitconfig
+			- Both filters can be defined once in `chezmoi/dot_gitconfig` in [[My/Dotfiles]], with the lines `ableton:filter:install` writes. Git runs a filter command from the top of the working tree, in the primary checkout and in a linked worktree alike, so the relative paths reach that checkout's own scripts. Tested on [[2026-12-01 Tue]] with git 2.56.1 in scratch repositories; a test in `test_amxd_filter.py` runs the same clone.
+			- A fresh clone still holds text. `git clone` and `git worktree add` write `assets/` before `mise-tasks/`, so on the first checkout the smudge command finds no script and passes the text through. The device becomes the `.amxd` Live loads only when it is checked out again, which `ableton:filter:install` does.
+			- A smudge command that falls back to the script in the commit being checked out, `git cat-file blob "HEAD:$f"` run through `python3 -c`, smudged the device during `git clone` and `git worktree add` in the same test, with no second step. It missed when switching to a branch from one that predates the filter, because HEAD names the old commit while git writes the files.
+			- In a gitconfig file, `;` starts a comment unless the value is in double quotes, and `git config --global` adds them. A smudge line typed without them was cut at its first `;`, and the clone checked out an empty device.
+			- `--check` compares the effective config with the task's own lines, so a global definition worded differently reads as not configured. The task then writes its lines into the clone's config, which override the global ones.
+			- Among codekiln's ghq repositories, only this garden's `.gitattributes` names the `ableton` and `amxd` filters, so a global definition runs nowhere else. [[Person/codekiln/GitHub/alits]] names its own `amxd-strip` filter.
+		- ### Line endings
+			- `chezmoi/dot_gitconfig` sets `core.autocrlf = input`, which turns CRLF into LF in a staged file git takes for text. A test device with CRLF in its patcher came back changed. With `-text` on the `.amxd` line, git leaves line endings alone, and the device came back identical. 19 devices on this Mac hold CRLF in their text form, all frozen.
 	- ## Tests in Live
 		- Run each test on a copy of the [[GitP/A/Session/26/11/25-Wed]] project in a scratch folder outside the garden, except the last.
 		- TODO Point Producer Pal back at the User Library.

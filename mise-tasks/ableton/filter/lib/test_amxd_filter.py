@@ -251,6 +251,40 @@ class InstallAmxd(GitCase):
         self.assertEqual((self.repo / DEVICE_PATH).read_bytes(), unfrozen_device())
 
 
+class CheckTextDevices(GitCase):
+    def test_check_lists_a_device_still_in_text_form(self):
+        self.commit_device(unfrozen_device())
+        clone = self.root / "clone"
+        self.git("clone", "-q", str(self.repo), str(clone), cwd=self.root)
+        result = self.install({"usage_check": "true"}, cwd=clone)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("still text, which Live can't load: " + DEVICE_PATH, result.stdout)
+        self.install(cwd=clone)
+        result = self.install({"usage_check": "true"}, cwd=clone)
+        self.assertEqual(result.returncode, 0, result.stdout)
+        self.assertNotIn("still text", result.stdout)
+
+
+class GlobalConfig(GitCase):
+    def test_filters_in_the_global_gitconfig_need_a_second_checkout(self):
+        # The same lines in ~/.gitconfig reach each checkout's own scripts, but
+        # git clone writes assets/ before mise-tasks/, so the first checkout is text.
+        self.commit_device(unfrozen_device())
+        gitconfig = self.root / "gitconfig"
+        env = {**self.env, "GIT_CONFIG_GLOBAL": str(gitconfig)}
+        for key in ("filter.ableton.clean", "filter.ableton.smudge",
+                    "filter.amxd.clean", "filter.amxd.smudge"):
+            value = self.git("config", "--get", key).decode().rstrip("\n")
+            subprocess.run(["git", "config", "--global", key, value], env=env, check=True)
+        clone = self.root / "clone"
+        subprocess.run(["git", "clone", "-q", str(self.repo), str(clone)],
+                       env=env, check=True, capture_output=True)
+        self.assertTrue((clone / DEVICE_PATH).read_bytes().startswith(amxd_filter.MAGIC))
+        (clone / DEVICE_PATH).unlink()
+        subprocess.run(["git", "checkout", "--", DEVICE_PATH], cwd=clone, env=env, check=True)
+        self.assertEqual((clone / DEVICE_PATH).read_bytes(), unfrozen_device())
+
+
 class RoundTripAmxd(GitCase):
     def test_device_is_stored_as_text_and_checks_out_identical(self):
         for device in (unfrozen_device(), frozen_device(trailer=b"stale")):
@@ -263,6 +297,14 @@ class RoundTripAmxd(GitCase):
                 self.git("checkout", "--", DEVICE_PATH)
                 self.assertEqual((self.repo / DEVICE_PATH).read_bytes(), device)
                 self.assertEqual(self.git("status", "--porcelain"), b"")
+
+    def test_crlf_in_the_patcher_survives_core_autocrlf_input(self):
+        self.git("config", "core.autocrlf", "input")
+        device = unfrozen_device(patcher=b'{\r\n\t"patcher": {}\r\n}')
+        self.commit_device(device)
+        (self.repo / DEVICE_PATH).unlink()
+        self.git("checkout", "--", DEVICE_PATH)
+        self.assertEqual((self.repo / DEVICE_PATH).read_bytes(), device)
 
     def test_encrypted_device_is_stored_as_is(self):
         self.write(encrypted_device())
