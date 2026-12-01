@@ -3,7 +3,7 @@ see-also:: [[GitP/House/Back]], [[GitP/How To/Prepare Podcast Metadata]]
 - # Draft an Episode from Session Assets
 	- This guide is for the person recording a GitP episode. It describes what to give the AI assistant and what the assistant prepares before publication.
 	- ## Record and leave a note
-		- Record the episode in Ableton under `~/Documents/ableton/GitP/<project folder>` and export one WAV into that folder.
+		- Record the episode in its Live project under `assets/Ableton/Project/<owner>/` in logseq-encode-garden, per [[Logseq/Entity/Ableton/Project]], and export one WAV beside the Set. Git ignores the WAV.
 		- Create a `Making/Music/Log` entry with a link to the project and exported WAV, plus a few notes about the session.
 		- Say each preset's number and name into the commentary mic as you select it.
 		- Ask the AI assistant to prepare the episode from that log entry. The exported WAV is the episode recording.
@@ -37,9 +37,9 @@ see-also:: [[GitP/House/Back]], [[GitP/How To/Prepare Podcast Metadata]]
 		- In Gitpa’s preview, play and seek the recording, load the artwork, and follow preset and MIDI download links.
 		- If the download host fails DNS resolution, compare its DNS answer through another resolver before changing the asset URL. A DNS failure alone says nothing about bucket access.
 	- ## Listen and publish
-		- Listen to the episode MP3 once and give it a go or a no-go.
-		- For a go, merge the Gitpa PR. Gitpa's CI publishes the episode after the merge.
-		- For a no-go, tell the AI to hold the episode. Any changes to the recording follow that decision.
+		- Listen to the mix before asking for the episode.
+		- The AI merges the Gitpa PR once its checks pass, without asking, and Gitpa's CI publishes the episode. The AI then syncs the Gitpa and logseq-encode-garden checkouts with origin/main.
+		- To hold an episode back, say so when asking for it. `public:: false` on the session page keeps it out of the feed and the website.
 	- ## AI execution references
 		- The `gitp-asset-gathering` skill describes the assistant's responsibilities. [[GitP/How To/Prepare Podcast Metadata]] covers the existing metadata commands.
 		- Session-page sync and RSS generation are available. Automatic preset capture, renaming, and MIDI enrichment still need implementation; they are part of the intended workflow above.

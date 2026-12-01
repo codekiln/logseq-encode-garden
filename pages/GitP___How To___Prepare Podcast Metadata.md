@@ -19,4 +19,4 @@ see-also:: [[Logseq/Entity/Proxy/Page/mise/Task/sync]], [[GitP/How To/Draft an E
 	- ## Prepare the publication PR
 		- On the source [[Logseq/Entity/Podcast/Episode/GitP/A]] page in logseq-encode-garden, set `public:: true` to select publication or `public:: false` to exclude the episode from RSS and the website. Re-sync copies that selection to the publishing repository’s proxy. On the proxy, set `podcast-guid::` and `podcast-published-at::`; these identify the RSS release and remain destination-owned.
 		- Run `mise run rss:build`, `mise run rss:check`, and `mise run rss:test` in Gitpa. RSS reads the proxy title, Ceremonial Annotations, and recording link directly; enclosure size comes from the public media response.
-		- Open a Gitpa PR with the episode title, a direct MP3 link, and the reason to listen: decide whether to publish this recording. The human merges the PR after one listen and a go decision.
+		- Open a Gitpa PR with the episode title, a direct MP3 link and the Ceremonial Annotations. Merge it once its checks pass, without asking, then sync the Gitpa and logseq-encode-garden checkouts with origin/main.

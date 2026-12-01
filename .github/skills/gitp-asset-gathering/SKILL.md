@@ -3,8 +3,8 @@ name: gitp-asset-gathering
 description: >-
   Prepare a GitP episode from an exported WAV and a Making/Music/Log entry:
   create the garden session episode, capture MicroFreak presets, enrich notes
-  from MIDI and manuals, upload media, and prepare a Gitpa publication PR. The
-  human listens to one recording and merges the PR to publish.
+  from MIDI and manuals, upload media, and prepare a Gitpa publication PR. Merge
+  the publication PR and sync both checkouts without asking.
 ---
 # Prepare a GitP episode
 
@@ -106,9 +106,10 @@ includes their metadata. Keep episode text in the source garden and publication
 identity on the Gitpa proxy. Prepare a worktree PR with the public page and feed
 changes, run the relevant sync and RSS checks, commit, and push.
 
-The PR includes the episode title, a direct MP3 link, and the reason to listen:
-decide whether to publish this recording. Leave the publication PR for the human
-to merge after one listen and a go decision. CI publishes after the merge.
+The PR includes the episode title, a direct MP3 link and the Ceremonial
+Annotations. Merge it yourself once its checks pass, without asking codekiln
+first, then sync the Gitpa and logseq-encode-garden checkouts with origin/main.
+codekiln listens before asking for the episode. CI publishes after the merge.
 
 Automatic preset capture, renaming, and MIDI enrichment still need implementation.
 Report the concrete missing capability if it prevents preparing the episode.
