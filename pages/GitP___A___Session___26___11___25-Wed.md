@@ -1,0 +1,11 @@
+prev:: [[GitP/A/Session/26/11/23-Mon]]
+logseq-entity:: [[Logseq/Entity/Podcast/Episode/GitP/A]], [[Logseq/Entity/Podcast/Episode]]
+created-by:: [[Person/codekiln]]
+date-created:: [[2026-11-25 Wed]]
+
+- # Live 12 Experiments
+	- ## Ceremonial Artifacts
+	  collapsed:: true
+		- ### Set
+			- [[GitP/A/Session/26/11/25-Wed/Set]], the [[Ableton/Live/v/12]] Set `26.11.25-wed-live-12-experiments`, kept as a Live project in `assets/Ableton/Project/GitP___A___Session___26___11___25-Wed/`.
+			- Its MicroFreak takes were recorded on the evening of [[2026-11-25 Wed]] and the morning of [[2026-11-26 Thu]]. The Launchpad Custom Mode tracks were added on [[2026-11-27 Fri]] and [[2026-11-28 Sat]], per [[GitP/A/Log/26/11/27-Fri]] and [[GitP/A/Log/26/11/28-Sat]].
