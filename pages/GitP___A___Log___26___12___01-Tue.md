@@ -9,8 +9,8 @@ prev:: [[GitP/A/Log/26/11/28-Sat]]
 		- [[AI/Response]] The project is now `assets/Ableton/Project/GitP___A___Session___26___11___25-Wed/`, documented by [[GitP/A/Session/26/11/25-Wed/Set]]. It was copied from `~/Documents/ableton/GitP/26.11.25-wed-live-12-experiments Project/`, opened in Live, and saved with Collect All and Save. Live now has the garden copy open.
 			- Collect All and Save copied the two Max for Live devices, [[Ableton/Live/Device/Max/MF-Number-Pad]] and [[Ableton/Live/ProducerPal]], from the User Library into the project's `Presets/` folder, and the Set now loads them from there. `Presets/` is not in git, as with [[GitP/A/Session/26/11/23-Mon]]. The open question on storing Max for Live devices is on [[Ableton/Live/Idea/Store-Ableton-in-the-Garden/Plan]].
 			- Two takes from the morning of [[2026-11-26 Thu]], `mf1 0004`, were left out of the garden copy because no clip uses them. The original project in `~/Documents` still has them.
-			- The recordings in `Samples/` are tracked by DVC and not yet pushed to the private bucket. Push them after today's session, so today's takes go up with them.
-			- TODO After today's session, run `mise run ableton:project:add 'GitP/A/Session/26/11/25-Wed'` and `mise run ableton:project:push`, and refresh the Set pages with `ableton:set:import`.
+			- The recordings in `Samples/` are tracked by DVC.
+			- TODO Push the recordings to the private bucket with `mise run ableton:project:push 'GitP/A/Session/26/11/25-Wed'`. The first try timed out waiting for 1Password.
 	- ## Changing MicroFreak presets from the Launchpad
 		- [[My Notes]] My goal for today is to use the custom modes we made last weekend, [[Launchpad/Custom/Available/2-MF-Presets]] and [[Launchpad/Custom/Available/3-MF-Number-Pad]], to change MicroFreak presets while I play.
 		- [[AI/Response]] In the 25-Wed Set, [[GitP/A/Session/26/11/25-Wed/Set/Track/LPP CM2 to MF]] carries MF Number Pad. It listens to the Launchpad's MIDI port on channel 16 with Monitor set to In, and sends to the MicroFreak on channel 1. With Custom Mode 3 on the Launchpad, type a preset number and press Enter.
@@ -37,6 +37,11 @@ prev:: [[GitP/A/Log/26/11/28-Sat]]
 			- A prototype `amxd` filter stores a device as text and rebuilds it byte for byte. It did so for MF Number Pad, Producer Pal and every other unencrypted device on this Mac.
 			- Frozen third-party devices such as Producer Pal diff badly as text, so they stay in the User Library, and the Set points there.
 			- Symlinks would put the home folder into git, or break in worktrees. The tests that need Live are TODOs on that page.
+	- ## Mixing the 25-Wed episode
+		- [[My Notes]] I saved the Set and set the loop brace around the part I want mixed down. It used [[Microfreak/Preset/259 Infini Pad]] the whole time, except from 02:44, where it's [[Microfreak/Preset/286 Driftsynchros]].
+		- [[AI/Response]] The episode is [[GitP/A/Session/26/11/25-Wed]], "Weathering", 3:25, exported from Main over the loop brace.
+			- `Samples/` holds only the eight recordings heard in the episode. Ten unused takes from this morning, and an empty file Live made for the armed TALK-AUDIO track, are in the project's `Backup/Unused takes 2026-12-01/`, which git and DVC ignore.
+			- The exported WAV stays beside the Set, out of git. The MP3 and the session MIDI are on B2: [[GitP/A/Session/26/11/25-Wed/Asset/Audio/Episode/mp3]] and [[GitP/A/Session/26/11/25-Wed/Asset/MIDI/Session/mid]].
 	- ## Naming a Set after its template
 		- [[My Notes]] I wish the template a Set was made from could be shown prominently, either on the Set's Logseq page or by some code in the template that becomes part of the Set's name, the way each raga has its own name.
 		- [[AI/Response]] Live doesn't record which template a Set came from, and a garden Set file is named after its owner page, so the code has to travel inside the Set.
