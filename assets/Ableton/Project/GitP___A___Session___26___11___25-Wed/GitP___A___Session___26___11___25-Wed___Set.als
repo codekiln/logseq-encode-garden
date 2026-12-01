@@ -38,6 +38,9 @@
 				</TakeLanes>
 				<LinkedTrackGroupId Value="-1" />
 				<Slots>
+					<GroupTrackSlot Id="12">
+						<LomId Value="0" />
+					</GroupTrackSlot>
 					<GroupTrackSlot Id="0">
 						<LomId Value="0" />
 					</GroupTrackSlot>
@@ -329,6 +332,13 @@
 						<MpePitchBendUsesTuning Value="true" />
 						<ViewData Value="{}" />
 						<ClipSlotList>
+							<ClipSlot Id="12">
+								<LomId Value="0" />
+								<ClipSlot>
+									<Value />
+								</ClipSlot>
+								<HasStop Value="true" />
+							</ClipSlot>
 							<ClipSlot Id="0">
 								<LomId Value="0" />
 								<ClipSlot>
@@ -742,6 +752,124 @@
 						<MpePitchBendUsesTuning Value="true" />
 						<ViewData Value="{}" />
 						<ClipSlotList>
+							<ClipSlot Id="12">
+								<LomId Value="152" />
+								<ClipSlot>
+									<Value>
+										<MidiClip Id="0" Time="0">
+											<LomId Value="153" />
+											<LomIdView Value="0" />
+											<CurrentStart Value="0" />
+											<CurrentEnd Value="4" />
+											<Loop>
+												<LoopStart Value="0" />
+												<LoopEnd Value="4" />
+												<StartRelative Value="0" />
+												<LoopOn Value="true" />
+												<OutMarker Value="4" />
+												<HiddenLoopStart Value="0" />
+												<HiddenLoopEnd Value="4" />
+											</Loop>
+											<Name Value="" />
+											<Annotation Value="" />
+											<Color Value="15" />
+											<LaunchMode Value="2" />
+											<LaunchQuantisation Value="0" />
+											<TimeSignature>
+												<TimeSignatures>
+													<RemoteableTimeSignature Id="0">
+														<Numerator Value="4" />
+														<Denominator Value="4" />
+														<Time Value="0" />
+													</RemoteableTimeSignature>
+												</TimeSignatures>
+											</TimeSignature>
+											<Envelopes>
+												<Envelopes />
+											</Envelopes>
+											<ScrollerTimePreserver>
+												<LeftTime Value="0" />
+												<RightTime Value="0" />
+											</ScrollerTimePreserver>
+											<TimeSelection>
+												<AnchorTime Value="0" />
+												<OtherTime Value="0" />
+											</TimeSelection>
+											<Legato Value="false" />
+											<Ram Value="false" />
+											<GrooveSettings>
+												<GrooveId Value="-1" />
+											</GrooveSettings>
+											<Disabled Value="false" />
+											<VelocityAmount Value="0" />
+											<FollowAction>
+												<FollowTime Value="4" />
+												<IsLinked Value="true" />
+												<LoopIterations Value="1" />
+												<FollowActionA Value="4" />
+												<FollowActionB Value="0" />
+												<FollowChanceA Value="100" />
+												<FollowChanceB Value="0" />
+												<JumpIndexA Value="1" />
+												<JumpIndexB Value="1" />
+												<FollowActionEnabled Value="false" />
+											</FollowAction>
+											<Grid>
+												<FixedNumerator Value="1" />
+												<FixedDenominator Value="16" />
+												<GridIntervalPixel Value="20" />
+												<Ntoles Value="2" />
+												<SnapToGrid Value="true" />
+												<Fixed Value="true" />
+											</Grid>
+											<FreezeStart Value="0" />
+											<FreezeEnd Value="0" />
+											<IsWarped Value="true" />
+											<TakeId Value="-1" />
+											<IsInKey Value="false" />
+											<ScaleInformation>
+												<Root Value="0" />
+												<Name Value="0" />
+											</ScaleInformation>
+											<AutomationEnvelopesListWrapper LomId="0" />
+											<Notes>
+												<KeyTracks />
+												<PerNoteEventStore>
+													<EventLists />
+												</PerNoteEventStore>
+												<NoteProbabilityGroups />
+												<ProbabilityGroupIdGenerator>
+													<NextId Value="1" />
+												</ProbabilityGroupIdGenerator>
+												<NoteIdGenerator>
+													<NextId Value="1" />
+												</NoteIdGenerator>
+											</Notes>
+											<BankSelectCoarse Value="-1" />
+											<BankSelectFine Value="-1" />
+											<ProgramChange Value="-1" />
+											<NoteEditorFoldInZoom Value="-1" />
+											<NoteEditorFoldInScroll Value="0" />
+											<NoteEditorFoldOutZoom Value="-1" />
+											<NoteEditorFoldOutScroll Value="0" />
+											<NoteEditorFoldScaleZoom Value="-1" />
+											<NoteEditorFoldScaleScroll Value="0" />
+											<NoteSpellingPreference Value="0" />
+											<AccidentalSpellingPreference Value="3" />
+											<PreferFlatRootNote Value="false" />
+											<ExpressionGrid>
+												<FixedNumerator Value="1" />
+												<FixedDenominator Value="16" />
+												<GridIntervalPixel Value="20" />
+												<Ntoles Value="2" />
+												<SnapToGrid Value="false" />
+												<Fixed Value="false" />
+											</ExpressionGrid>
+										</MidiClip>
+									</Value>
+								</ClipSlot>
+								<HasStop Value="true" />
+							</ClipSlot>
 							<ClipSlot Id="0">
 								<LomId Value="0" />
 								<ClipSlot>
@@ -1273,6 +1401,13 @@
 						<MpePitchBendUsesTuning Value="true" />
 						<ViewData Value="{}" />
 						<ClipSlotList>
+							<ClipSlot Id="12">
+								<LomId Value="0" />
+								<ClipSlot>
+									<Value />
+								</ClipSlot>
+								<HasStop Value="true" />
+							</ClipSlot>
 							<ClipSlot Id="0">
 								<LomId Value="0" />
 								<ClipSlot>
@@ -1432,7 +1567,7 @@
 					<EffectiveName Value="TALK-AUDIO" />
 					<UserName Value="TALK-AUDIO" />
 					<Annotation Value="" />
-					<MemorizedFirstClipName Value="" />
+					<MemorizedFirstClipName Value="silence" />
 				</Name>
 				<Color Value="1" />
 				<AutomationEnvelopes>
@@ -1703,6 +1838,148 @@
 						<MpePitchBendUsesTuning Value="true" />
 						<ViewData Value="{}" />
 						<ClipSlotList>
+							<ClipSlot Id="12">
+								<LomId Value="146" />
+								<ClipSlot>
+									<Value>
+										<AudioClip Id="0" Time="0">
+											<LomId Value="147" />
+											<LomIdView Value="0" />
+											<CurrentStart Value="0" />
+											<CurrentEnd Value="1" />
+											<Loop>
+												<LoopStart Value="0" />
+												<LoopEnd Value="1" />
+												<StartRelative Value="0" />
+												<LoopOn Value="true" />
+												<OutMarker Value="0.535696855228105173" />
+												<HiddenLoopStart Value="0" />
+												<HiddenLoopEnd Value="0.535696855228105173" />
+											</Loop>
+											<Name Value="silence" />
+											<Annotation Value="" />
+											<Color Value="1" />
+											<LaunchMode Value="2" />
+											<LaunchQuantisation Value="0" />
+											<TimeSignature>
+												<TimeSignatures>
+													<RemoteableTimeSignature Id="0">
+														<Numerator Value="4" />
+														<Denominator Value="4" />
+														<Time Value="0" />
+													</RemoteableTimeSignature>
+												</TimeSignatures>
+											</TimeSignature>
+											<Envelopes>
+												<Envelopes />
+											</Envelopes>
+											<ScrollerTimePreserver>
+												<LeftTime Value="0" />
+												<RightTime Value="0" />
+											</ScrollerTimePreserver>
+											<TimeSelection>
+												<AnchorTime Value="0" />
+												<OtherTime Value="0" />
+											</TimeSelection>
+											<Legato Value="false" />
+											<Ram Value="false" />
+											<GrooveSettings>
+												<GrooveId Value="-1" />
+											</GrooveSettings>
+											<Disabled Value="false" />
+											<VelocityAmount Value="0" />
+											<FollowAction>
+												<FollowTime Value="4" />
+												<IsLinked Value="true" />
+												<LoopIterations Value="1" />
+												<FollowActionA Value="4" />
+												<FollowActionB Value="0" />
+												<FollowChanceA Value="100" />
+												<FollowChanceB Value="0" />
+												<JumpIndexA Value="1" />
+												<JumpIndexB Value="1" />
+												<FollowActionEnabled Value="false" />
+											</FollowAction>
+											<Grid>
+												<FixedNumerator Value="1" />
+												<FixedDenominator Value="16" />
+												<GridIntervalPixel Value="20" />
+												<Ntoles Value="2" />
+												<SnapToGrid Value="true" />
+												<Fixed Value="false" />
+											</Grid>
+											<FreezeStart Value="0" />
+											<FreezeEnd Value="0" />
+											<IsWarped Value="true" />
+											<TakeId Value="-1" />
+											<IsInKey Value="false" />
+											<ScaleInformation>
+												<Root Value="0" />
+												<Name Value="0" />
+											</ScaleInformation>
+											<AutomationEnvelopesListWrapper LomId="0" />
+											<SampleRef>
+												<FileRef>
+													<RelativePathType Value="6" />
+													<RelativePath Value="Samples/Imported/silence.aif" />
+													<Path Value="~/Music/Ableton/User Library/Samples/Imported/silence.aif" />
+													<Type Value="2" />
+													<LivePackName Value="" />
+													<LivePackId Value="" />
+													<OriginalFileSize Value="83362" />
+													<OriginalCrc Value="34453" />
+													<SourceHint Value="" />
+												</FileRef>
+												<LastModDate Value="1795949306" />
+												<SourceContext />
+												<SampleUsageHint Value="0" />
+												<DefaultDuration Value="26422" />
+												<DefaultSampleRate Value="48000" />
+												<SamplesToAutoWarp Value="0" />
+											</SampleRef>
+											<Onsets>
+												<UserOnsets />
+												<HasUserOnsets Value="false" />
+											</Onsets>
+											<WarpMode Value="4" />
+											<GranularityTones Value="30" />
+											<GranularityTexture Value="65" />
+											<FluctuationTexture Value="25" />
+											<TransientResolution Value="6" />
+											<TransientLoopMode Value="2" />
+											<TransientEnvelope Value="100" />
+											<ComplexProFormants Value="100" />
+											<ComplexProEnvelope Value="128" />
+											<Sync Value="true" />
+											<HiQ Value="true" />
+											<Fade Value="true" />
+											<Fades>
+												<FadeInLength Value="0" />
+												<FadeOutLength Value="0" />
+												<ClipFadesAreInitialized Value="true" />
+												<CrossfadeInState Value="0" />
+												<FadeInCurveSkew Value="0" />
+												<FadeInCurveSlope Value="0" />
+												<FadeOutCurveSkew Value="0" />
+												<FadeOutCurveSlope Value="0" />
+												<IsDefaultFadeIn Value="true" />
+												<IsDefaultFadeOut Value="true" />
+											</Fades>
+											<PitchCoarse Value="0" />
+											<PitchFine Value="0" />
+											<SampleVolume Value="1" />
+											<WarpMarkers>
+												<WarpMarker Id="2" SecTime="0" BeatTime="0" />
+												<WarpMarker Id="3" SecTime="0.0321111115539048503" BeatTime="0.03125" />
+											</WarpMarkers>
+											<SavedWarpMarkersForStretched />
+											<MarkersGenerated Value="true" />
+											<IsSongTempoLeader Value="false" />
+										</AudioClip>
+									</Value>
+								</ClipSlot>
+								<HasStop Value="true" />
+							</ClipSlot>
 							<ClipSlot Id="0">
 								<LomId Value="0" />
 								<ClipSlot>
@@ -1865,6 +2142,13 @@
 						<MpePitchBendUsesTuning Value="true" />
 						<ViewData Value="{}" />
 						<ClipSlotList>
+							<ClipSlot Id="12">
+								<LomId Value="0" />
+								<ClipSlot>
+									<Value />
+								</ClipSlot>
+								<HasStop Value="true" />
+							</ClipSlot>
 							<ClipSlot Id="0">
 								<LomId Value="0" />
 								<ClipSlot>
@@ -2423,6 +2707,148 @@
 						<MpePitchBendUsesTuning Value="true" />
 						<ViewData Value="{}" />
 						<ClipSlotList>
+							<ClipSlot Id="12">
+								<LomId Value="148" />
+								<ClipSlot>
+									<Value>
+										<AudioClip Id="0" Time="0">
+											<LomId Value="149" />
+											<LomIdView Value="0" />
+											<CurrentStart Value="0" />
+											<CurrentEnd Value="1" />
+											<Loop>
+												<LoopStart Value="0" />
+												<LoopEnd Value="1" />
+												<StartRelative Value="0" />
+												<LoopOn Value="true" />
+												<OutMarker Value="0.535696855228105173" />
+												<HiddenLoopStart Value="0" />
+												<HiddenLoopEnd Value="0.535696855228105173" />
+											</Loop>
+											<Name Value="silence" />
+											<Annotation Value="" />
+											<Color Value="16" />
+											<LaunchMode Value="2" />
+											<LaunchQuantisation Value="0" />
+											<TimeSignature>
+												<TimeSignatures>
+													<RemoteableTimeSignature Id="0">
+														<Numerator Value="4" />
+														<Denominator Value="4" />
+														<Time Value="0" />
+													</RemoteableTimeSignature>
+												</TimeSignatures>
+											</TimeSignature>
+											<Envelopes>
+												<Envelopes />
+											</Envelopes>
+											<ScrollerTimePreserver>
+												<LeftTime Value="0" />
+												<RightTime Value="0" />
+											</ScrollerTimePreserver>
+											<TimeSelection>
+												<AnchorTime Value="0" />
+												<OtherTime Value="0" />
+											</TimeSelection>
+											<Legato Value="false" />
+											<Ram Value="false" />
+											<GrooveSettings>
+												<GrooveId Value="-1" />
+											</GrooveSettings>
+											<Disabled Value="false" />
+											<VelocityAmount Value="0" />
+											<FollowAction>
+												<FollowTime Value="4" />
+												<IsLinked Value="true" />
+												<LoopIterations Value="1" />
+												<FollowActionA Value="4" />
+												<FollowActionB Value="0" />
+												<FollowChanceA Value="100" />
+												<FollowChanceB Value="0" />
+												<JumpIndexA Value="1" />
+												<JumpIndexB Value="1" />
+												<FollowActionEnabled Value="false" />
+											</FollowAction>
+											<Grid>
+												<FixedNumerator Value="1" />
+												<FixedDenominator Value="16" />
+												<GridIntervalPixel Value="20" />
+												<Ntoles Value="2" />
+												<SnapToGrid Value="true" />
+												<Fixed Value="false" />
+											</Grid>
+											<FreezeStart Value="0" />
+											<FreezeEnd Value="0" />
+											<IsWarped Value="true" />
+											<TakeId Value="-1" />
+											<IsInKey Value="false" />
+											<ScaleInformation>
+												<Root Value="0" />
+												<Name Value="0" />
+											</ScaleInformation>
+											<AutomationEnvelopesListWrapper LomId="0" />
+											<SampleRef>
+												<FileRef>
+													<RelativePathType Value="6" />
+													<RelativePath Value="Samples/Imported/silence.aif" />
+													<Path Value="~/Music/Ableton/User Library/Samples/Imported/silence.aif" />
+													<Type Value="2" />
+													<LivePackName Value="" />
+													<LivePackId Value="" />
+													<OriginalFileSize Value="83362" />
+													<OriginalCrc Value="34453" />
+													<SourceHint Value="" />
+												</FileRef>
+												<LastModDate Value="1795949306" />
+												<SourceContext />
+												<SampleUsageHint Value="0" />
+												<DefaultDuration Value="26422" />
+												<DefaultSampleRate Value="48000" />
+												<SamplesToAutoWarp Value="1" />
+											</SampleRef>
+											<Onsets>
+												<UserOnsets />
+												<HasUserOnsets Value="false" />
+											</Onsets>
+											<WarpMode Value="4" />
+											<GranularityTones Value="30" />
+											<GranularityTexture Value="65" />
+											<FluctuationTexture Value="25" />
+											<TransientResolution Value="6" />
+											<TransientLoopMode Value="2" />
+											<TransientEnvelope Value="100" />
+											<ComplexProFormants Value="100" />
+											<ComplexProEnvelope Value="128" />
+											<Sync Value="true" />
+											<HiQ Value="true" />
+											<Fade Value="true" />
+											<Fades>
+												<FadeInLength Value="0" />
+												<FadeOutLength Value="0" />
+												<ClipFadesAreInitialized Value="true" />
+												<CrossfadeInState Value="0" />
+												<FadeInCurveSkew Value="0" />
+												<FadeInCurveSlope Value="0" />
+												<FadeOutCurveSkew Value="0" />
+												<FadeOutCurveSlope Value="0" />
+												<IsDefaultFadeIn Value="true" />
+												<IsDefaultFadeOut Value="true" />
+											</Fades>
+											<PitchCoarse Value="0" />
+											<PitchFine Value="0" />
+											<SampleVolume Value="1" />
+											<WarpMarkers>
+												<WarpMarker Id="2" SecTime="0" BeatTime="0" />
+												<WarpMarker Id="3" SecTime="0.0321111115539048503" BeatTime="0.03125" />
+											</WarpMarkers>
+											<SavedWarpMarkersForStretched />
+											<MarkersGenerated Value="true" />
+											<IsSongTempoLeader Value="false" />
+										</AudioClip>
+									</Value>
+								</ClipSlot>
+								<HasStop Value="true" />
+							</ClipSlot>
 							<ClipSlot Id="0">
 								<LomId Value="0" />
 								<ClipSlot>
@@ -2481,8 +2907,8 @@
 												<FollowActionB Value="0" />
 												<FollowChanceA Value="100" />
 												<FollowChanceB Value="0" />
-												<JumpIndexA Value="1" />
-												<JumpIndexB Value="1" />
+												<JumpIndexA Value="2" />
+												<JumpIndexB Value="2" />
 												<FollowActionEnabled Value="false" />
 											</FollowAction>
 											<Grid>
@@ -3257,6 +3683,13 @@
 						<MpePitchBendUsesTuning Value="true" />
 						<ViewData Value="{}" />
 						<ClipSlotList>
+							<ClipSlot Id="12">
+								<LomId Value="0" />
+								<ClipSlot>
+									<Value />
+								</ClipSlot>
+								<HasStop Value="true" />
+							</ClipSlot>
 							<ClipSlot Id="0">
 								<LomId Value="0" />
 								<ClipSlot>
@@ -5016,6 +5449,9 @@
 				</TakeLanes>
 				<LinkedTrackGroupId Value="-1" />
 				<Slots>
+					<GroupTrackSlot Id="12">
+						<LomId Value="0" />
+					</GroupTrackSlot>
 					<GroupTrackSlot Id="0">
 						<LomId Value="0" />
 					</GroupTrackSlot>
@@ -5307,6 +5743,13 @@
 						<MpePitchBendUsesTuning Value="true" />
 						<ViewData Value="{}" />
 						<ClipSlotList>
+							<ClipSlot Id="12">
+								<LomId Value="0" />
+								<ClipSlot>
+									<Value />
+								</ClipSlot>
+								<HasStop Value="true" />
+							</ClipSlot>
 							<ClipSlot Id="0">
 								<LomId Value="0" />
 								<ClipSlot>
@@ -6897,6 +7340,124 @@
 						<MpePitchBendUsesTuning Value="true" />
 						<ViewData Value="{}" />
 						<ClipSlotList>
+							<ClipSlot Id="12">
+								<LomId Value="154" />
+								<ClipSlot>
+									<Value>
+										<MidiClip Id="0" Time="0">
+											<LomId Value="155" />
+											<LomIdView Value="0" />
+											<CurrentStart Value="0" />
+											<CurrentEnd Value="4" />
+											<Loop>
+												<LoopStart Value="0" />
+												<LoopEnd Value="4" />
+												<StartRelative Value="0" />
+												<LoopOn Value="true" />
+												<OutMarker Value="4" />
+												<HiddenLoopStart Value="0" />
+												<HiddenLoopEnd Value="4" />
+											</Loop>
+											<Name Value="" />
+											<Annotation Value="" />
+											<Color Value="3" />
+											<LaunchMode Value="2" />
+											<LaunchQuantisation Value="0" />
+											<TimeSignature>
+												<TimeSignatures>
+													<RemoteableTimeSignature Id="0">
+														<Numerator Value="4" />
+														<Denominator Value="4" />
+														<Time Value="0" />
+													</RemoteableTimeSignature>
+												</TimeSignatures>
+											</TimeSignature>
+											<Envelopes>
+												<Envelopes />
+											</Envelopes>
+											<ScrollerTimePreserver>
+												<LeftTime Value="0" />
+												<RightTime Value="0" />
+											</ScrollerTimePreserver>
+											<TimeSelection>
+												<AnchorTime Value="0" />
+												<OtherTime Value="0" />
+											</TimeSelection>
+											<Legato Value="false" />
+											<Ram Value="false" />
+											<GrooveSettings>
+												<GrooveId Value="-1" />
+											</GrooveSettings>
+											<Disabled Value="false" />
+											<VelocityAmount Value="0" />
+											<FollowAction>
+												<FollowTime Value="4" />
+												<IsLinked Value="true" />
+												<LoopIterations Value="1" />
+												<FollowActionA Value="4" />
+												<FollowActionB Value="0" />
+												<FollowChanceA Value="100" />
+												<FollowChanceB Value="0" />
+												<JumpIndexA Value="1" />
+												<JumpIndexB Value="1" />
+												<FollowActionEnabled Value="false" />
+											</FollowAction>
+											<Grid>
+												<FixedNumerator Value="1" />
+												<FixedDenominator Value="16" />
+												<GridIntervalPixel Value="20" />
+												<Ntoles Value="2" />
+												<SnapToGrid Value="true" />
+												<Fixed Value="true" />
+											</Grid>
+											<FreezeStart Value="0" />
+											<FreezeEnd Value="0" />
+											<IsWarped Value="true" />
+											<TakeId Value="-1" />
+											<IsInKey Value="false" />
+											<ScaleInformation>
+												<Root Value="0" />
+												<Name Value="0" />
+											</ScaleInformation>
+											<AutomationEnvelopesListWrapper LomId="0" />
+											<Notes>
+												<KeyTracks />
+												<PerNoteEventStore>
+													<EventLists />
+												</PerNoteEventStore>
+												<NoteProbabilityGroups />
+												<ProbabilityGroupIdGenerator>
+													<NextId Value="1" />
+												</ProbabilityGroupIdGenerator>
+												<NoteIdGenerator>
+													<NextId Value="1" />
+												</NoteIdGenerator>
+											</Notes>
+											<BankSelectCoarse Value="-1" />
+											<BankSelectFine Value="-1" />
+											<ProgramChange Value="-1" />
+											<NoteEditorFoldInZoom Value="-1" />
+											<NoteEditorFoldInScroll Value="0" />
+											<NoteEditorFoldOutZoom Value="-1" />
+											<NoteEditorFoldOutScroll Value="0" />
+											<NoteEditorFoldScaleZoom Value="-1" />
+											<NoteEditorFoldScaleScroll Value="0" />
+											<NoteSpellingPreference Value="0" />
+											<AccidentalSpellingPreference Value="3" />
+											<PreferFlatRootNote Value="false" />
+											<ExpressionGrid>
+												<FixedNumerator Value="1" />
+												<FixedDenominator Value="16" />
+												<GridIntervalPixel Value="20" />
+												<Ntoles Value="2" />
+												<SnapToGrid Value="false" />
+												<Fixed Value="false" />
+											</ExpressionGrid>
+										</MidiClip>
+									</Value>
+								</ClipSlot>
+								<HasStop Value="true" />
+							</ClipSlot>
 							<ClipSlot Id="0">
 								<LomId Value="0" />
 								<ClipSlot>
@@ -6955,8 +7516,8 @@
 												<FollowActionB Value="0" />
 												<FollowChanceA Value="100" />
 												<FollowChanceB Value="0" />
-												<JumpIndexA Value="1" />
-												<JumpIndexB Value="1" />
+												<JumpIndexA Value="2" />
+												<JumpIndexB Value="2" />
 												<FollowActionEnabled Value="false" />
 											</FollowAction>
 											<Grid>
@@ -8462,6 +9023,13 @@
 						<MpePitchBendUsesTuning Value="true" />
 						<ViewData Value="{}" />
 						<ClipSlotList>
+							<ClipSlot Id="12">
+								<LomId Value="0" />
+								<ClipSlot>
+									<Value />
+								</ClipSlot>
+								<HasStop Value="true" />
+							</ClipSlot>
 							<ClipSlot Id="0">
 								<LomId Value="0" />
 								<ClipSlot>
@@ -8914,6 +9482,148 @@
 						<MpePitchBendUsesTuning Value="true" />
 						<ViewData Value="{}" />
 						<ClipSlotList>
+							<ClipSlot Id="12">
+								<LomId Value="150" />
+								<ClipSlot>
+									<Value>
+										<AudioClip Id="0" Time="0">
+											<LomId Value="151" />
+											<LomIdView Value="0" />
+											<CurrentStart Value="0" />
+											<CurrentEnd Value="1" />
+											<Loop>
+												<LoopStart Value="0" />
+												<LoopEnd Value="1" />
+												<StartRelative Value="0" />
+												<LoopOn Value="true" />
+												<OutMarker Value="0.535696855228105173" />
+												<HiddenLoopStart Value="0" />
+												<HiddenLoopEnd Value="0.535696855228105173" />
+											</Loop>
+											<Name Value="silence" />
+											<Annotation Value="" />
+											<Color Value="16" />
+											<LaunchMode Value="2" />
+											<LaunchQuantisation Value="0" />
+											<TimeSignature>
+												<TimeSignatures>
+													<RemoteableTimeSignature Id="0">
+														<Numerator Value="4" />
+														<Denominator Value="4" />
+														<Time Value="0" />
+													</RemoteableTimeSignature>
+												</TimeSignatures>
+											</TimeSignature>
+											<Envelopes>
+												<Envelopes />
+											</Envelopes>
+											<ScrollerTimePreserver>
+												<LeftTime Value="0" />
+												<RightTime Value="0" />
+											</ScrollerTimePreserver>
+											<TimeSelection>
+												<AnchorTime Value="0" />
+												<OtherTime Value="0" />
+											</TimeSelection>
+											<Legato Value="false" />
+											<Ram Value="false" />
+											<GrooveSettings>
+												<GrooveId Value="-1" />
+											</GrooveSettings>
+											<Disabled Value="false" />
+											<VelocityAmount Value="0" />
+											<FollowAction>
+												<FollowTime Value="4" />
+												<IsLinked Value="true" />
+												<LoopIterations Value="1" />
+												<FollowActionA Value="4" />
+												<FollowActionB Value="0" />
+												<FollowChanceA Value="100" />
+												<FollowChanceB Value="0" />
+												<JumpIndexA Value="1" />
+												<JumpIndexB Value="1" />
+												<FollowActionEnabled Value="false" />
+											</FollowAction>
+											<Grid>
+												<FixedNumerator Value="1" />
+												<FixedDenominator Value="16" />
+												<GridIntervalPixel Value="20" />
+												<Ntoles Value="2" />
+												<SnapToGrid Value="true" />
+												<Fixed Value="false" />
+											</Grid>
+											<FreezeStart Value="0" />
+											<FreezeEnd Value="0" />
+											<IsWarped Value="true" />
+											<TakeId Value="-1" />
+											<IsInKey Value="false" />
+											<ScaleInformation>
+												<Root Value="0" />
+												<Name Value="0" />
+											</ScaleInformation>
+											<AutomationEnvelopesListWrapper LomId="0" />
+											<SampleRef>
+												<FileRef>
+													<RelativePathType Value="6" />
+													<RelativePath Value="Samples/Imported/silence.aif" />
+													<Path Value="~/Music/Ableton/User Library/Samples/Imported/silence.aif" />
+													<Type Value="2" />
+													<LivePackName Value="" />
+													<LivePackId Value="" />
+													<OriginalFileSize Value="83362" />
+													<OriginalCrc Value="34453" />
+													<SourceHint Value="" />
+												</FileRef>
+												<LastModDate Value="1795949306" />
+												<SourceContext />
+												<SampleUsageHint Value="0" />
+												<DefaultDuration Value="26422" />
+												<DefaultSampleRate Value="48000" />
+												<SamplesToAutoWarp Value="1" />
+											</SampleRef>
+											<Onsets>
+												<UserOnsets />
+												<HasUserOnsets Value="false" />
+											</Onsets>
+											<WarpMode Value="4" />
+											<GranularityTones Value="30" />
+											<GranularityTexture Value="65" />
+											<FluctuationTexture Value="25" />
+											<TransientResolution Value="6" />
+											<TransientLoopMode Value="2" />
+											<TransientEnvelope Value="100" />
+											<ComplexProFormants Value="100" />
+											<ComplexProEnvelope Value="128" />
+											<Sync Value="true" />
+											<HiQ Value="true" />
+											<Fade Value="true" />
+											<Fades>
+												<FadeInLength Value="0" />
+												<FadeOutLength Value="0" />
+												<ClipFadesAreInitialized Value="true" />
+												<CrossfadeInState Value="0" />
+												<FadeInCurveSkew Value="0" />
+												<FadeInCurveSlope Value="0" />
+												<FadeOutCurveSkew Value="0" />
+												<FadeOutCurveSlope Value="0" />
+												<IsDefaultFadeIn Value="true" />
+												<IsDefaultFadeOut Value="true" />
+											</Fades>
+											<PitchCoarse Value="0" />
+											<PitchFine Value="0" />
+											<SampleVolume Value="1" />
+											<WarpMarkers>
+												<WarpMarker Id="2" SecTime="0" BeatTime="0" />
+												<WarpMarker Id="3" SecTime="0.0321111115539048503" BeatTime="0.03125" />
+											</WarpMarkers>
+											<SavedWarpMarkersForStretched />
+											<MarkersGenerated Value="true" />
+											<IsSongTempoLeader Value="false" />
+										</AudioClip>
+									</Value>
+								</ClipSlot>
+								<HasStop Value="true" />
+							</ClipSlot>
 							<ClipSlot Id="0">
 								<LomId Value="0" />
 								<ClipSlot>
@@ -9211,6 +9921,13 @@
 						<MpePitchBendUsesTuning Value="true" />
 						<ViewData Value="{}" />
 						<ClipSlotList>
+							<ClipSlot Id="12">
+								<LomId Value="0" />
+								<ClipSlot>
+									<Value />
+								</ClipSlot>
+								<HasStop Value="true" />
+							</ClipSlot>
 							<ClipSlot Id="0">
 								<LomId Value="0" />
 								<ClipSlot>
@@ -11222,6 +11939,124 @@
 						<MpePitchBendUsesTuning Value="true" />
 						<ViewData Value="{}" />
 						<ClipSlotList>
+							<ClipSlot Id="12">
+								<LomId Value="156" />
+								<ClipSlot>
+									<Value>
+										<MidiClip Id="0" Time="0">
+											<LomId Value="157" />
+											<LomIdView Value="0" />
+											<CurrentStart Value="0" />
+											<CurrentEnd Value="4" />
+											<Loop>
+												<LoopStart Value="0" />
+												<LoopEnd Value="4" />
+												<StartRelative Value="0" />
+												<LoopOn Value="true" />
+												<OutMarker Value="4" />
+												<HiddenLoopStart Value="0" />
+												<HiddenLoopEnd Value="4" />
+											</Loop>
+											<Name Value="" />
+											<Annotation Value="" />
+											<Color Value="3" />
+											<LaunchMode Value="2" />
+											<LaunchQuantisation Value="0" />
+											<TimeSignature>
+												<TimeSignatures>
+													<RemoteableTimeSignature Id="0">
+														<Numerator Value="4" />
+														<Denominator Value="4" />
+														<Time Value="0" />
+													</RemoteableTimeSignature>
+												</TimeSignatures>
+											</TimeSignature>
+											<Envelopes>
+												<Envelopes />
+											</Envelopes>
+											<ScrollerTimePreserver>
+												<LeftTime Value="0" />
+												<RightTime Value="0" />
+											</ScrollerTimePreserver>
+											<TimeSelection>
+												<AnchorTime Value="0" />
+												<OtherTime Value="0" />
+											</TimeSelection>
+											<Legato Value="false" />
+											<Ram Value="false" />
+											<GrooveSettings>
+												<GrooveId Value="-1" />
+											</GrooveSettings>
+											<Disabled Value="false" />
+											<VelocityAmount Value="0" />
+											<FollowAction>
+												<FollowTime Value="4" />
+												<IsLinked Value="true" />
+												<LoopIterations Value="1" />
+												<FollowActionA Value="4" />
+												<FollowActionB Value="0" />
+												<FollowChanceA Value="100" />
+												<FollowChanceB Value="0" />
+												<JumpIndexA Value="1" />
+												<JumpIndexB Value="1" />
+												<FollowActionEnabled Value="false" />
+											</FollowAction>
+											<Grid>
+												<FixedNumerator Value="1" />
+												<FixedDenominator Value="16" />
+												<GridIntervalPixel Value="20" />
+												<Ntoles Value="2" />
+												<SnapToGrid Value="true" />
+												<Fixed Value="true" />
+											</Grid>
+											<FreezeStart Value="0" />
+											<FreezeEnd Value="0" />
+											<IsWarped Value="true" />
+											<TakeId Value="-1" />
+											<IsInKey Value="false" />
+											<ScaleInformation>
+												<Root Value="0" />
+												<Name Value="0" />
+											</ScaleInformation>
+											<AutomationEnvelopesListWrapper LomId="0" />
+											<Notes>
+												<KeyTracks />
+												<PerNoteEventStore>
+													<EventLists />
+												</PerNoteEventStore>
+												<NoteProbabilityGroups />
+												<ProbabilityGroupIdGenerator>
+													<NextId Value="1" />
+												</ProbabilityGroupIdGenerator>
+												<NoteIdGenerator>
+													<NextId Value="1" />
+												</NoteIdGenerator>
+											</Notes>
+											<BankSelectCoarse Value="-1" />
+											<BankSelectFine Value="-1" />
+											<ProgramChange Value="-1" />
+											<NoteEditorFoldInZoom Value="-1" />
+											<NoteEditorFoldInScroll Value="0" />
+											<NoteEditorFoldOutZoom Value="-1" />
+											<NoteEditorFoldOutScroll Value="0" />
+											<NoteEditorFoldScaleZoom Value="-1" />
+											<NoteEditorFoldScaleScroll Value="0" />
+											<NoteSpellingPreference Value="0" />
+											<AccidentalSpellingPreference Value="3" />
+											<PreferFlatRootNote Value="false" />
+											<ExpressionGrid>
+												<FixedNumerator Value="1" />
+												<FixedDenominator Value="16" />
+												<GridIntervalPixel Value="20" />
+												<Ntoles Value="2" />
+												<SnapToGrid Value="false" />
+												<Fixed Value="false" />
+											</ExpressionGrid>
+										</MidiClip>
+									</Value>
+								</ClipSlot>
+								<HasStop Value="true" />
+							</ClipSlot>
 							<ClipSlot Id="0">
 								<LomId Value="47" />
 								<ClipSlot>
@@ -11753,6 +12588,13 @@
 						<MpePitchBendUsesTuning Value="true" />
 						<ViewData Value="{}" />
 						<ClipSlotList>
+							<ClipSlot Id="12">
+								<LomId Value="0" />
+								<ClipSlot>
+									<Value />
+								</ClipSlot>
+								<HasStop Value="true" />
+							</ClipSlot>
 							<ClipSlot Id="0">
 								<LomId Value="0" />
 								<ClipSlot>
@@ -12183,6 +13025,124 @@
 						<MpePitchBendUsesTuning Value="true" />
 						<ViewData Value="{}" />
 						<ClipSlotList>
+							<ClipSlot Id="12">
+								<LomId Value="158" />
+								<ClipSlot>
+									<Value>
+										<MidiClip Id="0" Time="0">
+											<LomId Value="159" />
+											<LomIdView Value="0" />
+											<CurrentStart Value="0" />
+											<CurrentEnd Value="4" />
+											<Loop>
+												<LoopStart Value="0" />
+												<LoopEnd Value="4" />
+												<StartRelative Value="0" />
+												<LoopOn Value="true" />
+												<OutMarker Value="4" />
+												<HiddenLoopStart Value="0" />
+												<HiddenLoopEnd Value="4" />
+											</Loop>
+											<Name Value="" />
+											<Annotation Value="" />
+											<Color Value="0" />
+											<LaunchMode Value="2" />
+											<LaunchQuantisation Value="0" />
+											<TimeSignature>
+												<TimeSignatures>
+													<RemoteableTimeSignature Id="0">
+														<Numerator Value="4" />
+														<Denominator Value="4" />
+														<Time Value="0" />
+													</RemoteableTimeSignature>
+												</TimeSignatures>
+											</TimeSignature>
+											<Envelopes>
+												<Envelopes />
+											</Envelopes>
+											<ScrollerTimePreserver>
+												<LeftTime Value="0" />
+												<RightTime Value="0" />
+											</ScrollerTimePreserver>
+											<TimeSelection>
+												<AnchorTime Value="0" />
+												<OtherTime Value="0" />
+											</TimeSelection>
+											<Legato Value="false" />
+											<Ram Value="false" />
+											<GrooveSettings>
+												<GrooveId Value="-1" />
+											</GrooveSettings>
+											<Disabled Value="false" />
+											<VelocityAmount Value="0" />
+											<FollowAction>
+												<FollowTime Value="4" />
+												<IsLinked Value="true" />
+												<LoopIterations Value="1" />
+												<FollowActionA Value="4" />
+												<FollowActionB Value="0" />
+												<FollowChanceA Value="100" />
+												<FollowChanceB Value="0" />
+												<JumpIndexA Value="1" />
+												<JumpIndexB Value="1" />
+												<FollowActionEnabled Value="false" />
+											</FollowAction>
+											<Grid>
+												<FixedNumerator Value="1" />
+												<FixedDenominator Value="16" />
+												<GridIntervalPixel Value="20" />
+												<Ntoles Value="2" />
+												<SnapToGrid Value="true" />
+												<Fixed Value="true" />
+											</Grid>
+											<FreezeStart Value="0" />
+											<FreezeEnd Value="0" />
+											<IsWarped Value="true" />
+											<TakeId Value="-1" />
+											<IsInKey Value="false" />
+											<ScaleInformation>
+												<Root Value="0" />
+												<Name Value="0" />
+											</ScaleInformation>
+											<AutomationEnvelopesListWrapper LomId="0" />
+											<Notes>
+												<KeyTracks />
+												<PerNoteEventStore>
+													<EventLists />
+												</PerNoteEventStore>
+												<NoteProbabilityGroups />
+												<ProbabilityGroupIdGenerator>
+													<NextId Value="1" />
+												</ProbabilityGroupIdGenerator>
+												<NoteIdGenerator>
+													<NextId Value="1" />
+												</NoteIdGenerator>
+											</Notes>
+											<BankSelectCoarse Value="-1" />
+											<BankSelectFine Value="-1" />
+											<ProgramChange Value="-1" />
+											<NoteEditorFoldInZoom Value="-1" />
+											<NoteEditorFoldInScroll Value="0" />
+											<NoteEditorFoldOutZoom Value="-1" />
+											<NoteEditorFoldOutScroll Value="0" />
+											<NoteEditorFoldScaleZoom Value="-1" />
+											<NoteEditorFoldScaleScroll Value="0" />
+											<NoteSpellingPreference Value="0" />
+											<AccidentalSpellingPreference Value="3" />
+											<PreferFlatRootNote Value="false" />
+											<ExpressionGrid>
+												<FixedNumerator Value="1" />
+												<FixedDenominator Value="16" />
+												<GridIntervalPixel Value="20" />
+												<Ntoles Value="2" />
+												<SnapToGrid Value="false" />
+												<Fixed Value="false" />
+											</ExpressionGrid>
+										</MidiClip>
+									</Value>
+								</ClipSlot>
+								<HasStop Value="true" />
+							</ClipSlot>
 							<ClipSlot Id="0">
 								<LomId Value="0" />
 								<ClipSlot>
@@ -12714,6 +13674,13 @@
 						<MpePitchBendUsesTuning Value="true" />
 						<ViewData Value="{}" />
 						<ClipSlotList>
+							<ClipSlot Id="12">
+								<LomId Value="0" />
+								<ClipSlot>
+									<Value />
+								</ClipSlot>
+								<HasStop Value="true" />
+							</ClipSlot>
 							<ClipSlot Id="0">
 								<LomId Value="0" />
 								<ClipSlot>
@@ -13346,6 +14313,124 @@
 						<MpePitchBendUsesTuning Value="true" />
 						<ViewData Value="{}" />
 						<ClipSlotList>
+							<ClipSlot Id="12">
+								<LomId Value="160" />
+								<ClipSlot>
+									<Value>
+										<MidiClip Id="0" Time="0">
+											<LomId Value="161" />
+											<LomIdView Value="0" />
+											<CurrentStart Value="0" />
+											<CurrentEnd Value="4" />
+											<Loop>
+												<LoopStart Value="0" />
+												<LoopEnd Value="4" />
+												<StartRelative Value="0" />
+												<LoopOn Value="true" />
+												<OutMarker Value="4" />
+												<HiddenLoopStart Value="0" />
+												<HiddenLoopEnd Value="4" />
+											</Loop>
+											<Name Value="" />
+											<Annotation Value="" />
+											<Color Value="26" />
+											<LaunchMode Value="2" />
+											<LaunchQuantisation Value="0" />
+											<TimeSignature>
+												<TimeSignatures>
+													<RemoteableTimeSignature Id="0">
+														<Numerator Value="4" />
+														<Denominator Value="4" />
+														<Time Value="0" />
+													</RemoteableTimeSignature>
+												</TimeSignatures>
+											</TimeSignature>
+											<Envelopes>
+												<Envelopes />
+											</Envelopes>
+											<ScrollerTimePreserver>
+												<LeftTime Value="0" />
+												<RightTime Value="0" />
+											</ScrollerTimePreserver>
+											<TimeSelection>
+												<AnchorTime Value="0" />
+												<OtherTime Value="0" />
+											</TimeSelection>
+											<Legato Value="false" />
+											<Ram Value="false" />
+											<GrooveSettings>
+												<GrooveId Value="-1" />
+											</GrooveSettings>
+											<Disabled Value="false" />
+											<VelocityAmount Value="0" />
+											<FollowAction>
+												<FollowTime Value="4" />
+												<IsLinked Value="true" />
+												<LoopIterations Value="1" />
+												<FollowActionA Value="4" />
+												<FollowActionB Value="0" />
+												<FollowChanceA Value="100" />
+												<FollowChanceB Value="0" />
+												<JumpIndexA Value="1" />
+												<JumpIndexB Value="1" />
+												<FollowActionEnabled Value="false" />
+											</FollowAction>
+											<Grid>
+												<FixedNumerator Value="1" />
+												<FixedDenominator Value="16" />
+												<GridIntervalPixel Value="20" />
+												<Ntoles Value="2" />
+												<SnapToGrid Value="true" />
+												<Fixed Value="true" />
+											</Grid>
+											<FreezeStart Value="0" />
+											<FreezeEnd Value="0" />
+											<IsWarped Value="true" />
+											<TakeId Value="-1" />
+											<IsInKey Value="false" />
+											<ScaleInformation>
+												<Root Value="0" />
+												<Name Value="0" />
+											</ScaleInformation>
+											<AutomationEnvelopesListWrapper LomId="0" />
+											<Notes>
+												<KeyTracks />
+												<PerNoteEventStore>
+													<EventLists />
+												</PerNoteEventStore>
+												<NoteProbabilityGroups />
+												<ProbabilityGroupIdGenerator>
+													<NextId Value="1" />
+												</ProbabilityGroupIdGenerator>
+												<NoteIdGenerator>
+													<NextId Value="1" />
+												</NoteIdGenerator>
+											</Notes>
+											<BankSelectCoarse Value="-1" />
+											<BankSelectFine Value="-1" />
+											<ProgramChange Value="-1" />
+											<NoteEditorFoldInZoom Value="-1" />
+											<NoteEditorFoldInScroll Value="0" />
+											<NoteEditorFoldOutZoom Value="-1" />
+											<NoteEditorFoldOutScroll Value="0" />
+											<NoteEditorFoldScaleZoom Value="-1" />
+											<NoteEditorFoldScaleScroll Value="0" />
+											<NoteSpellingPreference Value="0" />
+											<AccidentalSpellingPreference Value="3" />
+											<PreferFlatRootNote Value="false" />
+											<ExpressionGrid>
+												<FixedNumerator Value="1" />
+												<FixedDenominator Value="16" />
+												<GridIntervalPixel Value="20" />
+												<Ntoles Value="2" />
+												<SnapToGrid Value="false" />
+												<Fixed Value="false" />
+											</ExpressionGrid>
+										</MidiClip>
+									</Value>
+								</ClipSlot>
+								<HasStop Value="true" />
+							</ClipSlot>
 							<ClipSlot Id="0">
 								<LomId Value="61" />
 								<ClipSlot>
@@ -13877,6 +14962,13 @@
 						<MpePitchBendUsesTuning Value="true" />
 						<ViewData Value="{}" />
 						<ClipSlotList>
+							<ClipSlot Id="12">
+								<LomId Value="0" />
+								<ClipSlot>
+									<Value />
+								</ClipSlot>
+								<HasStop Value="true" />
+							</ClipSlot>
 							<ClipSlot Id="0">
 								<LomId Value="0" />
 								<ClipSlot>
@@ -14132,7 +15224,7 @@
 			<MidiTrack Id="56" SelectedToolPanel="2" SelectedTransformationName="Arpeggiate" SelectedGeneratorName="Rhythm">
 				<LomId Value="74" />
 				<LomIdView Value="0" />
-				<IsContentSelectedInDocument Value="true" />
+				<IsContentSelectedInDocument Value="false" />
 				<PreferredContentViewMode Value="0" />
 				<TrackDelay>
 					<Value Value="0" />
@@ -14160,7 +15252,7 @@
 					<AreTakeLanesFolded Value="true" />
 				</TakeLanes>
 				<LinkedTrackGroupId Value="-1" />
-				<SavedPlayingSlot Value="4" />
+				<SavedPlayingSlot Value="5" />
 				<SavedPlayingOffset Value="560" />
 				<Freeze Value="false" />
 				<PostProcessFreezeClips Value="0" />
@@ -14413,6 +15505,124 @@
 						<MpePitchBendUsesTuning Value="true" />
 						<ViewData Value="{}" />
 						<ClipSlotList>
+							<ClipSlot Id="12">
+								<LomId Value="162" />
+								<ClipSlot>
+									<Value>
+										<MidiClip Id="0" Time="0">
+											<LomId Value="163" />
+											<LomIdView Value="0" />
+											<CurrentStart Value="0" />
+											<CurrentEnd Value="4" />
+											<Loop>
+												<LoopStart Value="0" />
+												<LoopEnd Value="4" />
+												<StartRelative Value="0" />
+												<LoopOn Value="true" />
+												<OutMarker Value="4" />
+												<HiddenLoopStart Value="0" />
+												<HiddenLoopEnd Value="4" />
+											</Loop>
+											<Name Value="" />
+											<Annotation Value="" />
+											<Color Value="24" />
+											<LaunchMode Value="2" />
+											<LaunchQuantisation Value="0" />
+											<TimeSignature>
+												<TimeSignatures>
+													<RemoteableTimeSignature Id="0">
+														<Numerator Value="4" />
+														<Denominator Value="4" />
+														<Time Value="0" />
+													</RemoteableTimeSignature>
+												</TimeSignatures>
+											</TimeSignature>
+											<Envelopes>
+												<Envelopes />
+											</Envelopes>
+											<ScrollerTimePreserver>
+												<LeftTime Value="0" />
+												<RightTime Value="0" />
+											</ScrollerTimePreserver>
+											<TimeSelection>
+												<AnchorTime Value="0" />
+												<OtherTime Value="0" />
+											</TimeSelection>
+											<Legato Value="false" />
+											<Ram Value="false" />
+											<GrooveSettings>
+												<GrooveId Value="-1" />
+											</GrooveSettings>
+											<Disabled Value="false" />
+											<VelocityAmount Value="0" />
+											<FollowAction>
+												<FollowTime Value="4" />
+												<IsLinked Value="true" />
+												<LoopIterations Value="1" />
+												<FollowActionA Value="4" />
+												<FollowActionB Value="0" />
+												<FollowChanceA Value="100" />
+												<FollowChanceB Value="0" />
+												<JumpIndexA Value="1" />
+												<JumpIndexB Value="1" />
+												<FollowActionEnabled Value="false" />
+											</FollowAction>
+											<Grid>
+												<FixedNumerator Value="1" />
+												<FixedDenominator Value="16" />
+												<GridIntervalPixel Value="20" />
+												<Ntoles Value="2" />
+												<SnapToGrid Value="true" />
+												<Fixed Value="true" />
+											</Grid>
+											<FreezeStart Value="0" />
+											<FreezeEnd Value="0" />
+											<IsWarped Value="true" />
+											<TakeId Value="-1" />
+											<IsInKey Value="false" />
+											<ScaleInformation>
+												<Root Value="0" />
+												<Name Value="0" />
+											</ScaleInformation>
+											<AutomationEnvelopesListWrapper LomId="0" />
+											<Notes>
+												<KeyTracks />
+												<PerNoteEventStore>
+													<EventLists />
+												</PerNoteEventStore>
+												<NoteProbabilityGroups />
+												<ProbabilityGroupIdGenerator>
+													<NextId Value="1" />
+												</ProbabilityGroupIdGenerator>
+												<NoteIdGenerator>
+													<NextId Value="1" />
+												</NoteIdGenerator>
+											</Notes>
+											<BankSelectCoarse Value="-1" />
+											<BankSelectFine Value="-1" />
+											<ProgramChange Value="-1" />
+											<NoteEditorFoldInZoom Value="-1" />
+											<NoteEditorFoldInScroll Value="0" />
+											<NoteEditorFoldOutZoom Value="-1" />
+											<NoteEditorFoldOutScroll Value="0" />
+											<NoteEditorFoldScaleZoom Value="-1" />
+											<NoteEditorFoldScaleScroll Value="0" />
+											<NoteSpellingPreference Value="0" />
+											<AccidentalSpellingPreference Value="3" />
+											<PreferFlatRootNote Value="false" />
+											<ExpressionGrid>
+												<FixedNumerator Value="1" />
+												<FixedDenominator Value="16" />
+												<GridIntervalPixel Value="20" />
+												<Ntoles Value="2" />
+												<SnapToGrid Value="false" />
+												<Fixed Value="false" />
+											</ExpressionGrid>
+										</MidiClip>
+									</Value>
+								</ClipSlot>
+								<HasStop Value="true" />
+							</ClipSlot>
 							<ClipSlot Id="0">
 								<LomId Value="76" />
 								<ClipSlot>
@@ -14471,8 +15681,8 @@
 												<FollowActionB Value="0" />
 												<FollowChanceA Value="100" />
 												<FollowChanceB Value="0" />
-												<JumpIndexA Value="1" />
-												<JumpIndexB Value="1" />
+												<JumpIndexA Value="2" />
+												<JumpIndexB Value="2" />
 												<FollowActionEnabled Value="false" />
 											</FollowAction>
 											<Grid>
@@ -14902,8 +16112,8 @@
 												<FollowActionB Value="0" />
 												<FollowChanceA Value="100" />
 												<FollowChanceB Value="0" />
-												<JumpIndexA Value="1" />
-												<JumpIndexB Value="1" />
+												<JumpIndexA Value="2" />
+												<JumpIndexB Value="2" />
 												<FollowActionEnabled Value="false" />
 											</FollowAction>
 											<Grid>
@@ -16365,8 +17575,8 @@
 												<FollowActionB Value="0" />
 												<FollowChanceA Value="100" />
 												<FollowChanceB Value="0" />
-												<JumpIndexA Value="1" />
-												<JumpIndexB Value="1" />
+												<JumpIndexA Value="2" />
+												<JumpIndexB Value="2" />
 												<FollowActionEnabled Value="false" />
 											</FollowAction>
 											<Grid>
@@ -16638,8 +17848,8 @@
 												<FollowActionB Value="0" />
 												<FollowChanceA Value="100" />
 												<FollowChanceB Value="0" />
-												<JumpIndexA Value="1" />
-												<JumpIndexB Value="1" />
+												<JumpIndexA Value="2" />
+												<JumpIndexB Value="2" />
 												<FollowActionEnabled Value="false" />
 											</FollowAction>
 											<Grid>
@@ -17381,8 +18591,8 @@
 												<FollowActionB Value="0" />
 												<FollowChanceA Value="100" />
 												<FollowChanceB Value="0" />
-												<JumpIndexA Value="1" />
-												<JumpIndexB Value="1" />
+												<JumpIndexA Value="2" />
+												<JumpIndexB Value="2" />
 												<FollowActionEnabled Value="false" />
 											</FollowAction>
 											<Grid>
@@ -19282,6 +20492,13 @@
 						<MpePitchBendUsesTuning Value="true" />
 						<ViewData Value="{}" />
 						<ClipSlotList>
+							<ClipSlot Id="12">
+								<LomId Value="0" />
+								<ClipSlot>
+									<Value />
+								</ClipSlot>
+								<HasStop Value="true" />
+							</ClipSlot>
 							<ClipSlot Id="0">
 								<LomId Value="0" />
 								<ClipSlot>
@@ -19428,10 +20645,10 @@
 					<FillerKeysMapTo Value="0" />
 				</ControllerLayoutCustomization>
 			</MidiTrack>
-			<MidiTrack Id="57" SelectedToolPanel="7" SelectedTransformationName="" SelectedGeneratorName="">
+			<MidiTrack Id="57" SelectedToolPanel="2" SelectedTransformationName="Arpeggiate" SelectedGeneratorName="Rhythm">
 				<LomId Value="75" />
 				<LomIdView Value="0" />
-				<IsContentSelectedInDocument Value="false" />
+				<IsContentSelectedInDocument Value="true" />
 				<PreferredContentViewMode Value="0" />
 				<TrackDelay>
 					<Value Value="0" />
@@ -19712,6 +20929,124 @@
 						<MpePitchBendUsesTuning Value="true" />
 						<ViewData Value="{}" />
 						<ClipSlotList>
+							<ClipSlot Id="12">
+								<LomId Value="164" />
+								<ClipSlot>
+									<Value>
+										<MidiClip Id="0" Time="0">
+											<LomId Value="165" />
+											<LomIdView Value="0" />
+											<CurrentStart Value="0" />
+											<CurrentEnd Value="4" />
+											<Loop>
+												<LoopStart Value="0" />
+												<LoopEnd Value="4" />
+												<StartRelative Value="0" />
+												<LoopOn Value="true" />
+												<OutMarker Value="4" />
+												<HiddenLoopStart Value="0" />
+												<HiddenLoopEnd Value="4" />
+											</Loop>
+											<Name Value="" />
+											<Annotation Value="" />
+											<Color Value="12" />
+											<LaunchMode Value="2" />
+											<LaunchQuantisation Value="0" />
+											<TimeSignature>
+												<TimeSignatures>
+													<RemoteableTimeSignature Id="0">
+														<Numerator Value="4" />
+														<Denominator Value="4" />
+														<Time Value="0" />
+													</RemoteableTimeSignature>
+												</TimeSignatures>
+											</TimeSignature>
+											<Envelopes>
+												<Envelopes />
+											</Envelopes>
+											<ScrollerTimePreserver>
+												<LeftTime Value="0" />
+												<RightTime Value="0" />
+											</ScrollerTimePreserver>
+											<TimeSelection>
+												<AnchorTime Value="0" />
+												<OtherTime Value="0" />
+											</TimeSelection>
+											<Legato Value="false" />
+											<Ram Value="false" />
+											<GrooveSettings>
+												<GrooveId Value="-1" />
+											</GrooveSettings>
+											<Disabled Value="false" />
+											<VelocityAmount Value="0" />
+											<FollowAction>
+												<FollowTime Value="4" />
+												<IsLinked Value="true" />
+												<LoopIterations Value="1" />
+												<FollowActionA Value="4" />
+												<FollowActionB Value="0" />
+												<FollowChanceA Value="100" />
+												<FollowChanceB Value="0" />
+												<JumpIndexA Value="1" />
+												<JumpIndexB Value="1" />
+												<FollowActionEnabled Value="false" />
+											</FollowAction>
+											<Grid>
+												<FixedNumerator Value="1" />
+												<FixedDenominator Value="16" />
+												<GridIntervalPixel Value="20" />
+												<Ntoles Value="2" />
+												<SnapToGrid Value="true" />
+												<Fixed Value="true" />
+											</Grid>
+											<FreezeStart Value="0" />
+											<FreezeEnd Value="0" />
+											<IsWarped Value="true" />
+											<TakeId Value="-1" />
+											<IsInKey Value="false" />
+											<ScaleInformation>
+												<Root Value="0" />
+												<Name Value="0" />
+											</ScaleInformation>
+											<AutomationEnvelopesListWrapper LomId="0" />
+											<Notes>
+												<KeyTracks />
+												<PerNoteEventStore>
+													<EventLists />
+												</PerNoteEventStore>
+												<NoteProbabilityGroups />
+												<ProbabilityGroupIdGenerator>
+													<NextId Value="1" />
+												</ProbabilityGroupIdGenerator>
+												<NoteIdGenerator>
+													<NextId Value="1" />
+												</NoteIdGenerator>
+											</Notes>
+											<BankSelectCoarse Value="-1" />
+											<BankSelectFine Value="-1" />
+											<ProgramChange Value="-1" />
+											<NoteEditorFoldInZoom Value="-1" />
+											<NoteEditorFoldInScroll Value="0" />
+											<NoteEditorFoldOutZoom Value="916" />
+											<NoteEditorFoldOutScroll Value="-394" />
+											<NoteEditorFoldScaleZoom Value="-1" />
+											<NoteEditorFoldScaleScroll Value="0" />
+											<NoteSpellingPreference Value="0" />
+											<AccidentalSpellingPreference Value="3" />
+											<PreferFlatRootNote Value="false" />
+											<ExpressionGrid>
+												<FixedNumerator Value="1" />
+												<FixedDenominator Value="16" />
+												<GridIntervalPixel Value="20" />
+												<Ntoles Value="2" />
+												<SnapToGrid Value="false" />
+												<Fixed Value="false" />
+											</ExpressionGrid>
+										</MidiClip>
+									</Value>
+								</ClipSlot>
+								<HasStop Value="true" />
+							</ClipSlot>
 							<ClipSlot Id="0">
 								<LomId Value="0" />
 								<ClipSlot>
@@ -20243,6 +21578,13 @@
 						<MpePitchBendUsesTuning Value="true" />
 						<ViewData Value="{}" />
 						<ClipSlotList>
+							<ClipSlot Id="12">
+								<LomId Value="0" />
+								<ClipSlot>
+									<Value />
+								</ClipSlot>
+								<HasStop Value="true" />
+							</ClipSlot>
 							<ClipSlot Id="0">
 								<LomId Value="0" />
 								<ClipSlot>
@@ -23060,6 +24402,13 @@
 						<MpePitchBendUsesTuning Value="true" />
 						<ViewData Value="{}" />
 						<ClipSlotList>
+							<ClipSlot Id="12">
+								<LomId Value="0" />
+								<ClipSlot>
+									<Value />
+								</ClipSlot>
+								<HasStop Value="true" />
+							</ClipSlot>
 							<ClipSlot Id="0">
 								<LomId Value="0" />
 								<ClipSlot>
@@ -24674,6 +26023,29 @@
 			<SendPreBool Id="1" Value="false" />
 		</SendsPre>
 		<Scenes>
+			<Scene Id="12">
+				<FollowAction>
+					<FollowTime Value="4" />
+					<IsLinked Value="true" />
+					<LoopIterations Value="1" />
+					<FollowActionA Value="4" />
+					<FollowActionB Value="0" />
+					<FollowChanceA Value="100" />
+					<FollowChanceB Value="0" />
+					<JumpIndexA Value="2" />
+					<JumpIndexB Value="2" />
+					<FollowActionEnabled Value="false" />
+				</FollowAction>
+				<Name Value="" />
+				<Annotation Value="" />
+				<Color Value="-1" />
+				<Tempo Value="120" />
+				<IsTempoEnabled Value="false" />
+				<TimeSignatureId Value="201" />
+				<IsTimeSignatureEnabled Value="false" />
+				<LomId Value="145" />
+				<ClipSlotsListWrapper LomId="0" />
+			</Scene>
 			<Scene Id="0">
 				<FollowAction>
 					<FollowTime Value="4" />
@@ -24706,8 +26078,8 @@
 					<FollowActionB Value="0" />
 					<FollowChanceA Value="100" />
 					<FollowChanceB Value="0" />
-					<JumpIndexA Value="1" />
-					<JumpIndexB Value="1" />
+					<JumpIndexA Value="2" />
+					<JumpIndexB Value="2" />
 					<FollowActionEnabled Value="false" />
 				</FollowAction>
 				<Name Value="" />
@@ -24729,8 +26101,8 @@
 					<FollowActionB Value="0" />
 					<FollowChanceA Value="100" />
 					<FollowChanceB Value="0" />
-					<JumpIndexA Value="1" />
-					<JumpIndexB Value="1" />
+					<JumpIndexA Value="2" />
+					<JumpIndexB Value="2" />
 					<FollowActionEnabled Value="false" />
 				</FollowAction>
 				<Name Value="" />
@@ -24752,8 +26124,8 @@
 					<FollowActionB Value="0" />
 					<FollowChanceA Value="100" />
 					<FollowChanceB Value="0" />
-					<JumpIndexA Value="1" />
-					<JumpIndexB Value="1" />
+					<JumpIndexA Value="2" />
+					<JumpIndexB Value="2" />
 					<FollowActionEnabled Value="false" />
 				</FollowAction>
 				<Name Value="" />
@@ -24775,8 +26147,8 @@
 					<FollowActionB Value="0" />
 					<FollowChanceA Value="100" />
 					<FollowChanceB Value="0" />
-					<JumpIndexA Value="1" />
-					<JumpIndexB Value="1" />
+					<JumpIndexA Value="2" />
+					<JumpIndexB Value="2" />
 					<FollowActionEnabled Value="false" />
 				</FollowAction>
 				<Name Value="" />
@@ -24798,8 +26170,8 @@
 					<FollowActionB Value="0" />
 					<FollowChanceA Value="100" />
 					<FollowChanceB Value="0" />
-					<JumpIndexA Value="1" />
-					<JumpIndexB Value="1" />
+					<JumpIndexA Value="2" />
+					<JumpIndexB Value="2" />
 					<FollowActionEnabled Value="false" />
 				</FollowAction>
 				<Name Value="" />
@@ -24821,8 +26193,8 @@
 					<FollowActionB Value="0" />
 					<FollowChanceA Value="100" />
 					<FollowChanceB Value="0" />
-					<JumpIndexA Value="1" />
-					<JumpIndexB Value="1" />
+					<JumpIndexA Value="2" />
+					<JumpIndexB Value="2" />
 					<FollowActionEnabled Value="false" />
 				</FollowAction>
 				<Name Value="" />
@@ -24844,8 +26216,8 @@
 					<FollowActionB Value="0" />
 					<FollowChanceA Value="100" />
 					<FollowChanceB Value="0" />
-					<JumpIndexA Value="1" />
-					<JumpIndexB Value="1" />
+					<JumpIndexA Value="2" />
+					<JumpIndexB Value="2" />
 					<FollowActionEnabled Value="false" />
 				</FollowAction>
 				<Name Value="" />
@@ -24867,8 +26239,8 @@
 					<FollowActionB Value="0" />
 					<FollowChanceA Value="100" />
 					<FollowChanceB Value="0" />
-					<JumpIndexA Value="1" />
-					<JumpIndexB Value="1" />
+					<JumpIndexA Value="2" />
+					<JumpIndexB Value="2" />
 					<FollowActionEnabled Value="false" />
 				</FollowAction>
 				<Name Value="" />
@@ -24890,8 +26262,8 @@
 					<FollowActionB Value="0" />
 					<FollowChanceA Value="100" />
 					<FollowChanceB Value="0" />
-					<JumpIndexA Value="1" />
-					<JumpIndexB Value="1" />
+					<JumpIndexA Value="2" />
+					<JumpIndexB Value="2" />
 					<FollowActionEnabled Value="false" />
 				</FollowAction>
 				<Name Value="" />
@@ -24913,8 +26285,8 @@
 					<FollowActionB Value="0" />
 					<FollowChanceA Value="100" />
 					<FollowChanceB Value="0" />
-					<JumpIndexA Value="1" />
-					<JumpIndexB Value="1" />
+					<JumpIndexA Value="2" />
+					<JumpIndexB Value="2" />
 					<FollowActionEnabled Value="false" />
 				</FollowAction>
 				<Name Value="" />
@@ -24936,8 +26308,8 @@
 					<FollowActionB Value="0" />
 					<FollowChanceA Value="100" />
 					<FollowChanceB Value="0" />
-					<JumpIndexA Value="1" />
-					<JumpIndexB Value="1" />
+					<JumpIndexA Value="2" />
+					<JumpIndexB Value="2" />
 					<FollowActionEnabled Value="false" />
 				</FollowAction>
 				<Name Value="" />
@@ -25033,10 +26405,10 @@
 		</TimeSelection>
 		<SequencerNavigator>
 			<BeatTimeHelper>
-				<CurrentZoom Value="0.088127294981640153" />
+				<CurrentZoom Value="0.0881228459731709657" />
 			</BeatTimeHelper>
-			<ScrollerPos X="0" Y="-309" />
-			<ClientSize X="1227" Y="673" />
+			<ScrollerPos X="0" Y="0" />
+			<ClientSize X="980" Y="707" />
 		</SequencerNavigator>
 		<IsContentSplitterOpen Value="true" />
 		<IsExpressionSplitterOpen Value="true" />
@@ -25132,7 +26504,7 @@
 		<SoloInPlace Value="true" />
 		<CrossfadeCurve Value="2" />
 		<LatencyCompensation Value="2" />
-		<HighlightedTrackIndex Value="10" />
+		<HighlightedTrackIndex Value="11" />
 		<GroovePool>
 			<LomId Value="0" />
 			<Grooves />
@@ -25199,18 +26571,18 @@
 			<PitchFilterAlgorithm Id="0">
 				<NamedKeyMidiRemoteables />
 				<PitchClasses>
-					<RemoteableBool Id="3240" Value="false" />
-					<RemoteableBool Id="3241" Value="false" />
-					<RemoteableBool Id="3242" Value="false" />
-					<RemoteableBool Id="3243" Value="false" />
-					<RemoteableBool Id="3244" Value="false" />
-					<RemoteableBool Id="3245" Value="false" />
-					<RemoteableBool Id="3246" Value="false" />
-					<RemoteableBool Id="3247" Value="false" />
-					<RemoteableBool Id="3248" Value="false" />
-					<RemoteableBool Id="3249" Value="false" />
-					<RemoteableBool Id="3250" Value="false" />
-					<RemoteableBool Id="3251" Value="false" />
+					<RemoteableBool Id="3432" Value="false" />
+					<RemoteableBool Id="3433" Value="false" />
+					<RemoteableBool Id="3434" Value="false" />
+					<RemoteableBool Id="3435" Value="false" />
+					<RemoteableBool Id="3436" Value="false" />
+					<RemoteableBool Id="3437" Value="false" />
+					<RemoteableBool Id="3438" Value="false" />
+					<RemoteableBool Id="3439" Value="false" />
+					<RemoteableBool Id="3440" Value="false" />
+					<RemoteableBool Id="3441" Value="false" />
+					<RemoteableBool Id="3442" Value="false" />
+					<RemoteableBool Id="3443" Value="false" />
 				</PitchClasses>
 				<DrumPad Value="128" />
 				<Invert Value="false" />
