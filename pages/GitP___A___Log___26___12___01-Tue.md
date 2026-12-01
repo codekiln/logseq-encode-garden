@@ -1,0 +1,23 @@
+prev:: [[GitP/A/Log/26/11/28-Sat]]
+
+- [[2026-12-01 Tue]]
+	- AM trying to make at least a little music this morning, continuing in the Set from [[GitP/A/Session/26/11/25-Wed]].
+	- ## Moving the 25-Wed Set into the garden
+		- [[My Notes]]
+			- Over the last couple of days I had agents work on storing my Ableton Sets in logseq-encode-garden. I opened the sample Set, [[GitP/A/Session/26/11/23-Mon/Set]], and it was highly stylized. I think it was made from [[GitP/A/Template/LPP-Seq]].
+			- This morning I want to continue with `26.11.25-wed-live-12-experiments`, but saved in the right spot, in logseq-encode-garden. It could become a tiny episode: I was using some different techniques in it that I want to describe.
+		- [[AI/Response]] The project is now `assets/Ableton/Project/GitP___A___Session___26___11___25-Wed/`, documented by [[GitP/A/Session/26/11/25-Wed/Set]]. It was copied from `~/Documents/ableton/GitP/26.11.25-wed-live-12-experiments Project/`, opened in Live, and saved with Collect All and Save. Live now has the garden copy open.
+			- Collect All and Save copied the two Max for Live devices, [[Ableton/Live/Device/Max/MF-Number-Pad]] and [[Ableton/Live/ProducerPal]], from the User Library into the project's `Presets/` folder, and the Set now loads them from there. `Presets/` is not in git, as with [[GitP/A/Session/26/11/23-Mon]]. The open question on storing Max for Live devices is on [[Ableton/Live/Idea/Store-Ableton-in-the-Garden/Plan]].
+			- Two takes from the morning of [[2026-11-26 Thu]], `mf1 0004`, were left out of the garden copy because no clip uses them. The original project in `~/Documents` still has them.
+			- The recordings in `Samples/` are tracked by DVC and not yet pushed to the private bucket. Push them after today's session, so today's takes go up with them.
+			- TODO After today's session, run `mise run ableton:project:add 'GitP/A/Session/26/11/25-Wed'` and `mise run ableton:project:push`, and refresh the Set pages with `ableton:set:import`.
+	- ## Changing MicroFreak presets from the Launchpad
+		- [[My Notes]] My goal for today is to use the custom modes we made last weekend, [[Launchpad/Custom/Available/2-MF-Presets]] and [[Launchpad/Custom/Available/3-MF-Number-Pad]], to change MicroFreak presets while I play.
+		- [[AI/Response]] In the 25-Wed Set, [[GitP/A/Session/26/11/25-Wed/Set/Track/LPP CM2 to MF]] carries MF Number Pad. It listens to the Launchpad's MIDI port on channel 16 with Monitor set to In, and sends to the MicroFreak on channel 1. With Custom Mode 3 on the Launchpad, type a preset number and press Enter.
+	- ## Naming a Set after its template
+		- [[My Notes]] I wish the template a Set was made from could be shown prominently, either on the Set's Logseq page or by some code in the template that becomes part of the Set's name, the way each raga has its own name.
+		- [[AI/Response]] Live doesn't record which template a Set came from, and a garden Set file is named after its owner page, so the code has to travel inside the Set.
+			- The template can carry its own name in its Main track's info text, such as `GitP/A/Template/LPP-Seq`. Every Set made from it inherits that text, and it stays in the Set's XML as the Main track's `Annotation`.
+			- `ableton:set:import` can read it and write `ableton-template:: [[GitP/A/Template/LPP-Seq]]` under the Set page's H1, beside `live-version::`. [[Logseq/Entity/Ableton/Set]] already asks for the template on the Set page when it is known.
+			- The track view that [[Person/codekiln/GitHub/logseq-gardener]]'s `ableton-set` plugin draws on the published site could show that template at the top of the Set.
+			- TODO Put the template's page name in the Main track info text of [[GitP/A/Template/LPP-Seq]], and teach `ableton:set:import` to write `ableton-template::` from it.

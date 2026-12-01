@@ -1,4 +1,5 @@
 prev:: [[GitP/A/Log/26/11/27-Fri]]
+next:: [[GitP/A/Log/26/12/01-Tue]]
 
 - [[2026-11-28 Sat]]
 	- ## Thinking a bit more about expanding [[Launchpad/Custom/Available/3-MF-Number-Pad]]
