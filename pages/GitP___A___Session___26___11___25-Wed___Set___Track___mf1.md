@@ -5,5 +5,5 @@ logseq-entity:: [[Logseq/Entity/Ableton/Track/Track]]
   audio-from:: Ext. In 3
   audio-to:: Main
   monitor:: auto
-  arm:: true
+  arm:: false
   devices:: Erosion2, Roar

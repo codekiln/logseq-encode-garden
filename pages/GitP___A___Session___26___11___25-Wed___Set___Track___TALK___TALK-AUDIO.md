@@ -4,5 +4,6 @@ logseq-entity:: [[Logseq/Entity/Ableton/Track/Track]]
   type:: audio
   audio-from:: Ext. In 1/2
   audio-to:: [[GitP/A/Session/26/11/25-Wed/Set/Track/TALK]]
-  monitor:: off
-  arm:: false
+  monitor:: auto
+  arm:: true
+  devices:: Voice Enhancer
