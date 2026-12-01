@@ -14,6 +14,13 @@ Live files are .als, .alc, .adg and .adv (any case). Checks on each blob:
 
 Other people's home folders, such as those in Ableton's factory presets, pass.
 
+Max for Live devices are .amxd (any case). Checks on each blob:
+  1. is the text form the amxd clean filter writes, and rebuilds a device
+  2. is not frozen: a frozen device stays in the User Library
+  3. does not contain the current $HOME
+  4. no line contains the current username, or a name listed in
+     SET_LEAK_NAMES, as a whole word
+
 Each .dvc file under the same folder must name `remote: private`, so a
 project's Samples/ never goes to the public bucket.
 
@@ -28,8 +35,11 @@ import subprocess
 import sys
 from xml.sax.saxutils import unescape
 
+import amxd_filter
+
 PROJECT_ROOT = "assets/Ableton/Project/"
 SET_EXTENSIONS = (".als", ".alc", ".adg", ".adv")
+DEVICE_EXTENSION = ".amxd"
 GZIP_MAGIC = b"\x1f\x8b"
 ATTR_VALUE = re.compile(r'=\s*"([^"]*)"|=\s*\'([^\']*)\'')
 PRIVATE_REMOTE = re.compile(r"^\s*remote:\s*['\"]?private['\"]?\s*$", re.MULTILINE)
@@ -49,6 +59,10 @@ def in_scope(path):
 
 def is_set(path):
     return in_scope(path) and path.lower().endswith(SET_EXTENSIONS)
+
+
+def is_device(path):
+    return in_scope(path) and path.lower().endswith(DEVICE_EXTENSION)
 
 
 def is_dvc(path):
@@ -136,6 +150,32 @@ def check_set(blob, home, name_patterns, template=False):
     return problems
 
 
+def check_device(blob, home, name_patterns):
+    """Return a list of (line, message) problems for one Max device blob."""
+    if not blob.startswith(amxd_filter.MAGIC):
+        return [(0, "blob is not the amxd text form; the amxd clean filter did not run "
+                    "or could not read the device (run `mise run ableton:filter:install`, "
+                    "then `git add` again; an encrypted device can't be stored as text)")]
+    problems, manifest = [], []
+    try:
+        manifest, _ = amxd_filter.split_text(blob)
+        amxd_filter.smudge_bytes(blob)
+    except amxd_filter.READ_ERRORS as err:
+        problems.append((0, "text form does not rebuild a device "
+                            f"({type(err).__name__}: {err})"))
+    if any(m.get("form") == "frozen" for m in manifest if isinstance(m, dict)):
+        problems.append((0, "device is frozen; keep frozen devices in the User Library"))
+
+    text = blob.decode("utf-8", errors="replace")
+    home = home.rstrip("/")
+    for lineno, line in enumerate(text.splitlines(), start=1):
+        if home and home in line:
+            problems.append((lineno, "contains $HOME"))
+        elif any(p.search(line) for p in name_patterns):
+            problems.append((lineno, "contains the username"))
+    return problems
+
+
 def check_dvc(blob):
     if PRIVATE_REMOTE.search(blob.decode("utf-8", errors="replace")):
         return []
@@ -148,6 +188,7 @@ def main(argv):
         return 2
     paths = staged_paths() if argv[1] == "--staged" else tracked_paths()
     sets = [p for p in paths if is_set(p)]
+    devices = [p for p in paths if is_device(p)]
     dvcs = [p for p in paths if is_dvc(p)]
     home = os.environ.get("HOME", "")
     if home.rstrip("/") in ("", "/"):
@@ -155,20 +196,25 @@ def main(argv):
     name_patterns = [word_pattern(n) for n in leak_names()]
 
     failed = 0
-    for path in sets + dvcs:
+    for path in sets + devices + dvcs:
         blob = git("show", ":" + path)
-        problems = (check_set(blob, home, name_patterns, template=is_template(path))
-                    if path in sets else check_dvc(blob))
+        if path in sets:
+            problems = check_set(blob, home, name_patterns, template=is_template(path))
+        elif path in devices:
+            problems = check_device(blob, home, name_patterns)
+        else:
+            problems = check_dvc(blob)
         if problems:
             failed += 1
             for lineno, message in problems:
                 where = f"{path}:{lineno}" if lineno else path
                 print(f"{where}: {message}")
-    total = len(sets) + len(dvcs)
+    total = len(sets) + len(devices) + len(dvcs)
     if failed:
         print(f"{failed} of {total} Live project file(s) failed the check", file=sys.stderr)
         return 1
-    print(f"{len(sets)} Live file(s) and {len(dvcs)} .dvc file(s) passed the check")
+    print(f"{len(sets)} Live file(s), {len(devices)} Max device(s) and {len(dvcs)} .dvc file(s) "
+          "passed the check")
     return 0
 
 

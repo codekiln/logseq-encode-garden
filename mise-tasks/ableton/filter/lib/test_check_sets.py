@@ -16,6 +16,11 @@ import unittest
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+import amxd_filter  # noqa: E402
+from test_amxd_filter import encrypted_device, frozen_device, patcher_json, unfrozen_device  # noqa: E402
+
 CHECK = HERE / "check_sets.py"
 P = "assets/Ableton/Project/Demo/"
 
@@ -137,7 +142,7 @@ class StagedMode(RepoCase):
         self.stage(P + "Demo Project/Demo.als", make_set())
         result = self.check("--staged")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn("1 Live file(s) and 0 .dvc file(s) passed", result.stdout)
+        self.assertIn("1 Live file(s), 0 Max device(s) and 0 .dvc file(s) passed", result.stdout)
 
     def test_gzip_blob_from_clone_without_filter_fails(self):
         # A clone with no clean filter stages the gzip file Live wrote.
@@ -211,6 +216,58 @@ class StagedMode(RepoCase):
         self.assertEqual(self.check("--staged").returncode, 0)
 
 
+D = P + "Presets/MIDI Effects/Max MIDI Effect/"
+
+
+def text_form(device):
+    return amxd_filter.clean(device)
+
+
+class Devices(RepoCase):
+    def test_unfrozen_text_form_passes(self):
+        self.stage(D + "Pad.amxd", text_form(unfrozen_device()))
+        result = self.check("--staged")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("0 Live file(s), 1 Max device(s) and 0 .dvc file(s) passed", result.stdout)
+
+    def test_device_stored_as_is_fails(self):
+        # A clone without the amxd filter stages the device Live wrote.
+        self.stage(D + "Pad.amxd", unfrozen_device())
+        self.assert_fails(self.check("--staged"), "not the amxd text form")
+
+    def test_encrypted_device_fails(self):
+        # The clean filter stores an encrypted device unchanged.
+        self.stage(D + "Pad.amxd", encrypted_device())
+        self.assert_fails(self.check("--staged"), "not the amxd text form")
+
+    def test_frozen_device_fails(self):
+        self.stage(D + "Pal.amxd", text_form(frozen_device()))
+        self.assert_fails(self.check("--staged"), "device is frozen")
+
+    def test_text_form_that_does_not_rebuild_fails(self):
+        text = text_form(unfrozen_device()).replace(b'"hex": "6d6d6d6d"', b'"hex": "zz"')
+        self.stage(D + "Pad.amxd", text)
+        self.assert_fails(self.check("--staged"), "does not rebuild a device")
+
+    def test_home_in_patcher_fails(self):
+        patcher = patcher_json(comment=FAKE_HOME + "/Music/kick.wav")
+        self.stage(D + "Pad.amxd", text_form(unfrozen_device(patcher=patcher)))
+        self.assert_fails(self.check("--staged"), "contains $HOME")
+
+    def test_username_in_patcher_fails(self):
+        patcher = patcher_json(comment="built by " + FAKE_USER)
+        self.stage(D + "Pad.amxd", text_form(unfrozen_device(patcher=patcher)))
+        self.assert_fails(self.check("--staged"), "contains the username")
+
+    def test_uppercase_extension_is_checked(self):
+        self.stage(D + "PAD.AMXD", unfrozen_device())
+        self.assert_fails(self.check("--staged"), "not the amxd text form")
+
+    def test_devices_outside_project_folder_are_ignored(self):
+        self.stage("assets/Launchpad/Pad.amxd", unfrozen_device())
+        self.assertEqual(self.check("--staged").returncode, 0)
+
+
 class AllMode(RepoCase):
     def test_all_clean_sets_pass(self):
         self.stage(P + "a/A.als", make_set())
@@ -218,7 +275,7 @@ class AllMode(RepoCase):
         self.git("commit", "-q", "-m", "sets")
         result = self.check("--all")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn("2 Live file(s) and 0 .dvc file(s) passed", result.stdout)
+        self.assertIn("2 Live file(s), 0 Max device(s) and 0 .dvc file(s) passed", result.stdout)
 
     def test_one_bad_set_fails_the_run(self):
         self.stage(P + "a/A.als", make_set())

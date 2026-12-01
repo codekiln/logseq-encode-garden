@@ -126,3 +126,5 @@ repomix-*.xml
 /assets/Ableton/Project/*/Backup/
 /assets/Ableton/Project/**/*.asd
 /assets/Ableton/Project/**/Icon?
+# Collect All and Save leaves an empty .amxd_devpath beside the devices it copies.
+/assets/Ableton/Project/**/.amxd_devpath
