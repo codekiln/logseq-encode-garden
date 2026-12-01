@@ -42,6 +42,7 @@ prev:: [[GitP/A/Log/26/11/28-Sat]]
 		- [[AI/Response]] The episode is [[GitP/A/Session/26/11/25-Wed]], "Weathering", 3:25, exported from Main over the loop brace.
 			- `Samples/` holds only the eight recordings heard in the episode. Ten unused takes from this morning, and an empty file Live made for the armed TALK-AUDIO track, are in the project's `Backup/Unused takes 2026-12-01/`, which git and DVC ignore.
 			- The exported WAV stays beside the Set, out of git. The MP3 and the session MIDI are on B2: [[GitP/A/Session/26/11/25-Wed/Asset/Audio/Episode/mp3]] and [[GitP/A/Session/26/11/25-Wed/Asset/MIDI/Session/mid]].
+			- Published to the Gitpa feed by [docs: publish Weathering · codekiln/gitpa#199](https://github.com/codekiln/gitpa/pull/199), with `podcast-guid:: gitpa20261125`.
 	- ## Naming a Set after its template
 		- [[My Notes]] I wish the template a Set was made from could be shown prominently, either on the Set's Logseq page or by some code in the template that becomes part of the Set's name, the way each raga has its own name.
 		- [[AI/Response]] Live doesn't record which template a Set came from, and a garden Set file is named after its owner page, so the code has to travel inside the Set.
