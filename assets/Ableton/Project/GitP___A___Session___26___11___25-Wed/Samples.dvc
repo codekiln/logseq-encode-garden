@@ -1,7 +1,7 @@
 outs:
 - path: Samples
   remote: private
-  md5: 93725e907d57036e8528f6792394de9a.dir
+  md5: 46380f141e14dd94f1c06f0521474f8d.dir
   size: 69975984
-  nfiles: 9
+  nfiles: 8
   hash: md5
