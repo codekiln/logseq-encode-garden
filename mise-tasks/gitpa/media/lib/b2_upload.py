@@ -163,10 +163,11 @@ class B2:
                           'prefix': filename, 'startFileName': filename, 'maxFileCount': 1})['files']
         return files[0] if files and files[0]['fileName'] == filename else None
 
-    def upload(self, bucket, filename, source, size, sha1, mime):
+    def upload(self, bucket, filename, source, size, sha1, mime, replace=False):
         target = self.call('b2_get_upload_url', {'bucketId': bucket['bucketId']})
         existing = self.current(bucket, filename)
-        if existing:
+        # A different existing object is replaced only when asked; B2 adds a new version.
+        if existing and (not replace or matches(existing, filename, size, sha1, mime)):
             check_metadata(existing, filename, size, sha1, mime)
             return existing
         with source.open('rb') as file:
@@ -191,26 +192,35 @@ class B2:
             raise ValueError('Downloaded SHA-256 differs from the prepared file')
 
 
+def matches(info, filename, size, sha1, mime) -> bool:
+    return (info.get('action') == 'upload' and info.get('fileName') == filename and info.get('contentLength') == size
+            and info.get('contentSha1') == sha1 and info.get('contentType') == mime)
+
+
 def check_metadata(info, filename, size, sha1, mime):
-    if (info.get('action') != 'upload' or info.get('fileName') != filename or info.get('contentLength') != size
-            or info.get('contentSha1') != sha1 or info.get('contentType') != mime):
-        raise ValueError('Destination exists with conflicting content, visibility or media metadata')
+    if not matches(info, filename, size, sha1, mime):
+        raise ValueError('Destination exists with conflicting content, visibility or media metadata;'
+                         ' pass --replace to upload a new version over it')
 
 
-def transfer(source: Path, garden: Path, page: str, requested_bucket=None, verify_only=False, client=None) -> str:
+def transfer(source: Path, garden: Path, page: str, requested_bucket=None, verify_only=False, client=None,
+             replace=False) -> str:
+    if replace and verify_only:
+        raise ValueError('--replace uploads, so it cannot be combined with --verify-only')
     filename, extension = asset_name(garden, page)
     mime = media_type(source, extension)
     size, sha1, sha256 = hashes(source)
     client = client or B2()
     bucket = client.bucket(requested_bucket, filename, verify_only)
     current = client.current(bucket, filename)
-    if current:
+    same = current is not None and matches(current, filename, size, sha1, mime)
+    if current and not same and not replace:
         check_metadata(current, filename, size, sha1, mime)
-    else:
+    if not same:
         if verify_only:
             raise ValueError('Object is absent; --verify-only does not upload')
-        # Check again after obtaining authorization; conflicting versions stay untouched.
-        info = client.upload(bucket, filename, source, size, sha1, mime)
+        # Check again after obtaining authorization; conflicting versions stay untouched unless replacing.
+        info = client.upload(bucket, filename, source, size, sha1, mime, replace=replace)
         check_metadata(info, filename, size, sha1, mime)
     if hashes(source) != (size, sha1, sha256):
         raise ValueError('Source changed during transfer')
@@ -220,7 +230,7 @@ def transfer(source: Path, garden: Path, page: str, requested_bucket=None, verif
     else:
         url = client.download + '/file/' + quote(bucket['bucketName'], safe='') + '/' + quote(filename, safe='')
     client.verify_download(url, size, sha256, mime, bucket['bucketType'] != 'allPublic')
-    print('Verified existing object' if current else 'Uploaded and verified object')
+    print('Verified existing object' if same else 'Replaced and verified object' if current else 'Uploaded and verified object')
     if bucket['bucketType'] != 'allPublic':
         print('Private object: downloads require garden B2 authentication')
     return url
@@ -233,9 +243,10 @@ def main():
     parser.add_argument('--garden', type=Path, required=True)
     parser.add_argument('--bucket')
     parser.add_argument('--verify-only', action='store_true')
+    parser.add_argument('--replace', action='store_true')
     args = parser.parse_args()
     try:
-        print(transfer(args.source, args.garden, args.page, args.bucket, args.verify_only))
+        print(transfer(args.source, args.garden, args.page, args.bucket, args.verify_only, replace=args.replace))
     except HTTPError as error:
         parser.exit(1, f'error: B2 HTTP {error.code}; check access and retry after resolving the failure\n')
     except ValueError as error:

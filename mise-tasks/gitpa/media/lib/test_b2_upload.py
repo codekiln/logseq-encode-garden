@@ -26,7 +26,7 @@ class FakeB2:
         return {'bucketName': 'garden', 'bucketId': 'bucket-id', 'bucketType': 'allPublic'}
     def current(self, bucket, filename):
         return self.info
-    def upload(self, bucket, filename, source, size, sha1, mime):
+    def upload(self, bucket, filename, source, size, sha1, mime, replace=False):
         self.uploads += 1
         return {'action': 'upload', 'fileName': filename, 'contentLength': size,
                 'contentSha1': sha1, 'contentType': mime}
@@ -112,6 +112,42 @@ class MediaUploadTests(unittest.TestCase):
                     transfer(self.source, self.root, self.page, client=client)
                 self.assertEqual(client.uploads, 0)
                 self.assertFalse(client.verified)
+
+    def test_replace_uploads_a_new_version_over_conflicting_content(self):
+        for change in [{'contentSha1': 'different'}, {'contentType': 'text/plain'}, {'action': 'hide'}]:
+            with self.subTest(change=change):
+                client = FakeB2(self.info | change)
+                transfer(self.source, self.root, self.page, client=client, replace=True)
+                self.assertEqual(client.uploads, 1)
+                self.assertTrue(client.verified)
+
+    def test_replace_with_matching_object_only_verifies(self):
+        client = FakeB2(self.info)
+        transfer(self.source, self.root, self.page, client=client, replace=True)
+        self.assertEqual(client.uploads, 0)
+        self.assertTrue(client.verified)
+
+    def test_replace_cannot_be_combined_with_verify_only(self):
+        client = FakeB2(self.info | {'contentSha1': 'different'})
+        with self.assertRaises(ValueError):
+            transfer(self.source, self.root, self.page, verify_only=True, client=client, replace=True)
+        self.assertEqual(client.uploads, 0)
+        self.assertFalse(client.verified)
+
+    def test_b2_upload_rechecks_and_writes_over_a_conflict_only_when_replacing(self):
+        client = B2.__new__(B2)
+        conflicting = self.info | {'contentSha1': 'different'}
+        size, sha1, mime = self.info['contentLength'], self.info['contentSha1'], self.info['contentType']
+        sent = []
+        target = {'uploadUrl': 'https://pod-000-1000-00.backblaze.com/b2api/v4/b2_upload_file', 'authorizationToken': 't'}
+        with patch.object(B2, 'call', return_value=target), patch.object(B2, 'current', return_value=conflicting), \
+                patch.object(B2, 'request', side_effect=lambda url, **kwargs: sent.append(url) or self.info):
+            with self.assertRaises(ValueError):
+                client.upload({'bucketId': 'bucket-id'}, self.filename, self.source, size, sha1, mime)
+            self.assertEqual(sent, [])
+            self.assertEqual(client.upload({'bucketId': 'bucket-id'}, self.filename, self.source, size, sha1, mime,
+                                           replace=True), self.info)
+        self.assertEqual(sent, [target['uploadUrl']])
 
     def test_verify_only_absent_object_does_not_upload(self):
         client = FakeB2()
