@@ -65,6 +65,7 @@ see-also:: [[Launchpad/Custom/Available/3-MF-Number-Pad]], [[Launchpad/Custom/Av
 			- Whether colours sent from Live survive leaving the Custom Mode and coming back.
 			- Which channel lights a pad that sends on channel 16, and whether a lights track can send on channel 1 while the pads send on 16.
 			- Whether a Max for Live device can send SysEx at all. If it can, one message draws a frame, and it may light the edge buttons, which do nothing in a Custom Mode ([[Launchpad/Q/Do Custom Modes have pagination for selecting more MicroFreak presets?]]).
+				- Not through Live's MIDI, by Max's own guide; [[Launchpad/Idea/Pick-MicroFreak-Presets-through-Live]] has the citation and a way around it, both untested.
 		- ## Next steps
 			- TODO Light one pad of Custom Mode 3 from Live: on a MIDI track with MIDI To `Launchpad Pro MK3 (LPProMK3 MIDI)` on channel 1, play a clip with note 60 at velocity 5 and see whether the 0 pad turns red. Then try a note for an unassigned pad. The `LPP CM8 Lights` track from the Custom Mode 8 demo below can play the clip.
 			- TODO If that works, make a copy of Custom Mode 3 in Components with all 64 pads as Momentary Midi Notes 11 to 88 on channel 16, keeping the number pad's colours.

@@ -26,7 +26,9 @@ see-also:: [[Ableton/Live/Idea/Store-Ableton-in-the-Garden/Plan/Discussion/Analy
 			- Outside Live: run the device's JavaScript with the MIDI the Launchpad would send.
 			- In Live: type a slot on the Launchpad in [[Launchpad/Custom/Available/3-MF-Number-Pad]] and check that the [[Microfreak]] loads it. Loading a preset throws away knob changes made since the current preset was loaded, so save any worth keeping first, per [[Microfreak/UG/04 Presets/02 Save Presets]].
 	- ## Conditions
-		- Clones go in a temporary folder outside the garden and are deleted after the run. Nothing is saved into the primary checkout or the User Library.
+		- Each test copy is a new `git clone`, not a worktree. A worktree shares the primary checkout's git config, where the filters are already set, so it can't show what someone cloning the garden for the first time gets.
+		- The clones go in a temporary folder outside the garden. Inside it, the primary checkout's git would list each clone as an untracked folder.
+		- Nothing is saved into the primary checkout or the User Library. The User Library copy is the original that every checksum is compared with, and the primary checkout holds the Set codekiln works in.
 		- Missing recordings are expected: `Samples/` comes from the private bucket, and a clone doesn't fetch it.
 	- ## Runs
 		- [[Ableton/Live/Experiment/MF-Number-Pad-from-a-Fresh-Clone/Log/26/12/02-Wed]]: repo storage and the fresh clone passed. Live loaded the clone's own copy with no error and refused the text form. The function check in Live is still to do.
