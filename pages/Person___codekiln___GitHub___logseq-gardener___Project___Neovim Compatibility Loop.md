@@ -10,10 +10,10 @@ see-also:: [[Person/codekiln/GitHub/logseq-gardener/Project/Brief]], [[nvim/LSP/
 		  ```
 	- ## Next
 		- Finish what is open, in this order:
-			- On or after 2026-12-03, run `mise up github:codekiln/logseq-gardener` to get v0.0.56 and open a garden page in Neovim. Check that it folds by block and opens a `collapsed:: true` block closed, and that picking a block without an id from the `((` menu writes its `id::`.
+			- Merge [PR #685 — sync and archive lsp-journal-helpers](https://github.com/codekiln/logseq-gardener/pull/685). Its only failing job, `build-local-artifacts (aarch64-apple-darwin)`, never started on three attempts, because GitHub had no macOS arm64 runner free. Rerun it with `gh run rerun 46908401771 --repo codekiln/logseq-gardener --failed`, merge `origin/main` into the branch if `main` moved, and squash-merge when it passes. The worktree is `.worktrees/683-sync-archive-lsp-journal-helpers`.
+			- On or after 2026-12-03, run `mise up github:codekiln/logseq-gardener` to get v0.0.57 and open a garden page in Neovim. Check that it folds by block and opens a `collapsed:: true` block closed, that picking a block without an id from the `((` menu writes its `id::`, and that `[[today` offers today's journal.
+			- Once v0.0.57 is installed, add the `:LsgJournal` command from `lsg/How To/Edit a Garden in Neovim` and a key for today's journal to `logseq-gardener.lua` in codekiln/dotfiles, following the dotfiles steps below.
 		- Then pick the next gap. Candidates, most useful first:
-			- A heading line with no bullet should start a block in the fold and symbol tree, as Logseq treats it. `index::block_tree` in the SDK builds only from bullets today.
-			- Journal helpers from [Issue #638](https://github.com/codekiln/logseq-gardener/issues/638): complete `today`, `tomorrow` and `yesterday` after `[[` to the configured journal title, and a way to open today's journal.
 			- Inlay hints that show a referenced block's text after each `((uuid))`.
 			- Code actions: create the file for a page link, extract a block and its children to a new page, copy a reference to the cursor's block (writes `id::` if missing, reusing `index::id_line_edit`).
 			- More diagnostics: missing asset files.
@@ -40,7 +40,14 @@ see-also:: [[Person/codekiln/GitHub/logseq-gardener/Project/Brief]], [[nvim/LSP/
 		- The git stash list is shared with other sessions. Use a work-in-progress commit instead of `git stash`.
 		- logseq-gardener merges only a branch that holds the latest `main`, and a CI run takes about 30 minutes, most of it in `build-plugins`. Merge `origin/main` into the branch before the last push. After a feature PR merges, the release bot merges its release PR within minutes, so a cleanup branch needs `main` merged in once more.
 		- GitHub deletes a logseq-gardener branch when its PR merges, so `git push origin --delete <branch>` reports an error that needs no action.
+		- A CI job that fails with "The job was not acquired by Runner of type hosted" never ran. GitHub's macOS arm64 runners were short on 2026-12-02, and each rerun waits 15 minutes before it fails again.
+		- The Mac has no Windows Rust target, so `cargo check --target x86_64-pc-windows-msvc` fails. The CI job `build-local-artifacts (x86_64-pc-windows-msvc)` compiles Windows-only code about five minutes after a push.
+		- The Edit tool asks for a Read of each file in another repository's worktree first. A short Python script that checks each replacement matches once is quicker for many edits.
 	- ## Log
+		- 2026-12-02, run started 09:09 ET (Claude Fable 5.2)
+			- [PR #682 — complete today, tomorrow and yesterday to a journal and open a day's journal](https://github.com/codekiln/logseq-gardener/pull/682) merged and released in v0.0.57. After `[[`, three letters of `today`, `tomorrow` or `yesterday` offer that day's journal title first, by the computer's local date. The new `lsg.openJournal` command opens a day's journal through `window/showDocument`, also when it has no file. In headless Neovim, `:LsgJournal` opened a journal with a file, one without, today's and tomorrow's. `[[today` answered in 21 ms on this garden.
+			- [PR #685 — sync and archive lsp-journal-helpers](https://github.com/codekiln/logseq-gardener/pull/685) is open for cleanup [Issue #683](https://github.com/codekiln/logseq-gardener/issues/683). Every CI job passed except the macOS arm64 build, which GitHub could not start.
+			- The candidate about a heading line with no bullet needed no change. `parse_document` already turns such a heading into a bullet, and `block_tree` on `main` gave `# Title` its children and a fold.
 		- 2026-12-02 (Claude Fable 5.2)
 			- [PR #675 — sync and archive lsp-outline-navigation](https://github.com/codekiln/logseq-gardener/pull/675) merged.
 			- [PR #677 — write a block id when completion references a block without one](https://github.com/codekiln/logseq-gardener/pull/677) merged and released in v0.0.56. A review before the merge found that a block opening with a code block got its `id::` inside the code. The id now goes on the bullet's line for a block that opens with a code block, a quote, a table or an Org block, as Logseq's `insert-property` writes it. In headless Neovim, `((rust` answered in under 1 ms on the fixture garden and the id landed above the code.
