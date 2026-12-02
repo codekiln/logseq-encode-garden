@@ -1,4 +1,9 @@
 # B2 credentials for this garden; secret values remain in 1Password.
+# Each B2 application key is named AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY because DVC reaches B2
+# through its S3-compatible API, and its S3 client (botocore) reads a key only from those variables.
+# fnox exports a secret under its name here and has no setting to export it under another name.
+# Unattended tasks read both profiles from the main checkout's fnox.local.toml; write it once with
+#   fnox --profile <profile> --no-defaults sync --provider sync-age --local-file
 [providers.asset-vault]
 type = "1password"
 vault = "codekiln"
