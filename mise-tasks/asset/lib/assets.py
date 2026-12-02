@@ -79,6 +79,21 @@ def dvc(*args, remote=False):
     subprocess.run(command, cwd=cwd, env=environment, check=True)
 
 
+def upload_named(page, path, replace=False):
+    """Upload the working file again under its page's name, the URL the site links.
+
+    The DVC backup stores it under its checksum; issue #539 is about storing it once."""
+    media = ROOT / "mise-tasks/gitpa/media/lib"
+    sys.path.insert(0, str(media))
+    from cached_credentials import run_cached
+    command = [sys.executable, str(media / "b2_upload.py"), "--garden", str(ROOT), str(path), page]
+    if replace:
+        command.append("--replace")
+    if run_cached(command, ROOT) != 0:
+        raise ValueError("the DVC backup was pushed, but the named copy on B2 was not uploaded; "
+                         "fix the error above and run asset:push again")
+
+
 def prepare(source, output):
     """DVC owns replacing a generated output; prepare still refuses overwrite."""
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -100,6 +115,9 @@ def main():
     for action in ("fetch", "push", "status"):
         p = sub.add_parser(action)
         p.add_argument("page")
+        if action == "push":
+            p.add_argument("--replace", action="store_true",
+                           help="upload over a named copy on B2 whose content differs")
     convert = sub.add_parser("convert", help="register and reproduce a WAV-to-MP3 DVC stage")
     convert.add_argument("wav_page")
     convert.add_argument("mp3_page")
@@ -144,6 +162,8 @@ def main():
         metadata = Path(str(asset(args.page)) + ".dvc")
         target = metadata if metadata.is_file() else asset(args.page)
         dvc({"fetch": "pull", "push": "push", "status": "status"}[args.action], target.relative_to(ROOT), remote=args.action != "status")
+        if args.action == "push":
+            upload_named(args.page, asset(args.page), replace=args.replace)
 
 
 if __name__ == "__main__":
