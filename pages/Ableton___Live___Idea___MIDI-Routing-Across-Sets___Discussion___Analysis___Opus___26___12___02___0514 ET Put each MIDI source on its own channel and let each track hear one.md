@@ -1,0 +1,55 @@
+author:: [[Anthropic/Model/Claude/5/5/Opus]]
+see-also:: [[Ableton/Live/Trait/MF-Number-Pad]], [[Logseq/Entity/Ableton/Trait]], [[Launchpad/MIDI/Port]]
+
+- # Put each MIDI source on its own channel and let each track hear one
+	- ## The problem
+		- In [[GitP/A/Session/26/11/25-Wed/Set]], the pads of [[Launchpad/Custom/Available/3-MF-Number-Pad]] played notes on the MicroFreak while [[GitP/A/Session/26/11/25-Wed/Set/Track/MF2/MF2-MIDI]] was armed ([[Ableton/Live/Experiment/MF-Number-Pad-from-a-Fresh-Clone/Log/26/12/02-Wed]]). That track takes MIDI From `All Ins` and `All Channels`, so it heard the pads and passed them to the MicroFreak.
+		- Most Sets and templates have a track like it. Fixing one track at a time doesn't carry over to the next Set.
+	- ## What sends where
+		- The Launchpad's `LPProMK3 MIDI` port ([[Launchpad/MIDI/Port/LPProMK3 MIDI]]) carries three kinds of traffic, told apart only by channel:
+			- Sequencer tracks 1 to 4, on channels 1 to 4 by default. Each can be set from 1 to 16 ([[Launchpad/UG/09 Sequencer/13 Settings/05 MIDI Channel]]).
+			- Note and Chord modes, on one channel set on the Launchpad ([[Launchpad/UG/06 Note Mode/04 Note Mode Settings]]).
+			- Each Custom Mode slot, on its own channel ([[Launchpad/UG/08 Custom Modes/03 Master MIDI Channel]]). Slots 1, 2 and 3 all use channel 16: Ableton controls as CC 114 to 119, MicroFreak presets as CC 0 and Program Change, and the number pad as notes 60 to 71. Slots 4 to 8 hold factory layouts whose channels aren't recorded yet ([[Launchpad/Custom/Slot/4]] to [[Launchpad/Custom/Slot/8]]).
+		- The `LPProMK3 DAW` port carries Live's own control of the Launchpad: Session pads on channel 1, faders on channel 5 and Drum Rack pads on channel 9 ([[Launchpad/PRG/05 Software Integration/02 DAW Interface]]).
+		- The MicroFreak's port carries its keys and knobs, and the MicroFreak listens on channel 1 ([[Microfreak/MIDI/Port/Arturia MicroFreak]]).
+		- Live lights pads by sending notes to the `LPProMK3 MIDI` port on channels 1 to 3 ([[Launchpad/PRG/04 Controlling the Surface/01 Lighting LEDs]]). That traffic goes the other way, so it doesn't collide with what the Launchpad sends.
+	- ## What tracks hear today
+		- From a survey of the Set files under `assets/Ableton/Project/` and the templates in Live's User Library, on [[2026-12-02 Wed]]:
+			- [[GitP/A/Session/26/11/25-Wed/Set]]:
+				- MF2-MIDI hears everything while armed, as above.
+				- `LPP CM2 to MF` hears all of channel 16, so Custom Mode 1's Ableton control CCs reach the MicroFreak too: MF Number Pad passes on everything but notes.
+				- `LPP CM8 Paint` hears every channel of the Launchpad's port, so a press in any Custom Mode lights a pad.
+			- [[GitP/A/Template/LPP-Seq]] and [[GitP/A/Session/26/11/23-Mon/Set]]:
+				- `mf1-MIDI` to `mf4-MIDI` each hear one sequencer channel, 1 to 4.
+				- `LPP to MF` also hears channel 1, so sequencer track 1 plays twice when both are armed.
+				- Note, Chord or Custom Mode traffic on channels 1 to 4 reaches the armed `mf` track.
+			- [[GitP/A/Template/Pattern A and B]] and the older Live 11 templates: a track that hears all channels of the Launchpad and sends to the MicroFreak is saved armed. It plays the number pad as notes, forwards Custom Mode 1's CCs and merges the four sequencer tracks.
+			- Tracks that hear `All Ins` but send nowhere, such as `TALK-MIDI`, `Producer Pal` and `Performance MIDI`, record without playing anything.
+	- ## The model
+		- A source is one function on one port and channel. Sequencer track 2 is `LPProMK3 MIDI` channel 2, and the number pad is `LPProMK3 MIDI` channel 16.
+		- 1. Every source a Live track plays from has a channel of its own. Two such sources never share a channel on the same port.
+		- 2. A track that sends to an instrument hears only one source, on one port and one channel. It never uses `All Ins` or `All Channels`.
+		- 3. A track that hears more than one source sends nowhere. It may record, as `TALK-MIDI` does, but it plays nothing.
+		- 4. An instrument's own keys reach Live on its own port. A track that records them and sends back to the same instrument plays each note twice while that instrument's Local setting is On ([[Microfreak/UG/14 Config/01 Utility & MCC/02 Global]]). Such a track sends nowhere, or the instrument runs with Local Off.
+		- With these rules, arming a track changes what Live records, never what an instrument hears from another source.
+	- ## A channel plan for the Launchpad
+		- Keep the channels that Sets already rely on:
+			- Channels 1 to 4: sequencer tracks 1 to 4, as [[GitP/A/Template/LPP-Seq]] uses them.
+			- Channel 16: Custom Mode 1, the Ableton controls, as [[Ableton/Live/Trait/Arrangement-Controls]] maps them.
+		- Move what collides:
+			- Custom Modes 2 and 3, the MicroFreak preset modes, to channel 15, set in [[Novation/Components]]. Both feed the same track, so they can share a channel. `LPP CM2 to MF` then hears channel 15 only, and Custom Mode 1's CCs no longer reach the MicroFreak.
+			- Custom Mode 8, the lighting canvas, to a channel of its own, such as 14, so `LPP CM8 Paint` hears only its own pads.
+			- Note and Chord modes to a channel no sequencer track uses, such as 5, when a Set plays from them.
+		- The plan would sit on one page beside [[Launchpad/MIDI/Port]], and each Custom Mode slot page would name its channel.
+	- ## Fitting it into traits
+		- [[Ableton/Live/Trait/MF-Number-Pad]] would name channel 15 in its `midi-from::`.
+		- The four rules can become one trait that every template adopts. A Set file shows whether a Set meets it: each track's MIDI From, monitor, arm and MIDI To, which `mise run ableton:set:import` already writes on track pages ([[Logseq/Entity/Ableton/Set]]). A check task could then refuse a template that breaks a rule.
+	- ## Open facts
+		- The channels set on the Launchpad itself, for Note and Chord modes, the sequencer tracks and Custom Mode slots 4 to 8.
+		- Which port Note and Chord modes use while Live drives the Launchpad. On [[2026-11-13 Fri]], Note mode's drum layout arrived on the DAW port, on channel 9.
+		- Whether Arm Exclusive is on in Live 12.4.16, and whether Live's Launchpad script arms the selected track by itself.
+		- What the MicroFreak does with CC 114 to 119.
+	- ## Next steps
+		- TODO Read the channel of each Custom Mode slot, the sequencer tracks and Note mode, in [[Novation/Components]] and on the Launchpad, and record each on its page.
+		- TODO If codekiln agrees, move Custom Modes 2 and 3 to channel 15 in Components, and set `LPP CM2 to MF` to channel 15 in each Set that has it.
+		- TODO Write the four rules as a trait, with a check over the Set files.

@@ -1,0 +1,41 @@
+date-created:: [[2026-12-02 Wed]]
+see-also:: [[Launchpad/Idea/Pick-MicroFreak-Presets-through-Live]], [[Launchpad/Custom/Idea/Control-Rendering-With-Ableton-and-MIDI]], [[Ableton/Live/Idea/MIDI-Routing-Across-Sets]]
+
+- # MicroFreak Preset Test Set
+	- [[My Note]]
+		- ### A test Set
+			- We might want an Ableton Live Set in the garden that is a test fixture for Custom Modes 2 and 3, the ones based on MF Number Pad, because I'm going to want to expand them a good bit.
+			- If we greatly expand the dependency between Custom Mode 3 and the Max for Live device, and what they do, we need one Set that is the main test for it. It should be simple, so it's easy to understand how it works, or how it's expected to work.
+		- ### More on the grid
+			- Buttons around the edges that stand for common presets. Ideally, if I held a button down, I'd see its number, although I wouldn't know what order the digits are in.
+			- If we used note messages, as the `LPP CM8 Lights` track does, the pads could be more of a display. If I held the number pad's 1 and pressed a second button at the same time, it might spell out the number and the name in scrolling letters. I'm not sure what the smallest font would be.
+			- I'm still thinking the middle 4 × 4 would be the main buttons.
+			- Maybe there could be arrow keys that select the next preset up or the next preset down.
+		- ### Knowing which preset is playing
+			- In the middle of a performance, if I change the preset, I want to be able to tell which preset I changed to, and I want it recorded.
+			- Typing in the preset I want means remembering the number. It's a lot more intuitive for me to use the OLED and click in the preset. I just need it recorded.
+			- Maybe after changing the preset on the MicroFreak, I'd send some rare MIDI message, from something on the interface I don't normally need, or a combination of things. Something silent that doesn't change the sound much, like wiggling a knob in a gesture that could be detected. That would start a process that records the new preset.
+	- [[AI/Response]]
+		- ## The test Set
+			- A small Live project in the garden, kept like the session projects in [[Logseq/Entity/Ableton/Project]], made only for Custom Modes 2 and 3 and [[Ableton/Live/Device/Max/MF-Number-Pad]].
+			- The MF Number Pad experiment ran in [[GitP/A/Session/26/11/25-Wed/Set]], where another track got in the way: MF2-MIDI played the pads as notes ([[Ableton/Live/Experiment/MF-Number-Pad-from-a-Fresh-Clone/Log/26/12/02-Wed]]). A Set made for testing leaves such tracks out.
+			- Its tracks:
+				- `LPP CM2 to MF` with MF Number Pad, as [[Ableton/Live/Trait/MF-Number-Pad]] describes.
+				- A lights track that sends to the Launchpad, for the display, like `LPP CM8 Lights` in the 25-Wed Set.
+				- An audio track for the MicroFreak, to hear the result.
+				- No track that hears `All Ins` or every channel of the Launchpad, following [[Ableton/Live/Idea/MIDI-Routing-Across-Sets]].
+			- Its page lists what each pad of Custom Modes 2 and 3 sends and what the MicroFreak should do. A change to the device or a Custom Mode is tried against that list in this Set before it reaches the GitP templates.
+			- Without the MicroFreak, the Set can still show the device's output, through a MIDI track or a MIDI monitor device, and the pad lights.
+		- ## Ideas on the grid
+			- The Launchpad's arrow and side buttons do nothing in a Custom Mode ([[Launchpad/Q/Do Custom Modes have pagination for selecting more MicroFreak presets?]]), so the buttons around the edges would be the outer ring of the 8 × 8 grid: 28 pads. Inside it, the middle 4 × 4 has a ring of 20 pads around it.
+			- Holding pads: a pad set as a note sends note-on when pressed and note-off when released, so the device knows how long each pad is held and which are held together. For a display, all 64 pads need to be notes, numbered 11 to 88 as in Custom Mode 8 ([[Launchpad/Custom/Idea/Control-Rendering-With-Ableton-and-MIDI]]). Custom Mode 3 has 12 note pads today.
+			- Font size: digits 3 pads wide and 5 tall fit two side by side with a one-pad gap, so a three-digit slot needs scrolling, or two digits and a colour for the hundreds. The `Scroll GitP` clip on `LPP CM8 Lights` already scrolls letters 5 pads tall, on rows 3 to 7, which leaves rows 1 and 2 for other pads.
+			- Arrow pads: the device knows the last slot it sent, so up and down can send the slot above or below. It can't know a preset chosen on the MicroFreak's panel, as below.
+		- ## Knowing which preset is playing
+			- No known message from the MicroFreak reports which preset it is on. [[Launchpad/Idea/Pick-MicroFreak-Presets-through-Live]] found none, and the global MIDI settings in the manual list nothing that sends a program change when a preset is chosen on the panel ([[Microfreak/UG/14 Config/01 Utility & MCC/02 Global]]). Whether turning the Preset knob sends anything at all hasn't been tested.
+			- A gesture can start a process. With Knob Send CCs on, each knob sends CCs, and a device in Live can watch for a pattern, such as one knob moved back and forth three times within a second. But the process would still need the preset number, which the MicroFreak doesn't send. Its SysEx protocol reads saved slots, not the one selected ([[Launchpad/Idea/Save-MicroFreak-Presets-from-the-Launchpad]]).
+			- So the record has to come from where the preset is chosen. If presets are picked from the Launchpad, with arrow pads for next and previous and the name shown on the pads or in the device, every change is a slot the device knows and can write into the Set. [[Launchpad/Idea/Pick-MicroFreak-Presets-through-Live]] describes that record as a `presets` track, for [codekiln/logseq-encode-garden#501 Record which MicroFreak preset is playing in GitP Sets, from Launchpad Custom Modes](https://github.com/codekiln/logseq-encode-garden/issues/501).
+		- ## Check before building
+			- TODO Listen to the MicroFreak's MIDI output while turning its Preset knob on the panel, and record whether it sends a program change or anything else.
+			- TODO Light one pad of Custom Mode 3 from Live, to see whether a Custom Mode with note pads takes lights the way Custom Mode 8 does.
+			- TODO Choose the page that owns the test Set's project, and the Set's name.
