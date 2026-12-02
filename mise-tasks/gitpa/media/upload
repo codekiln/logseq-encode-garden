@@ -5,6 +5,7 @@
 #USAGE arg "<page>" help="Existing Owner/Asset/Purpose/format B2 asset page" required=#true
 #USAGE flag "--bucket <bucket>" help="Bucket name (defaults to the key's single allowed bucket)"
 #USAGE flag "--verify-only" help="Verify an existing object without uploading"
+#USAGE flag "--replace" help="Upload a new version over an existing object whose content differs"
 from pathlib import Path
 import os
 import subprocess
@@ -22,6 +23,8 @@ def main():
             args += ['--bucket', os.environ['usage_bucket']]
         if os.environ.get('usage_verify_only') == 'true':
             args += ['--verify-only']
+        if os.environ.get('usage_replace') == 'true':
+            args += ['--replace']
     sys.path.insert(0, str(Path(__file__).with_name('lib')))
     from cached_credentials import run_cached
     command = [sys.executable, str(Path(__file__).with_name('lib') / 'b2_upload.py'),
