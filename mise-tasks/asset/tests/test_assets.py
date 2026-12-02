@@ -114,5 +114,46 @@ class Conversion(unittest.TestCase):
             self.assertIn("stages:", (root / "dvc.lock").read_text())
 
 
+class Push(unittest.TestCase):
+    page = "Course/Asset/Diagram/png"
+
+    def run_main(self, *args):
+        calls = []
+        with patch.object(assets, "dvc", side_effect=lambda *a, **k: calls.append(("dvc", a, k))), \
+                patch.object(assets, "upload_named", side_effect=lambda *a, **k: calls.append(("named", a, k))), \
+                patch.object(sys, "argv", ["assets.py", *args]):
+            assets.main()
+        return calls
+
+    def test_push_uploads_the_named_copy_after_the_dvc_backup(self):
+        calls = self.run_main("push", self.page)
+        self.assertEqual([c[0] for c in calls], ["dvc", "named"])
+        self.assertEqual(calls[0][1][0], "push")
+        self.assertEqual(calls[1][1], (self.page, assets.asset(self.page)))
+        self.assertEqual(calls[1][2], {"replace": False})
+
+    def test_push_passes_replace_through(self):
+        self.assertEqual(self.run_main("push", self.page, "--replace")[1][2], {"replace": True})
+
+    def test_fetch_and_status_upload_nothing(self):
+        for action in ("fetch", "status"):
+            with self.subTest(action=action):
+                self.assertEqual([c[0] for c in self.run_main(action, self.page)], ["dvc"])
+
+    def test_named_upload_uses_the_cached_credentials_and_reports_failure(self):
+        seen = []
+        fake = type(sys)("cached_credentials")
+        fake.run_cached = lambda command, garden: seen.append((command, garden)) or (1 if "--replace" in command else 0)
+        with patch.dict(sys.modules, {"cached_credentials": fake}):
+            assets.upload_named(self.page, Path("/tmp/x.png"))
+            with self.assertRaisesRegex(ValueError, "named copy on B2 was not uploaded"):
+                assets.upload_named(self.page, Path("/tmp/x.png"), replace=True)
+        command, garden = seen[0]
+        self.assertTrue(command[1].endswith("mise-tasks/gitpa/media/lib/b2_upload.py"))
+        self.assertEqual(command[2:], ["--garden", str(assets.ROOT), "/tmp/x.png", self.page])
+        self.assertEqual(garden, assets.ROOT)
+        self.assertEqual(seen[1][0][-1], "--replace")
+
+
 if __name__ == "__main__":
     unittest.main()

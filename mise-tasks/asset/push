@@ -1,10 +1,14 @@
 #!/usr/bin/env bash
-#MISE description="Back up a page-named asset to B2"
-#MISE tools={uv="0.12.22", python="3.13.16"}
+#MISE description="Back up a page-named asset to B2 and upload its named copy"
+#MISE tools={uv="0.12.22", python="3.13.16", "conda:ffmpeg"="9.0.2"}
 #USAGE arg "<page>"
+#USAGE flag "--replace" help="Upload over a named copy on B2 whose content differs"
 set -euo pipefail
 root=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)
 if [[ -n "${usage_page:-}" ]]; then
   set -- "$usage_page"
+  if [[ "${usage_replace:-}" == "true" ]]; then
+    set -- "$@" --replace
+  fi
 fi
 exec uv run --project "$root/mise-tasks/asset" python "$root/mise-tasks/asset/lib/assets.py" "push" "$@"
