@@ -12,5 +12,6 @@ created-by:: [[Anthropic]]
 		- [[Claude/Artifact/Q/How much storage comes with Claude artifacts?]]
 		- [[Claude/Artifact/Q/How can I find my storage quota for Claude artifacts on seat-based Enterprise?]]
 		- [[Claude/Artifact/Q/Is it possible to pass query parameters to a Claude artifact and use them in the claude artifact?]]
+		- [[Claude/Artifact/Q/How can I control which chat thread responds to comments on a Claude artifact?]]
 		- [[ChatGPT/Sites/Q/To what extent is it possible, either using Claude artifacts or using ChatGPT sites, to have a database that backs the site?]]
 	- [[ChatGPT/Sites]] is the closest [[ChatGPT]] equivalent.
