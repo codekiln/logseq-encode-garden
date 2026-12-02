@@ -18,13 +18,13 @@ see-also:: [[Launchpad/Idea/Pick-MicroFreak-Presets-through-Live]], [[Microfreak
 			- The device could start a program that opens the MicroFreak's USB port itself, from a `node.script`, the way [[Ableton/Live/ProducerPal]] runs Node inside Live. The program could be one of the garden's `microfreak:*` tasks.
 			- Whether a task can open the MicroFreak's port while Live has it open is untested.
 		- ## What a button could do
-			- Copy the last preset MF Number Pad sent, its `Sent:` slot, into the first empty slot, as a copy to change without losing the original.
+			- Copy the last preset MF Number Pad sent, its `Last sent:` slot, into the first empty slot, as a copy to change without losing the original.
 			- Copy one slot into another, after backing up the target. `microfreak:upload` refuses to write over a preset unless `--backup-dir` names a folder for the old one.
 			- Rename a slot or change its category after an episode. The protocol is known, and the garden hasn't built it yet ([[Microfreak/CLI/Episode patch workflow]]).
 			- Store the knob changes: not possible with any message known so far.
 		- ## On the Launchpad
 			- A copy overwrites a slot, so one press shouldn't do it. Two presses, or a press then Enter as in [[Launchpad/Custom/Available/3-MF-Number-Pad]], would ask before writing.
-			- The device can show the copy's progress and the slot it wrote, as MF Number Pad shows `Sent:`.
+			- The device can show the copy's progress and the slot it wrote, as MF Number Pad shows `Last sent:`.
 		- ## Check before building
 			- TODO With Live open and the MicroFreak's port in use by Live, run `mise run microfreak:empty-slots` in a terminal and see whether it reads the headers.
 			- TODO Run the same task from a `node.script` in a Max for Live device, and show its output in the device.

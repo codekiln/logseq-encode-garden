@@ -8,8 +8,8 @@ logseq-entity:: [[Logseq/Entity/Ableton/Device/Max]]
 		- 1. On a MIDI track, such as `LPP CM2 to MF`, set MIDI From to `Launchpad Pro MK3 (LPProMK3 MIDI)` and `Ch. 16`, Monitor to `In`, and MIDI To to `Arturia MicroFreak (unknown mididevice)` and `Ch. 1`.
 		- 2. Drag MF Number Pad from the browser's User Library, under Presets › MIDI Effects › Max MIDI Effect, onto that track.
 	- ## Display
-		- **Slot:** the digits typed so far, or `-` when nothing is typed. Enter and Clear empty it.
-		- **Sent:** the last slot sent to the MicroFreak.
+		- **Typing:** the digits typed so far, or `-` when nothing is typed. Enter and Clear empty it.
+		- **Last sent:** the last slot sent to the MicroFreak, or `-` before the first.
 	- ## How it works
 	  collapsed:: true
 		- Each digit pressed (notes 60 to 69) is added to the end of the slot number, up to three digits. A fourth digit is ignored. 0 1 6 and 1 6 both mean slot 16.
@@ -25,3 +25,4 @@ logseq-entity:: [[Logseq/Entity/Ableton/Device/Max]]
 	- ## History
 		- [[2026-11-26 Thu]] Built for [[Launchpad/Idea/Pick-MicroFreak-Presets-through-Live]].
 		- [[2026-11-27 Fri]] First test: 2 5 9 Enter loaded [[Microfreak/Preset/259 Infini Pad]] ([[GitP/A/Log/26/11/27-Fri]]).
+		- [[2026-12-02 Wed]] The display labels `Slot:` and `Sent:` became `Typing:` and `Last sent:`. In [[Ableton/Live/Experiment/MF-Number-Pad-from-a-Fresh-Clone/Log/26/12/02-Wed]], 2 5 9 Enter left `Slot: -` beside `Sent: 259`. The `.amxd` sha256 starts `12d1667b`.
