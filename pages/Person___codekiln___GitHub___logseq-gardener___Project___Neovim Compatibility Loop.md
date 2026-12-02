@@ -10,11 +10,7 @@ see-also:: [[Person/codekiln/GitHub/logseq-gardener/Project/Brief]], [[nvim/LSP/
 		  ```
 	- ## Next
 		- Finish what is open, in this order:
-			- Merge [PR #675 — sync and archive lsp-outline-navigation](https://github.com/codekiln/logseq-gardener/pull/675) when `build-plugins` passes. It closes cleanup [Issue #673](https://github.com/codekiln/logseq-gardener/issues/673).
-			- Merge [PR #677 — write a block id when completion references a block without one](https://github.com/codekiln/logseq-gardener/pull/677) when CI passes. It closes [Issue #676](https://github.com/codekiln/logseq-gardener/issues/676).
-			- release-plz then opens a release PR, and its bot merges it; check that the release published.
-			- Run cleanup [Issue #678 — Sync and archive lsp-mint-block-ids](https://github.com/codekiln/logseq-gardener/issues/678).
-			- On or after 2026-12-03, run `mise up github:codekiln/logseq-gardener`, open a garden page with a `collapsed:: true` block in Neovim, and check that it folds by block and opens that block closed.
+			- On or after 2026-12-03, run `mise up github:codekiln/logseq-gardener` to get v0.0.56 and open a garden page in Neovim. Check that it folds by block and opens a `collapsed:: true` block closed, and that picking a block without an id from the `((` menu writes its `id::`.
 		- Then pick the next gap. Candidates, most useful first:
 			- A heading line with no bullet should start a block in the fold and symbol tree, as Logseq treats it. `index::block_tree` in the SDK builds only from bullets today.
 			- Journal helpers from [Issue #638](https://github.com/codekiln/logseq-gardener/issues/638): complete `today`, `tomorrow` and `yesterday` after `[[` to the configured journal title, and a way to open today's journal.
@@ -42,7 +38,13 @@ see-also:: [[Person/codekiln/GitHub/logseq-gardener/Project/Brief]], [[nvim/LSP/
 		- `vim.lsp.foldclose()` closes nothing until Neovim has evaluated `vim.lsp.foldexpr()` once; call it after the first `textDocument/foldingRange` response, from an `LspRequest` autocommand.
 		- Two SDK tests that share one temporary folder race in CI. Give each test its own folder with a counter.
 		- The git stash list is shared with other sessions. Use a work-in-progress commit instead of `git stash`.
+		- logseq-gardener merges only a branch that holds the latest `main`, and a CI run takes about 30 minutes, most of it in `build-plugins`. Merge `origin/main` into the branch before the last push. After a feature PR merges, the release bot merges its release PR within minutes, so a cleanup branch needs `main` merged in once more.
+		- GitHub deletes a logseq-gardener branch when its PR merges, so `git push origin --delete <branch>` reports an error that needs no action.
 	- ## Log
+		- 2026-12-02 (Claude Fable 5.2)
+			- [PR #675 — sync and archive lsp-outline-navigation](https://github.com/codekiln/logseq-gardener/pull/675) merged.
+			- [PR #677 — write a block id when completion references a block without one](https://github.com/codekiln/logseq-gardener/pull/677) merged and released in v0.0.56. A review before the merge found that a block opening with a code block got its `id::` inside the code. The id now goes on the bullet's line for a block that opens with a code block, a quote, a table or an Org block, as Logseq's `insert-property` writes it. In headless Neovim, `((rust` answered in under 1 ms on the fixture garden and the id landed above the code.
+			- [PR #680 — sync and archive lsp-mint-block-ids](https://github.com/codekiln/logseq-gardener/pull/680) merged. It closes cleanup [Issue #678](https://github.com/codekiln/logseq-gardener/issues/678).
 		- 2026-12-02 (Claude Opus 5.5)
 			- [PR #672](https://github.com/codekiln/logseq-gardener/pull/672), released in v0.0.55: folding ranges with collapsed blocks as `region`, document symbols and workspace symbols. Cleanup [PR #675](https://github.com/codekiln/logseq-gardener/pull/675) waits on CI.
 			- [codekiln/dotfiles PR #244](https://github.com/codekiln/dotfiles/pull/244): garden buffers fold with `vim.lsp.foldexpr()` and open `collapsed:: true` blocks closed. Applied with chezmoi; archived in [PR #245](https://github.com/codekiln/dotfiles/pull/245).
