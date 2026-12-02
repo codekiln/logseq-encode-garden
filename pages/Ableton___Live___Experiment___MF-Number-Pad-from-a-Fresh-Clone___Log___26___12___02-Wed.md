@@ -4,7 +4,7 @@ author:: [[Anthropic/Model/Claude/5/5/Opus]]
 	- ## Results
 		- Repo storage: passed. The committed device is text, and the filter turns it into the User Library original and back.
 		- Fresh clone: passed once `mise run ableton:filter:install` ran in the clone. Before that, every clone held the text form, including one with the filter configured before checkout.
-		- Live: the filtered clone's Set loaded MF Number Pad from the clone's own `Presets/`, with its display showing and no warning for it. The clone without the filter got "does not contain a usable Max device". Producer Pal couldn't read the device's parameters.
+		- Live: the filtered clone's Set loaded MF Number Pad from the clone's own `Presets/`, with its display showing and no warning for it. The clone without the filter got "does not contain a usable Max device". Back in the primary checkout, once an audio device was chosen, Producer Pal read the device, and the Max Window held nothing from it.
 		- Function: outside Live, the device's JavaScript turned typed slot numbers into CC 0 and a Program Change. Not yet tested in Live.
 	- ## Repo storage
 		- The blob at `HEAD`, `e3d1a155`, added by [114d4530 commit MF Number Pad to the 26/11/25-Wed project through the amxd filter](https://github.com/codekiln/logseq-encode-garden/commit/114d4530665d), is 268 lines of text starting with `amxd-text v1`, with no NUL characters. GitHub shows it as a 268-line diff in [codekiln/logseq-encode-garden#531 store Max devices in projects as text through an amxd filter](https://github.com/codekiln/logseq-encode-garden/pull/531).
@@ -40,6 +40,8 @@ author:: [[Anthropic/Model/Claude/5/5/Opus]]
 			- The device view showed MF Number Pad with its display, "Slot: -" and "Sent: -". Neither the device view nor `Log.txt` showed a warning for it. The Max Window wasn't opened.
 			- In the saved copy, the device's XML matched the stored Set apart from the `PatchSlot` reference, two ids and `LastModDate`. Device On is on, `ParameterList` is empty in both, and the `MxDBlob` is the same. MF Number Pad exposes no parameters to Live.
 			- Producer Pal couldn't read the device. It isn't in a clone. In the primary checkout, with the 25-Wed Set open, `ppal-connect` and `ppal-read-live-set` timed out after 45 seconds, while Producer Pal's remote script answered `/ping` on port 3349. The audio engine being off is the likely cause.
+			- With an audio device chosen, at 04:33 in the primary checkout, Producer Pal connected. `ppal-read-device` on `t9/d0` returned a Max MIDI Effect named MF Number Pad with one parameter, Device On, set to On. The track's input was the Launchpad Pro MK3 on Ch. 16 with Monitor In, and its output the MicroFreak on Ch. 1. So the audio engine was the cause.
+			- The Max Window, opened from the device's context menu, held no line from MF Number Pad since Live started on [[2026-12-01 Tue]]. A filter for `Number` showed nothing, while `Producer` listed Producer Pal's lines, so the filter matches a device's name. A filter for `error` showed nothing either. `Log.txt` had no Max warning after the Set loaded at 04:21:39.
 		- ### The clone without the filter
 			- Its Set opened, and `Log.txt` warned `The file "<clone>/…/MF Number Pad.amxd" does not contain a usable Max device`, naming that clone's text form. The device view showed the same message with an Open Max Window button. Live didn't fall back to the working device at `Path`.
 	- ## Function
@@ -53,5 +55,5 @@ author:: [[Anthropic/Model/Claude/5/5/Opus]]
 			- 7 Clear Enter: nothing sent.
 			- CC 74 on channel 1 passed through unchanged. No note-on or note-off reached the output.
 	- ## Still to test
-		- TODO With an audio device chosen, open the 25-Wed Set from the primary checkout, where Producer Pal loads. Run `ppal-read-device` on MF Number Pad with `params`, and check the Max Window for errors from it.
+		- DONE With an audio device chosen, open the 25-Wed Set from the primary checkout, where Producer Pal loads. Run `ppal-read-device` on MF Number Pad with `params`, and check the Max Window for errors from it.
 		- TODO Save the MicroFreak's current sound. Open the Set from a clone with the filter installed, put the Launchpad in [[Launchpad/Custom/Available/3-MF-Number-Pad]], type a slot such as 2 5 9 Enter, and check that the MicroFreak loads that preset and Sent shows the number.
