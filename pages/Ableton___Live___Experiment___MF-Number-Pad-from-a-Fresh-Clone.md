@@ -2,14 +2,20 @@ author:: [[Anthropic/Model/Claude/5/5/Opus]]
 see-also:: [[Ableton/Live/Idea/Store-Ableton-in-the-Garden/Plan/Discussion/Analysis/Opus/26/12/01/0547 ET Store own devices as text through a filter and leave third-party frozen devices in the User Library]]
 
 - # MF Number Pad from a fresh clone
-	- Is [[Ableton/Live/Device/Max/MF-Number-Pad]] stored correctly in this garden, and does Max for Live still load it when a Set is opened from a fresh clone?
+	- ## Question
+		- Is [[Ableton/Live/Device/Max/MF-Number-Pad]] stored correctly in this garden, and does it still work in Live when the garden is cloned for the first time?
+	- ## Why
+		- Since [codekiln/logseq-encode-garden#531 store Max devices in projects as text through an amxd filter](https://github.com/codekiln/logseq-encode-garden/pull/531), the garden stores the Max for Live devices inside Ableton projects as text, so a pull request can show what changed in a device. Live can't load that text: on checkout, the `amxd` filter has to rebuild the exact `.amxd` file.
+		- If it doesn't, a Set opened from that clone has a broken device, and `git status` shows nothing wrong. MF Number Pad is the only device stored this way so far, and it is how codekiln changes MicroFreak presets from the Launchpad.
+	- ## Hypothesis
+		- The stored text turns back into an exact copy of the User Library original. A new clone holds the text until `mise run ableton:filter:install` runs in it, and the exact copy after. Live then loads the clone's own copy, and typing a slot on the Launchpad loads that preset on the MicroFreak.
 	- ## Subject
 		- The device is `assets/Ableton/Project/GitP___A___Session___26___11___25-Wed/Presets/MIDI Effects/Max MIDI Effect/MF Number Pad.amxd`, the only `.amxd` tracked in the garden. It runs on [[GitP/A/Session/26/11/25-Wed/Set/Track/LPP CM2 to MF]] in [[GitP/A/Session/26/11/25-Wed/Set]].
 		- [codekiln/logseq-encode-garden#531 store Max devices in projects as text through an amxd filter](https://github.com/codekiln/logseq-encode-garden/pull/531) added it through the `amxd` clean/smudge filter. `.gitattributes` has `assets/Ableton/Project/**/*.amxd filter=amxd -merge -text`, the filter is `mise-tasks/ableton/filter/lib/amxd_filter.py`, and `mise run ableton:filter:install` configures it in a clone.
 		- [codekiln/logseq-encode-garden#532 list devices still in text form and keep CRLF in devices](https://github.com/codekiln/logseq-encode-garden/pull/532) covers a clone without the filter: `mise run ableton:filter:install --check` lists each device still in text form, which Live can't load.
 		- The primary checkout is codekiln's own copy of the garden, `~/ghq/github.com/codekiln/logseq-encode-garden`.
 		- The original is the User Library copy, `~/Music/Ableton/User Library/Presets/MIDI Effects/Max MIDI Effect/MF Number Pad.amxd`.
-	- ## Checks
+	- ## Method
 		- ### Repo storage
 			- The committed blob is the amxd text form.
 			- Smudging the blob gives the User Library original, compared by sha256.

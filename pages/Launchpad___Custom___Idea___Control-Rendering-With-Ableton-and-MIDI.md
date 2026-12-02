@@ -57,7 +57,7 @@ see-also:: [[Launchpad/Custom/Available/3-MF-Number-Pad]], [[Launchpad/Custom/Av
 			  |7|⬛|⬛|⬛|⬛|⬛|⬛|⬛|⬛|
 			  |8|🟪 ◀|🟪 ▼|🟪 ▲|🟪 ▶|⬛|⬛|🟧 A|🟧 B|
 			- 🟢 the snake's head, 🟩 its body, 🟥 the apple, 🟪 direction pads, 🟧 A starts or pauses, B restarts.
-			- The device runs a timer, moves the snake each tick, and sends the few pads that changed. Pong, a falling-block game eight pads wide, and a breakout game fit the same frame. Since the pixels are note pads too, a game can also treat a press on any pixel as input.
+			- The device runs a timer, advances the snake each tick, and sends the few pads that changed. Pong, a falling-block game eight pads wide, and a breakout game fit the same frame. Since the pixels are note pads too, a game can also treat a press on any pixel as input.
 			- A game in the Set can also do musical work: each apple could send a note to the MicroFreak, or each tick could follow Live's tempo.
 		- ## Open questions for the hardware
 			- Whether a pad that is unassigned in Components can be lit at all. If not, the display has to start from a mode where all 64 pads are notes, like factory Custom Mode 8, and Custom Mode 3's notes 60 to 71 would move to the 11 to 88 numbering.

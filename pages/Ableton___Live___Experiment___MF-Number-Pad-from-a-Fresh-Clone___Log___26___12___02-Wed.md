@@ -1,12 +1,17 @@
 author:: [[Anthropic/Model/Claude/5/5/Opus]]
 
-- [[2026-12-02 Wed]] run of [[Ableton/Live/Experiment/MF-Number-Pad-from-a-Fresh-Clone]], in Live 12.4.16 with git 2.56.1, from the garden's `main` at [4eacf23e mark the 25-Wed samples pushed](https://github.com/codekiln/logseq-encode-garden/commit/4eacf23eb33d).
-	- ## Clones
-		- The primary checkout is codekiln's own copy of the garden, `~/ghq/github.com/codekiln/logseq-encode-garden`.
-		- Each clone is a `git clone --single-branch --branch main` of that folder, not of GitHub. The three sat side by side in a temporary folder, `fresh/`, under Claude Code's session scratch folder in `/private/tmp`, and were deleted when the run ended.
-			- `filtered`: `mise run ableton:filter:install` ran in it after cloning.
+- [[2026-12-02 Wed]] run of [[Ableton/Live/Experiment/MF-Number-Pad-from-a-Fresh-Clone]], in Live 12.4.16 with git 2.56.1. That page gives the reasons and the method.
+	- ## Question
+		- Is [[Ableton/Live/Device/Max/MF-Number-Pad]] stored correctly in the garden, and does it still work in Live when the garden is cloned for the first time?
+	- ## Answer
+		- Yes, once `mise run ableton:filter:install` has run in the new clone. The stored text turned back into an exact copy of the original, Live loaded that copy from the clone's own project folder with no error, and typing 2 5 9 Enter on the Launchpad loaded [[Microfreak/Preset/259 Infini Pad]].
+		- Until that task runs, a clone holds the device as text, which Live refuses, and `git status` shows nothing wrong. Only `mise run ableton:filter:install --check` lists the device.
+	- ## Setup
+		- The primary checkout is codekiln's garden folder on this Mac, `~/ghq/github.com/codekiln/logseq-encode-garden`, at [4eacf23e mark the 25-Wed samples pushed](https://github.com/codekiln/logseq-encode-garden/commit/4eacf23eb33d).
+		- Three test copies were made from that folder with `git clone --single-branch --branch main`. They went in a temporary folder outside the garden and were deleted after the run. Each is called by its folder name below:
+			- `filtered`: `mise run ableton:filter:install` ran in it after cloning, as [[Logseq/Entity/Ableton/Project]] says to do once per clone.
 			- `unfiltered`: the task never ran in it.
-			- `preconfigured`: cloned with `git clone -c` setting the task's two `filter.amxd` lines, the way a global gitconfig would. The task never ran in it.
+			- `preconfigured`: git was given the task's two `filter.amxd` settings before cloning, with `git clone -c`, the way a global git config would set them. The task never ran in it.
 	- ## Results
 		- Repo storage: passed. The committed device is text, and the filter turns it into the User Library original and back.
 		- Fresh clone: passed once `mise run ableton:filter:install` ran in `filtered`. Until the task ran, each clone held the text form, even `preconfigured`.

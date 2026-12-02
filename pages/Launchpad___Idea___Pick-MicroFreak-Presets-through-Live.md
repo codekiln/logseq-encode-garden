@@ -92,7 +92,7 @@ see-also:: [[Launchpad/Q/Can-Custom-Mode-select-MicroFreak-presets-by-bank-and-p
 				- **Lights:** each `p` pad is a preset in its category colour, brighter when a GitP session has used it. The current preset is white. `#` and `c` show which order is on: by slot number, or by category and then slot.
 				- **Presses:** `◀` and `▶` move one preset, `▲` and `▼` move one row of eight, and the window scrolls to keep the white pad in view. `«` and `»` turn the page by 48. Pressing a `p` pad selects it. The 372 filled slots make eight pages, so any preset takes at most seven page presses and one pad press.
 				- **Translation:** the device keeps an ordered list and a position. Every arrow press sends bank and program, so you hear each preset as you pass it. It writes a clip only after a preset has stayed selected for two seconds, which keeps a run of arrow presses from leaving a clip for each step.
-				- **Live use:** this suits looking for a sound by ear. In a recording, every step is audible, and the pads carry no names, so going straight to a preset you know means counting pads or remembering a place in a list that moves.
+				- **Live use:** this suits looking for a sound by ear. In a recording, every step is audible, and the pads carry no names, so going straight to a preset you know means counting pads or remembering a place in a list that scrolls.
 			- ### Category first
 				- The top two rows choose what the other six rows show.
 				  ~~~
@@ -109,7 +109,7 @@ see-also:: [[Launchpad/Q/Can-Custom-Mode-select-MicroFreak-presets-by-bank-and-p
 				- **Lights:** each category pad has its own colour and the chosen one is white. The `p` pads show that category's presets in slot order, brighter when a GitP session has used them. Pads past the end of the category are dark.
 				- **Presses:** a category press, then a preset press. Ten categories fit on one page of 48. Bass has 54 presets and Sequence has 83, so their later presets take a page press as well.
 				- **Translation:** a category press changes what the `p` pads mean and sends nothing. A `p` press sends that preset's bank and program.
-				- **Live use:** colour answers "give me a pad" in one press, and choosing a category makes no sound. Within a category the pads are unlabelled, so finding one known preset among 43 SFX pads means remembering its place. It also depends on the lights more than any other design: with the pads dark it cannot be used.
+				- **Live use:** colour finds a sound in the Pad category in one press, and choosing a category makes no sound. Within a category the pads are unlabelled, so finding one known preset among 43 SFX pads means remembering its place. It also depends on the lights more than any other design: with the pads dark it cannot be used.
 			- ### Session presets on one press
 				- The `S` and `R` pads from the number pad sketch also work alone: a grid of the presets GitP has used, in category colours that grow brighter with the number of sessions. Custom Mode 2 holds eight of these today as Program Change pads behind four bank pads ([[Launchpad/Q/Can-Custom-Mode-select-MicroFreak-presets-by-bank-and-program-change]]). Through the device, each pad sends bank and program together, and the table from the garden fills the pads, so a preset used in a new session appears without a trip to Components.
 				- **Presses:** one, for the 30 presets session pages link today. Every other slot needs one of the designs above beside it.
@@ -121,7 +121,7 @@ see-also:: [[Launchpad/Q/Can-Custom-Mode-select-MicroFreak-presets-by-bank-and-p
 		- ## What would change the recommendation
 			- You pick presets by sound more often than by number. Category first then earns a place as a second layout in the same device, switched by one pad.
 			- You mostly move between neighbouring slots, as when comparing a run of factory presets. Digit columns do that in one press and show the slot all the time.
-			- Three or four presses feels slow in a session. The `S` and `R` pads then matter more than the number pad, and the grid should give them more room.
+			- Three or four presses feels slow in a session. The `S` and `R` pads then matter more than the number pad, and the grid should leave them more room.
 			- Live keeps CC 0 or Program Change from a device away from the MicroFreak. The pads would go back to Program Change pads in the Custom Mode, or to Session clips that carry bank and program, as [[Launchpad/Q/Can-Custom-Mode-select-MicroFreak-presets-by-bank-and-program-change]] describes.
 			- Lighting a Custom Mode from Live proves unreliable. Programmer Mode lights every pad and button by note, including the arrow buttons ([[Launchpad/PRG/05 Software Integration/10 Programmer Mode]]), at the cost of leaving the Custom Modes while picking.
 		- ## Check before building
