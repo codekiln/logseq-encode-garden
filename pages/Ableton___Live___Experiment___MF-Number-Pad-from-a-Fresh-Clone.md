@@ -23,7 +23,7 @@ see-also:: [[Ableton/Live/Idea/Store-Ableton-in-the-Garden/Plan/Discussion/Analy
 		- ### Function
 			- Typing a slot number N and Enter sends CC 0 = `(N − 1) // 128`, then Program Change `(N − 1) % 128`, as [[Ableton/Live/Device/Max/MF-Number-Pad]] describes.
 			- Outside Live: run the device's JavaScript with the MIDI the Launchpad would send.
-			- In Live: the Launchpad in [[Launchpad/Custom/Available/3-MF-Number-Pad]] and the [[Microfreak]]. A Program Change replaces the MicroFreak's current sound, which may hold unsaved edits, so save that sound first.
+			- In Live: type a slot on the Launchpad in [[Launchpad/Custom/Available/3-MF-Number-Pad]] and check that the [[Microfreak]] loads it. Loading a preset throws away knob changes made since the current preset was loaded, so save any worth keeping first, per [[Microfreak/UG/04 Presets/02 Save Presets]].
 	- ## Conditions
 		- Clones go in a scratch folder outside the garden. Nothing is saved into the primary checkout or the User Library.
 		- Missing recordings are expected: `Samples/` comes from the private bucket, and a clone doesn't fetch it.

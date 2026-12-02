@@ -56,4 +56,7 @@ author:: [[Anthropic/Model/Claude/5/5/Opus]]
 			- CC 74 on channel 1 passed through unchanged. No note-on or note-off reached the output.
 	- ## Still to test
 		- DONE With an audio device chosen, open the 25-Wed Set from the primary checkout, where Producer Pal loads. Run `ppal-read-device` on MF Number Pad with `params`, and check the Max Window for errors from it.
-		- TODO Save the MicroFreak's current sound. Open the Set from a clone with the filter installed, put the Launchpad in [[Launchpad/Custom/Available/3-MF-Number-Pad]], type a slot such as 2 5 9 Enter, and check that the MicroFreak loads that preset and Sent shows the number.
+		- TODO Type a slot on the Launchpad and check that the MicroFreak loads it.
+			- Loading a preset throws away any knob changes made on the MicroFreak since its current preset was loaded. If those changes are worth keeping, save them first, per [[Microfreak/UG/04 Presets/02 Save Presets]]. Holding Save until the display shows "Preset saved" overwrites the current slot. To keep both versions, press Save, turn the encoder to an empty slot, and follow the prompts. With no changes since loading, there is nothing to save.
+			- Use the primary checkout's 25-Wed Set, which Live has open. Its MF Number Pad has the same sha256 as the filtered clone's, `6863fb2e`, so it tests the same file.
+			- Put the Launchpad in [[Launchpad/Custom/Available/3-MF-Number-Pad]] and type 2 5 9, then Enter. The MicroFreak loads [[Microfreak/Preset/259 Infini Pad]], and the device's display shows `Sent: 259`.
