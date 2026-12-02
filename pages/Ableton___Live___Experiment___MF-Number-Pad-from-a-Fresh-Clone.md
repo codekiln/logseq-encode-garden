@@ -7,6 +7,7 @@ see-also:: [[Ableton/Live/Idea/Store-Ableton-in-the-Garden/Plan/Discussion/Analy
 		- The device is `assets/Ableton/Project/GitP___A___Session___26___11___25-Wed/Presets/MIDI Effects/Max MIDI Effect/MF Number Pad.amxd`, the only `.amxd` tracked in the garden. It runs on [[GitP/A/Session/26/11/25-Wed/Set/Track/LPP CM2 to MF]] in [[GitP/A/Session/26/11/25-Wed/Set]].
 		- [codekiln/logseq-encode-garden#531 store Max devices in projects as text through an amxd filter](https://github.com/codekiln/logseq-encode-garden/pull/531) added it through the `amxd` clean/smudge filter. `.gitattributes` has `assets/Ableton/Project/**/*.amxd filter=amxd -merge -text`, the filter is `mise-tasks/ableton/filter/lib/amxd_filter.py`, and `mise run ableton:filter:install` configures it in a clone.
 		- [codekiln/logseq-encode-garden#532 list devices still in text form and keep CRLF in devices](https://github.com/codekiln/logseq-encode-garden/pull/532) covers a clone without the filter: `mise run ableton:filter:install --check` lists each device still in text form, which Live can't load.
+		- The primary checkout is codekiln's own copy of the garden, `~/ghq/github.com/codekiln/logseq-encode-garden`.
 		- The original is the User Library copy, `~/Music/Ableton/User Library/Presets/MIDI Effects/Max MIDI Effect/MF Number Pad.amxd`.
 	- ## Checks
 		- ### Repo storage
@@ -14,7 +15,7 @@ see-also:: [[Ableton/Live/Idea/Store-Ableton-in-the-Garden/Plan/Discussion/Analy
 			- Smudging the blob gives the User Library original, compared by sha256.
 			- Cleaning the original gives the blob, and smudging that gives the original back.
 		- ### Fresh clone
-			- Clone the garden into a scratch folder and run `mise run ableton:filter:install`. The device on disk is then a binary `.amxd` with the original's sha256.
+			- `git clone` the primary checkout into a temporary folder outside the garden, and run `mise run ableton:filter:install` in the clone. The device on disk is then a binary `.amxd` with the original's sha256.
 			- Clone it again without running the task. Record what is on disk, what `--check` reports, and what the task changes.
 		- ### Live
 			- Open the Set from the filtered clone. The device's `MxPatchRef` in the Set is relative to the project, type 3, and its `Path` names the primary checkout's copy, so two copies exist. Show which one Live reads, from the clone copy's access time, the `Path` and `LastModDate` Live writes in a Save a Copy, and Live's `Log.txt`.
@@ -25,7 +26,7 @@ see-also:: [[Ableton/Live/Idea/Store-Ableton-in-the-Garden/Plan/Discussion/Analy
 			- Outside Live: run the device's JavaScript with the MIDI the Launchpad would send.
 			- In Live: type a slot on the Launchpad in [[Launchpad/Custom/Available/3-MF-Number-Pad]] and check that the [[Microfreak]] loads it. Loading a preset throws away knob changes made since the current preset was loaded, so save any worth keeping first, per [[Microfreak/UG/04 Presets/02 Save Presets]].
 	- ## Conditions
-		- Clones go in a scratch folder outside the garden. Nothing is saved into the primary checkout or the User Library.
+		- Clones go in a temporary folder outside the garden and are deleted after the run. Nothing is saved into the primary checkout or the User Library.
 		- Missing recordings are expected: `Samples/` comes from the private bucket, and a clone doesn't fetch it.
 	- ## Runs
 		- [[Ableton/Live/Experiment/MF-Number-Pad-from-a-Fresh-Clone/Log/26/12/02-Wed]]: repo storage and the fresh clone passed. Live loaded the clone's own copy with no error and refused the text form. The function check in Live is still to do.
