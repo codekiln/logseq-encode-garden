@@ -1,0 +1,31 @@
+date-created:: [[2026-12-02 Wed]]
+see-also:: [[Launchpad/Idea/Pick-MicroFreak-Presets-through-Live]], [[Microfreak/CLI/Upload a preset]], [[Microfreak/CLI/Preset metadata over USB]]
+
+- # Save MicroFreak Presets from the Launchpad
+	- [[My Note]]
+		- Is there any message I can send the MicroFreak to save a preset? I'm wondering whether a Launchpad Custom Mode plus an Ableton Max for Live device could make it so that when I press a button, it updates the saved preset, or even saves it to a different slot.
+	- [[AI/Response]]
+		- ## Short answer
+			- A button could copy a saved preset into another slot. It can't save the sound being played with its knob changes: no known message reads that sound or stores it.
+			- Nothing here has been built or tried.
+		- ## What the MicroFreak accepts
+			- Bank select and Program Change load a slot, as [[Ableton/Live/Device/Max/MF-Number-Pad]] does. Saving the sound being played is the Save button on the panel ([[Microfreak/UG/04 Presets/02 Save Presets]]).
+			- Arturia's SysEx protocol, which MIDI Control Center uses and [Elektroid](https://github.com/dagargo/elektroid) reimplements, reads a saved slot, writes a whole preset into a slot, and rewrites a slot's name and category ([[Microfreak/CLI/Preset metadata over USB]]). The garden's `microfreak:download` and `microfreak:upload` tasks do the first two, and `microfreak:empty-slots` lists the empty slots.
+			- Every read addresses a saved slot. Elektroid's MicroFreak connector, at [7806ecaf](https://github.com/dagargo/elektroid/blob/7806ecafda5fbed214e0e0c4f48a92ead52bdc73/src/connectors/microfreak.c), has no operation for the sound being played, and [[Microfreak/CLI/Episode patch workflow]] notes that a download misses unsaved edits.
+			- An upload leaves the sound being played alone, even when it writes the selected slot ([[Microfreak/CLI/Upload a preset]]). So a copy made from a button wouldn't throw away knob changes.
+		- ## Getting SysEx out of Live
+			- A Max for Live device can't send SysEx through Live's MIDI. [[Launchpad/Idea/Pick-MicroFreak-Presets-through-Live]] cites Max's guide for this.
+			- The device could start a program that opens the MicroFreak's USB port itself, from a `node.script`, the way [[Ableton/Live/ProducerPal]] runs Node inside Live. The program could be one of the garden's `microfreak:*` tasks.
+			- Whether a task can open the MicroFreak's port while Live has it open is untested.
+		- ## What a button could do
+			- Copy the last preset MF Number Pad sent, its `Sent:` slot, into the first empty slot, as a copy to change without losing the original.
+			- Copy one slot into another, after backing up the target. `microfreak:upload` refuses to write over a preset unless `--backup-dir` names a folder for the old one.
+			- Rename a slot or change its category after an episode. The protocol is known, and the garden hasn't built it yet ([[Microfreak/CLI/Episode patch workflow]]).
+			- Store the knob changes: not possible with any message known so far.
+		- ## On the Launchpad
+			- A copy overwrites a slot, so one press shouldn't do it. Two presses, or a press then Enter as in [[Launchpad/Custom/Available/3-MF-Number-Pad]], would ask before writing.
+			- The device can show the copy's progress and the slot it wrote, as MF Number Pad shows `Sent:`.
+		- ## Check before building
+			- TODO With Live open and the MicroFreak's port in use by Live, run `mise run microfreak:empty-slots` in a terminal and see whether it reads the headers.
+			- TODO Run the same task from a `node.script` in a Max for Live device, and show its output in the device.
+			- TODO Copy a test slot into an empty slot from the device, with a backup and a readback, and check that the sound being played didn't change.

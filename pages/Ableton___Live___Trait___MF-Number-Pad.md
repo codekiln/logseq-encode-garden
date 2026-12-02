@@ -17,6 +17,7 @@ logseq-entity:: [[Logseq/Entity/Ableton/Trait]]
 		- Custom Mode 3's pads send notes 60 to 71. [[Ableton/Live/Device/Max/MF-Number-Pad]] collects the typed digits and, on Enter, sends CC 0 for the bank and then a Program Change. It keeps the notes from reaching the MicroFreak.
 		- Custom Mode 2's pads send CC 0 and Program Change themselves, and MF Number Pad passes them on unchanged.
 		- The track's MIDI To sends everything on channel 1, the channel the MicroFreak listens on.
+		- Another track that hears the `LPProMK3 MIDI` port on channel 16 and sends to the MicroFreak plays the pads as notes. A MIDI track with MIDI From `All Ins` and `All Channels` hears it while armed with Monitor `Auto`, and always with Monitor `In`. [[GitP/A/Session/26/11/25-Wed/Set/Track/MF2/MF2-MIDI]] did this while armed on [[2026-12-02 Wed]] ([[Ableton/Live/Experiment/MF-Number-Pad-from-a-Fresh-Clone/Log/26/12/02-Wed]]). Setting such a track's MIDI From to the one port it records, such as the MicroFreak's own, would keep the pads out of it; that hasn't been tried.
 		- codekiln loaded presets this way with Custom Mode 3 on [[2026-11-27 Fri]] ([[GitP/A/Log/26/11/27-Fri]]) and with Custom Mode 2 on [[2026-11-28 Sat]] ([[GitP/A/Log/26/11/28-Sat]]).
 	- ## Outside the Set
 		- [[Launchpad/Custom/Available/3-MF-Number-Pad]] in [[Launchpad/Custom/Slot/3]], and [[Launchpad/Custom/Available/2-MF-Presets]] in [[Launchpad/Custom/Slot/2]].

@@ -11,7 +11,7 @@ author:: [[Anthropic/Model/Claude/5/5/Opus]]
 		- Repo storage: passed. The committed device is text, and the filter turns it into the User Library original and back.
 		- Fresh clone: passed once `mise run ableton:filter:install` ran in `filtered`. Until the task ran, each clone held the text form, even `preconfigured`.
 		- Live: the Set in `filtered` loaded MF Number Pad from that clone's own `Presets/`, with its display showing and no warning for it. The Set in `unfiltered` got "does not contain a usable Max device". Back in the primary checkout, once an audio device was chosen, Producer Pal read the device, and the Max Window held nothing from it.
-		- Function: outside Live, the device's JavaScript turned typed slot numbers into CC 0 and a Program Change. Not yet tested in Live.
+		- Function: outside Live, the device's JavaScript turned typed slot numbers into CC 0 and a Program Change. In Live, 2 5 9 Enter on the Launchpad loaded [[Microfreak/Preset/259 Infini Pad]] once no armed track passed the pads' notes on to the MicroFreak.
 	- ## Repo storage
 		- The blob at `HEAD`, `e3d1a155`, added by [114d4530 commit MF Number Pad to the 26/11/25-Wed project through the amxd filter](https://github.com/codekiln/logseq-encode-garden/commit/114d4530665d), is 268 lines of text starting with `amxd-text v1`, with no NUL characters. GitHub shows it as a 268-line diff in [codekiln/logseq-encode-garden#531 store Max devices in projects as text through an amxd filter](https://github.com/codekiln/logseq-encode-garden/pull/531).
 		- sha256 of each, first eight digits:
@@ -62,7 +62,9 @@ author:: [[Anthropic/Model/Claude/5/5/Opus]]
 			- CC 74 on channel 1 passed through unchanged. No note-on or note-off reached the output.
 	- ## Still to test
 		- DONE With an audio device chosen, open the 25-Wed Set from the primary checkout, where Producer Pal loads. Run `ppal-read-device` on MF Number Pad with `params`, and check the Max Window for errors from it.
-		- TODO Type a slot on the Launchpad and check that the MicroFreak loads it.
+		- DONE Type a slot on the Launchpad and check that the MicroFreak loads it.
 			- Loading a preset throws away any knob changes made on the MicroFreak since its current preset was loaded. If those changes are worth keeping, save them first, per [[Microfreak/UG/04 Presets/02 Save Presets]]. Holding Save until the display shows "Preset saved" overwrites the current slot. To keep both versions, press Save, turn the encoder to an empty slot, and follow the prompts. With no changes since loading, there is nothing to save.
 			- Use the primary checkout's 25-Wed Set, which Live has open. Its MF Number Pad has the same sha256 as the one in `filtered`, `6863fb2e`, so it tests the same file.
 			- Put the Launchpad in [[Launchpad/Custom/Available/3-MF-Number-Pad]] and type 2 5 9, then Enter. The MicroFreak loads [[Microfreak/Preset/259 Infini Pad]], and the device's display shows `Sent: 259`.
+			- Run by codekiln. Typing 2 5 9 played the pads as notes on the MicroFreak, before any Enter. [[GitP/A/Session/26/11/25-Wed/Set/Track/MF2/MF2-MIDI]] was armed, with MIDI From `All Ins` and `All Channels` and Monitor `Auto`, so it passed the Launchpad's channel-16 notes to its MIDI To, the MicroFreak on Ch. 1.
+			- With MF2-MIDI disarmed, 2 5 9 Enter loaded 259 Infini Pad. The display then showed `Slot: -`, since Enter empties the number being typed, and `Sent: 259`.

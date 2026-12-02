@@ -31,4 +31,4 @@ see-also:: [[Ableton/Live/Idea/Store-Ableton-in-the-Garden/Plan/Discussion/Analy
 		- Nothing is saved into the primary checkout or the User Library. The User Library copy is the original that every checksum is compared with, and the primary checkout holds the Set codekiln works in.
 		- Missing recordings are expected: `Samples/` comes from the private bucket, and a clone doesn't fetch it.
 	- ## Runs
-		- [[Ableton/Live/Experiment/MF-Number-Pad-from-a-Fresh-Clone/Log/26/12/02-Wed]]: repo storage and the fresh clone passed. Live loaded the clone's own copy with no error and refused the text form. The function check in Live is still to do.
+		- [[Ableton/Live/Experiment/MF-Number-Pad-from-a-Fresh-Clone/Log/26/12/02-Wed]]: repo storage and the fresh clone passed. Live loaded the clone's own copy with no error and refused the text form. In Live, 2 5 9 Enter on the Launchpad loaded 259 Infini Pad once MF2-MIDI was disarmed.
