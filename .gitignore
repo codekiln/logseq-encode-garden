@@ -130,3 +130,6 @@ repomix-*.xml
 /assets/Ableton/Project/*/*.wav
 # Collect All and Save leaves an empty .amxd_devpath beside the devices it copies.
 /assets/Ableton/Project/**/.amxd_devpath
+# Producer Pal is someone else's 11 MB frozen Max device; Collect All and Save
+# copies it into every project whose Set uses it.
+/assets/Ableton/Project/**/Producer_Pal.amxd
