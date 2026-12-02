@@ -3,6 +3,7 @@ logseq-entity:: [[Logseq/Entity/Person]]
 	- Co-founded [[HashiCorp]] in 2012 alongside Armon Dadgar; served as CTO until stepping back in 2021, and departed entirely around the time of the IBM acquisition in 2023
 	- Created or co-created nearly all of HashiCorp's flagship open source tools: [[Terraform]], [[Vagrant]], [[Vault]], [[Consul]], [[Packer]], [[Nomad]]
 	- After HashiCorp, returned to independent open source work and created [[Ghostty]], a terminal emulator written in [[Zig]], publicly released in December 2024
+	- In July 2026 co-founded [[Superlogical]], whose first product is the terminal multiplexer [[Superlogical/Rex]]
 	- Known for deep systems programming work and prolific open source output
 	- ## Links
 		- [GitHub: mitchellh](https://github.com/mitchellh)
