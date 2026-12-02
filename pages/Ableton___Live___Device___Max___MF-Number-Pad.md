@@ -25,4 +25,4 @@ logseq-entity:: [[Logseq/Entity/Ableton/Device/Max]]
 	- ## History
 		- [[2026-11-26 Thu]] Built for [[Launchpad/Idea/Pick-MicroFreak-Presets-through-Live]].
 		- [[2026-11-27 Fri]] First test: 2 5 9 Enter loaded [[Microfreak/Preset/259 Infini Pad]] ([[GitP/A/Log/26/11/27-Fri]]).
-		- [[2026-12-02 Wed]] The display labels `Slot:` and `Sent:` became `Typing:` and `Last sent:`. In [[Ableton/Live/Experiment/MF-Number-Pad-from-a-Fresh-Clone/Log/26/12/02-Wed]], 2 5 9 Enter left `Slot: -` beside `Sent: 259`. The `.amxd` sha256 starts `12d1667b`.
+		- [[2026-12-02 Wed]] The display labels `Slot:` and `Sent:` became `Typing:` and `Last sent:`. In [[Ableton/Live/Experiment/MF-Number-Pad-from-a-Fresh-Clone/Log/26/12/02-Wed]], 2 5 9 Enter left `Slot: -` beside `Sent: 259`. The `.amxd` sha256 starts `12d1667b`. The public download on B2 was replaced with it the same day, with `mise run gitpa:media:upload --replace` ([[GitP/mise/Task/media/upload]]).
