@@ -13,6 +13,10 @@ logseq-entity:: [[Logseq/Entity/Definition]]
 		- Uploading makes a file available at its remote location. Publication through a website or podcast feed is a separate step in that site's workflow.
 		- This garden's bucket is public, and so are the DVC backups in it. Large uncompressed files such as WAV, AIFF and FLAC stay out of it: add a compressed copy, such as an MP3, instead. [[Asset/mise/Task/add]] refuses those formats.
 		- DVC maintains checksums and restoration metadata separately. A DVC push backs up a tracked file; a named B2 upload supplies the URL used by its asset page.
+			- So each file sits in the bucket twice, as the same bytes. For [[Launchpad/Idea/Pick-MicroFreak-Presets-through-Live/Asset/Device/MF-Number-Pad/amxd]]:
+				- `dvc/files/md5/7d/932d8e6402a103ccc2032925e5277c` is DVC's backup, named by the file's md5 checksum. [[Asset/mise/Task/push]] writes it and [[Asset/mise/Task/fetch]] reads it back. Git holds only the `.dvc` file that records the checksum.
+				- `Launchpad___Idea___Pick-MicroFreak-Presets-through-Live___Asset___Device___MF-Number-Pad.amxd`, at the bucket's root, is the copy under the page's name. [[GitP/mise/Task/media/upload]] writes it, and the published site links to its URL.
+			- DVC's address changes whenever the file changes, because it is the checksum. The page needs a URL that stays the same, so the site links the named copy. A changed file needs both: a push for the new backup, and an upload with `--replace` for the named copy.
 		- [[Asset/mise/Task/add]] tracks the page-named working file; [[Asset/mise/Task/push]] backs it up and [[Asset/mise/Task/fetch]] restores it. [[GitP/mise/Task/media/upload]] uploads and verifies the named object used by the page.
 	- ## B2 keys
 		- Each bucket's B2 application key is a [[fnox]] profile in `fnox.toml`: `assets` for the public bucket and `private-assets` for `logseq-encode-garden-private`. 1Password holds the key.
