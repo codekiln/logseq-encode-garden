@@ -1,0 +1,57 @@
+author:: [[Anthropic/Model/Claude/5/5/Opus]]
+
+- [[2026-12-02 Wed]] run of [[Ableton/Live/Experiment/MF-Number-Pad-from-a-Fresh-Clone]], in Live 12.4.16 with git 2.56.1, from the garden's `main` at [4eacf23e mark the 25-Wed samples pushed](https://github.com/codekiln/logseq-encode-garden/commit/4eacf23eb33d).
+	- ## Results
+		- Repo storage: passed. The committed device is text, and the filter turns it into the User Library original and back.
+		- Fresh clone: passed once `mise run ableton:filter:install` ran in the clone. Before that, every clone held the text form, including one with the filter configured before checkout.
+		- Live: the filtered clone's Set loaded MF Number Pad from the clone's own `Presets/`, with its display showing and no warning for it. The clone without the filter got "does not contain a usable Max device". Producer Pal couldn't read the device's parameters.
+		- Function: outside Live, the device's JavaScript turned typed slot numbers into CC 0 and a Program Change. Not yet tested in Live.
+	- ## Repo storage
+		- The blob at `HEAD`, `e3d1a155`, added by [114d4530 commit MF Number Pad to the 26/11/25-Wed project through the amxd filter](https://github.com/codekiln/logseq-encode-garden/commit/114d4530665d), is 268 lines of text starting with `amxd-text v1`, with no NUL characters. GitHub shows it as a 268-line diff in [codekiln/logseq-encode-garden#531 store Max devices in projects as text through an amxd filter](https://github.com/codekiln/logseq-encode-garden/pull/531).
+		- sha256 of each, first eight digits:
+			- The User Library original: `6863fb2e`.
+			- Smudge of the blob: `6863fb2e`.
+			- The blob: `beab930d`.
+			- Clean of the original: `beab930d`.
+			- Smudge of the clean of the original: `6863fb2e`.
+			- Clean of the smudge of the blob: `beab930d`.
+			- Clean of the blob: `beab930d`. Clean passes the text form through unchanged.
+		- The primary checkout's working file is `6863fb2e` too.
+	- ## Fresh clone
+		- ### With the filter
+			- `git clone` of the primary checkout into a scratch folder wrote the device as the text form, `beab930d`, and the Set as plain XML. No filter was configured in the clone.
+			- `mise run ableton:filter:install --check` reported both filters not configured and listed the device as "still text, which Live can't load". It exited 1.
+			- `mise run ableton:filter:install` configured both filters and "checked out 5 file(s) through the filters". The device was then binary, starting with `ampf`, sha256 `6863fb2e`, and `cmp` found it identical to the User Library original. `--check` passed, and `git status` was clean.
+		- ### Without the filter
+			- Another clone, with no install, held the text form, `beab930d`. `git status` was clean, so git shows nothing wrong, and only `--check` lists the device. The Set was plain XML, which Live opens.
+			- [codekiln/logseq-encode-garden#532 list devices still in text form and keep CRLF in devices](https://github.com/codekiln/logseq-encode-garden/pull/532) leaves the clone's first checkout as it is. `--check` names each device still in text form, and the install task checks it out again through the filter, as in the filtered clone.
+		- ### With the filter configured before checkout
+			- A clone made with `git clone -c` setting the task's two `filter.amxd` lines, as a global gitconfig would, still wrote the text form. Git wrote `assets/` before `mise-tasks/`, so the smudge command found no script and fell back to `cat`, as #532 describes. Deleting the device and checking it out again gave `6863fb2e`.
+	- ## Live
+		- Live's audio engine was off, waiting for an audio device to be chosen, so no MIDI flowed during these checks.
+		- ### Which copy Live loads
+			- In the clone's Set, the device's `MxPatchRef` is `RelativePathType` 3 with `RelativePath` `Presets/MIDI Effects/Max MIDI Effect/MF Number Pad.amxd`. Its `Path`, after the `ableton` smudge filter puts the home folder back, names the primary checkout's copy, which also exists. The `OriginalFileRef` names the User Library copy.
+			- The Set opened with no save prompt. `Log.txt` logged `Loading document` with the clone's path, and the only files it couldn't open were 8 recordings in `Samples/Recorded/`.
+			- The clone copy's access time was set to 04:00, before its modification time, so that the next read would update it. It changed to 04:16:16 as Live loaded the Set at 04:16:16.
+			- Save a Copy into the clone's project folder wrote the device's `Path` as the clone's file, and its `LastModDate` as 1796202675, the clone file's modification time, 04:11:15. The Set as stored had 1796120751, the modification time of the primary checkout's copy, 2026-12-01 05:25:51. `OriginalFileSize` 6626 and `OriginalCrc` 57506 stayed the same.
+			- [[Ableton/Live/ProducerPal]] has the same kind of reference on [[GitP/A/Session/26/11/25-Wed/Set/Track/Producer Pal]], and its `Path` names the uncommitted copy in the primary checkout. The clone has no `Producer_Pal.amxd`, and the device view reported `"Presets/MIDI Effects/Max MIDI Effect/Producer_Pal.amxd" was not found.` Live used neither that `Path` nor the User Library copy.
+			- Save a Copy also turned the device's reference into `RelativePathType` 1, with a `RelativePath` that climbs 11 folders and then names the clone's absolute path. The scratch folder was under `/tmp`, a link to `/private/tmp`, which may explain it. That's untested.
+		- ### Errors and parameters
+			- The device view showed MF Number Pad with its display, "Slot: -" and "Sent: -". Neither the device view nor `Log.txt` showed a warning for it. The Max Window wasn't opened.
+			- In the saved copy, the device's XML matched the stored Set apart from the `PatchSlot` reference, two ids and `LastModDate`. Device On is on, `ParameterList` is empty in both, and the `MxDBlob` is the same. MF Number Pad exposes no parameters to Live.
+			- Producer Pal couldn't read the device. It isn't in a clone. In the primary checkout, with the 25-Wed Set open, `ppal-connect` and `ppal-read-live-set` timed out after 45 seconds, while Producer Pal's remote script answered `/ping` on port 3349. The audio engine being off is the likely cause.
+		- ### The clone without the filter
+			- Its Set opened, and `Log.txt` warned `The file "<clone>/…/MF Number Pad.amxd" does not contain a usable Max device`, naming that clone's text form. The device view showed the same message with an Open Max Window button. Live didn't fall back to the working device at `Path`.
+	- ## Function
+		- The patcher in the clone's device connects `midiin` to a `v8.codebox` and the codebox to `midiout`. The codebox's other two outlets set the Slot and Sent comments.
+		- Its JavaScript, run in Node 24 with Max's `outlet` stubbed, given note-on and note-off messages on channel 16:
+			- 2 5 9 Enter: Slot showed 2, 25, 259, then `-`. It sent CC 0 = 2, then Program Change 2, and Sent showed 259, the slot that loaded [[Microfreak/Preset/259 Infini Pad]] on [[2026-11-27 Fri]].
+			- 1 6 Enter: CC 0 = 0, Program Change 15.
+			- 5 1 2 Enter: CC 0 = 3, Program Change 127.
+			- 5 1 3 Enter: nothing sent.
+			- 1 2 3 4 Enter: the 4 was ignored, and it sent CC 0 = 0, Program Change 122, for slot 123.
+			- 7 Clear Enter: nothing sent.
+			- CC 74 on channel 1 passed through unchanged. No note-on or note-off reached the output.
+	- ## Still to test
+		- TODO With an audio device chosen, open the 25-Wed Set from the primary checkout, where Producer Pal loads. Run `ppal-read-device` on MF Number Pad with `params`, and check the Max Window for errors from it.
+		- TODO Save the MicroFreak's current sound. Open the Set from a clone with the filter installed, put the Launchpad in [[Launchpad/Custom/Available/3-MF-Number-Pad]], type a slot such as 2 5 9 Enter, and check that the MicroFreak loads that preset and Sent shows the number.

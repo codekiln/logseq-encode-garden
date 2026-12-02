@@ -1,0 +1,31 @@
+author:: [[Anthropic/Model/Claude/5/5/Opus]]
+see-also:: [[Ableton/Live/Idea/Store-Ableton-in-the-Garden/Plan/Discussion/Analysis/Opus/26/12/01/0547 ET Store own devices as text through a filter and leave third-party frozen devices in the User Library]]
+
+- # MF Number Pad from a fresh clone
+	- Is [[Ableton/Live/Device/Max/MF-Number-Pad]] stored correctly in this garden, and does Max for Live still load it when a Set is opened from a fresh clone?
+	- ## Subject
+		- The device is `assets/Ableton/Project/GitP___A___Session___26___11___25-Wed/Presets/MIDI Effects/Max MIDI Effect/MF Number Pad.amxd`, the only `.amxd` tracked in the garden. It runs on [[GitP/A/Session/26/11/25-Wed/Set/Track/LPP CM2 to MF]] in [[GitP/A/Session/26/11/25-Wed/Set]].
+		- [codekiln/logseq-encode-garden#531 store Max devices in projects as text through an amxd filter](https://github.com/codekiln/logseq-encode-garden/pull/531) added it through the `amxd` clean/smudge filter. `.gitattributes` has `assets/Ableton/Project/**/*.amxd filter=amxd -merge -text`, the filter is `mise-tasks/ableton/filter/lib/amxd_filter.py`, and `mise run ableton:filter:install` configures it in a clone.
+		- [codekiln/logseq-encode-garden#532 list devices still in text form and keep CRLF in devices](https://github.com/codekiln/logseq-encode-garden/pull/532) covers a clone without the filter: `mise run ableton:filter:install --check` lists each device still in text form, which Live can't load.
+		- The original is the User Library copy, `~/Music/Ableton/User Library/Presets/MIDI Effects/Max MIDI Effect/MF Number Pad.amxd`.
+	- ## Checks
+		- ### Repo storage
+			- The committed blob is the amxd text form.
+			- Smudging the blob gives the User Library original, compared by sha256.
+			- Cleaning the original gives the blob, and smudging that gives the original back.
+		- ### Fresh clone
+			- Clone the garden into a scratch folder and run `mise run ableton:filter:install`. The device on disk is then a binary `.amxd` with the original's sha256.
+			- Clone it again without running the task. Record what is on disk, what `--check` reports, and what the task changes.
+		- ### Live
+			- Open the Set from the filtered clone. The device's `MxPatchRef` in the Set is relative to the project, type 3, and its `Path` names the primary checkout's copy, so two copies exist. Show which one Live reads, from the clone copy's access time, the `Path` and `LastModDate` Live writes in a Save a Copy, and Live's `Log.txt`.
+			- The device loads with no missing-device or Max error, and its parameters are there. Producer Pal's `ppal-read-track` and `ppal-read-device` can read them when [[Ableton/Live/ProducerPal]] loads.
+			- Open the Set from the clone without the filter and record what Live does with the text form.
+		- ### Function
+			- Typing a slot number N and Enter sends CC 0 = `(N − 1) // 128`, then Program Change `(N − 1) % 128`, as [[Ableton/Live/Device/Max/MF-Number-Pad]] describes.
+			- Outside Live: run the device's JavaScript with the MIDI the Launchpad would send.
+			- In Live: the Launchpad in [[Launchpad/Custom/Available/3-MF-Number-Pad]] and the [[Microfreak]]. A Program Change replaces the MicroFreak's current sound, which may hold unsaved edits, so save that sound first.
+	- ## Conditions
+		- Clones go in a scratch folder outside the garden. Nothing is saved into the primary checkout or the User Library.
+		- Missing recordings are expected: `Samples/` comes from the private bucket, and a clone doesn't fetch it.
+	- ## Runs
+		- [[Ableton/Live/Experiment/MF-Number-Pad-from-a-Fresh-Clone/Log/26/12/02-Wed]]: repo storage and the fresh clone passed. Live loaded the clone's own copy with no error and refused the text form. The function check in Live is still to do.

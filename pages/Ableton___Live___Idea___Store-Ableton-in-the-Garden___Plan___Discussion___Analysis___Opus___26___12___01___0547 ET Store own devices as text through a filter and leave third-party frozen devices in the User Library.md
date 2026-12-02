@@ -71,6 +71,7 @@ see-also:: [[Ableton/File/.amxd]], [[Ableton/Live/UG/05 Managing Files and Sets/
 	- ## A clone without the filter
 		- A clone without the `amxd` filter checks out each device as text, which Live can't load. `mise run ableton:filter:install` sets the `amxd` and `ableton` filters in one step, then checks the project's devices and Sets out again through them. Linked worktrees read the clone's git config, so one run sets the filters for every worktree. A new worktree still holds text until the task runs inside it.
 		- `mise run ableton:filter:install --check` lists each device under `assets/Ableton/Project/` that is still text in the working tree, and says to run the task.
+		- On [[2026-12-02 Wed]] in Live 12.4.16, a fresh clone without the filter showed "does not contain a usable Max device" for MF Number Pad. A fresh clone after `ableton:filter:install` loaded the device from its own `Presets/`: [[Ableton/Live/Experiment/MF-Number-Pad-from-a-Fresh-Clone]].
 		- ### The filters in the global gitconfig
 			- Both filters can be defined once in `chezmoi/dot_gitconfig` in [[My/Dotfiles]], with the lines `ableton:filter:install` writes. Git runs a filter command from the top of the working tree, in the primary checkout and in a linked worktree alike, so the relative paths reach that checkout's own scripts. Tested on [[2026-12-01 Tue]] with git 2.56.1 in scratch repositories; a test in `test_amxd_filter.py` runs the same clone.
 			- A fresh clone still holds text. `git clone` and `git worktree add` write `assets/` before `mise-tasks/`, so on the first checkout the smudge command finds no script and passes the text through. The device becomes the `.amxd` Live loads only when it is checked out again, which `ableton:filter:install` does.
@@ -84,6 +85,7 @@ see-also:: [[Ableton/File/.amxd]], [[Ableton/Live/UG/05 Managing Files and Sets/
 		- Run each test on a copy of the [[GitP/A/Session/26/11/25-Wed]] project in a scratch folder outside the garden, except the last.
 		- TODO Point Producer Pal back at the User Library.
 			- Delete `Presets/MIDI Effects/Max MIDI Effect/Producer_Pal.amxd` and `.amxd_devpath` from the copy and open the Set. Note whether Live reports Producer Pal missing or finds the User Library copy by itself.
+				- On [[2026-12-02 Wed]] a fresh clone of the garden, which holds neither file, opened the Set with Producer Pal reported not found. Live used neither the User Library copy nor the primary checkout's copy that the reference's `Path` names: [[Ableton/Live/Experiment/MF-Number-Pad-from-a-Fresh-Clone/Log/26/12/02-Wed]].
 			- In a second copy, also edit the uncompressed Set: in Producer Pal's `PatchSlot/MxPatchRef/FileRef`, set `RelativePathType` to 6 and `Path` to the User Library file. Open it, check that Producer Pal answers, save, and check that the saved reference is still type 6.
 		- TODO Link a project device to the User Library.
 			- Replace the copy's `Producer_Pal.amxd` with `ln -s` to the User Library file. Open the Set and check that Producer Pal loads. Save, and read its `MxPatchRef`: type 3 with the project path, or type 6 with the User Library path.
