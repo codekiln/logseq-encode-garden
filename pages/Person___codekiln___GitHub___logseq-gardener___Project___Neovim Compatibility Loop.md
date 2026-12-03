@@ -30,6 +30,7 @@ see-also:: [[Person/codekiln/GitHub/logseq-gardener/Project/Brief]], [[nvim/LSP/
 			- After merge: pull the root checkout, `chezmoi diff` the one target, `chezmoi apply` that target, then archive the change in a follow-up PR.
 	- ## Things that cost time
 		- mise's `minimum_release_age` holds a new `lsg` release back for a day. Leave the setting alone; test with `target/release/lsg` instead.
+			- note from codekiln [[2026-12-03 Thu]] : it's okay to update [[Person/codekiln/GitHub/dotfiles]] so that minimum release age has an exception for `lsg` for testing purposes.
 		- `lua/config/lazy.lua` puts the mise shims first in `PATH`, so `PATH=… nvim` still runs the installed `lsg`. Set `vim.env.PATH` with `-c` after startup and open the page with `-c "edit …"` afterwards.
 		- LazyVim switches to LSP folds only when no other plugin set `foldexpr`, and Markdown buffers already have the Tree-sitter one; the dotfiles set it for garden buffers.
 		- `vim.lsp.foldclose()` closes nothing until Neovim has evaluated `vim.lsp.foldexpr()` once; call it after the first `textDocument/foldingRange` response, from an `LspRequest` autocommand.
