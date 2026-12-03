@@ -1,9 +1,0 @@
-- # [[OpenSpec/Change/Tasks]]
-	- ## What [[OpenSpec]] says about `tasks.md`
-		- Read at [7413e41 docs(lifecycle): guide to running custom checks with lifecycle actions](https://github.com/Fission-AI/OpenSpec/commit/7413e4142d8e1639f03dd718f654b771cc2b874d).
-		- Before writing tasks, resolve with the user any open question in `design.md` that would change what gets built. ([schemas/spec-driven/schema.yaml:206-208](https://github.com/Fission-AI/OpenSpec/blob/7413e4142d8e1639f03dd718f654b771cc2b874d/schemas/spec-driven/schema.yaml#L206-L208))
-		- Tasks are checkboxes, `- [ ] X.Y Task description`, under numbered `## N.` group headings. The apply phase parses them, and only `x` in the box counts as done. ([schemas/spec-driven/schema.yaml:210-218](https://github.com/Fission-AI/OpenSpec/blob/7413e4142d8e1639f03dd718f654b771cc2b874d/schemas/spec-driven/schema.yaml#L210-L218))
-		- Each task fits in one session, and tasks are ordered by dependency. ([schemas/spec-driven/schema.yaml:219-220](https://github.com/Fission-AI/OpenSpec/blob/7413e4142d8e1639f03dd718f654b771cc2b874d/schemas/spec-driven/schema.yaml#L219-L220))
-		- Each task says in its own text how to verify it is done. ([schemas/spec-driven/schema.yaml:226-230](https://github.com/Fission-AI/OpenSpec/blob/7413e4142d8e1639f03dd718f654b771cc2b874d/schemas/spec-driven/schema.yaml#L226-L230))
-		- Each group lands the tests and docs its own work calls for. A final group holds integration checks only. ([schemas/spec-driven/schema.yaml:231-237](https://github.com/Fission-AI/OpenSpec/blob/7413e4142d8e1639f03dd718f654b771cc2b874d/schemas/spec-driven/schema.yaml#L231-L237))
-		- Archive steps go as plain bullets under `## Workflow follow-up`, outside tracked progress. ([schemas/spec-driven/schema.yaml:221-225](https://github.com/Fission-AI/OpenSpec/blob/7413e4142d8e1639f03dd718f654b771cc2b874d/schemas/spec-driven/schema.yaml#L221-L225))
