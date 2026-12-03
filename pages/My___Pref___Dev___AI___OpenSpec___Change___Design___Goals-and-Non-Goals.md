@@ -2,3 +2,7 @@
 	- the purpose of the section is to help me identify my opportunities for distraction and fence off scope creep at this point, not to pad the list. follow [[My/Principle/Simplify]] and omit items that are unnecessary. If there are no non-goals, just put "none."
 	- every `Non-Goals` entry in `design.md` should be a goal I'd actually consider as a competing priority at this time. it should not be just "something to not do." See also [[My/AI/Rule/Prune useless commandments]]
 	- follow [[My/AI/Rule/State the Positive]]: state each one in the positive, as the goal itself, not as "does not do X" which would introduce a double negative; see also [[My/Pref/Writing/Avoid double negatives]]
+	- ### What [[OpenSpec]] says
+		- Read at [7413e41 docs(lifecycle): guide to running custom checks with lifecycle actions](https://github.com/Fission-AI/OpenSpec/commit/7413e4142d8e1639f03dd718f654b771cc2b874d).
+		- Goals / Non-Goals covers what the design achieves and explicitly excludes, adding design-level boundaries to the proposal's scope. ([schemas/spec-driven/schema.yaml:179](https://github.com/Fission-AI/OpenSpec/blob/7413e4142d8e1639f03dd718f654b771cc2b874d/schemas/spec-driven/schema.yaml#L179))
+		- The template labels Non-Goals "What is explicitly out of scope". ([schemas/spec-driven/templates/design.md:12-13](https://github.com/Fission-AI/OpenSpec/blob/7413e4142d8e1639f03dd718f654b771cc2b874d/schemas/spec-driven/templates/design.md#L12-L13))

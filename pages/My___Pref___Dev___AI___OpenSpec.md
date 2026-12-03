@@ -5,11 +5,17 @@
 		- add an explicit review phase after drafting proposal/design/tasks: check the draft against those rules, revise, and only then hand it to me for review
 		- goal: OpenSpec documents should read as well-written on first read, not need a request for a rewrite pass from me
 	- ## [[OpenSpec/Change/Proposal]]
+		- [[My/Pref/Dev/AI/OpenSpec/Change/Proposal]]
 		- [[My/Pref/Dev/AI/OpenSpec/Change/Proposal/Why]]
 	- ## [[OpenSpec/Change/Design]] Preferences
+		- [[My/Pref/Dev/AI/OpenSpec/Change/Design]]
 		- [[My/Pref/Dev/AI/OpenSpec/Change/Design/Questions]]
 		- [[My/Pref/Dev/AI/OpenSpec/Change/Design/Goals-and-Non-Goals]]
 		- [[My/Pref/Dev/AI/OpenSpec/Change/Design/Cite-My-Principles]]
+	- ## [[OpenSpec/Change/Specs]]
+		- [[My/Pref/Dev/AI/OpenSpec/Change/Specs]]
+	- ## [[OpenSpec/Change/Tasks]]
+		- [[My/Pref/Dev/AI/OpenSpec/Change/Tasks]]
 	- ## Extra folders in [[OpenSpec/Change]]s
 		- [[My/Pref/Dev/AI/OpenSpec/Change/Experiments]]
 		- [[My/Pref/Dev/AI/OpenSpec/Change/References]]

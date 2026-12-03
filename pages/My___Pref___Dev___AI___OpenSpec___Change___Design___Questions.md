@@ -12,3 +12,10 @@
 - ## Keep `Resolved Questions` an append-only log; keep `Decisions` current
 	- `Decisions` holds the current state of the design as living prose — rewrite it as understanding changes
 	- `Resolved Questions` is a transcript of the dialog that produced those decisions — append new questions with the next number, never renumber or reorder past ones
+- ## What [[OpenSpec]] says
+	- Read at [7413e41 docs(lifecycle): guide to running custom checks with lifecycle actions](https://github.com/Fission-AI/OpenSpec/commit/7413e4142d8e1639f03dd718f654b771cc2b874d).
+	- `design.md` has one `## Open Questions` section, for unknowns that can be answered later without changing the specs, the approach or the tasks. Omit it if there are none. ([schemas/spec-driven/schema.yaml:183-184](https://github.com/Fission-AI/OpenSpec/blob/7413e4142d8e1639f03dd718f654b771cc2b874d/schemas/spec-driven/schema.yaml#L183-L184))
+	- A question that would change the specs, the approach or the tasks gets resolved now, by asking the user. ([schemas/spec-driven/schema.yaml:186-188](https://github.com/Fission-AI/OpenSpec/blob/7413e4142d8e1639f03dd718f654b771cc2b874d/schemas/spec-driven/schema.yaml#L186-L188))
+	- The tasks step checks Open Questions first. ([schemas/spec-driven/schema.yaml:206-208](https://github.com/Fission-AI/OpenSpec/blob/7413e4142d8e1639f03dd718f654b771cc2b874d/schemas/spec-driven/schema.yaml#L206-L208))
+	- The design template leaves the section out. ([schemas/spec-driven/templates/design.md:3-19](https://github.com/Fission-AI/OpenSpec/blob/7413e4142d8e1639f03dd718f654b771cc2b874d/schemas/spec-driven/templates/design.md#L3-L19))
+	- OpenSpec has no Resolved Questions section. Decisions records each choice with its rationale and alternatives. ([schemas/spec-driven/schema.yaml:180](https://github.com/Fission-AI/OpenSpec/blob/7413e4142d8e1639f03dd718f654b771cc2b874d/schemas/spec-driven/schema.yaml#L180))
