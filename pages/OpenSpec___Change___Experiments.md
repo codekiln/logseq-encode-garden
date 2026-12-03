@@ -1,4 +1,0 @@
-- # [[OpenSpec/Change/Experiments]]
-	- Read at [7413e41 docs(lifecycle): guide to running custom checks with lifecycle actions](https://github.com/Fission-AI/OpenSpec/commit/7413e4142d8e1639f03dd718f654b771cc2b874d).
-	- OpenSpec's docs describe no `experiments/` folder in a change.
-	- Archiving moves the change folder to `changes/archive/` with a date prefix and keeps all its contents. ([docs/concepts.md:549-551](https://github.com/Fission-AI/OpenSpec/blob/7413e4142d8e1639f03dd718f654b771cc2b874d/docs/concepts.md#L549-L551)) The archive code moves the whole directory. ([src/core/archive.ts:712](https://github.com/Fission-AI/OpenSpec/blob/7413e4142d8e1639f03dd718f654b771cc2b874d/src/core/archive.ts#L712))
