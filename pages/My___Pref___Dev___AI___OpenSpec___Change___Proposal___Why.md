@@ -7,9 +7,44 @@ see-also:: [[OpenSpec/Change/Proposal]]
 			- The why should be written to clearly communicate the context that caused this change to be proposed.
 			- Zoom out to 10,000 foot, then zoom in to 1,000 foot.
 		- You should persuade the reader why they should care about this. Respect their time and attention by connecting the dots for them.
+			- Write it like a lawyer's opening statement to a jury. The reader has not decided yet. Give them the need, the constraint that narrows the choices, the choices that were weighed, and the reason this one fits.
+		- Answer the real question the change raises.
+			- A change that adds a test of a storage choice raises the question "why this storage choice?". The Why answers that question first, and only then says why the test is needed.
+		- Stay conceptual. The Why names needs, constraints, options and trade-offs.
+			- Code, file paths, commands and task names belong in What Changes, the design and the tasks.
+		- Support the argument with evidence from outside the change.
+			- Evidence is something the reader can check that this change did not write: a vendor's documentation, a measurement with its date and conditions, a person's request, an earlier decision of mine with a link.
+		- Say what is ambiguous or unproven about the choice, and which other options were close.
+			- An argument that admits its weak points persuades more than one that hides them.
+		- Define each thing the first time it is named, in words the reader already has.
 		- Optionally link to a single rich information center for the project, such as a Claude Artifact.
+			- When that page already compares the options, cite it and summarize its comparison in a few sentences, so the Why can be read alone.
 	- ## Common Issues
 		- Honor [[My/Principle/Dispel Ambiguity]]
 			- Examples
 				- > The course agent reads the course pages from a folder on the machine that runs it.
 					- An AI authored this as a first line in a proposal in the why section, but that just baked in some assumptions from a research prototype. In actuality, I explicitly told multiple agents that I didn't want the course agent to read course pages from a folder on the machine that runs it.
+		- Do not state a design decision as a fact
+			- The Why argues for the decision. A sentence that reports the decision as already true, or as background, skips the argument the section exists to make.
+			- Examples
+				- > A LangSmith deployment of the course agent could read the course pages from the deployment's store through Deep Agents' `StoreBackend`, and docs/hosted-course-pages.md recommends that.
+					- This states the design as a given. The question the reader has is why the store was chosen over the other places the pages could live, and the sentence does not answer it.
+		- Do not cite the change's own files as evidence
+			- A document or a script authored in the same pull request is part of the proposal. It cannot be evidence for the proposal.
+			- Examples
+				- > docs/hosted-course-pages.md recommends that.
+					- The page was written in the same pull request. Citing it is the proposal citing itself.
+				- > The evidence for the recommendation comes from checks/store_backend.py
+					- A Python file is not evidence. If a run of it found something, state the finding, when it was run and on what, and what it does not show.
+		- Do not reference code in the Why
+			- Examples
+				- > Today a person starts the check with `uv run python`, and the run against PostgreSQL needs a longer `uv run --with` command and an environment variable.
+					- This is a detail of a prototype's scaffolding. It gives the reader no reason to care about the change.
+		- "Today" must be true of the world the reader lives in
+			- Examples
+				- > Today a person starts the check with `uv run python`
+					- Today the course agent does not exist and nobody runs anything. Describing a prototype's habits as the present state misleads the reader about what exists.
+		- Do not use a name the reader has not been given
+			- Examples
+				- > the check
+					- What is the check? What does it check, and why does anyone need it? A bare label like this is useless to the reader. Say what the thing does in plain words.
