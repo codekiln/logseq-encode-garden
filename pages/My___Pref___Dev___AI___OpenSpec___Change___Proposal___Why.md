@@ -1,3 +1,5 @@
+see-also:: [[OpenSpec/Change/Proposal]]
+
 # The `## Why` section of an OpenSpec Change
 	- In addition to following [[My/AI/Rule/How to Communicate Effectively With Me]] and its subnamespaces and [[My/Pref/Writing]], the Why section is one of the most important sections of the OpenSpec change.
 	- ## Best Practices
@@ -11,7 +13,3 @@
 			- Examples
 				- > The course agent reads the course pages from a folder on the machine that runs it.
 					- An AI authored this as a first line in a proposal in the why section, but that just baked in some assumptions from a research prototype. In actuality, I explicitly told multiple agents that I didn't want the course agent to read course pages from a folder on the machine that runs it.
-	- ## What [[OpenSpec]] says
-		- Read at [7413e41 docs(lifecycle): guide to running custom checks with lifecycle actions](https://github.com/Fission-AI/OpenSpec/commit/7413e4142d8e1639f03dd718f654b771cc2b874d).
-		- Why takes one or two sentences: what problem does this solve, and why now? ([schemas/spec-driven/schema.yaml:13](https://github.com/Fission-AI/OpenSpec/blob/7413e4142d8e1639f03dd718f654b771cc2b874d/schemas/spec-driven/schema.yaml#L13)) ([schemas/spec-driven/templates/proposal.md:5](https://github.com/Fission-AI/OpenSpec/blob/7413e4142d8e1639f03dd718f654b771cc2b874d/schemas/spec-driven/templates/proposal.md#L5))
-		- The proposal as a whole focuses on the why; the how goes in `design.md`. ([schemas/spec-driven/schema.yaml:44-45](https://github.com/Fission-AI/OpenSpec/blob/7413e4142d8e1639f03dd718f654b771cc2b874d/schemas/spec-driven/schema.yaml#L44-L45))
