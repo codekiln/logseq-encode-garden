@@ -19,6 +19,9 @@ see-also:: [[OpenSpec/Change/Proposal]]
 		- Define each thing the first time it is named, in words the reader already has.
 		- Optionally link to a single rich information center for the project, such as a Claude Artifact.
 			- When that page already compares the options, cite it and summarize its comparison in a few sentences, so the Why can be read alone.
+		- Keep the Why within OpenSpec's limit of 50 to 1,000 characters, links included.
+			- OpenSpec's proposal validator refuses a longer Why with "Why section should not exceed 1000 characters". In OpenSpec 2.2.0, `openspec validate --strict` does not run that check, so a passing validate does not show the Why is short enough. Count the characters.
+			- The Why holds the argument in about six sentences. The comparison of options and the evidence go at the top of the design's Context, and the Why says so.
 	- ## Common Issues
 		- Honor [[My/Principle/Dispel Ambiguity]]
 			- Examples
