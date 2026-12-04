@@ -1,0 +1,66 @@
+tags:: [[Diataxis/Tutorial]]
+logseq-entity:: [[Logseq/Entity/Diataxis/Tutorial]]
+see-also:: [[nvim/Plugin/sidekick.nvim]], [[LazyVim/Q/Which Neovim plugin for Claude Code or Codex should I install first?]], [[LazyVim/Q/Which Neovim plugins let me use Claude Code or Codex the way the VS Code extensions do?]]
+
+- # Tutorial: Use [[Claude/Code]] from [[LazyVim]] with [[nvim/Plugin/sidekick.nvim]]
+	- ## What You'll Create
+		- We will start Claude Code in its own [[tmux]] window from inside [[nvim]], send it a line, a selection and a whole file, ask it a question, restart Neovim and reconnect to the same conversation, then run [[Codex]] beside it.
+	- ## Prerequisites
+		- The `ai.sidekick` LazyVim extra and the `lua/plugins/sidekick.lua` settings from [[Person/codekiln/GitHub/dotfiles]], deployed to `~/.config/nvim`. Those settings run each CLI in a new window of the current tmux session.
+		- Neovim running inside tmux. Outside tmux, sidekick.nvim opens the CLI in a Neovim terminal instead, and the steps below about tmux windows do not apply.
+		- `claude` and `codex` installed and signed in.
+		- A git repository that Claude Code already trusts. The first time Claude Code starts in a folder, it asks whether you trust it, and you answer that prompt in the Claude window yourself. The steps use `chezmoi/dot_config/nvim/lua/plugins/sidekick.lua` in the dotfiles repository.
+		- Leader is `<Space>`. `<prefix>` is your tmux prefix.
+	- ## Learning Goals
+		- Start Claude Code from Neovim and move between the two tmux windows.
+		- Send Claude the cursor's location, a selection or the whole file.
+		- Reconnect to a running Claude after restarting Neovim.
+		- Run Codex as a second CLI and choose which one gets each send.
+	- ## Steps
+		- ### 1. Open a file in Neovim inside tmux
+			- In a tmux window, `cd` into the dotfiles repository and run `nvim chezmoi/dot_config/nvim/lua/plugins/sidekick.lua`.
+		- ### 2. Start Claude with `<leader>as`
+			- In Normal mode, press `<leader>as`. A picker titled `Select CLI tool` opens.
+			- Rows marked with `[tmux:<session>]` are CLIs that are already running, including ones in other tmux sessions. A row with a bare name, such as `claude`, starts a new one.
+			- Move to the bare `claude` row and press `<CR>`.
+			- A new tmux window named `claude` appears in the status bar, and Claude Code starts in it. The cursor stays in Neovim.
+			- Press `<prefix> l` to go to the Claude window, and `<prefix> l` again to come back to Neovim.
+			- Notice: the CLI runs in its own tmux window, so Claude's output never covers the file.
+		- ### 3. Send the cursor's location with `<leader>at`
+			- Put the cursor on line 13, `enabled = true,`, and press `<leader>at`.
+			- Press `<prefix> l`. Claude's prompt reads `@chezmoi/dot_config/nvim/lua/plugins/sidekick.lua#L13 :C2`, a reference to the file, line 13 and column 2.
+			- Type `What does this setting do? Answer in one sentence.` after it and press `<CR>`. Claude reads the file and answers about the line you were on.
+			- Press `<prefix> l` to return to Neovim.
+			- Notice: `<leader>at` works on a selection too, and then it sends the line range, such as `:L9-L12`. Claude reads the lines itself; the prompt holds only the reference.
+		- ### 4. Send a selection with `<leader>av`
+			- Press `V` on line 17, move down to line 20, and press `<leader>av`.
+			- In the Claude window, the prompt now holds the four comment lines themselves, starting `-- The default, "terminal", starts a separate tmux session`.
+			- Press `<Esc>` twice in the Claude window to clear the prompt, then `<prefix> l` to go back.
+			- Notice: `<leader>av` pastes the text, so it suits code that is not saved yet or that came from somewhere else. `<leader>at` sends a reference to the saved file.
+		- ### 5. Send the whole file with `<leader>af`
+			- In Normal mode, press `<leader>af`.
+			- Claude's prompt reads `@chezmoi/dot_config/nvim/lua/plugins/sidekick.lua`, a reference to the whole file.
+			- Clear it with `<Esc>` twice, and return to Neovim.
+		- ### 6. Restart Neovim and reattach with `<leader>aa`
+			- Quit Neovim with `:qa`. The `claude` window stays in the status bar, and Claude is still running in it.
+			- Open the same file again in Neovim and press `<leader>aa`.
+			- The `Select CLI tool` picker lists the running Claude, marked `[tmux:<this session>]`. Pick that row.
+			- Put the cursor on a line and press `<leader>at`. The location arrives in the same Claude window, below the answer from step 3.
+			- Notice: in a fresh Neovim, `<leader>at` with no Claude attached starts a new one. Attach with `<leader>aa` first to keep the conversation.
+		- ### 7. Run Codex beside Claude
+			- Press `<leader>as`, type `codex` to filter the list, and press `<CR>`. A second tmux window named `codex` opens with Codex in it.
+			- Press `<leader>at`. With two CLIs attached, a picker asks which one gets the text. Pick `codex`.
+			- Go to the Codex window with `<prefix> w`. Codex's prompt reads `@chezmoi/dot_config/nvim/lua/plugins/sidekick.lua :L20:C2`; Codex shows the reference as sidekick.nvim sent it.
+			- Ask it `What does this line do? Answer in one sentence.` and press `<CR>`.
+			- Back in Neovim, press `<leader>ad` and pick `codex`. Neovim detaches from Codex, and Codex keeps running in its window.
+			- Press `<leader>at` again. With only Claude attached, the location goes straight to Claude with no picker.
+		- ### 8. Close the CLIs
+			- In each CLI's window, quit it the usual way: `/exit` in Claude, `Ctrl-C` twice in Codex. The window closes with the CLI.
+	- ## What You've Learned
+		- `<leader>as` starts a CLI in a new tmux window, and `<prefix> l` moves between it and Neovim.
+		- `<leader>at` sends a reference to the cursor's line or the selected range, `<leader>av` sends the selected text, and `<leader>af` sends a reference to the whole file.
+		- A CLI outlives Neovim, and `<leader>aa` attaches a new Neovim to it.
+		- With several CLIs attached, each send asks which one gets it, and `<leader>ad` detaches one without stopping it.
+	- ## Next Steps
+		- [[nvim/Plugin/sidekick.nvim]] lists the other CLIs it runs, including `copilot` and `cursor-agent`, and covers Copilot's next edit suggestions on `<tab>`.
+		- `<leader>ap` opens a list of ready-made prompts, such as explaining or reviewing the code under the cursor.
