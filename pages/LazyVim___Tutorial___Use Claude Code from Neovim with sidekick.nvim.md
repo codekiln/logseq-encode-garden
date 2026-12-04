@@ -4,17 +4,18 @@ see-also:: [[nvim/Plugin/sidekick.nvim]], [[LazyVim/Q/Which Neovim plugin for Cl
 
 - # Tutorial: Use [[Claude/Code]] from [[LazyVim]] with [[nvim/Plugin/sidekick.nvim]]
 	- ## What You'll Create
-		- We will open this page in [[nvim]], start Claude Code in its own [[tmux]] window, send it a line, a selection and the whole page, ask it about them, restart Neovim and reconnect to the same conversation, then run [[Codex]] beside it.
+		- We will open this page in [[nvim]], start a Claude Code agent for this garden, send it a line and a selection from the page, have it rewrite a line of the page and put it back, reconnect to it after restarting Neovim, then send the same page to [[Codex]].
 	- ## Prerequisites
-		- The `ai.sidekick` LazyVim extra and the `lua/plugins/sidekick.lua` settings from [[Person/codekiln/GitHub/dotfiles]], deployed to `~/.config/nvim`. Those settings run each CLI in a new window of the current tmux session.
-		- Neovim running inside tmux. Outside tmux, sidekick.nvim opens the CLI in a Neovim terminal instead, and the steps about tmux windows do not apply.
+		- The `ai.sidekick` LazyVim extra and the `lua/plugins/sidekick.lua` settings from [[Person/codekiln/GitHub/dotfiles]], deployed to `~/.config/nvim`. Those settings start each CLI in a new window of the current [[tmux]] session.
+		- Neovim running inside tmux.
 		- `claude` and `codex` installed and signed in.
-		- Leader is `<Space>`. The tmux prefix is `Ctrl-b`, tmux's default. `Ctrl-b l` means press `Ctrl-b`, let go, then press `l`.
+		- Leader is `<Space>`. `<tmux-prefix>` is the [[tmux/Prefix]], `Ctrl-b` unless your tmux config changes it. `<tmux-prefix> w` means press `Ctrl-b`, let go, then press `w`.
 	- ## Learning Goals
-		- Start Claude Code from Neovim and move between the two tmux windows.
-		- Send Claude the cursor's location, a selection or the whole file.
-		- Reconnect to a running Claude after restarting Neovim.
-		- Run Codex as a second CLI and choose which one gets each send.
+		- Start a Claude Code agent from Neovim and move between it and the page.
+		- Send the agent the cursor's location or a selection.
+		- Have the agent change the page and see the change in Neovim.
+		- Reconnect to a running agent after restarting Neovim.
+		- Send the same context to Codex instead.
 	- ## Steps
 		- ### 1. Open this page in Neovim inside tmux
 			- In a tmux window, run:
@@ -22,51 +23,59 @@ see-also:: [[nvim/Plugin/sidekick.nvim]], [[LazyVim/Q/Which Neovim plugin for Cl
 			  cd "$(ghq list --full-path --exact github.com/codekiln/logseq-encode-garden)"
 			  nvim "pages/LazyVim___Tutorial___Use Claude Code from Neovim with sidekick.nvim.md"
 			  ~~~
-			- Neovim opens this page. The CLIs you start below run in the garden's root, the directory Neovim started in.
-		- ### 2. Start Claude with `<leader>as`
+			- Neovim opens this page. An agent you start from here works in the garden's root, the directory Neovim started in.
+		- ### 2. Start a garden agent with `<leader>as`
 			- In Normal mode, press `<leader>as`. A picker titled `Select CLI tool` opens.
-			- Rows marked with `[tmux:<session>]` are CLIs that are already running, including ones in other tmux sessions. A row with a bare name, such as `claude`, starts a new one.
+			- Rows with a `[tmux:<session>]` tag are agents already running in your tmux sessions, and the `⋮` column names the repository each one works in. A row with a bare name, such as `claude`, starts a new agent.
 			- Move to the bare `claude` row and press `<CR>`.
-			- A new tmux window named `claude` appears in the status bar, and Claude Code starts in it. The cursor stays in Neovim.
-			- Press `Ctrl-b l` to go to the Claude window, and `Ctrl-b l` again to come back to Neovim. `Ctrl-b l` is tmux's key for the window you were in last.
-			- Notice: if Claude asks whether you trust the folder, answer it in the Claude window. Claude asks once per folder.
-		- ### 3. Send the cursor's location with `<leader>at`
-			- Type `/Send the cursor` and press `<CR>`. The cursor lands on this step's heading.
-			- Press `<leader>at`.
-			- Press `Ctrl-b l`. Claude's prompt holds `@"pages/LazyVim___Tutorial___Use Claude Code from Neovim with sidekick.nvim.md"#L33 :C13`, a reference to the file, line and column of the cursor. The quotes are there because the file name has spaces.
+			- A tmux window named `claude` appears in the status bar, and a notification reads `Started claude in a new tmux window`. The cursor stays in Neovim.
+			- Notice: picking a tagged `claude` row whose `⋮` column reads `logseq-encode-garden` connects to that running garden agent instead. Sends then go to it in its own tmux session.
+		- ### 3. Visit the agent and come back
+			- The status bar shows the new window's number in front of its name, such as `1:claude`. Press `<tmux-prefix>` and then that number, here `<tmux-prefix> 1`. The `claude` window comes up.
+			- Claude Code is waiting for a prompt. If it asks whether you trust the folder, answer it here; it asks once per folder.
+			- Press `<tmux-prefix> l`. You are back in Neovim. [[tmux/Keyshort/Window/Last Window]] goes to the window you were in before, so from now on `<tmux-prefix> l` takes you between Neovim and Claude.
+		- ### 4. Ask about a line with `<leader>at`
+			- Type `/Ask about a line` and press `<CR>`. The cursor lands on this step's heading.
+			- Press `<leader>at`, then `<tmux-prefix> l`.
+			- Claude's prompt holds `@"pages/LazyVim___Tutorial___Use Claude Code from Neovim with sidekick.nvim.md"#L37 :C13`, a reference to the page, line and column of the cursor. The quotes are there because the file name has spaces.
 			- Type `What does this step teach? Answer in one sentence.` after it and press `<CR>`. Claude reads the page and answers about this step.
-			- Press `Ctrl-b l` to return to Neovim.
-			- Notice: `<leader>at` works on a selection too, and then it sends the range of lines. Claude reads the lines itself; the prompt holds only the reference.
-		- ### 4. Send a selection with `<leader>av`
-			- Type `/Send a selection` and press `<CR>`. Press `V`, then `4j` to select the heading and the next four lines, and press `<leader>av`.
-			- Press `Ctrl-b l`. The prompt now holds those five lines themselves, starting with this step's heading.
-			- Press `<Esc>` twice in the Claude window to clear the prompt, then `Ctrl-b l` to go back.
-			- Notice: `<leader>av` pastes the text, so it suits code that is not saved yet. `<leader>at` sends a reference to the saved file.
-		- ### 5. Send the whole page with `<leader>af`
-			- In Normal mode, press `<leader>af`.
-			- Press `Ctrl-b l`. Claude's prompt holds `@"pages/LazyVim___Tutorial___Use Claude Code from Neovim with sidekick.nvim.md"`, a reference to the whole file.
-			- Clear it with `<Esc>` twice, and press `Ctrl-b l` to return.
-		- ### 6. Restart Neovim and reattach with `<leader>aa`
+			- Press `<tmux-prefix> l` to return to Neovim.
+			- Notice: the prompt holds only a reference, and Claude reads the lines itself. With lines selected, `<leader>at` sends the range, such as `:L37-L42`.
+		- ### 5. Have the agent rewrite a line with `<leader>av`
+			- Practice line: the agent rewrites this sentence.
+			- Type `/Practice` and press `<CR>`. The cursor lands on the bullet above.
+			- Press `V` to select that bullet, then `<leader>av`, then `<tmux-prefix> l`.
+			- The prompt holds the selected text itself: `- Practice line: the agent rewrites this sentence.`
+			- Type `Rewrite this bullet in the page so it reads "Practice line: rewritten by Claude." Change nothing else.` after it and press `<CR>`. If Claude asks to edit the file, allow it.
+			- Press `<tmux-prefix> l` to return to Neovim, and run `:checktime`. Neovim reloads the page from disk, and the bullet now reads `Practice line: rewritten by Claude.`
+			- Notice: `<leader>av` sends the text, and `<leader>at` sends a reference to where it is. The text suits a passage you want the agent to work on; the reference suits a question about the page.
+		- ### 6. Have the agent put the line back
+			- Press `<tmux-prefix> l` and send Claude `Put that bullet back the way it was.`
+			- Press `<tmux-prefix> l` and run `:checktime`. The bullet reads `Practice line: the agent rewrites this sentence.` again.
+			- Notice: Neovim does not see the agent's edit until `:checktime`, because the agent runs in a tmux window. sidekick.nvim watches for file changes only when the agent runs in a terminal inside Neovim.
+		- ### 7. Restart Neovim and reconnect with `<leader>aa`
 			- Quit Neovim with `:qa`. The `claude` window stays in the status bar, and Claude is still running in it.
 			- Run the `nvim` command from step 1 again, then press `<leader>aa`.
-			- The `Select CLI tool` picker lists the running Claude, marked `[tmux:<this session>]`. Pick that row.
-			- Type `/Restart Neovim` and press `<CR>`, then press `<leader>at`. Press `Ctrl-b l`: the location arrives in the same Claude window, below the answer from step 3.
-			- Notice: in a fresh Neovim, `<leader>at` with no Claude attached starts a new one. Attach with `<leader>aa` first to keep the conversation.
-		- ### 7. Run Codex beside Claude
-			- Back in Neovim, press `<leader>as`, type `codex` to filter the list, and press `<CR>`. A second tmux window named `codex` opens with Codex in it.
-			- Type `/Run Codex` and press `<CR>`, then press `<leader>at`. With two CLIs attached, a picker asks which one gets the text. Pick `codex`.
-			- Press `Ctrl-b w`. tmux lists the session's windows. Move to `codex` and press `<CR>`. Codex's prompt holds the same reference, written `@pages/… :L55:C13`, exactly as sidekick.nvim sent it.
-			- Ask it `What does this step teach? Answer in one sentence.` and press `<CR>`.
-			- Press `Ctrl-b l` to return to Neovim. Press `<leader>ad` and pick `codex`. Neovim detaches from Codex, and Codex keeps running in its window.
-			- Press `<leader>at` again. With only Claude attached, the location goes straight to Claude with no picker.
-			- Notice: `Ctrl-b l` goes back to the window you were in last, so it reaches Codex only after you have visited Codex once. `Ctrl-b w` reaches any window by name.
-		- ### 8. Close the CLIs
-			- In each CLI's window, quit it the usual way: `/exit` in Claude, `Ctrl-c` twice in Codex. The window closes with the CLI.
+			- The `Select CLI tool` picker opens. Pick the `claude` row tagged with this tmux session's name.
+			- Type `/Restart Neovim` and press `<CR>`, then press `<leader>at` and `<tmux-prefix> l`. The reference arrives in the same Claude conversation, below the answers from the earlier steps.
+			- Clear the prompt with `<Esc>` twice, and press `<tmux-prefix> l` to return.
+			- Notice: in a fresh Neovim, `<leader>at` with no agent attached starts a new one. Connect with `<leader>aa` first to keep the conversation.
+		- ### 8. Send the page to Codex
+			- Press `<leader>as`, type `codex` to filter the list, and press `<CR>`. A second tmux window named `codex` opens.
+			- Press `<leader>af`. With two agents connected, a picker asks which one gets the text. Pick `codex`.
+			- The status bar now shows `2:codex`. Press `<tmux-prefix> 2`. Codex's prompt holds `@pages/LazyVim___Tutorial___Use Claude Code from Neovim with sidekick.nvim.md`, a reference to the whole page.
+			- Add `List this page's step headings.` and press `<CR>`. If Codex was showing a notice, such as an available update, that `<CR>` closes it, and a second `<CR>` sends the prompt. Codex reads the page and lists the nine steps.
+			- Press `<tmux-prefix> l` to return to Neovim. Press `<leader>ad` and pick `codex`. Neovim disconnects from Codex, and Codex keeps running in its window.
+			- Press `<leader>at`. With only Claude connected, the reference goes straight to Claude with no picker.
+		- ### 9. Close the agents
+			- In each agent's window, quit it the usual way: `/exit` in Claude, `Ctrl-c` twice in Codex. The window closes with the agent.
 	- ## What You've Learned
-		- `<leader>as` starts a CLI in a new tmux window, and `Ctrl-b l` moves between it and Neovim.
-		- `<leader>at` sends a reference to the cursor's line or the selected range, `<leader>av` sends the selected text, and `<leader>af` sends a reference to the whole file.
-		- A CLI outlives Neovim, and `<leader>aa` attaches a new Neovim to it.
-		- With several CLIs attached, each send asks which one gets it, and `<leader>ad` detaches one without stopping it.
+		- `<leader>as` starts an agent in a new tmux window or connects to one already running.
+		- `<tmux-prefix>` and a window's number reach an agent's window, and `<tmux-prefix> l` goes back and forth between it and Neovim.
+		- `<leader>at` sends a reference to the cursor's line or the selected range, `<leader>av` sends the selected text, and `<leader>af` sends a reference to the whole page.
+		- An agent can edit the page you are reading, and `:checktime` loads its edit into Neovim.
+		- An agent outlives Neovim, and `<leader>aa` connects a new Neovim to it.
+		- With several agents connected, each send asks which one gets it, and `<leader>ad` disconnects one without stopping it.
 	- ## Next Steps
 		- [[nvim/Plugin/sidekick.nvim]] lists the other CLIs it runs, including `copilot` and `cursor-agent`, and covers Copilot's next edit suggestions on `<tab>`.
 		- `<leader>ap` opens a list of ready-made prompts, such as explaining or reviewing the code under the cursor.
