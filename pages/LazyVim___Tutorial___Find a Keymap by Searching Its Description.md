@@ -1,0 +1,41 @@
+logseq-entity:: [[Logseq/Entity/Diataxis/Tutorial]]
+tags:: [[Diataxis/Tutorial]]
+see-also:: [[LazyVim/Q/In LazyVim, how can I open a Markdown link with a keyboard shortcut?]], [[nvim/Plugin/which-key.nvim/Tutorial/Navigate My Which-Key Menus]], [[LazyVim/Keyshort/Search]]
+
+- # Tutorial: Find a Keymap by Searching Its Description in [[LazyVim]]
+	- ## What You'll Create
+		- We will find the key that opens a link in the browser by typing words from its description, then use that key on a GitHub link in a Markdown file.
+	- ## Prerequisites
+		- [[LazyVim]] with the [[nvim/Plugin/snacks.nvim/Picker]], and [[nvim]] 0.11 or later.
+		- A Markdown file open that contains a link such as `[langchain-ai/langsmith-codex-plugins](https://github.com/langchain-ai/langsmith-codex-plugins)`.
+	- ## Learning Goals
+		- Search every keymap by description, the way the VS Code command palette searches commands.
+		- Read the mode letter in front of each keymap.
+		- Open a URL under the cursor with `gx`.
+	- ## Steps
+		- ### 1. Notice what the leader popup leaves out
+			- In Normal mode, press `<Space>` and wait. The [[nvim/Plugin/which-key.nvim]] popup lists the next key for every `<leader>` group: `s` for search, `g` for git, and so on.
+			- Notice that the popup only shows mappings that start with `<Space>`. A key such as `gx` never appears here.
+			- Press `Esc` to close it.
+		- ### 2. Open the keymap picker
+			- Press `<Space>sk`, Search Keymaps.
+			- A picker titled **Keymaps** opens. Each row shows an icon, a mode letter, the key sequence, what it runs, and its description.
+		- ### 3. Search by description
+			- Type `uri`.
+			- You will see `n gx` and `x gx` at the top, both described as "Opens filepath or URI under cursor".
+			- Notice that the search matches the description, so you can find a key from a word for what it does.
+		- ### 4. Read the mode letter
+			- The letter before the key is the mode the mapping works in. `n` is Normal mode, `x` is Visual mode, `i` is Insert, `o` is operator-pending (after `d`, `y` or `c`), and `t` is Terminal.
+			- `n gx` opens the URL under the cursor. `x gx` opens exactly the text selected with `v`, which helps when the text under the cursor isn't recognized as a URL.
+			- `gsa` from [[LazyVim/plugins/extras/coding/mini-surround]] also appears twice: in Normal mode it takes a motion, and in Visual mode it surrounds the selection.
+		- ### 5. Ignore the preview error on built-in keys
+			- With `n gx` highlighted, the preview pane may show `error: file not found: .../runtime/lua/vim/_core/defaults`.
+			- The preview tries to show the source of the mapping. Neovim records its own defaults as `vim/_core/defaults` without the `.lua` extension, so the preview can't open the file. The mapping itself works. Keymaps from LazyVim and plugins preview their source normally.
+			- Press `Esc` twice to leave the picker.
+		- ### 6. Open the link
+			- Put the cursor anywhere on the link text. The cursor doesn't need to be on the URL, because Neovim reads the destination from the Markdown link.
+			- Press `gx`. The GitHub page opens in the default browser.
+	- ## What You've Learned
+		- `<Space>sk` searches every keymap by key or description. `<Space>sC` does the same for Ex commands, and `<Space>?` lists only the current buffer's keymaps.
+		- The mode letter explains why one key appears more than once.
+		- `gx` hands the link under the cursor to the system. For links to other files in the garden, `gd` is the better key; see [[LazyVim/Q/In LazyVim, how can I open a Markdown link with a keyboard shortcut?]].
