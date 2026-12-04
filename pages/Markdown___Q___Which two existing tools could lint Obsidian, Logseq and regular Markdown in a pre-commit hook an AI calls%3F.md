@@ -3,17 +3,18 @@ see-also:: [[Markdown/Tool/Evaluation/Linters and Auto-Formatters for Table Alig
 
 - # What are the top two existing tools I could put into my [[My/Dotfiles]] to create a pre-commit [[git/hook]] that lints [[Obsidian]] Markdown, [[Logseq]] Markdown and regular [[Markdown]], which an AI could call inside a git hook to make sure it didn't break formatting?
 	- ## [[AI Answer]]
-		- **Short answer:** [[rumdl]] for the fast syntax check, and [[hyalo-cli]] for checking that Obsidian wikilinks resolve. Neither one understands Logseq's outline format, so Logseq block references need a small script of your own.
-		- Untested: the claims below come from each tool's documentation and from the CommonMark grammar. Run both against the `<Course Name>` page before relying on them.
+		- **Short answer:** [[rumdl]] for the fast syntax check, and [[hyalo-cli]] for checking that Obsidian wikilinks resolve. Neither one catches the `<Course Name>` placeholder, and neither understands Logseq's outline format, so the placeholder and Logseq block references both need a small script of your own.
+		- rumdl 0.3.10 was run on test pages on [[2026-12-04 Fri]]. The hyalo-cli claims come from its README and are untested.
 		- ## [[rumdl]]: the fast syntax check
 			- Source: [rvben/rumdl](https://github.com/rvben/rumdl). Docs: [rumdl.dev](https://rumdl.dev) and the [README on docs.rs](https://docs.rs/crate/rumdl/0.2.4/source/README.md).
 			- A [[Rust]] reimplementation of [[markdownlint]]. It implements all 53 markdownlint rules under the same IDs, reads existing `.markdownlint.*` config files, and adds rules of its own. Exit code 1 means violations and exit code 2 means the tool failed.
 			- **Speed:** its [comparison page](https://docs.rs/crate/rumdl/0.2.4/source/docs/markdownlint-comparison.md) claims 10 to 30 times faster than markdownlint on a single file. A handful of staged files should finish well under a second, and the tool never makes network requests.
 			- **Obsidian:** it ships an [`obsidian` flavor](https://docs.rs/crate/rumdl/0.2.4/source/docs/flavors/obsidian.md) that accepts `#tags`, callouts, `%%comments%%`, `==highlights==`, Dataview fields and Templater `<% %>` tags. The docs list wikilinks and block references as compatible but describe no rule that parses them. It does not check that a wikilink's target exists.
 			- **Logseq:** there is no Logseq flavor. Tab-indented `- ` blocks will trip the hard-tab rule (MD010) and the list-indent rules, and `key:: value` lines and `((block refs))` read as plain text. A Logseq config would turn those rules off and keep the HTML and code-block rules.
-			- **The `<Course Name>` case:** rule MD033 reports raw HTML. Under CommonMark, `<Course Name>` is a well-formed opening tag named `Course` with an attribute `Name`, which is why Obsidian swallowed the rest of the page. MD033 should report it as the element `Course`, as long as `allowed-elements` stays empty.
+			- **The `<Course Name>` case:** missed. Under CommonMark, `<Course Name>` is a well-formed opening tag named `Course` with an attribute `Name`, which is why Obsidian swallowed the rest of the page. rumdl's MD033 reports only known HTML element names: on a test page it reported `<div>` and passed both `<Course Name>` and `<course>`, with or without the `obsidian` flavor.
 			- **Links:** MD057 checks that relative Markdown links point at files that exist, and MD051 checks `#fragment` anchors, across files when given a directory.
 			- **Pre-commit:** [rvben/rumdl-pre-commit](https://github.com/rvben/rumdl-pre-commit) provides the hook ids `rumdl` and `rumdl-fmt`. From [[lefthook]], `rumdl check {staged_files}` works directly. A `[per-file-flavor]` table maps globs to flavors, so one config can treat a vault's pages as `obsidian` and a README as `standard`.
+			- **Speed on a garden:** 40 pages of this garden took well under a second. With the garden's `.markdownlint.yaml`, which rumdl reads, the remaining noise was MD005 on most outlines and MD031 next to fenced code blocks inside bullets. `rumdl fmt` would fix MD031 by adding blank lines, which Logseq pages do not allow.
 			- **Layer:** the fast syntax check. Its docs describe no check for unclosed code fences or malformed YAML frontmatter.
 		- ## [[hyalo-cli]]: checking that wikilinks resolve
 			- Source and docs: [hyalo-cli on crates.io](https://crates.io/crates/hyalo-cli) and its [README on docs.rs](https://docs.rs/crate/hyalo-cli/0.7.3/source/README.md).
@@ -26,6 +27,7 @@ see-also:: [[Markdown/Tool/Evaluation/Linters and Auto-Formatters for Table Alig
 			- **Layer:** the link check, for Obsidian vaults.
 		- ## What neither tool covers
 			- **Logseq block references.** In Logseq every `[[Page]]` resolves, because a link alone makes the page exist. The links that can actually break are `((uuid))` block references and links to files under `assets/`. A short script can collect each `((uuid))` in the staged files and look for a matching `id:: uuid` line anywhere under `pages/` and `journals/`. [[Person/codekiln/GitHub/logseq-gardener]] already resolves block references when it publishes a garden, so it would be a natural home for this check.
+			- **Angle-bracket placeholders.** A word in angle brackets that is not an HTML element name, such as `<Course Name>`, passes rumdl. A pattern check for `<` followed by a capital letter or a space, outside code, would catch it.
 			- **Logseq properties.** No tool found checks `key:: value` syntax.
 			- **Unclosed code fences and malformed frontmatter.** CommonMark lets an unclosed fence run to the end of the file without error, and neither tool documents a check for it or for invalid YAML.
 		- ## Runners up
