@@ -1,0 +1,42 @@
+logseq-entity:: [[Logseq/Entity/Concept]]
+tags:: [[Diataxis/Concept]]
+see-also:: [[Data/Semantic View]]
+
+- # Semantic Layer
+	- ## Overview
+		- A semantic layer is a set of definitions between raw warehouse tables and the people or programs asking questions of them. It says, once, what "an enrollment" or "revenue" or "active customer" means: which tables, which joins, which filters, which aggregation. Every dashboard, notebook and AI agent then asks for the metric by name instead of rewriting its SQL.
+		- [[Data/Semantic View]] is [[Snowflake]]'s version, built into the warehouse as a database object.
+	- ## Context
+		- The problem is old. Two analysts compute the same metric with slightly different filters, two dashboards disagree, and a meeting is spent finding out why. Business intelligence tools answered it decades ago with modeling layers of their own; SAP BusinessObjects called its layer a universe.
+		- Those layers lived inside one BI tool, so a second tool meant a second set of definitions. The newer push is to keep the definitions in one place that many tools read: in the transformation project (dbt), in a separate service (Cube, AtScale), or in the warehouse itself (Snowflake, Databricks).
+		- AI made it urgent. A model writing SQL from table and column names will guess at joins and filters. Given a semantic layer, it picks a declared metric, and the definition, scope and exclusions come with it. Snowflake's semantic views carry free-text instructions for exactly that reader.
+	- ## Key Principles
+		- **Define a metric once.** The formula lives in the layer; consumers ask for it by name.
+		- **Separate the measure from how it is sliced.** An ordinary SQL view fixes its grouping when it is written. A semantic layer keeps metrics apart from dimensions, so one metric can be grouped by year, by program or by region without a new view for each. Databricks gives this as the reason its metric views are not plain views.
+		- **Business names over physical names.** Logical tables and fields are named for what they mean, with descriptions and synonyms, and mapped to physical columns underneath.
+		- **Joins are declared, not improvised.** Relationships between tables are part of the definition, so a consumer cannot join on the wrong key.
+	- ## Mechanism
+		- The layer holds logical tables mapped to physical ones, relationships, dimensions, row-level facts or measures, and metrics built from them. A consumer sends a request in the layer's terms (these metrics, by these dimensions, with this filter), and the layer generates the SQL with joins and aggregation and runs it on the warehouse.
+		- Where that SQL is generated differs: inside the warehouse's own query engine (Snowflake semantic views, Databricks metric views), in a service between the warehouse and the tools (Cube, the dbt Semantic Layer's MetricFlow engine), or inside one BI tool (Power BI, Looker).
+	- ## What other companies call it
+		- **[[Snowflake]] — semantic view.** A schema-level object with tables, relationships, facts, dimensions and metrics, queried with `semantic_view(...)` and read by Cortex Analyst. It replaced Snowflake's earlier **semantic model** YAML files on a stage.
+		- **[[Databricks]] — metric view.** Defined in YAML and registered in Unity Catalog. Every measure is evaluated through the `MEASURE()` aggregate. Databricks groups it under "Unity Catalog business semantics."
+		- **[[Microsoft/Power BI]] — semantic model.** Microsoft renamed Power BI **datasets** to semantic models in November 2023, saying the old word was too generic and the new one matched the Analysis Services models underneath.
+		- **[[dbt]] — semantic model, in the dbt Semantic Layer.** Each semantic model sits on one dbt model and declares entities (join keys), dimensions and measures; metrics are built from measures. MetricFlow is the engine that turns requests into SQL.
+		- **Looker — LookML model.** A view holds dimensions and measures, an Explore groups views with their joins, and a model sets the connection and its Explores. Google calls LookML Looker's semantic layer.
+		- **Cube — cubes and views.** Cubes hold the business entities, measures, dimensions and joins; views pick fields from several cubes and present them as one dataset to BI tools and apps.
+		- **AtScale — semantic model**, in a separate semantic layer service.
+		- **Shared standard — Open Semantic Interchange (OSI).** Snowflake, Salesforce and dbt Labs launched it on 2025-09-23 so a definition written for one tool can be read by another. dbt Labs open-sourced MetricFlow under Apache 2.0 as a reference implementation, Databricks and AtScale joined later, and the project is moving to the Apache Software Foundation as Apache Ossie (Incubating).
+	- ## Misconceptions
+		- **"A semantic view is a view with nicer column names."** An ordinary view returns fixed rows. A semantic view returns nothing until asked for metrics by dimensions, and computes the aggregation for the grouping the request names.
+		- **"Semantic model" means one thing.** In Power BI it is the published model behind reports; in dbt it is one YAML block over one dbt model; in Snowflake it was the YAML file that semantic views replaced. Check which product someone means.
+		- **"The AI will figure out the metric."** It will produce a number. Whether it is the number the business reports depends on whether a declared metric, with its exclusions and date anchor, was there for it to pick.
+	- ## Sources
+		- [Overview of semantic views](https://docs.snowflake.com/en/user-guide/views-semantic/overview) — Snowflake's semantic view.
+		- [Migrating from the legacy stage API to semantic views](https://docs.snowflake.com/en/user-guide/views-semantic/semantic-models-vs-views) — Snowflake's YAML semantic models and their replacement.
+		- [Unity Catalog metric views](https://docs.databricks.com/aws/en/metric-views) — Databricks metric views and why they differ from standard views.
+		- [New name for Power BI datasets](https://learn.microsoft.com/power-bi/connect-data/service-datasets-rename) — Microsoft's rename to semantic models.
+		- [Semantic models](https://docs.getdbt.com/docs/build/semantic-models) and [About MetricFlow](https://docs.getdbt.com/docs/build/about-metricflow) — dbt's semantic models and engine.
+		- [LookML terms and concepts](https://docs.cloud.google.com/looker/docs/how-project-works) — Looker's views, Explores and models.
+		- [Cube views](https://docs.cube.dev/docs/data-modeling/views) — Cube's cubes and views.
+		- [Ending Semantic Drift](https://www.salesforce.com/blog/ending-semantic-drift-unified-business-logic-foundation/) and [Apache Ossie updates](https://ossie.apache.org/updates/) — the Open Semantic Interchange launch and its move to Apache.
