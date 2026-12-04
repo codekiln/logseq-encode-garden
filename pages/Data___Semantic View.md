@@ -1,6 +1,6 @@
 logseq-entity:: [[Logseq/Entity/Term]]
 tags:: [[Term]]
-see-also:: [[Data/Semantic Layer]], [[Snowflake/Cortex/Agents]]
+see-also:: [[Data/Semantic Layer]], [[Snowflake/Cortex/Agents]], [[Data/Open Semantic Interchange]]
 
 - # Semantic View
 	- A semantic view is a [[Snowflake]] database object that sits on top of ordinary tables and says what their columns mean in business terms. It names the logical tables, the joins between them, and three kinds of field: **dimensions** to group and filter by, **facts** that are row-level values, and **metrics** that are declared aggregations such as a completion rate. It can also carry synonyms, verified example queries and free-text instructions for anyone, human or AI, writing SQL against it.

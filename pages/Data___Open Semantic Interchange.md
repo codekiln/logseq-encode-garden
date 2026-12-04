@@ -1,0 +1,34 @@
+logseq-entity:: [[Logseq/Entity/Standard]]
+see-also:: [[Data/Semantic Layer]], [[Data/Semantic View]]
+
+- # [Open Semantic Interchange (OSI)](https://github.com/apache/ossie)
+	- ## Overview
+		- Open Semantic Interchange is a vendor-neutral file format for semantic models: datasets, the relationships between them, fields, and metrics. A model written once can be read by any tool that implements the spec, so a BI tool, a warehouse and an AI agent compute "revenue" the same way.
+		- On 2026-07-10 the project entered the Apache Incubator and took the name **Apache Ossie (incubating)**. The announcement says the rename avoids confusion with other projects called OSI, and that the spec and its YAML format did not change.
+	- ## Normative links
+		- [apache/ossie](https://github.com/apache/ossie) — the spec repository, Apache 2.0. The old address, `github.com/open-semantic-interchange/OSI`, redirects there. The spec itself is `core-spec/spec.md`, with a JSON Schema beside it.
+		- Released version `0.1.1` (2025-12-11). The main branch is `0.3.0.dev0`, a draft with breaking changes; there is no `0.2.0` release.
+		- [ossie.apache.org](https://ossie.apache.org/) — project site and its [updates page](https://ossie.apache.org/updates/).
+		- [apache/ossie-converters](https://github.com/apache/ossie-converters) — converters between Ossie and dbt, Snowflake, Databricks, Salesforce and Tableau, Power BI, Cube, BigQuery, ThoughtSpot and others.
+	- ## Scope
+		- **Model definition** — the YAML or JSON document: datasets mapped to tables, relationships, fields, metrics, and `ai_context` for descriptions and synonyms. Expressions are written in a portable SQL subset, `OSSIE_SQL_2026`, with vendor dialects allowed as non-portable extras.
+		- **Query interfaces** (drafts) — how a tool asks for metrics by dimensions and gets the same answer from every engine.
+		- **Ontology** — knowledge-graph concepts layered on top of the model.
+	- ## Who is behind it
+		- [[Snowflake]] announced it on 2025-09-23 with [[Salesforce]], dbt Labs and RelationalAI, with BlackRock named as a supporter. Snowflake is called a founding organization in the Apache announcement.
+		- dbt Labs open-sourced its MetricFlow engine under Apache 2.0 at Coalesce on 2025-10-14, and the working group took it as a first reference implementation.
+		- [[Databricks]] joined on 2026-04-02, in the same post where it open-sourced its metric views into Apache Spark. It was not part of the launch.
+		- Later members named on the updates page include AtScale, Collibra, Cube, DataHub, JPMC, Qlik, Starburst and Atlan. The Apache announcement lists Snowflake, Dremio, Salesforce, Databricks, dbt Labs, RelationalAI, GoodData and Honeydew as contributors.
+	- ## How it relates to each vendor's own format
+		- Each vendor keeps its own native object and term, and treats Ossie as the exchange format between them. [[Data/Semantic Layer]] compares the native terms.
+		- **[[Data/Semantic View]] in Snowflake** — `SYSTEM$READ_OSSIE_YAML_FROM_SEMANTIC_VIEW` exports a semantic view as Ossie YAML, and `SYSTEM$CREATE_SEMANTIC_VIEW_FROM_OSSIE_YAML` creates one from it. Both are in preview.
+		- **dbt semantic models and MetricFlow** — MetricFlow is the reference implementation; a converter maps Ossie to dbt `semantic_models` YAML and back.
+		- **Databricks metric views** — a converter maps Ossie to Unity Catalog metric views. Databricks also pushes its own metric views as an open format through Apache Spark, so it backs two tracks.
+	- ## Sources
+		- [apache/ossie README](https://github.com/apache/ossie) and [core-spec/spec.md](https://github.com/apache/ossie/blob/main/core-spec/spec.md) — layers, format, version history; read 2026-12-04.
+		- [Apache Ossie (Incubating): The New Name for Open Semantic Interchange](https://ossie.apache.org/updates/ossie-enters-apache-incubator/) — the 2026-07-10 rename and contributor list.
+		- [Ossie updates](https://ossie.apache.org/updates/) — member announcements by date.
+		- [Snowflake, Salesforce, dbt Labs, and More, Revolutionize Data Readiness for AI with Open Semantic Interchange Initiative](https://www.snowflake.com/en/news/press-releases/snowflake-salesforce-dbt-labs-and-more-revolutionize-data-readiness-for-ai-with-open-semantic-interchange-initiative) — the 2025-09-23 launch.
+		- [dbt Labs Affirms Commitment to Open Semantic Interchange by Open Sourcing MetricFlow](https://www.getdbt.com/blog/dbt-labs-affirms-commitment-to-open-semantic-interchange-by-open-sourcing-metricflow) — MetricFlow under Apache 2.0.
+		- [Announcing General Availability and Open Sourcing of Unity Catalog Business Semantics](https://www.databricks.com/blog/redefining-semantics-data-layer-future-bi-and-ai) — Databricks joining, 2026-04-02.
+		- [SYSTEM$READ_OSSIE_YAML_FROM_SEMANTIC_VIEW](https://docs.snowflake.com/en/sql-reference/functions/system_read_ossie_yaml_from_semantic_view) — Snowflake's export and import functions.
