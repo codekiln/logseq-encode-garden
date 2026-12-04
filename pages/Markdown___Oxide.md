@@ -1,3 +1,7 @@
+logseq-entity:: [[Logseq/Entity/Software/Project]]
+created-by:: [[Person/Felix Zeller]]
+see-also:: [[Marksman]], [[nvim/Plugin/obsidian.nvim]]
+
 - [index - Markdown-Oxide Wiki](https://oxide.md/index)
 	- Promo
 		- Markdown-Oxide is a [PKMS](https://oxide.md/PKMS) that composes with your favorite text-editor through the [LSP](https://oxide.md/LSP).
@@ -9,3 +13,4 @@
 		- [[Rust]]
 	- [[My Notes]]
 		- discovered via https://www.reddit.com/r/logseq/comments/1oknsil/comment/nmfeqyc/
+	- [[LazyVim/Q/Which Obsidian plugin should I add to Neovim?]] compares it with Marksman and obsidian.nvim.
