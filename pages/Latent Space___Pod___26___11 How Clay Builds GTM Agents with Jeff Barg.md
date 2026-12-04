@@ -1,0 +1,122 @@
+logseq-entity:: [[Logseq/Entity/Podcast/Episode]]
+created-by:: [[Person/Alessio Fanelli]], [[Person/Shawn @swyx Wang]]
+date-created:: [[2026/11/26]]
+readwise-link:: https://readwise.io/bookreview/65718134
+snipd-link:: https://share.snipd.com/episode/f8df2883-32f1-49fe-8906-deb044c329ed
+
+- # [How Clay Builds GTM Agents — Jeff Barg, Head of AI](https://lspace.beehiiv.com/podcast/s/latent_space_the_ai_engineer_podcast/how_clay_builds_gtm_agents_jeff_barg_head_of_ai)
+	- [[Latent Space/Pod]], 2026-11-26, 1 h 12 min. [[Person/Alessio Fanelli]] and [[Person/Shawn @swyx Wang]] talk with [[Person/Jeff Barg]], Head of AI at [[ClayCo]], about how Clay builds go-to-market (GTM) agents: the GTM engineer, the Signals product, the Claygent and Sculptor agents, and how Clay evaluates them.
+	- This picks up from [[AI/ES/25/ws/3/How Clay Performs Agent Evaluation]], the AI Engineer Summit 2025 workshop where Clay showed its Claygent evaluations in [[LangSmith]].
+	- ## Notes
+		- The Signals idea carries over to selling training to companies: watch for events in a customer's working life and react to them. When several people who used a product at one company move to another company, reach out to them at the new one. When someone who used the product is promoted, reach out then. Clay keeps the state across events, so a rule can wait for three people from one company to land at the same new company, which a simple A-to-B automation such as Zapier cannot do ([15:17](https://share.snipd.com/snip/0522dbba-564d-427d-b050-ef70077248df)).
+		- Clay's measure for agents is what they did, not how the chat reads: whether they called the right tools and left the table in the expected state, tested on tables the size of real enterprise data ([23:01](https://share.snipd.com/snip/f65c4dac-791d-4508-986a-96e3ddd96606), [23:14](https://share.snipd.com/snip/d99d3cff-d53d-43b9-9096-27ef056ed773)).
+	- ## Snips
+		- ### What Clay is
+			- [00:58 — Clay Turned A Spreadsheet Into A Creative Growth Tool](https://share.snipd.com/snip/3370cad5-1463-40b5-8b00-9d3872fc4476)
+				- Clay began seven years ago as a low-code spreadsheet for building prospect lists and finding customers.
+				- It now enriches those lists with revenue, funding, CEO, and location data to identify the best prospects.
+				- [Readwise](https://readwise.io/open/1079381159)
+			- [00:58 — Clay Turns Company Lists Into Qualified Prospects](https://share.snipd.com/snip/1173b011-26eb-4573-a04a-261fe160dffb)
+				- Clay helps teams build prospecting lists, then uses agents and data providers to enrich and qualify them.
+				- Revenue, funding, CEO identity, and locations become filters for identifying the best customers.
+				- [Readwise](https://readwise.io/open/1079381136)
+			- [07:37 — Clay Trades Simplicity For Programmability](https://share.snipd.com/snip/ab289a96-5d38-4e28-9745-419b6b0f5a48)
+				- Clay’s power comes from combining hundreds of data providers with a deliberately generic, programmable platform.
+				- Flexibility enables unusual workflows, but also creates many opportunities for users to build systems that fail unexpectedly.
+				- [Readwise](https://readwise.io/open/1079504623)
+		- ### The GTM engineer
+			- [02:56 — The GTM Engineer Replaces Manual Pipeline Building](https://share.snipd.com/snip/35ef1760-d972-4b77-a70a-dc8691376244)
+				- Clay coined the GTM engineer to replace throwing more people at pipeline growth with engineered systems that find customers.
+				- The role reflects a shift toward automating customer discovery and revenue generation.
+				- [Readwise](https://readwise.io/open/1079503929)
+			- [03:59 — GTM Engineering Blends Agents Data And Software](https://share.snipd.com/snip/147108de-01f6-41d2-8101-bdbdba3a20f8)
+				- GTM engineers combine agent engineering, data engineering, and software engineering to automate customer qualification and outreach.
+				- Clay workflows enrich and filter prospect lists, then research inbound leads and route them to reps or outbound campaigns.
+				- [Readwise](https://readwise.io/open/1079504478)
+			- [04:10 — What A GTM Engineer Actually Does](https://share.snipd.com/snip/a5f882fc-1a71-4d0a-86a1-60b3aba00244)
+				- A GTM engineer combines agent engineering, data engineering, and software engineering to build revenue systems.
+				- Their work ranges from qualifying accounts to orchestrating website-form research, routing, and outbound campaigns.
+				- [Readwise](https://readwise.io/open/1079504443)
+			- [05:02 — GTM Engineers Combine Three Engineering Disciplines](https://share.snipd.com/snip/85874257-de6e-4c8c-8eca-17a24a555cdc)
+				- GTM engineering combines agent engineering, data engineering, and software engineering to automate customer qualification and routing.
+				- Clay workflows enrich and filter lead lists, research inbound companies, then send them to reps or outbound campaigns.
+				- [Readwise](https://readwise.io/open/1079504488)
+			- [10:55 — Clay Won By Focusing On One Customer Persona](https://share.snipd.com/snip/9be6c2e5-267e-4024-881a-51ff906e3c2a)
+				- Clay focused every product decision on the GTM engineer, creating sharper alignment than Avenue’s broader approach.
+				- Avenue had traction but spanned multiple personas and company types without identifying its core customer.
+				- [Readwise](https://readwise.io/open/1079532043)
+		- ### Signals: reacting to events in customers' lives
+			- [11:48 — Clay Turned Static Lists Into Revenue Signals](https://share.snipd.com/snip/d2dc25fe-c93a-4cc6-9c4f-978b862b1d73)
+				- Clay evolved from analyzing static attendee lists into monitoring live revenue events like job changes and promotions.
+				- Jeff Barg helped build the original Signals product, turning market activity into actionable plays.
+				- [Readwise](https://readwise.io/open/1079532080)
+			- [12:21 — Clay Turned Market Signals Into Revenue Systems](https://share.snipd.com/snip/750b5a21-82ea-4062-8f46-cb4ac0ff5366)
+				- Clay evolved from analyzing static lists to monitoring live market events for revenue opportunities.
+				- Its original Signals product tracked new hires and promotions so teams could build actionable plays.
+				- [Readwise](https://readwise.io/open/1079532125)
+			- [12:32 — Clay Turned Static Lists Into Revenue Signals](https://share.snipd.com/snip/15b13344-1fec-4bed-9e48-08f01a322c5d)
+				- After joining Clay, Jeff’s team built Signals to monitor job changes, promotions, and other market events.
+				- The product extended Clay from analyzing static lists into continuously reacting to revenue opportunities.
+				- [Readwise](https://readwise.io/open/1079532138)
+			- [13:25 — Clay Customers Track Every Revenue Signal](https://share.snipd.com/snip/9190e09b-0d41-4c8f-a02e-e2cce850c497)
+				- Clay customers used Signals to monitor enormous volumes of career changes, posts, news, reviews, and customer interactions.
+				- Creative “good market engineers” built surprisingly scaled systems around nearly every observable customer event.
+				- [Readwise](https://readwise.io/open/1079532577)
+			- [13:49 — Clay Users Build Wild Revenue Signals](https://share.snipd.com/snip/20bd5cae-506e-4d90-90ad-0e6eccd8a58f)
+				- Clay’s diverse customers use signals to track every interaction, career change, post, news article, and product review at massive scale.
+				- The flexibility is powerful but overwhelming, because teams can drown in countless events to react to.
+				- [Readwise](https://readwise.io/open/1079532581)
+			- [15:17 — Clay Turns Data Movement Into Stateful Automation](https://share.snipd.com/snip/0522dbba-564d-427d-b050-ef70077248df)
+				- Clay extends beyond Zapier’s simple A-to-B workflows by combining signals with the rest of its data platform.
+				- Users can react when three employees move from one company to another, using shared state.
+				- [Readwise](https://readwise.io/open/1079532648)
+		- ### Claygent and Sculptor
+			- [16:15 — Clay Had Zero AI Staff Despite Being AI Forward](https://share.snipd.com/snip/5e754d38-8c67-42cf-97f8-846190a5b56b)
+				- Clay shifted Jeff into AI leadership after its sole AI engineer left to start a company.
+				- The team had used AI inside workflows but had not yet built dedicated AI workflows or a broader agent strategy.
+				- [Readwise](https://readwise.io/open/1079533004)
+			- [17:52 — Clay Rebuilt Its Agent Stack For Tenfold Growth](https://share.snipd.com/snip/cc8d90da-0d83-4bc2-bd4d-aebb7969576e)
+				- Clay rebuilt its Claygent stack to scale agent-powered web research and structured data extraction across a business that grew roughly tenfold.
+				- More users adopted Claygents than the company’s growth alone would suggest.
+				- [Readwise](https://readwise.io/open/1079535398)
+			- [18:39 — Clay Rebuilt Its Agent Stack For Tenfold Growth](https://share.snipd.com/snip/d87cd66a-3eeb-4920-b492-190c4df4ba7e)
+				- Clay rebuilt its Claygent stack to support dramatically greater usage as the business grew tenfold.
+				- The team scaled web-crawling and structured-data agents beyond the company’s growth rate.
+				- [Readwise](https://readwise.io/open/1079537515)
+			- [20:00 — Claygents Are What Sales Reps Used To Do](https://share.snipd.com/snip/a41ef339-2eae-418f-ba91-9a791bc96cef)
+				- [Readwise](https://readwise.io/open/1079546322)
+			- [20:10 — Claygents Turn Sales Research Into Native Table Data](https://share.snipd.com/snip/5e6048ba-ef6e-4c40-addc-2d1abf0f6950)
+				- Claygents automate research sales reps once did, such as categorizing leads and checking employee counts.
+				- They combine every Clay capability with public-web access, placing results directly in the table.
+				- [Readwise](https://readwise.io/open/1079546323)
+			- [21:53 — Why Early Agents Failed At Long-Horizon Work](https://share.snipd.com/snip/b5e4c017-05a7-4be8-b024-ca4d87691099)
+				- Early Sculptor used a model-driven tool loop, making it effective for adding columns but weak at long-horizon campaign construction.
+				- Agent capability depends heavily on expressive tools and sufficient business context, not just prompt quality.
+				- [Readwise](https://readwise.io/open/1079546324)
+		- ### Evaluating agents
+			- [23:01 — Evaluate Agents By Actions Before Outcomes](https://share.snipd.com/snip/f65c4dac-791d-4508-986a-96e3ddd96606)
+				- Clay evaluated agents by checking whether they called the right tools and produced expected table changes.
+				- Measuring downstream outcomes like qualified meetings remained difficult because customer data was hard to access.
+				- [Readwise](https://readwise.io/open/1079547522)
+			- [23:14 — Evaluate Agents Against Production Reality](https://share.snipd.com/snip/d99d3cff-d53d-43b9-9096-27ef056ed773)
+				- Evaluate agents on tool trajectories and resulting structures, not merely conversational quality.
+				- Test against real production conditions, since enterprise tables with millions of records exposed failures that small-company evals missed.
+				- [Readwise](https://readwise.io/open/1079548097)
+		- ### Training models
+			- [26:41 — Clay Considers Training Its Own Models](https://share.snipd.com/snip/64243fd9-c34a-4194-a52a-7cb867f9272a)
+				- Clay has considered post-training or building its own models, but it was not viable during Jeff Barg’s first 18 months.
+				- Recent advances have made in-house model training increasingly plausible.
+				- [Readwise](https://readwise.io/open/1079548202)
+			- [28:44 — Only Fine Tune When Inference Savings Matter](https://share.snipd.com/snip/21ce6763-8bc1-4af5-88fa-fd5486dea024)
+				- Smaller or post-trained models can preserve capability while reducing inference cost and improving speed.
+				- Wait until substantial inference spend makes savings material; premature optimization is a common trap.
+				- [Readwise](https://readwise.io/open/1079548605)
+		- ### Jeff Barg before Clay
+			- [08:21 — Jeff Barg Built Apps With His High School Friend](https://share.snipd.com/snip/4fade039-d833-4509-9eb1-7c65354ce552)
+				- Jeff Barg co-founded Avenue with a high-school friend after both worked on operations problems at Amazon and Uber.
+				- Their partnership began with tinkering, including one of the first 500 iPad apps, before building observability for marketplace operations.
+				- [Readwise](https://readwise.io/open/1079504773)
+	- ## Sources
+		- [Latent Space episode page and transcript](https://lspace.beehiiv.com/podcast/s/latent_space_the_ai_engineer_podcast/how_clay_builds_gtm_agents_jeff_barg_head_of_ai)
+		- [Snipd episode](https://share.snipd.com/episode/f8df2883-32f1-49fe-8906-deb044c329ed)
+		- [Readwise highlights](https://readwise.io/bookreview/65718134)
