@@ -1,5 +1,5 @@
 logseq-entity:: [[Logseq/Entity/Question]]
-see-also:: [[Ghostty/Q/How can I click on links in Ghostty and have them load in the default browser?]], [[tmux/Option/terminal-features]]
+see-also:: [[Ghostty/Q/How can I click on links in Ghostty and have them load in the default browser?]], [[tmux/Option/terminal-features]], [[tmux/Q/How can I open a link that Claude Code prints from tmux copy mode with the keyboard?]]
 
 - # How can I click a link that [[Claude/Code]] prints inside [[tmux]] with mouse mode on and have it open?
 - ## [[AI Answer]]
