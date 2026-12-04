@@ -1,0 +1,51 @@
+logseq-entity:: [[Logseq/Entity/Question]]
+
+- # Which [[nvim]] plugins let me use [[Claude Code]] or [[Codex]] the way the [[VSCode]] extensions do?
+	- ## [[AI Answer]]
+		- **Short answer:** for Claude Code, use [claudecode.nvim](https://github.com/coder/claudecode.nvim). [[LazyVim]] ships it as the `ai.claudecode` extra. It speaks the same protocol as the VS Code extension, signs in through your own `claude` login, and opens Claude's proposed edits as Neovim diffs that you accept with `:w`. None of the Neovim plugins on GitHub on [[2026-12-04 Fri]] give Codex that same editor link. For Codex, [sidekick.nvim](https://github.com/folke/sidekick.nvim) (the `ai.sidekick` extra) runs `codex` beside the editor and sends it the file or selection, and [CodeCompanion](https://github.com/olimorris/codecompanion.nvim) drives Codex in a chat buffer with diffs to approve.
+		- Sources: the extras in LazyVim 16.0.1 under `~/.local/share/nvim/lazy/LazyVim/lua/lazyvim/plugins/extras/ai/` (the upstream v16.0.2 list is the same), each plugin's README, and the GitHub API for releases and recent commits.
+		- ## Two ways a plugin can reach Claude Code or Codex
+			- **The editor protocol.** The `claude` CLI looks for a lock file in `~/.claude/ide/`, connects to the editor over a local WebSocket, and calls tools the editor offers: read the selection, open a file, show a diff. The VS Code and JetBrains extensions work this way, and claudecode.nvim implements the same protocol in Lua. The CLI runs in a terminal, so it signs in the way it does on its own.
+			- **The [Agent Client Protocol](https://agentclientprotocol.com) (ACP).** [[Zed]] published it so an editor can run an agent as a child process and draw the chat itself. Claude Code and Codex reach it through adapters, [claude-agent-acp](https://github.com/zed-industries/claude-agent-acp) and [codex-acp](https://github.com/agentclientprotocol/codex-acp), which you install separately. The plugin shows the conversation in a Neovim buffer and asks you to approve each edit with a diff.
+		- ## claudecode.nvim
+			- **Repository:** [coder/claudecode.nvim](https://github.com/coder/claudecode.nvim), from Coder. Release v0.4.0 on 2026-11-09, commits as recent as 2026-12-03.
+			- **Sign-in:** none of its own. It runs your installed `claude`, so a Claude Pro or Max subscription from `claude /login` works.
+			- **Engines:** Claude Code only.
+			- **What it does:** sends the visual selection (`<leader>as`) or the current buffer (`<leader>ab`) to Claude, and adds files from the explorer. Claude sees your selection as you move. A proposed edit opens as a Neovim diff: `:w` or `<leader>aa` accepts it, `:q` or `<leader>ad` rejects it. Claude can open files in the editor.
+			- **In tmux:** by default Claude runs in a Neovim terminal split inside the same tmux pane. With `terminal = { provider = "none" }` you start `claude --ide` in a separate tmux pane, and the diffs still open in Neovim. The README gives a `tmux select-pane` hook for focusing that pane after a send.
+			- **LazyVim extra:** `ai.claudecode`, added to LazyVim in October 2025.
+		- ## sidekick.nvim
+			- **Repository:** [folke/sidekick.nvim](https://github.com/folke/sidekick.nvim), by [[Person/Folke Lemaitre]], the author of LazyVim. Release v2.3.0 on 2026-03-20, last commit 2026-09-08.
+			- **Sign-in:** none of its own. It runs each CLI as you installed it: `claude` with your Claude login, `codex` with `codex login` and your ChatGPT account. Its other feature, next-edit suggestions, needs a GitHub Copilot subscription; `nes = { enabled = false }` turns it off.
+			- **Engines:** Claude Code, Codex, Gemini CLI, Copilot CLI, Cursor CLI, OpenCode and others.
+			- **What it does:** opens the CLI you pick and sends it the file, the selection, the function under the cursor or the diagnostics, as text in the prompt. It reloads files the CLI changes. It shows no diffs; each CLI edits files and asks for approval in its own terminal.
+			- **In tmux:** with `cli.mux.enabled = true`, each CLI runs in its own tmux session and survives a Neovim restart. `create = "split"` or `"window"` opens it as a tmux pane or window, and `"terminal"` (the default) shows it in a Neovim terminal. The tmux backend is off by default.
+			- **LazyVim extra:** `ai.sidekick`. It maps `<leader>aa`, `<leader>as` and `<leader>ad`, the same keys the `ai.claudecode` extra maps, so turning on both extras needs one set remapped.
+		- ## CodeCompanion
+			- **Repository:** [olimorris/codecompanion.nvim](https://github.com/olimorris/codecompanion.nvim). Release v20.5.0 on 2026-12-03, commits on 2026-12-04.
+			- **Sign-in:** for Claude Code, run `claude setup-token` and put the token in `CLAUDE_CODE_OAUTH_TOKEN`, which uses a Claude Pro subscription; an API key also works. For Codex, set `auth_method = "chat-gpt"` on the `codex` adapter to use ChatGPT sign-in; the default is `OPENAI_API_KEY`. Its [ACP adapter page](https://codecompanion.olimorris.dev/configuration/adapters-acp) has both setups.
+			- **Engines:** both, over ACP, plus many API providers.
+			- **What it does:** a chat buffer in Neovim with the agent's own tools, slash commands for adding buffers and files, and a diff preview to approve or reject each edit.
+			- **In tmux:** the agent is a child process of Neovim, so the chat lives in a Neovim window and tmux plays no part.
+			- **LazyVim extra:** none.
+		- ## avante.nvim
+			- **Repository:** [yetone/avante.nvim](https://github.com/yetone/avante.nvim). Release v0.5.0 on 2026-10-31, commits as recent as 2026-12-03.
+			- **Sign-in:** its ACP providers `claude-code` and `codex` use the agents' own sign-in. The README points to `:Avante PROVIDER login` for providers that support a subscription, without listing which ones do.
+			- **Engines:** both, over ACP. It began as a Cursor-style chat over model APIs, and the ACP providers came later.
+			- **What it does:** a sidebar chat that follows the agent to the files it edits, and `:Avante acp sessions` resumes sessions started in the CLI.
+			- **In tmux:** same as CodeCompanion.
+			- **LazyVim extra:** `ai.avante`, set up for the Copilot provider; switching it to an ACP provider is your own config.
+		- ## agentic.nvim
+			- **Repository:** [carlos-algms/agentic.nvim](https://github.com/carlos-algms/agentic.nvim). No releases, last commit 2026-11-08.
+			- **Sign-in:** the CLI's existing login, for example `claude /login`.
+			- **Engines:** both, over ACP, through `claude-agent-acp` and `codex-acp`.
+			- **What it does:** a chat panel that uses your CLI's own config, MCP servers and skills, with side-by-side or inline diff previews. Sessions carry between Neovim and the terminal.
+			- **In tmux:** same as CodeCompanion.
+			- **LazyVim extra:** none.
+		- ## Older terminal wrappers
+			- [greggh/claude-code.nvim](https://github.com/greggh/claude-code.nvim) opens `claude` in a terminal split. Its last release, v0.4.3, came out in March 2025, and claudecode.nvim does the same and more.
+			- [johnseth97/codex.nvim](https://github.com/johnseth97/codex.nvim) opens `codex` in a floating terminal. Its last commit was in November 2025. Smaller Codex plugins exist, such as [nwiizo/codex.nvim](https://github.com/nwiizo/codex.nvim), which offers an app-server backend, but each has a few dozen stars at most.
+		- ## Recommendation
+			- Turn on the `ai.claudecode` extra first (`:LazyExtras`). It is the closest match to the VS Code extension, it is a LazyVim extra, and it uses your Claude subscription with no extra setup. To keep Claude in its own tmux pane, set `terminal = { provider = "none" }` and start `claude --ide` there.
+			- For Codex, try `ai.sidekick` with `nes = { enabled = false }` and `cli.mux.enabled = true`, so Codex runs in a tmux split you can reattach to. Remap the sidekick keys that collide with the claudecode ones.
+			- If you want one chat panel for both engines, with a diff to approve on every edit, try CodeCompanion next. It needs the two ACP adapters installed and a `claude setup-token` token, and it has no LazyVim extra.
