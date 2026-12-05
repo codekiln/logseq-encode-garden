@@ -1,0 +1,36 @@
+logseq-entity:: [[Logseq/Entity/Question]]
+see-also:: [[Person/codekiln/GitHub/logseq-gardener/Analysis/Fable/26/09/12/0658 ET A Logseq-aware git merge driver before a CRDT]]
+
+- # Is there open source code from Teamtype or [[Zed]] that a [[Person/codekiln/GitHub/logseq-gardener]] Neovim collaborative-editing plugin could reuse, and do their licenses allow it?
+- ## [[AI Answer]]
+	- **Short answer:** Yes to both. Teamtype is AGPL-3.0-or-later, and logseq-gardener is AGPL-3.0-only, so Teamtype's code can be copied in under the same license. Zed's [[CRDT]] text buffer and its collaboration crates are GPL-3.0-or-later. Section 13 of the GPLv3 permits combining GPLv3 code with AGPLv3 code; the Zed parts stay under the GPL. The two differ in how much work reuse takes. Teamtype is a standalone service with a documented editor protocol and a Neovim plugin. Zed's text buffer is internal to Zed, unpublished, and tied to other Zed crates. Checked with `gh api` on [[2026-12-05 Sat]].
+	- ## Teamtype
+		- [teamtype/teamtype](https://github.com/teamtype/teamtype), formerly Ethersync (github.com/ethersync/ethersync redirects there). About 1,982 stars, last push 2026-12-04, not archived.
+		- **What it is:** a Rust daemon that keeps each shared file as an [Automerge](https://github.com/automerge/automerge) document, with a [Neovim plugin](https://github.com/teamtype/teamtype/tree/main/nvim-plugin) and a VS Code plugin. The daemon crate depends on the published `automerge = "0.12"` ([crates/teamtype/Cargo.toml](https://github.com/teamtype/teamtype/blob/main/crates/teamtype/Cargo.toml)). Editors talk to the daemon over a JSON-RPC protocol documented in the [editor plugin development guide](https://teamtype.github.io/teamtype/editor-plugin-dev-guide.html).
+		- **License:** the [README](https://github.com/teamtype/teamtype/blob/main/README.md#-license) says AGPL version 3 or any later version, and that the project is [REUSE](https://reuse.software) compliant, so each file's header states its license.
+			- [crates/teamtype/src/lib.rs](https://github.com/teamtype/teamtype/blob/main/crates/teamtype/src/lib.rs) and [nvim-plugin/plugin/teamtype.lua](https://github.com/teamtype/teamtype/blob/main/nvim-plugin/plugin/teamtype.lua): `SPDX-License-Identifier: AGPL-3.0-or-later`
+			- [nvim-plugin/lua/teamtype/lsp_util.lua](https://github.com/teamtype/teamtype/blob/main/nvim-plugin/lua/teamtype/lsp_util.lua): `Apache-2.0`, copyright Neovim contributors
+			- Automerge itself is MIT.
+		- **Ways to reuse it:** run the Teamtype daemon and write a client that speaks its editor protocol; copy parts of the Lua plugin or the Rust daemon into logseq-gardener; or depend on Automerge directly, the way Teamtype does.
+	- ## Zed
+		- [zed-industries/zed](https://github.com/zed-industries/zed). GitHub reports no single license for the repository; each crate declares its own in its `Cargo.toml`.
+		- **Crates that matter here, and their licenses:**
+			- [crates/text](https://github.com/zed-industries/zed/blob/main/crates/text/Cargo.toml) — GPL-3.0-or-later. Zed's CRDT text buffer: [text.rs](https://github.com/zed-industries/zed/blob/main/crates/text/src/text.rs) defines `Buffer` and `BufferSnapshot`, with edits identified by Lamport clocks.
+			- [crates/clock](https://github.com/zed-industries/zed/blob/main/crates/clock/Cargo.toml), [crates/rope](https://github.com/zed-industries/zed/blob/main/crates/rope/Cargo.toml) — GPL-3.0-or-later.
+			- [crates/sum_tree](https://github.com/zed-industries/zed/blob/main/crates/sum_tree/Cargo.toml), [crates/collections](https://github.com/zed-industries/zed/blob/main/crates/collections/Cargo.toml), [crates/gpui_util](https://github.com/zed-industries/zed/blob/main/crates/gpui_util/Cargo.toml) — Apache-2.0.
+			- [crates/collab](https://github.com/zed-industries/zed/blob/main/crates/collab/Cargo.toml), [crates/rpc](https://github.com/zed-industries/zed/blob/main/crates/rpc/Cargo.toml), [crates/proto](https://github.com/zed-industries/zed/blob/main/crates/proto/Cargo.toml) — GPL-3.0-or-later.
+			- [crates/vim](https://github.com/zed-industries/zed/blob/main/crates/vim/Cargo.toml) — GPL-3.0-or-later.
+		- **What reuse involves:**
+			- The workspace [Cargo.toml](https://github.com/zed-industries/zed/blob/main/Cargo.toml) sets `publish = false`, so none of these crates are on crates.io. Reuse means a git dependency on the Zed repository or copying the source in.
+			- `text` depends on Zed's own `clock`, `collections`, `gpui_util`, `rope` and `sum_tree`, plus external crates such as `anyhow`, `parking_lot`, `postage`, `regex` and `smallvec`. `rope` pulls in Zed's `ztracing`. Zed makes no promise of a stable API for any of them.
+			- `collab` is the server for Zed's hosted service; it depends on `sea-orm` with Postgres and on LiveKit.
+			- `vim` depends on Zed's `editor` crate, so it is Vim mode for Zed's editor and has nothing to offer a Neovim plugin.
+	- ## License compatibility
+		- **Teamtype into logseq-gardener:** AGPL-3.0-or-later code can be used under AGPL-3.0, which is logseq-gardener's license (`license = "AGPL-3.0-only"` in its [Cargo.toml](https://github.com/codekiln/logseq-gardener/blob/main/Cargo.toml)).
+		- **Zed into logseq-gardener:** [GPLv3 section 13](https://www.gnu.org/licenses/gpl-3.0.html#section13):
+			- > Notwithstanding any other provision of this License, you have permission to link or combine any covered work with a work licensed under version 3 of the GNU Affero General Public License into a single combined work, and to convey the resulting work. The terms of this License will continue to apply to the part which is the covered work, but the special requirements of the GNU Affero General Public License, section 13, concerning interaction through a network will apply to the combination as such.
+		- **Apache-2.0 parts** (Zed's `sum_tree`, `collections`, `gpui_util`; Teamtype's `lsp_util.lua`): the FSF [lists Apache 2.0](https://www.gnu.org/licenses/license-list.html#apache2) as compatible with GPLv3. Their notices have to be kept.
+	- ## How each fits the report's plan
+		- The report [[nvim/Report/26/12/Real-time-collaborative-editing-for-Neovim-Vim-and-AI-coding-agents]] lays out three phases. Phase A is a Rust daemon that owns the text and takes revisioned edits from Neovim and from agents. Phase C replaces the linear revision engine with Yrs, Automerge, Loro or diamond-types.
+		- Teamtype's editor protocol already works the way Phase A describes: editor and daemon both count revisions, and edits carry the revision they apply to. Its Automerge backend is one of the Phase C candidates.
+		- Zed's `text` crate would be another Phase C candidate. Extracting it from the Zed workspace is most of the work.

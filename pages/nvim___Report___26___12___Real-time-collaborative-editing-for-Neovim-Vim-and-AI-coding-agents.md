@@ -1,7 +1,7 @@
 tags:: [[ChatGPT/Deep Research]]
 date-created:: [[2026-12-05 Sat]]
 source:: https://chatgpt.com/c/6b1405dc-4dd4-83e9-9bbc-7ed037f0b3a0
-see-also:: [[Claude/Code]], [[Codex/CLI]], [[CRDT]], [[LazyVim]], [[LazyVim/Log/26/12/05-Sat]], [[LazyVim/Q/How-can-Neovim-show-outside-changes-to-a-file-as-they-happen-like-Logseq-VS-Code-JetBrains-and-Obsidian]], [[nvim]], [[Person/codekiln/GitHub/logseq-gardener]], [[vim]], [[Zed]]
+see-also:: [[Claude/Code]], [[Codex/CLI]], [[CRDT]], [[LazyVim]], [[LazyVim/Log/26/12/05-Sat]], [[LazyVim/Q/How-can-Neovim-show-outside-changes-to-a-file-as-they-happen-like-Logseq-VS-Code-JetBrains-and-Obsidian]], [[nvim]], [[Person/codekiln/GitHub/logseq-gardener]], [[Person/codekiln/GitHub/logseq-gardener/Q/Is-there-open-source-code-from-Teamtype-or-Zed-that-a-logseq-gardener-Neovim-collaborative-editing-plugin-could-reuse-and-do-their-licenses-allow-it]], [[vim]], [[Zed]]
 - # Real-time collaborative editing for Neovim, Vim, and AI coding agents
 	- **Research date: December 5, 2026.**
 	- ## Executive assessment
