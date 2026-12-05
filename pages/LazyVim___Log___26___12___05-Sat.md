@@ -15,8 +15,9 @@ prev:: [[LazyVim/Log/26/09/13 Sun]]
 		- [[Example]] the lines `:-tabmove` and `:+tabmove` in `:help :tabmove`, selected and sent to Claude Code.
 		- which-key's default `defer` starts the popup hidden in linewise (`V`) and blockwise (`<C-V>`) Visual mode until the next key, in every buffer. Not yet checked whether the help selection used `V` and the ordinary one `v`.
 	- Moving to the next and previous tab
-		- `gt` goes to the next tab page and `gT` to the previous one; `3gt` goes to tab page 3. `:help gt` is in `tabpage.txt`.
-		- LazyVim also maps `<leader><tab>]` to the next tab and `<leader><tab>[` to the previous one, with the rest of its tab keys under `<leader><tab>`.
+		- The "tabs" across the top of LazyVim are buffers, drawn by bufferline.nvim, not Vim tab pages. Neovim had one tab page open, so `gT`, `:tabnext 1` and `1gt` had nowhere to go.
+		- `H` and `L` (`Shift-h`, `Shift-l`) go to the previous and next buffer, as do `[b` and `]b`. `` <leader>` `` and `<leader>bb` go back to the last buffer.
+		- Vim tab pages are a separate thing, each holding its own layout of windows: `gt` and `gT` move between them, `3gt` goes to tab page 3 (`:help gt`, in `tabpage.txt`), and LazyVim maps `<leader><tab>]` and `<leader><tab>[` for the same.
 		- Neither turned up in a search of the docs or `:help`, the same trouble as with other Vim keys lately.
 	- Making new pages from Neovim
 		- There is no quick way to make a page by its Logseq name from Neovim; the file name has to be worked out by hand.
