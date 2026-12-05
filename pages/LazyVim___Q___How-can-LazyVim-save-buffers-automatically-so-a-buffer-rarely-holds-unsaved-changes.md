@@ -1,5 +1,5 @@
 logseq-entity:: [[Logseq/Entity/Question]]
-see-also:: [[LazyVim/Q/How-can-Neovim-reload-a-file-the-moment-an-AI-agent-changes-it-on-disk-without-checktime]], [[LazyVim/Q/How-can-I-merge-changes-an-AI-agent-saved-to-a-file-with-my-unsaved-edits-in-Neovim]]
+see-also:: [[LazyVim/Q/How-can-Neovim-reload-a-file-the-moment-an-AI-agent-changes-it-on-disk-without-checktime]], [[LazyVim/Q/How-can-I-merge-changes-an-AI-agent-saved-to-a-file-with-my-unsaved-edits-in-Neovim]], [[LazyVim/Q/How-can-Neovim-show-outside-changes-to-a-file-as-they-happen-like-Logseq-VS-Code-JetBrains-and-Obsidian]]
 
 - # How can [[LazyVim]] save buffers automatically, so a buffer rarely holds unsaved changes?
 	- When [[Claude Code]] or [[Codex]] changes a file that has unsaved changes in [[nvim]], Neovim can't reload it without losing them. If Neovim saved after every pause in typing, there would rarely be unsaved changes in the way.

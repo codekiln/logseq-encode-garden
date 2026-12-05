@@ -1,5 +1,5 @@
 logseq-entity:: [[Logseq/Entity/Question]]
-see-also:: [[tmux/Option/focus-events]], [[nvim/Plugin/sidekick.nvim]]
+see-also:: [[tmux/Option/focus-events]], [[nvim/Plugin/sidekick.nvim]], [[LazyVim/Q/How-can-Neovim-show-outside-changes-to-a-file-as-they-happen-like-Logseq-VS-Code-JetBrains-and-Obsidian]]
 
 - # How can I merge changes an AI agent saved to a file with my unsaved edits in [[nvim]]?
 	- While editing a page in [[LazyVim]], [[Claude Code]] or [[Codex]] in another [[tmux]] window saves a change to the same file. On `:w` Neovim says "WARNING: The file has been changed since reading it!!! Do you really want to write to it (y/n)?". `y` overwrites the agent's change and `:e!` throws away mine. How can the two be merged the way Git merges, with a diff view where the edits overlap?

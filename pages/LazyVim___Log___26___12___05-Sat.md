@@ -41,6 +41,7 @@ prev:: [[LazyVim/Log/26/09/13 Sun]]
 		- Neither answer keeps both: `y` writes over the agent's changes, and `n` followed by `:e!` throws away the unsaved notes. Keeping both took answering `n`, writing the buffer to a separate file with `:w <other file>`, merging the two files outside Neovim, and loading the result with `:e!`.
 		- Frustrating for something that happens every time an agent and Neovim work on the same page. Neovim should offer a merge here.
 		- The goal is the behavior [[Logseq]], [[VSCode]] and [[PyCharm]] already have: the editor shows what is on disk and picks up outside changes without a manual save or reload.
+			- [[LazyVim/Q/How-can-Neovim-show-outside-changes-to-a-file-as-they-happen-like-Logseq-VS-Code-JetBrains-and-Obsidian]]
 		- Related: Neovim in tmux didn't reload agent edits on its own because tmux's `focus-events` was off, so LazyVim's `checktime` on `FocusGained` never ran.
 			- [dotfiles#314](https://github.com/codekiln/dotfiles/issues/314): turn on tmux focus-events so Neovim reloads files agents change.
 		- [[LazyVim/Q/How-can-I-merge-changes-an-AI-agent-saved-to-a-file-with-my-unsaved-edits-in-Neovim]]

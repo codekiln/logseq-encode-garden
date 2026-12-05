@@ -1,5 +1,5 @@
 logseq-entity:: [[Logseq/Entity/Question]]
-see-also:: [[LazyVim/Q/How-can-LazyVim-save-buffers-automatically-so-a-buffer-rarely-holds-unsaved-changes]], [[nvim/Plugin/sidekick.nvim]]
+see-also:: [[LazyVim/Q/How-can-LazyVim-save-buffers-automatically-so-a-buffer-rarely-holds-unsaved-changes]], [[nvim/Plugin/sidekick.nvim]], [[LazyVim/Q/How-can-Neovim-show-outside-changes-to-a-file-as-they-happen-like-Logseq-VS-Code-JetBrains-and-Obsidian]]
 
 - # How can [[nvim]] reload a file the moment an AI agent changes it on disk, without `:checktime`?
 	- [[Claude Code]] and [[Codex]] run in other [[tmux]] windows, started through [[nvim/Plugin/sidekick.nvim]], and edit the files open in [[LazyVim]]. Other editors show what is on disk as soon as it changes. Neovim keeps showing the old text until a `:checktime`, a write, or a return to its window.
