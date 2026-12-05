@@ -55,3 +55,4 @@ prev:: [[LazyVim/Log/26/09/13 Sun]]
 			- Agent edits go into Neovim's buffer through its RPC (`nvim --server`, `nvim_buf_set_text`) instead of the file, a few lines at a time, so there is only one copy. [[Zed]]'s agent panel edits the editor's buffer, and JetBrains merges edits that arrive through its MCP server.
 			- A shared CRDT document that Neovim and the agent both edit.
 		- If nobody has built CRDT-style editing for Neovim, a Neovim plugin for it could belong in [[Person/codekiln/GitHub/logseq-gardener]].
+		- ChatGPT Deep Research on whether anyone has: [[nvim/Report/26/12/Real-time-collaborative-editing-for-Neovim-Vim-and-AI-coding-agents]]. And on how editors handle outside changes to an open file: [[nvim/Report/26/12/External-Change-Semantics-in-Text-and-Code-Editors-Dirty-Buffers-File-Watchers-and-Concurrent-AI-Agents]]
