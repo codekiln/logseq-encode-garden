@@ -1,6 +1,9 @@
 prev:: [[LazyVim/Log/26/09/13 Sun]]
 
 - [[2026-12-05 Sat]] LazyVim Study
+	- [[My Notes]]
+		- Some of the things that I learned this morning: 
+			- `H` and `L` for [[Vim/Buffer]] navigation (previous and next)
 	- [[LazyVim/Tutorial/Use Claude Code from Neovim with sidekick.nvim]]
 		- `<leader>as` started Claude Code in a new [[tmux]] window rather than beside the page. The dotfiles still set `mux = { enabled = true, backend = "tmux", create = "window" }` for [[nvim/Plugin/sidekick.nvim]], so the switch back to its defaults never landed in [[Person/codekiln/GitHub/dotfiles]].
 		- The default, `mux.enabled = false`, runs the CLI in a Neovim terminal split on the right. `<c-h>` returns to the page, `<c-.>` hides the split, and `cli.watch` reloads the page after the CLI edits it. The CLI quits with Neovim.
@@ -33,3 +36,9 @@ prev:: [[LazyVim/Log/26/09/13 Sun]]
 	- Making new pages from Neovim
 		- There is no quick way to make a page by its Logseq name from Neovim; the file name has to be worked out by hand.
 			- [logseq-gardener#959](https://github.com/codekiln/logseq-gardener/issues/959): create or open a page by its Logseq name from Neovim.
+	- Saving a page while an agent had changed it on disk
+		- `:w` on this log, with unsaved notes in the buffer, stopped at "WARNING: The file has been changed since reading it!!! Do you really want to write to it (y/n)?". Commits made from Claude Code had changed the file since Neovim read it.
+		- Neither answer keeps both: `y` writes over the agent's changes, and `n` followed by `:e!` throws away the unsaved notes. Keeping both took answering `n`, writing the buffer to a separate file with `:w <other file>`, merging the two files outside Neovim, and loading the result with `:e!`.
+		- Frustrating for something that happens every time an agent and Neovim work on the same page. Neovim should offer a merge here.
+		- Related: Neovim in tmux didn't reload agent edits on its own because tmux's `focus-events` was off, so LazyVim's `checktime` on `FocusGained` never ran.
+			- [dotfiles#314](https://github.com/codekiln/dotfiles/issues/314): turn on tmux focus-events so Neovim reloads files agents change.
