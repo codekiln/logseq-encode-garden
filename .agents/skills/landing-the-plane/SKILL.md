@@ -7,7 +7,7 @@ description: >-
   up", "finish the session", or asks to make sure everything is committed and
   pushed. Work is not done until `git push` succeeds.
 metadata:
-  short-description: 'End-of-session checkout — commit, push, hand off'
+  short-description: End-of-session checkout — commit, push, hand off
 ---
 # Landing the plane
 

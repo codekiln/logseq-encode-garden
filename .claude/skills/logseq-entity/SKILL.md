@@ -77,7 +77,7 @@ When creating or editing `[[Logseq/Entity]]`, `[[Logseq/Entity/<Type>]]`, `[[Log
 - Keep actual Logseq links clickable. Do **not** wrap `[[Page]]` links in backticks; use backticks only for non-link path shapes, filenames, globs, or property syntax.
 - Use declarative garden voice instead of second-person instructions.
 - Put shared frontmatter conventions on `[[Logseq/Frontmatter]]`; type pages should mention only entity-specific frontmatter plus a short reference to that page.
-- Entity type page names follow **`[[Logseq/Entity]]`**: multi-word types prefer nested Title Case segments (for example **`Software/Project`**); deferred legacy paths stay listed on the registry until migrated.
+- Entity type page names follow **`[[Logseq/Entity]]`** and **`[[My/Principle/Referential-Transparency]]`**: hyphens in place of spaces, Title Case kept; multi-word types prefer nested segments when the words form a hierarchy (for example **`Software/Project`**); deferred legacy paths stay listed on the registry until migrated.
 
 ## Quick Start
 

@@ -7,7 +7,7 @@ description: >-
   something they just learned and wants it on today's page. Do not use for
   research questions (logseq-question) or for entity pages (logseq-entity).
 metadata:
-  short-description: 'Append a TIL item under the one [[TIL]] block on today''s day page'
+  short-description: Append a TIL item under the one [[TIL]] block on today's day page
 ---
 # Log a TIL
 

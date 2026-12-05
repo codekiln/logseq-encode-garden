@@ -9,7 +9,7 @@ description: >-
   navigation under `pages/YYYY___tT___wWW*.md`. Do not use for journal pages
   under `journals/`.
 metadata:
-  short-description: 'Create the week, todos and day pages for a trimester week'
+  short-description: Create the week, todos and day pages for a trimester week
 ---
 # Weekly page setup
 

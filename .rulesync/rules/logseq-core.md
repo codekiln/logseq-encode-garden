@@ -5,6 +5,7 @@ targets:
 description: 'Always-on Logseq guardrails for every page/journal edit (protected tags, LFM basics, naming, no-agent-taint, journal updates, block-ref safety)'
 globs: ['{journals,pages}/**/*.md']
 ---
+
 # Logseq core guardrails
 
 These guardrails apply to every edit of a page or journal in this garden. Deeper how-to detail lives in skills (see the Skills index in the `overview` rule); load those when a task calls for them. This file itself is plain Markdown, not LFM.
@@ -24,6 +25,7 @@ These guardrails apply to every edit of a page or journal in this garden. Deeper
 - Code blocks use `~~~` fences, nested inside a bullet. When a code block sits inside an outer ``` ``` ``` example, use `~~~` for the inner block.
 
 <CORRECT_✅>
+
 ~~~markdown
 - # Main Topic
   - ## Overview
@@ -32,18 +34,20 @@ These guardrails apply to every edit of a page or journal in this garden. Deeper
 - # Next Topic
   - First point
 ~~~
+
 </CORRECT_✅>
 
 ## Frontmatter shape
 
 - Page-level attributes (Logseq frontmatter) MUST be the first lines of the file, before any unordered list item.
-- Use kebab-case keys; separate key and value with `:: ` (e.g. `tags:: [[Q]], [[nvm]]`, `other-attr:: value`).
+- Use kebab-case keys; separate key and value with `::` and a space (e.g. `tags:: [[Q]], [[nvm]]`, `other-attr:: value`).
 - `date-created::` records when the **entity** (post, book, software, video, event) was created/published — not when the page was added to the garden. Do not use the import date when the real date is known.
 
 ## Namespaces and naming
 
 - Links use `/`: `[[Project/Tasks]]`. On disk that is `Project___Tasks.md` (triple underscore). Never create real folders for namespaces; never use `___` inside a `[[link]]`.
 - Page names are **singular**; plural or contextual forms belong in `alias::`, not in the page name (`[[Project]]` + `alias:: [[Projects]]`, not `[[Projects]]`). Do not add `alias::` values speculatively — aliases are human-curated. If an alias seems useful, suggest it in the chat response; do not write it to the page without explicit instruction.
+- New page names follow `[[My/Principle/Referential-Transparency]]`: hyphens in place of spaces, Title Case kept (`Referential-Transparency`), no characters Logseq percent-encodes. Existing page names stay as they are.
 - Do not invent namespaces or link to pages that don't already exist (use the `logseq-link-hygiene` skill if unsure).
 - Do not link a page to itself (no `[[This Page]]` in its own body).
 
