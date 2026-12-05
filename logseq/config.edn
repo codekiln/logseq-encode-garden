@@ -450,4 +450,6 @@
  ;; sequence-header: previous and next links in the header from prev:: and next::.
  ;; ableton-set: an Ableton Live Set page opens with a track view, one column per track.
  :lsg/plugins [:ableton-set :podcast-episode :sequence-header]
+ ;; Browser-tab icons for the published site, a lambda; Logseq ignores this key.
+ :lsg/favicon {:svg "assets/favicon/favicon.svg" :png "assets/favicon/favicon-32.png" :ico "assets/favicon/favicon.ico" :apple-touch-icon "assets/favicon/apple-touch-icon.png"}
  :feature/enable-timetracking? false}
