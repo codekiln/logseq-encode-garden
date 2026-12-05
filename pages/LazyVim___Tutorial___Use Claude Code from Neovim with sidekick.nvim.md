@@ -4,7 +4,7 @@ see-also:: [[nvim/Plugin/sidekick.nvim]], [[LazyVim/Tutorial/Use-GitHub-Copilot-
 
 - # Tutorial: Use [[Claude/Code]] from [[LazyVim]] with [[nvim/Plugin/sidekick.nvim]]
 	- ## What You'll Create
-		- We will open this page in [[nvim]], start a Claude Code agent for this garden, send it a line and a selection from the page, have it rewrite a line of the page and put it back, reconnect to it after restarting Neovim, then send the same page to [[Codex]].
+		- We will open this page in [[nvim]], start a Claude Code agent for this garden, send it a line and a selection from the page, have it rewrite a line of the page and put it back, reconnect to it after restarting Neovim, send the same page to [[Codex]], then put Claude beside Neovim in one tmux window.
 	- ## Prerequisites
 		- The `ai.sidekick` LazyVim extra and the `lua/plugins/sidekick.lua` settings from [[Person/codekiln/GitHub/dotfiles]], deployed to `~/.config/nvim`. Those settings start each CLI in a new window of the current [[tmux]] session.
 		- Neovim running inside tmux, with [[tmux/Option/focus-events]] `on`, as the [[tmux/Config]] in [[Person/codekiln/GitHub/dotfiles]] sets it.
@@ -68,14 +68,23 @@ see-also:: [[nvim/Plugin/sidekick.nvim]], [[LazyVim/Tutorial/Use-GitHub-Copilot-
 			- Press `<leader>as`, type `codex` to filter the list, and press `<CR>`. A second tmux window named `codex` opens.
 			- Press `<leader>af`. With two agents connected, a picker asks which one gets the text. Pick `codex`.
 			- The status bar now shows `2:codex`. Press `<tmux-prefix> 2`. Codex's prompt holds `@pages/LazyVim___Tutorial___Use Claude Code from Neovim with sidekick.nvim.md`, a reference to the whole page.
-			- Add `List this page's step headings.` and press `<CR>`. If Codex was showing a notice, such as an available update, that `<CR>` closes it, and a second `<CR>` sends the prompt. Codex reads the page and lists the nine steps.
+			- Add `List this page's step headings.` and press `<CR>`. If Codex was showing a notice, such as an available update, that `<CR>` closes it, and a second `<CR>` sends the prompt. Codex reads the page and lists the ten steps.
 			- Press `<tmux-prefix> l` to return to Neovim. Press `<leader>ad` and pick `codex`. Neovim disconnects from Codex, and Codex keeps running in its window.
 			- Press `<leader>at`. With only Claude connected, the reference goes straight to Claude with no picker.
-		- ### 9. Close the agents
-			- In each agent's window, quit it the usual way: `/exit` in Claude, `Ctrl-c` twice in Codex. The window closes with the agent.
+		- ### 9. Put Claude beside Neovim in one window
+			- In Neovim, press `<tmux-prefix> :`. tmux's command prompt opens in the status bar. Type `join-pane -h -s :claude` and press `<CR>`.
+			- The `claude` window leaves the status bar. Claude now fills the right half of Neovim's window, with Neovim on the left.
+			- Press `<tmux-prefix> Right` to move to Claude, and `<tmux-prefix> Left` to come back to Neovim. `<tmux-prefix> z` zooms the pane you're in to fill the window, and pressing it again brings the split back.
+			- In Neovim, press `<leader>at`. The reference shows up in Claude's prompt on the right while you stay in Neovim. Move to Claude, clear the prompt with `<Esc>` twice, and come back.
+			- Notice: `join-pane` moves a pane from another window into the current one. `-h` puts it beside the current pane rather than below it, and `-s :claude` names the window called `claude` in this tmux session.
+			- Notice: to have sidekick open every new agent beside Neovim, set `create = "split"` instead of `create = "window"` in `lua/plugins/sidekick.lua`. sidekick's `split` option sets the side and width, and its defaults, `vertical = true` and `size = 0.5`, give a right half like the one above.
+			- Notice: to start Claude beside Neovim without sidekick, press `<tmux-prefix> %` in Neovim's window and run `claude` in the new pane. `<leader>as` and `<leader>aa` list it as a running agent, the same as one sidekick started.
+		- ### 10. Close the agents
+			- Quit each agent the usual way: `/exit` in Claude, `Ctrl-c` twice in Codex. Codex's window closes with it, and Claude's pane closes and leaves Neovim with the whole window.
 	- ## What You've Learned
 		- `<leader>as` starts an agent in a new tmux window or connects to one already running.
 		- `<tmux-prefix>` and a window's number reach an agent's window, and `<tmux-prefix> l` goes back and forth between it and Neovim.
+		- `join-pane -h -s :claude` brings an agent's window into Neovim's window as a pane beside it, and `create = "split"` makes sidekick open agents that way.
 		- `<leader>at` sends a reference to the cursor's line or the selected range, `<leader>av` sends the selected text, and `<leader>af` sends a reference to the whole page.
 		- A reference suits questions and edits about a saved file. The text suits anything an agent can't open, such as a help page or unsaved lines.
 		- An agent can edit the page you are reading, and Neovim loads its edit when you return to Neovim's window.
