@@ -19,6 +19,11 @@ pre-commit:
       glob: "*.md"
       run: mise run logseq:fix-wikilink-labels {staged_files}
       stage_fixed: true
+    # A new page whose name has a space or a % escape gets a different name in
+    # Logseq, on disk and in the published URL. Edits to existing pages pass.
+    logseq-page-names:
+      glob: "*.md"
+      run: mise run logseq:check-page-names {staged_files}
     # Live files under assets/Ableton/Project must be stored as XML through the
     # ableton clean filter, with no home folder or username, and each .dvc file
     # there must name the private remote. See mise-tasks/ableton/filter/.
