@@ -1,6 +1,6 @@
 tags:: [[Diataxis/Tutorial]]
 logseq-entity:: [[Logseq/Entity/Diataxis/Tutorial]]
-see-also:: [[nvim/Plugin/sidekick.nvim]], [[LazyVim/Q/Which Neovim plugin for Claude Code or Codex should I install first?]], [[LazyVim/Q/Which Neovim plugins let me use Claude Code or Codex the way the VS Code extensions do?]]
+see-also:: [[nvim/Plugin/sidekick.nvim]], [[LazyVim/Tutorial/Use-GitHub-Copilot-in-Neovim-with-sidekick.nvim]], [[LazyVim/Q/Which Neovim plugin for Claude Code or Codex should I install first?]], [[LazyVim/Q/Which Neovim plugins let me use Claude Code or Codex the way the VS Code extensions do?]]
 
 - # Tutorial: Use [[Claude/Code]] from [[LazyVim]] with [[nvim/Plugin/sidekick.nvim]]
 	- ## What You'll Create
@@ -82,5 +82,5 @@ see-also:: [[nvim/Plugin/sidekick.nvim]], [[LazyVim/Q/Which Neovim plugin for Cl
 		- An agent outlives Neovim, and `<leader>aa` connects a new Neovim to it.
 		- With several agents connected, each send asks which one gets it, and `<leader>ad` disconnects one without stopping it.
 	- ## Next Steps
-		- [[nvim/Plugin/sidekick.nvim]] lists the other CLIs it runs, including `copilot` and `cursor-agent`, and covers Copilot's next edit suggestions on `<tab>`.
+		- [[LazyVim/Tutorial/Use-GitHub-Copilot-in-Neovim-with-sidekick.nvim]] signs in to [[GitHub/CoPilot]], takes its next edit suggestions with `<tab>` and runs the `copilot` CLI.
 		- `<leader>ap` opens a list of ready-made prompts, such as explaining or reviewing the code under the cursor.

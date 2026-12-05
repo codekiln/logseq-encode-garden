@@ -6,6 +6,7 @@ prev:: [[LazyVim/Log/26/09/13 Sun]]
 		- The default, `mux.enabled = false`, runs the CLI in a Neovim terminal split on the right. `<c-h>` returns to the page, `<c-.>` hides the split, and `cli.watch` reloads the page after the CLI edits it. The CLI quits with Neovim.
 		- `:checkhealth sidekick` listed [[aider]], left over from a `uv tool install aider-chat` in April 2025. Removed with `uv tool uninstall aider-chat`.
 			- [dotfiles#296](https://github.com/codekiln/dotfiles/issues/296): remove tools that [[uv]] installed outside the dotfiles.
+		- `:LspCopilotSignIn` copies the one-time code to the clipboard and does not show it, then asks whether to open the browser. GitHub's "Authorize your device" page takes the code with `Cmd-V`, and `:echo @+` shows it if pasting fails. Walked through in [[LazyVim/Tutorial/Use-GitHub-Copilot-in-Neovim-with-sidekick.nvim]].
 	- Folding a garden page by block
 		- `zc`, `zo` and `za` close, open and toggle a block, and `zM` and `zR` close and open all of them, using the folding ranges from `lsg lsp` ([[nvim/LSP/foldingRange]]).
 		- A fold changes nothing in the file, so Logseq shows the block open again. Logseq keeps a block closed only when it writes `collapsed:: true`.

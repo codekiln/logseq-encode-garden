@@ -1,0 +1,83 @@
+tags:: [[Diataxis/Tutorial]]
+logseq-entity:: [[Logseq/Entity/Diataxis/Tutorial]]
+see-also:: [[LazyVim/Tutorial/Use Claude Code from Neovim with sidekick.nvim]], [[nvim/Plugin/sidekick.nvim]], [[GitHub/CoPilot/CLI]]
+
+- # Tutorial: Use [[GitHub/CoPilot]] in [[LazyVim]] with [[nvim/Plugin/sidekick.nvim]]
+	- ## What You'll Create
+		- We will open this page in [[nvim]], sign in to GitHub Copilot, change a practice line and take Copilot's suggestion for the next edit with `<tab>`, then start the `copilot` CLI and send it a line from the page.
+		- Copilot works here in two ways. Its language server watches the edits you make and proposes the next one, a small change that can sit on a different line from the cursor. The `copilot` CLI is an agent like Claude Code and Codex in [[LazyVim/Tutorial/Use Claude Code from Neovim with sidekick.nvim]]: it waits for a prompt, and you send it one.
+	- ## Prerequisites
+		- The `ai.sidekick` LazyVim extra and the `lua/plugins/sidekick.lua` settings from [[Person/codekiln/GitHub/dotfiles]], deployed to `~/.config/nvim`. The extra turns on the `copilot` language server, which Mason installs as `copilot-language-server`.
+		- A GitHub account with access to Copilot.
+		- Neovim running inside [[tmux]].
+		- `copilot` installed and signed in with `copilot login`.
+		- Leader is `<Space>`. `<tmux-prefix>` is the [[tmux/Prefix]], `Ctrl-b` unless your tmux config changes it.
+	- ## Learning Goals
+		- Sign in to Copilot from Neovim and check that it worked.
+		- See a next edit suggestion appear after an edit, jump to it and apply it with `<tab>`.
+		- Clear a suggestion, and turn suggestions off and on.
+		- Start the `copilot` CLI from Neovim and send it a line from the page.
+	- ## Steps
+		- ### 1. Open this page in Neovim inside tmux
+			- In a tmux window, run:
+			  ~~~sh
+			  cd "$(ghq list --full-path --exact github.com/codekiln/logseq-encode-garden)"
+			  nvim "pages/LazyVim___Tutorial___Use-GitHub-Copilot-in-Neovim-with-sidekick.nvim.md"
+			  ~~~
+			- Run `:checkhealth sidekick`. Under `Sidekick Copilot LSP`, a line reads ``Copilot LSP `copilot` is enabled``.
+			- Press `q` to close the health report and return to the page.
+			- Notice: if Copilot is not signed in yet, a warning saying so may appear and name `:LspCopilotSignIn`.
+		- ### 2. Sign in with `:LspCopilotSignIn`
+			- Run `:LspCopilotSignIn`.
+			- A prompt reads `Copied your one-time code to clipboard. Open the browser to complete the sign-in process?` The code itself is not shown; it is already on the clipboard.
+			- Press `y` for Yes. The browser opens GitHub's "Authorize your device" page.
+			- Paste the code with `Cmd-V` and follow the page's prompts to authorize.
+			- Back in Neovim, a notification reads `Signed in as <user>.`, with your GitHub user name.
+			- Notice: if pasting does nothing, run `:echo @+` in Neovim to see the code and type it in by hand.
+		- ### 3. Check the sign-in
+			- Run `:LspCopilotSignIn` again. This time a notification reads `Already signed in as <user>.` and no browser opens.
+			- Look at the right side of the status line. A Copilot icon shows that the language server is attached to this page.
+			- Notice: `:LspCopilotSignIn` exists only in a buffer the Copilot language server is attached to, such as this page.
+		- ### 4. Make an edit and watch for a suggestion
+			- Practice: the red fox runs.
+			- Practice: the red fox jumps.
+			- Practice: the red fox sleeps.
+			- Type `/red fox runs` and press `<CR>`. The cursor lands on `red` in the first practice bullet.
+			- Type `ciw`, then `brown`, then press `<Esc>`. The first bullet reads `Practice: the brown fox runs.`
+			- Wait a moment without pressing a key. If Copilot has a next edit, a sign appears in the column left of the line numbers, and the proposed change shows as a highlighted diff on the line or lines it would change. It may propose the same change for the other two practice bullets, or something else.
+			- If no suggestion appears after a few seconds, run `:Sidekick nes update` to ask again. Copilot does not propose an edit every time.
+			- Notice: suggestions arrive after you leave Insert mode or change text in Normal mode. Entering Insert mode clears them.
+		- ### 5. Jump to the suggestion and apply it with `<tab>`
+			- In Normal mode, press `<tab>`. If the suggestion starts somewhere other than the cursor, the cursor jumps to where it starts.
+			- Press `<tab>` again. The highlighted change becomes text in the page, and the cursor moves to the end of it.
+			- Press `u` to undo it. The diff is gone and the bullets read as they did before `<tab>`.
+			- Notice: when there is no suggestion, `<tab>` does what it would do without sidekick.nvim. The jump goes in the jumplist, so `<C-o>` returns to where you were.
+		- ### 6. Clear a suggestion, and turn suggestions off
+			- Make another edit: type `/red fox jumps`, press `<CR>`, then `ciw`, `grey` and `<Esc>`.
+			- When a suggestion appears, press `<Esc>`. The sign and the diff disappear.
+			- Press `<leader>uN`. A notification reports that Sidekick NES is turned off, and edits no longer bring suggestions.
+			- Press `<leader>uN` again to turn suggestions back on.
+			- Notice: NES stands for next edit suggestions. `:Sidekick nes toggle`, `:Sidekick nes clear` and `:Sidekick nes update` do the same things as commands.
+		- ### 7. Put the page back
+			- Run `:e!`. Neovim reloads the page from disk, and the three practice bullets read `the red fox` again.
+			- Notice: the practice edits stayed in Neovim until now, because nothing wrote the page to disk.
+		- ### 8. Start the `copilot` CLI and send it a line
+			- Press `<leader>as`, type `copilot` to filter the list, move to the bare `copilot` row and press `<CR>`.
+			- A tmux window named `copilot` appears in the status bar, and the cursor stays in Neovim.
+			- Type `/Start the` and press `<CR>`. The cursor lands on this step's heading.
+			- Press `<leader>at`. Then press `<tmux-prefix>` and the number in front of `copilot` in the status bar.
+			- If Copilot asks whether you trust the folder, answer it. Its prompt holds `@pages/LazyVim___Tutorial___Use-GitHub-Copilot-in-Neovim-with-sidekick.nvim.md`, followed by the line and column of the cursor.
+			- Type `What does this step teach? Answer in one sentence.` after it and press `<CR>`. Copilot reads the page and answers about this step.
+			- Press `<tmux-prefix> l` to return to Neovim.
+			- Notice: the CLI is an agent you send prompts to, and it reads and edits files the way Claude Code does. Next edit suggestions come from a different program, the language server, and need no prompt.
+		- ### 9. Close the CLI
+			- Press `<tmux-prefix> l` to go to the `copilot` window and type `/exit`. The window closes with the CLI.
+	- ## What You've Learned
+		- `:LspCopilotSignIn` copies a one-time code to the clipboard and opens GitHub's device page, and run again it reports who is signed in.
+		- After an edit, Copilot can propose the next one, shown as a sign and a highlighted diff, even away from the cursor.
+		- `<tab>` in Normal mode jumps to a suggestion and then applies it, and `u` undoes it.
+		- `<Esc>` clears a suggestion, and `<leader>uN` turns suggestions off and on.
+		- `<leader>as` starts the `copilot` CLI, and the send keys from the first tutorial work with it the same way.
+	- ## Next Steps
+		- `<leader>ap` sends ready-made prompts, such as explaining or reviewing the code under the cursor, to the `copilot` CLI as well.
+		- [[nvim/Plugin/sidekick.nvim]] lists the other CLIs it runs, including `cursor-agent`.
