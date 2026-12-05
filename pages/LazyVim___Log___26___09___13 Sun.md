@@ -1,3 +1,5 @@
+next:: [[LazyVim/Log/26/12/05-Sat]]
+
 - [[2026-09-13 Sun]] LazyVim Study
 	- [[2026-09-12 Sat]] I chatted with [[ChatGPT]] about [[LazyVim/Learning/Game]]s
 		- [[YouTube/ThePrimeTimeagen]]
