@@ -10,3 +10,14 @@ prev:: [[LazyVim/Log/26/09/13 Sun]]
 		- `zc`, `zo` and `za` close, open and toggle a block, and `zM` and `zR` close and open all of them, using the folding ranges from `lsg lsp` ([[nvim/LSP/foldingRange]]).
 		- A fold changes nothing in the file, so Logseq shows the block open again. Logseq keeps a block closed only when it writes `collapsed:: true`.
 			- [logseq-gardener#955](https://github.com/codekiln/logseq-gardener/issues/955): audit what Logseq Desktop can do that Neovim with lsg can't, including a key that collapses a block and writes `collapsed:: true`.
+	- Sending a selection from a help page
+		- In a `:help` page, and in its outline, selecting lines and starting `<leader>a` to send them to the AI showed no popup of the keys that come next. In an ordinary file the [[nvim/Plugin/which-key.nvim]] popup appears.
+		- [[Example]] the lines `:-tabmove` and `:+tabmove` in `:help :tabmove`, selected and sent to Claude Code.
+		- which-key's default `defer` starts the popup hidden in linewise (`V`) and blockwise (`<C-V>`) Visual mode until the next key, in every buffer. Not yet checked whether the help selection used `V` and the ordinary one `v`.
+	- Moving to the next and previous tab
+		- `gt` goes to the next tab page and `gT` to the previous one; `3gt` goes to tab page 3. `:help gt` is in `tabpage.txt`.
+		- LazyVim also maps `<leader><tab>]` to the next tab and `<leader><tab>[` to the previous one, with the rest of its tab keys under `<leader><tab>`.
+		- Neither turned up in a search of the docs or `:help`, the same trouble as with other Vim keys lately.
+	- Making new pages from Neovim
+		- There is no quick way to make a page by its Logseq name from Neovim; the file name has to be worked out by hand.
+			- [logseq-gardener#959](https://github.com/codekiln/logseq-gardener/issues/959): create or open a page by its Logseq name from Neovim.
