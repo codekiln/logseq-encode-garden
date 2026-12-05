@@ -19,6 +19,16 @@ prev:: [[LazyVim/Log/26/09/13 Sun]]
 		- `H` and `L` (`Shift-h`, `Shift-l`) go to the previous and next buffer, as do `[b` and `]b`. `` <leader>` `` and `<leader>bb` go back to the last buffer.
 		- Vim tab pages are a separate thing, each holding its own layout of windows: `gt` and `gT` move between them, `3gt` goes to tab page 3 (`:help gt`, in `tabpage.txt`), and LazyVim maps `<leader><tab>]` and `<leader><tab>[` for the same.
 		- Neither turned up in a search of the docs or `:help`, the same trouble as with other Vim keys lately.
+		- [[LV4AD]] covers this in [Chapter 9: Buffers and Layouts](https://lazyvim-ambitious-devs.phillips.codes/course/chapter-9/) of [[Person/Dusty Phillips/Book/24/LazyVim for Ambitious Developers]]:
+			- [9.2 Buffers](https://lazyvim-ambitious-devs.phillips.codes/course/chapter-9/#_buffers)
+				- > Yes, I know they look like tabs in any other software, ever, but that is because LazyVim has configured the buffer line to look like tabs.
+			- [9.4 Tabs](https://lazyvim-ambitious-devs.phillips.codes/course/chapter-9/#_tabs)
+				- > Tabs in Vim are rather unusual. Some other paradigms might describe them as "Layouts".
+				- > The tabs are grouped at the right end of the buffer line
+		- Telling them apart
+			- A buffer is an open file. Every name in the bar across the top is a buffer, and the bar is the same in every window and tab page. `:ls` lists them.
+			- A window is a view onto a buffer. `<leader>|` and `<leader>-` split the screen into more windows, each one a rectangle with a border between it and the next. `<C-w>` followed by `h`, `j`, `k` or `l` moves between them.
+			- A tab page is a layout of windows. Tab pages appear only once there is more than one, as numbers at the right end of the bar. `:tabs` lists each tab page with the windows in it.
 	- Making new pages from Neovim
 		- There is no quick way to make a page by its Logseq name from Neovim; the file name has to be worked out by hand.
 			- [logseq-gardener#959](https://github.com/codekiln/logseq-gardener/issues/959): create or open a page by its Logseq name from Neovim.
