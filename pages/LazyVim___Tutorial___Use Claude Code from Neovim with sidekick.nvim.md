@@ -34,25 +34,29 @@ see-also:: [[nvim/Plugin/sidekick.nvim]], [[LazyVim/Q/Which Neovim plugin for Cl
 			- The status bar shows the new window's number in front of its name, such as `1:claude`. Press `<tmux-prefix>` and then that number, here `<tmux-prefix> 1`. The `claude` window comes up.
 			- Claude Code is waiting for a prompt. If it asks whether you trust the folder, answer it here; it asks once per folder.
 			- Press `<tmux-prefix> l`. You are back in Neovim. [[tmux/Keyshort/Window/Last Window]] goes to the window you were in before, so from now on `<tmux-prefix> l` takes you between Neovim and Claude.
-		- ### 4. Ask about a line with `<leader>at`
-			- Type `/Ask about a line` and press `<CR>`. The cursor lands on this step's heading.
+		- ### 4. Send a reference with `<leader>at`
+			- sidekick.nvim sends an agent context in two forms: a reference to where code is, or the code itself. A reference is a file name, line and column. The agent opens the file and reads the lines around them, so it sees them where they sit in the file, and the prompt stays short.
+			- Type `/Send a reference` and press `<CR>`. The cursor lands on this step's heading.
 			- Press `<leader>at`, then `<tmux-prefix> l`.
-			- Claude's prompt holds `@"pages/LazyVim___Tutorial___Use Claude Code from Neovim with sidekick.nvim.md"#L37 :C13`, a reference to the page, line and column of the cursor. The quotes are there because the file name has spaces.
+			- Claude's prompt holds `@"pages/LazyVim___Tutorial___Use Claude Code from Neovim with sidekick.nvim.md"#L37 :C13`, the page, line and column of the cursor. The quotes are there because the file name has spaces.
 			- Type `What does this step teach? Answer in one sentence.` after it and press `<CR>`. Claude reads the page and answers about this step.
 			- Press `<tmux-prefix> l` to return to Neovim.
-			- Notice: the prompt holds only a reference, and Claude reads the lines itself. With lines selected, `<leader>at` sends the range, such as `:L37-L42`.
-		- ### 5. Have the agent rewrite a line with `<leader>av`
+			- Notice: Claude reads the file from disk, so it sees the page as last saved. With lines selected, `<leader>at` sends the range instead, such as `:L37-L42`.
+		- ### 5. Send the text itself with `<leader>av`
+			- The other form is the selected text itself. It suits text an agent can't open from a reference: lines changed since the last save, a scratch buffer, or a Vim help page.
+			- Run `:help :tabmove`. The help page opens in a window above this page.
+			- Type `/:-tabmove` and press `<CR>`. Press `V`, then `j`, to select the `:-tabmove` line and the `:+tabmove` line below it.
+			- Press `<leader>av`, then `<tmux-prefix> l`. Claude's prompt holds the two lines as text, with no file name.
+			- Type `What do these two commands do?` after them and press `<CR>`. Claude answers from the text alone.
+			- Press `<tmux-prefix> l`, then `:q` to close the help window.
+			- Notice: a help page is not a file sidekick.nvim references, so `<leader>at` with lines selected there sends the word `this` and the text. In Normal mode on a help page, `<leader>at` sends nothing.
+		- ### 6. Have the agent edit the page
 			- Practice line: the agent rewrites this sentence.
-			- Type `/Practice` and press `<CR>`. The cursor lands on the bullet above.
-			- Press `V` to select that bullet, then `<leader>av`, then `<tmux-prefix> l`.
-			- The prompt holds the selected text itself: `- Practice line: the agent rewrites this sentence.`
-			- Type `Rewrite this bullet in the page so it reads "Practice line: rewritten by Claude." Change nothing else.` after it and press `<CR>`. If Claude asks to edit the file, allow it.
+			- Type `/Practice` and press `<CR>`. The cursor lands on the bullet above. Press `<leader>at`, then `<tmux-prefix> l`.
+			- Type `Rewrite the bullet at this line so it reads "Practice line: rewritten by Claude." Change nothing else.` after the reference and press `<CR>`. If Claude asks to edit the file, allow it.
 			- Press `<tmux-prefix> l` to return to Neovim, and run `:checktime`. Neovim reloads the page from disk, and the bullet now reads `Practice line: rewritten by Claude.`
-			- Notice: `<leader>av` sends the text, and `<leader>at` sends a reference to where it is. The text suits a passage you want the agent to work on; the reference suits a question about the page.
-		- ### 6. Have the agent put the line back
-			- Press `<tmux-prefix> l` and send Claude `Put that bullet back the way it was.`
-			- Press `<tmux-prefix> l` and run `:checktime`. The bullet reads `Practice line: the agent rewrites this sentence.` again.
-			- Notice: Neovim does not see the agent's edit until `:checktime`, because the agent runs in a tmux window. sidekick.nvim watches for file changes only when the agent runs in a terminal inside Neovim.
+			- Press `<tmux-prefix> l` and send Claude `Put that bullet back the way it was.` Return and run `:checktime` again. The bullet reads `Practice line: the agent rewrites this sentence.`
+			- Notice: a reference tells Claude which file and line to change, so it suits an edit. Neovim doesn't see the edit until `:checktime`, because the agent runs in a tmux window. sidekick.nvim watches for file changes only when the agent runs in a terminal inside Neovim.
 		- ### 7. Restart Neovim and reconnect with `<leader>aa`
 			- Quit Neovim with `:qa`. The `claude` window stays in the status bar, and Claude is still running in it.
 			- Run the `nvim` command from step 1 again, then press `<leader>aa`.
@@ -73,6 +77,7 @@ see-also:: [[nvim/Plugin/sidekick.nvim]], [[LazyVim/Q/Which Neovim plugin for Cl
 		- `<leader>as` starts an agent in a new tmux window or connects to one already running.
 		- `<tmux-prefix>` and a window's number reach an agent's window, and `<tmux-prefix> l` goes back and forth between it and Neovim.
 		- `<leader>at` sends a reference to the cursor's line or the selected range, `<leader>av` sends the selected text, and `<leader>af` sends a reference to the whole page.
+		- A reference suits questions and edits about a saved file. The text suits anything an agent can't open, such as a help page or unsaved lines.
 		- An agent can edit the page you are reading, and `:checktime` loads its edit into Neovim.
 		- An agent outlives Neovim, and `<leader>aa` connects a new Neovim to it.
 		- With several agents connected, each send asks which one gets it, and `<leader>ad` disconnects one without stopping it.
