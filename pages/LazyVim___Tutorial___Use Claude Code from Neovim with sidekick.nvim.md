@@ -7,7 +7,7 @@ see-also:: [[nvim/Plugin/sidekick.nvim]], [[LazyVim/Tutorial/Use-GitHub-Copilot-
 		- We will open this page in [[nvim]], start a Claude Code agent for this garden, send it a line and a selection from the page, have it rewrite a line of the page and put it back, reconnect to it after restarting Neovim, then send the same page to [[Codex]].
 	- ## Prerequisites
 		- The `ai.sidekick` LazyVim extra and the `lua/plugins/sidekick.lua` settings from [[Person/codekiln/GitHub/dotfiles]], deployed to `~/.config/nvim`. Those settings start each CLI in a new window of the current [[tmux]] session.
-		- Neovim running inside tmux.
+		- Neovim running inside tmux, with [[tmux/Option/focus-events]] `on`, as the [[tmux/Config]] in [[Person/codekiln/GitHub/dotfiles]] sets it.
 		- `claude` and `codex` installed and signed in.
 		- Leader is `<Space>`. `<tmux-prefix>` is the [[tmux/Prefix]], `Ctrl-b` unless your tmux config changes it. `<tmux-prefix> w` means press `Ctrl-b`, let go, then press `w`.
 	- ## Learning Goals
@@ -54,9 +54,9 @@ see-also:: [[nvim/Plugin/sidekick.nvim]], [[LazyVim/Tutorial/Use-GitHub-Copilot-
 			- Practice line: the agent rewrites this sentence.
 			- Type `/Practice` and press `<CR>`. The cursor lands on the bullet above. Press `<leader>at`, then `<tmux-prefix> l`.
 			- Type `Rewrite the bullet at this line so it reads "Practice line: rewritten by Claude." Change nothing else.` after the reference and press `<CR>`. If Claude asks to edit the file, allow it.
-			- Press `<tmux-prefix> l` to return to Neovim, and run `:checktime`. Neovim reloads the page from disk, and the bullet now reads `Practice line: rewritten by Claude.`
-			- Press `<tmux-prefix> l` and send Claude `Put that bullet back the way it was.` Return and run `:checktime` again. The bullet reads `Practice line: the agent rewrites this sentence.`
-			- Notice: a reference tells Claude which file and line to change, so it suits an edit. Neovim doesn't see the edit until `:checktime`, because the agent runs in a tmux window. sidekick.nvim watches for file changes only when the agent runs in a terminal inside Neovim.
+			- Press `<tmux-prefix> l` to return to Neovim. Neovim reloads the page from disk as its window comes back, and the bullet now reads `Practice line: rewritten by Claude.`
+			- Press `<tmux-prefix> l` and send Claude `Put that bullet back the way it was.` Return to Neovim. The bullet reads `Practice line: the agent rewrites this sentence.`
+			- Notice: a reference tells Claude which file and line to change, so it suits an edit. Neovim sees the edit when you come back because tmux tells it that it regained focus, and [[LazyVim]] reloads changed files on that event. A buffer with unsaved changes is not reloaded; Neovim warns about the conflict instead.
 		- ### 7. Restart Neovim and reconnect with `<leader>aa`
 			- Quit Neovim with `:qa`. The `claude` window stays in the status bar, and Claude is still running in it.
 			- Run the `nvim` command from step 1 again, then press `<leader>aa`.
@@ -78,7 +78,7 @@ see-also:: [[nvim/Plugin/sidekick.nvim]], [[LazyVim/Tutorial/Use-GitHub-Copilot-
 		- `<tmux-prefix>` and a window's number reach an agent's window, and `<tmux-prefix> l` goes back and forth between it and Neovim.
 		- `<leader>at` sends a reference to the cursor's line or the selected range, `<leader>av` sends the selected text, and `<leader>af` sends a reference to the whole page.
 		- A reference suits questions and edits about a saved file. The text suits anything an agent can't open, such as a help page or unsaved lines.
-		- An agent can edit the page you are reading, and `:checktime` loads its edit into Neovim.
+		- An agent can edit the page you are reading, and Neovim loads its edit when you return to Neovim's window.
 		- An agent outlives Neovim, and `<leader>aa` connects a new Neovim to it.
 		- With several agents connected, each send asks which one gets it, and `<leader>ad` disconnects one without stopping it.
 	- ## Next Steps

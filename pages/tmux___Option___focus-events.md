@@ -29,6 +29,7 @@ see-also:: [[tmux/Bug/Vim Right Pane Insert Shows Up in Left Pane]], [[tmux/Pane
 	- ## What an editor does with it
 		- [[nvim]] fires its `FocusGained` autocommands when a pane becomes active again. [[LazyVim]] runs `checktime` on that event, in [lua/lazyvim/config/autocmds.lua](https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/autocmds.lua), so a buffer whose file changed underneath it reloads on the way back in.
 		- At `off` that reload waits for a hand-typed `:checktime` or `:e`. That is the difference between the two settings when a formatter, a script, or an agent in a neighbouring pane writes a file the editor has open.
-	- ## Off here
-		- `~/.config/tmux/tmux.conf` says nothing about it, so the server runs the stock `off` — measured [[2026-09-19 Sat]] on tmux 3.7c, against both the running server and one started with `-f /dev/null`.
+	- ## On here
+		- `~/.config/tmux/tmux.conf` sets `focus-events on` since [[2026-12-05 Sat]], from [codekiln/dotfiles#314](https://github.com/codekiln/dotfiles/issues/314), so an edit an agent makes in another tmux window reloads in [[nvim]] when its window comes back. Before that the server ran the stock `off`, measured [[2026-09-19 Sat]] on tmux 3.7c.
+		- Measured [[2026-12-05 Sat]] on tmux 3.8, with a client attached to a separate server: at `on`, rewriting a file open in LazyVim and switching to another window and back reloaded the buffer; at `off`, the buffer kept the old contents.
 		- [[tmux/Bug/Vim Right Pane Insert Shows Up in Left Pane]] ranks focus events first among the suspects for typed input rendering in the wrong pane under iTerm2, and reaches for `set -g focus-events off` as the first thing to try.
