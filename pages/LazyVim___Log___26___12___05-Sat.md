@@ -47,3 +47,11 @@ prev:: [[LazyVim/Log/26/09/13 Sun]]
 		- [[LazyVim/Q/How-can-I-merge-changes-an-AI-agent-saved-to-a-file-with-my-unsaved-edits-in-Neovim]]
 		- [[LazyVim/Q/How-can-Neovim-reload-a-file-the-moment-an-AI-agent-changes-it-on-disk-without-checktime]]
 		- [[LazyVim/Q/How-can-LazyVim-save-buffers-automatically-so-a-buffer-rarely-holds-unsaved-changes]]
+	- Humans and agents writing one document at the same time
+		- Agents and people should be able to write in the same document at once, each watching the other's edits and merging into them as they arrive, the way traffic merges at a traffic circle.
+		- Real-time collaborative editors already work this way: each edit is a small operation, and every copy of the document applies everyone's operations as they arrive, through operational transforms or [[CRDT]]s. Nobody saves over anybody else, so there is no whole-file conflict.
+		- Claude Code and Codex instead rewrite the file on disk while Neovim holds its own copy, so two copies drift apart and have to be reconciled afterward.
+		- Two ways to get closer:
+			- Agent edits go into Neovim's buffer through its RPC (`nvim --server`, `nvim_buf_set_text`) instead of the file, a few lines at a time, so there is only one copy. [[Zed]]'s agent panel edits the editor's buffer, and JetBrains merges edits that arrive through its MCP server.
+			- A shared CRDT document that Neovim and the agent both edit.
+		- If nobody has built CRDT-style editing for Neovim, a Neovim plugin for it could belong in [[Person/codekiln/GitHub/logseq-gardener]].
