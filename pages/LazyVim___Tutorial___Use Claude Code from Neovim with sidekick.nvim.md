@@ -26,7 +26,7 @@ see-also:: [[nvim/Plugin/sidekick.nvim]], [[LazyVim/Tutorial/Use-GitHub-Copilot-
 			- Neovim opens this page. An agent you start from here works in the garden's root, the directory Neovim started in.
 		- ### 2. Start a garden agent with `<leader>as`
 			- In Normal mode, press `<leader>as`. A picker titled `Select CLI tool` opens.
-			- Rows with a `[tmux:<session>]` tag are agents already running in your tmux sessions, and the `⋮` column names the repository each one works in. A row with a bare name, such as `claude`, starts a new agent.
+			- Rows with a `[tmux:<session>:<window>.<pane>]` tag are agents already running in your tmux sessions. The tag names each agent's tmux window and pane, the next column shows the pane's title, which Claude sets to its conversation's name, and the `⋮` column names the repository each one works in. A row with a bare name, such as `claude`, starts a new agent.
 			- Move to the bare `claude` row and press `<CR>`.
 			- A tmux window named `claude` appears in the status bar, and a notification reads `Started claude in a new tmux window`. The cursor stays in Neovim.
 			- Notice: picking a tagged `claude` row whose `⋮` column reads `logseq-encode-garden` connects to that running garden agent instead. Sends then go to it in its own tmux session.
@@ -60,7 +60,7 @@ see-also:: [[nvim/Plugin/sidekick.nvim]], [[LazyVim/Tutorial/Use-GitHub-Copilot-
 		- ### 7. Restart Neovim and reconnect with `<leader>aa`
 			- Quit Neovim with `:qa`. The `claude` window stays in the status bar, and Claude is still running in it.
 			- Run the `nvim` command from step 1 again, then press `<leader>aa`.
-			- The `Select CLI tool` picker opens. Pick the `claude` row tagged with this tmux session's name.
+			- The `Select CLI tool` picker opens. Pick the `claude` row whose tag names this tmux session and the window from step 3, such as `[tmux:<session>:1.0]`.
 			- Type `/Restart Neovim` and press `<CR>`, then press `<leader>at` and `<tmux-prefix> l`. The reference arrives in the same Claude conversation, below the answers from the earlier steps.
 			- Clear the prompt with `<Esc>` twice, and press `<tmux-prefix> l` to return.
 			- Notice: in a fresh Neovim, `<leader>at` with no agent attached starts a new one. Connect with `<leader>aa` first to keep the conversation.
