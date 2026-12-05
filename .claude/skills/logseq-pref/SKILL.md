@@ -14,7 +14,7 @@ Use this skill when work touches **how** this encode garden titles pages and nam
 ## Default path
 
 1. Open **`[[Logseq/Pref]]`** when the page exists.
-2. Follow links to concrete preference pages—typically **`[[Logseq/Pref/Page/Name]]`** for singular Title Case segments and nested paths.
+2. Follow links to concrete preference pages—typically **`[[Logseq/Pref/Page/Name]]`** for singular names, nested paths, and **`[[My/Principle/Referential-Transparency]]`** (hyphens in place of spaces, Title Case kept).
 3. Do **not** invent prefs that are not on those pages; defer gaps to the human or to **`[[Logseq/Entity]]`** for entity-specific rules.
 
 ## Relationship to other skills

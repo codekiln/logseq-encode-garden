@@ -21,7 +21,7 @@ alias:: [[Logseq Entities]]
 		- A page that declares two or more entities in `logseq-entity::` is an instance of each. Its content must satisfy the shape requirements of all declared entity definitions.
 		- The primary entity comes first in `logseq-entity::`. Ordering for a combination, and any combination-specific page shape, is documented on the primary entity's definition page.
 	- ## Naming entity definition pages
-		- All entity definition pages under `Logseq/Entity/` use **Title Case** nouns. Multi-word names use **nested namespace segments**, for example [[Logseq/Entity/Software/Project]].
+		- All entity definition pages under `Logseq/Entity/` use **Title Case** nouns and follow [[My/Principle/Referential-Transparency]]. Multi-word names use **nested namespace segments** when the words form a hierarchy, for example [[Logseq/Entity/Software/Project]].
 		- Exception: tools and executables that are conventionally lowercase (e.g. `tmux`, `git`) may stay lowercase *on their own topic pages*, per [[Logseq/Pref/Page/Name/Identifier]], but entity definition pages are modeling nouns and use Title Case, for example [[Logseq/Entity/Person]].
-		- Do **not** use kebab-case segments (e.g. `software-project`, `color-theme`) for entity definition page names.
+		- A phrase that names one entity stays one segment, its Title Case words joined by hyphens per [[My/Pref/Logseq/Namespaces/Should-be/Slugified]], for example `Color-Theme`.
 		- Plural or contextual reference forms belong in `alias::` on the entity definition page when codekiln asks for them, per [[My/AI/Rule/Logseq/No Aliases Unless Asked]]; instance naming follows [[Logseq/Frontmatter/alias]].

@@ -19,7 +19,7 @@ The authoritative shape lives in-graph on `[[Logseq/Entity/Definition]]`; defer 
 - opens with a single bullet-wrapped H1 in human-friendly Title Case, abbreviations expanded, no namespace path (`- # Software Plugin`, `- # CLI Command`, `- # Security Vulnerability`) — the namespace already carries it
 - states its short description as the first child line in the form `In this garden, **<Name>** pages model <description>.` (not "This page is the entity definition for…"); these first lines read together as a self-describing index
 
-Documentation uses `[[Logseq/Entity/<Type>]]` as shorthand: substitute the **actual** type path used in the workspace graph. Discover those paths by listing the `Logseq/Entity/<Type>` definition pages (see the one-liner in [entity-search-and-dedup.md](./entity-search-and-dedup.md)), not by reading a list off `[[Logseq/Entity]]`. In this encode garden, multi-word types prefer **nested Title Case segments**—for example **`[[Logseq/Entity/Software/Project]]`**, **`[[Logseq/Entity/Article]]`**, or **`[[Logseq/Entity/Game/Type]]`**—not a single **kebab-case** segment.
+Documentation uses `[[Logseq/Entity/<Type>]]` as shorthand: substitute the **actual** type path used in the workspace graph. Discover those paths by listing the `Logseq/Entity/<Type>` definition pages (see the one-liner in [entity-search-and-dedup.md](./entity-search-and-dedup.md)), not by reading a list off `[[Logseq/Entity]]`. In this encode garden, page names follow **`[[My/Principle/Referential-Transparency]]`**: hyphens in place of spaces, Title Case kept. Multi-word types prefer **nested segments** when the words form a hierarchy—for example **`[[Logseq/Entity/Software/Project]]`** or **`[[Logseq/Entity/Game/Type]]`**.
 
 ## Default Interpretation
 
@@ -52,7 +52,7 @@ Entity type pages are graph documentation, not agent documentation:
 - Do not wrap actual `[[Page]]` wikilinks in backticks. Keep them clickable in graph pages.
 - Use declarative garden voice, not second-person voice.
 - Keep shared frontmatter semantics on `[[Logseq/Frontmatter]]`; type pages should state only the entity marker and any type-specific frontmatter.
-- Follow garden naming conventions for new entity type page names: singular where natural; **nested Title Case segments** for multi-word types; plural or contextual forms through `alias::` when needed (see **`[[Logseq/Pref/Page/Name]]`** when it exists).
+- Follow garden naming conventions for new entity type page names: singular where natural; **`[[My/Principle/Referential-Transparency]]`** for every name; **nested segments** for multi-word types whose words form a hierarchy; plural or contextual forms through `alias::` when needed (see **`[[Logseq/Pref/Page/Name]]`** when it exists).
 
 ## Narrow Rulesync skills (repo-specific)
 
@@ -87,10 +87,10 @@ When working with an entity type:
 1. Read `[[Logseq/Entity]]` for the general entity model; discover the garden's actual types by listing the `Logseq/Entity/<Type>` definition pages (one-liner in [entity-search-and-dedup.md](./entity-search-and-dedup.md)).
 2. Read `[[Logseq/Entity/Definition]]` for the shape of a type page before creating or editing one.
 3. Read `[[Logseq/Entity/<Type>]]` for the type-specific rules.
-3. Read `[[Logseq/Frontmatter]]` when it exists for shared page-level attributes.
-4. Skim `[[Logseq/Pref]]` (and linked preference pages such as **`[[Logseq/Pref/Page/Name]]`**) when present for encode-wide naming defaults.
-5. If the type page points to a dedicated template page, read that too.
-6. Only fall back to `.rulesync/config/logseq-entity.md` when the Logseq entity pages do not yet exist or are incomplete.
+4. Read `[[Logseq/Frontmatter]]` when it exists for shared page-level attributes.
+5. Skim `[[Logseq/Pref]]` (and linked preference pages such as **`[[Logseq/Pref/Page/Name]]`**) when present for encode-wide naming defaults.
+6. If the type page points to a dedicated template page, read that too.
+7. Only fall back to `.rulesync/config/logseq-entity.md` when the Logseq entity pages do not yet exist or are incomplete.
 
 ## Initializing entity pages in the graph
 

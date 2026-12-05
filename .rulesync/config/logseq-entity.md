@@ -18,7 +18,7 @@ Agents read configuration in this order and stop relying on lower layers once th
 - Prefer short stable page titles when a topic will grow sub-namespaces; use `alias::` for contextual paths.
 - Keep graph entity definition pages self-contained. Do not write Rulesync, skill, slash-command, generated-file, repo-path, or agent-workflow references into Logseq pages.
 - Keep actual `[[Page]]` links clickable in graph pages; do not put them inside backticks.
-- New entity type page names should be singular where natural; **multi-word types** use **nested Title Case namespace segments** under `Logseq/Entity/` (for example **`Software/Project`**); plural or contextual surfaces belong in `alias::`. The set of **`Logseq/Entity/<Type>`** pages is authoritative for which types exist.
+- New entity type page names should be singular where natural and follow **`[[My/Principle/Referential-Transparency]]`**: hyphens in place of spaces, Title Case kept. **Multi-word types** use nested namespace segments under `Logseq/Entity/` when the words form a hierarchy (for example **`Software/Project`**); plural or contextual surfaces belong in `alias::`. The set of **`Logseq/Entity/<Type>`** pages is authoritative for which types exist.
 - **Never** modify, add, or remove **`tags::`** on existing pages unless a human explicitly overrides garden rules.
 
 ## When the graph has no entity pages yet
