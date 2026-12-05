@@ -47,6 +47,14 @@ prev:: [[LazyVim/Log/26/09/13 Sun]]
 		- [[LazyVim/Q/How-can-I-merge-changes-an-AI-agent-saved-to-a-file-with-my-unsaved-edits-in-Neovim]]
 		- [[LazyVim/Q/How-can-Neovim-reload-a-file-the-moment-an-AI-agent-changes-it-on-disk-without-checktime]]
 		- [[LazyVim/Q/How-can-LazyVim-save-buffers-automatically-so-a-buffer-rarely-holds-unsaved-changes]]
+	- Telling two Claude sessions apart in sidekick's picker
+		- With Claude running in the tmux pane beside Neovim, `<leader>at` opened the `Select CLI tool` picker, and two of its rows were identical: `claude [tmux:gardens]` in `logseq-encode-garden`. One was the Claude beside Neovim and the other was a worker in another window, with no easy way to tell which was which.
+		- Highly unuseful. Picking the wrong row sends references to the wrong agent.
+		- sidekick records each agent's tmux pane but shows only the tmux session name. Claude already titles its tmux pane after the conversation, or after its `claude -n` name.
+		- Upstream asked for this in [folke/sidekick.nvim#299](https://github.com/folke/sidekick.nvim/issues/299); the stale bot closed it as not planned in May 2026.
+		- [dotfiles#318](https://github.com/codekiln/dotfiles/issues/318): show each agent's tmux window, pane and title in the picker.
+			- Long pane titles are likely to make the rows awkward, so the UX needs trying out before anything goes upstream.
+		- Putting Claude beside Neovim in one tmux window: [[LazyVim/Tutorial/Use Claude Code from Neovim with sidekick.nvim]], step 9.
 	- Humans and agents writing one document at the same time
 		- Agents and people should be able to write in the same document at once, each watching the other's edits and merging into them as they arrive, the way traffic merges at a traffic circle.
 		- Real-time collaborative editors already work this way: each edit is a small operation, and every copy of the document applies everyone's operations as they arrive, through operational transforms or [[CRDT]]s. Nobody saves over anybody else, so there is no whole-file conflict.
