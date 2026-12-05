@@ -520,16 +520,16 @@ see-also:: [[Claude/Code]], [[Codex/CLI]], [[CRDT]], [[LazyVim]], [[LazyVim/Log/
 		- For the exact combination of **Vim-style editing + real-time human collaboration + live agent edits**, Zed is currently the strongest finished reference: it has real-time multiplayer, a serious Vim mode, and explicitly routes agents including Codex through the same multiplayer infrastructure used for people. [^5]
 		- For staying in LazyVim, the most promising design is therefore **not another file watcher**. It is a small Rust collaborative-document service—potentially inside your existing language-server process—with Neovim attached through `on_bytes`, agents attached through revision-aware MCP/JSON-RPC, remote edits materialized with `nvim_buf_set_text`, remote locations represented by CRDT anchors and extmarks, selective undo owned by the collaboration layer, and disk treated as a durable projection rather than the coordination channel. That would fill a real gap that, as of December 5, 2026, I could not find already solved end-to-end.
 	- ## Footnotes
-		- [^1]: https://github.com/teamtype/teamtype?utm_source=chatgpt.com
+		- [^1]: https://github.com/teamtype/teamtype
 		- [^2]: https://github.com/nomad/nomad
-		- [^3]: https://github.com/azratul/live-share.nvim?utm_source=chatgpt.com
+		- [^3]: https://github.com/azratul/live-share.nvim
 		- [^4]: https://github.com/paulburgess1357/nvim-mcp
 		- [^5]: https://zed.dev/docs/collaboration/overview?highlight=sign+in
 		- [^8]: https://teamtype.github.io/teamtype/editor-plugin-dev-guide
 		- [^9]: https://github.com/teamtype/teamtype/blob/main/CHANGELOG.md
 		- [^13]: https://github.com/azratul/live-share.nvim
 		- [^14]: https://github.com/jbyuki/instant.nvim
-		- [^15]: https://github.com/azratul/live-share.nvim/blob/main/ROADMAP.md?utm_source=chatgpt.com
+		- [^15]: https://github.com/azratul/live-share.nvim/blob/main/ROADMAP.md
 		- [^17]: https://raphlinus.github.io/xi/2020/06/27/xi-retrospective.html
 		- [^18]: https://neovim.io/doc/user/api
 		- [^21]: https://github.com/coder/claudecode.nvim
