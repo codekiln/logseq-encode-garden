@@ -1,0 +1,12 @@
+# rumdl config for a Logseq graph. A .rumdl.toml hides .markdownlint.yaml from rumdl, so the
+# one setting from that file that still applies is repeated here.
+
+[global]
+# Logseq writes pages and journals as tab-indented outlines, not CommonMark. rumdl reports that
+# format as errors and its fixes break pages, so it skips them. Other Markdown, such as
+# README.md, is still checked. Patterns resolve against the repository root, not this file.
+exclude = ["pages/**", "journals/**"]
+# Skip those files when they are named on the command line too, not only in directory scans.
+force-exclude = true
+# Paragraphs stay on one physical line.
+disable = ["MD013"]
