@@ -6,3 +6,4 @@
 		- {{embed [[My/Pref/Dev/Management/Configuration/Comment Style]]}}
 	- ## Dependencies
 		- [[My/Pref/Dev/Management/Configuration/Dependency/Comment Style]]
+		- [[My/Pref/Dev/Management/Configuration/Dependency/Version-Pinning]]
