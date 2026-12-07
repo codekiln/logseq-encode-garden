@@ -1,0 +1,28 @@
+see-also:: [[AI/LLM/Technique/AI Interviewer]]
+
+- Answer in a line or two under each question, or tell an AI engine "run the knowledge manager interview": it asks one question at a time, then writes the answers into [[My/Pref/PKM/Tool/Need]] as one bullet per need, most frequent first. Skip what that page lists as settled.
+- # Questions
+	- 1. Capture: when a thought arrives, where are you, what do you reach for, and how many times a day?
+		-
+	- 2. Journal: what goes on a day page, and how often do you open an old one?
+		-
+	- 3. Find: when you look for a note, what do you try first: full-text search, a page title, a namespace, a query, a link, or asking an AI engine?
+		-
+	- 4. Editing: on which devices do you write, and with which keys: Vim motions, mouse, phone keyboard?
+		-
+	- 5. Link: what do you link to (page, block, heading, file, URL), and what should happen to the link when its target is renamed or moved?
+		-
+	- 6. Outline: do you write in nested bullets, in prose under headings, or both, and how often do you fold, zoom or embed?
+		-
+	- 7. Tasks: which tasks live in your notes, and what must they do: states, dates, a list gathered across pages?
+		-
+	- 8. Sync: which computers and phones need the notes, and how fresh must each copy be?
+		-
+	- 9. AI engines: what do you ask them to do in your notes most often?
+		-
+	- 10. Recall: how do you return to what you learned: flashcards, a review queue, random pages, something else?
+		-
+	- 11. Publish: what must a reader of the published garden be able to do?
+		-
+	- 12. Deal-breaker: what made you leave or avoid a notes tool?
+		-
