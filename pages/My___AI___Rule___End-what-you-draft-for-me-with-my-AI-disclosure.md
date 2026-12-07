@@ -1,0 +1,24 @@
+see-also:: [[My/AI/Rule/How to Communicate Effectively With Me]], [[My/AI/Rule/Writing]]
+
+- Everything an AI drafts or posts for me to send or publish under my name ends with my AI disclosure line. That covers:
+	- Slack messages and drafts
+	- emails
+	- pull request and issue descriptions and comments
+	- review comments
+	- ticket comments
+	- chat messages to colleagues
+- A reader should know a person didn't write the text, and which tool and model did.
+- # The disclosure line
+	- `from AI(<harness>, <model id>, <session or worker name>)`
+		- The harness, such as `claude-code`, `codex` or `chatgpt`.
+		- The exact model id that wrote the text, such as `claude-opus-5-5`.
+		- The name of the session or worker that wrote the text.
+	- [[Example]]s
+		- `from AI(claude-code, claude-opus-5-5, 26-12-07-mon-journal-agent)`
+		- `from AI(claude-code, claude-opus-5-5, dotfiles node-lts worker)`
+	- Put it last, on its own line, in code formatting wherever the medium has it.
+	- Fill each slot with what wrote the text. When a subagent wrote it, name that subagent or its session.
+	- When the platform adds its own footer, such as the "Generated with Claude Code" line on a pull request, add the disclosure line as well.
+- # Keep work information out of the line
+	- The session or worker name travels with the message to everyone who reads it, so it holds only what can leave the place the work happened. A ticket id, a colleague's name, a learner's detail or a client stays out.
+	- When a session's own name would carry any of that, name its role instead, such as `journal managing agent` or `dotfiles worker`.
