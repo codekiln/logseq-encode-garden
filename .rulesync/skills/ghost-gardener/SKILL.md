@@ -53,12 +53,12 @@ A request naming a page that does not exist yet: check with `grep -r "Namespace/
 
 ## Requests that need a branch
 
-A request may ask for a worker, a worktree and a pull request. Carry it through to an open PR.
+A request may ask for a worker, a worktree and a pull request. Carry it through [[My/AI/Rule/Dev/Workflow/Knowledge-Garden-Change-End-to-End]]: merge the pull request, clean up the worktree, fast-forward `main`, and finish with `tend-dotfiles` or hand that finish to the managing agent.
 
 - **In this garden**, the worktree goes under `.worktrees`, following [[My/Pref/Dev/Tool/git/Worktree]].
 - **In another repository** — dotfiles, herdr, rulesync, anything else — resolve it with `ghq list --full-path --exact <host/owner/repo>` and verify the checkout per [[My/AI/Rule/Work in ghq repos]] before writing anything. Ask before cloning a repository that is not already local.
-- Branch and worktree names carry the ticket or the request they serve, per [[My/AI/Rule/Dev Workflow with Git and Tmux]].
-- When the PR is open, put its link into the request block in place of any `TBD link to pr` placeholder, shaped by [[My/AI/Rule/How to Communicate Effectively With Me/A pointer carries a link, an id with a slug, and a reason]], then mark the request `DONE`.
+- Branch and worktree names carry the ticket or the request they serve, per [[My/AI/Rule/Dev/Workflow/Git Worktree PR]].
+- When the PR is merged, put its link into the request block in place of any `TBD link to pr` placeholder, shaped by [[My/AI/Rule/How to Communicate Effectively With Me/A pointer carries a link, an id with a slug, and a reason]], then mark the request `DONE`.
 
 ## Editing the journal safely
 
