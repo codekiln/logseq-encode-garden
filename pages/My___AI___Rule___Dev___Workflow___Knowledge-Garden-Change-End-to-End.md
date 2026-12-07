@@ -10,7 +10,7 @@ see-also:: [[My/AI/Rule/Dev/Workflow/Git Worktree PR]], [[My/Pref/Dev/Tool/git/W
 	- 2. Make a worktree under `.worktrees/` of the checkout registered in ghq, per [[My/Pref/Dev/Tool/git/Worktree]] and [[My/AI/Rule/Work in ghq repos]]. The branch names the issue or request it serves.
 	- 3. Where the repo has an `openspec/` folder, a change to its conventions, tooling or config starts as an [[OpenSpec]] change in that worktree. A page or journal edit needs no OpenSpec change.
 	- 4. Commit named paths after the hooks pass, push the branch and open a pull request. A failing hook stops the flow; never work around it.
-	- 5. Squash-merge the pull request yourself, with `gh pr merge --squash --delete-branch`. In these repos the agent that opened the pull request merges it without waiting for my review.
+	- 5. Merge the pull request yourself with `gh pr merge --delete-branch` and the merge method the repo allows: `--squash` in the dotfiles, `--merge` in logseq-encode-garden. In these repos the agent that opened the pull request merges it without waiting for my review.
 	- 6. After an OpenSpec change is implemented, sync its delta specs and archive it in a second pull request, merged the same way.
 	- 7. Remove the worktree with `git worktree remove`, then fast-forward the registered checkout's `main` to `origin/main`. When that checkout holds my uncommitted or staged work, leave it untouched and tell me what kept it from moving.
 	- 8. Finish with the `tend-dotfiles` skill from the dotfiles. It updates and applies the machine and records the run in dotfiles-history.

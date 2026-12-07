@@ -28,7 +28,7 @@ This repository is a personal Logseq knowledge graph (not a software project): p
 - Absence of a `.md` file ≠ absence of a page: a `[[Namespace/Page]]` referenced anywhere exists logically. `grep` before concluding a page is missing; linking is complete without creating a file.
 
 ## Git workflow in this repo
-- Every agent change, a one-line journal entry included, follows `pages/My___AI___Rule___Dev___Workflow___Knowledge-Garden-Change-End-to-End.md`: a worktree under `.worktrees/`, a pull request the agent squash-merges, worktree cleanup, a fast-forwarded `main`, and a `tend-dotfiles` finish. Edits codekiln makes themselves go straight to `main`.
+- Every agent change, a one-line journal entry included, follows `pages/My___AI___Rule___Dev___Workflow___Knowledge-Garden-Change-End-to-End.md`: a worktree under `.worktrees/`, a pull request the agent merges, worktree cleanup, a fast-forwarded `main`, and a `tend-dotfiles` finish. Edits codekiln makes themselves go straight to `main`.
 
 ## Skills index (task → skill; bodies load on demand)
 - LFM details (footnotes, naming rationale, file↔link table, logical-vs-disk) → **logseq-lfm**
