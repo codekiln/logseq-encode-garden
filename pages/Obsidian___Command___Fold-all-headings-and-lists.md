@@ -1,0 +1,6 @@
+- # [[Obsidian]] command: Fold all headings and lists
+	- Collapses every heading and list in the open note in one step. Run it from the command palette, or give it a hotkey in **Settings → Hotkeys**. **Unfold all headings and lists** reverses it.
+	- Useful for hiding noise: a long note shows only its outline, and you open just the section you need.
+	- **Fold heading** and **Fold indent** must be on under **Settings → Editor**.
+	- The fold isn't saved in the file; Obsidian keeps fold state in its own storage. See [[Obsidian/Q/Does Obsidian have a Collapse All feature, and can the collapse state live in the markdown?]].
+	- Source: [Folding - Obsidian Help](https://obsidian.md/help/folding)
