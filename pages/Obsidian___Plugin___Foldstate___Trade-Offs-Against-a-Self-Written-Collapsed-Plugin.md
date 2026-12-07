@@ -9,11 +9,11 @@ see-also:: [[Obsidian/Plugin/Foldstate/Security-Analysis]], [[Logseq/Block/Attri
 		  | `%% fold %%` (Foldstate) | `## Heading %% fold %%` | not written | Foldstate, [Creases](https://github.com/liamcain/obsidian-creases), [[nvim]] with [dotfiles#353](https://github.com/codekiln/dotfiles/pull/353) |
 		  | `collapsed:: true` (Logseq) | `- # Heading` then `collapsed:: true` on the next line | `collapsed:: true` on the next line | [[Logseq]], [Logseq Style Fold](https://github.com/matsurimw/logseq-style-fold), [[nvim]] today through `lsg lsp`, writing with dotfiles#353 |
 		- `%% fold %%` is an Obsidian comment, so Obsidian hides it in Reading view. Logseq, GitHub and Neovim show it as text.
-		- `collapsed:: true` is a Logseq block property, so Logseq hides it. In Obsidian it is a line of text inside the list item, which a plugin has to hide in Live Preview and Reading view.
+		- The `collapsed:: true` marker is a Logseq block property, so Logseq hides it. In Obsidian it is a line of text inside the list item, which a plugin has to hide in Live Preview and Reading view.
 	- ## In a Logseq garden
 		- Every page is a bullet outline, and a heading is a block: `- # Heading`. Foldstate marks only lines that start with `#`, so on an outline page it never writes or reads a marker. It does nothing in this garden.
 		- On a page written as plain headings, Foldstate would append `%% fold %%`. Logseq does not read that marker, shows it as text, and rewrites the page as a bullet outline the next time it saves the page, leaving the marker on a `- ## Heading %% fold %%` line that Foldstate then ignores.
-		- `collapsed:: true` under list items is the only marker all three tools can share here, since Logseq reads and writes nothing else. In Obsidian a `- # Heading` line folds as a list item, so a plugin that handles list items covers the garden's headings too.
+		- The `collapsed:: true` marker under list items is the only one all three tools can share here, since Logseq reads and writes nothing else. In Obsidian a `- # Heading` line folds as a list item, so a plugin that handles list items covers the garden's headings too.
 	- ## Neovim with [dotfiles#353 propose keeping Neovim fold state in the Markdown file](https://github.com/codekiln/dotfiles/pull/353)
 		- The proposal wraps the fold keys (`zc`, `zo`, `za`, `zC`, `zO`, `zA`, `zM`, `zR`) and writes `collapsed:: true` where Logseq writes it in a garden, and `%% fold %%` on headings plus `collapsed:: true` under list items in an Obsidian vault.
 		- Either Obsidian choice agrees with Neovim on disk. The difference is Logseq: only `collapsed:: true` gives one marker that Obsidian, Logseq and Neovim all read and write in the same file.

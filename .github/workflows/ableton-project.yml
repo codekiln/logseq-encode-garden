@@ -26,7 +26,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Test the filter and the check
         run: python3 -m unittest discover -s mise-tasks/ableton/filter/lib -v
       # The DVC test skips here; it runs locally under uv with mise-tasks/asset.
