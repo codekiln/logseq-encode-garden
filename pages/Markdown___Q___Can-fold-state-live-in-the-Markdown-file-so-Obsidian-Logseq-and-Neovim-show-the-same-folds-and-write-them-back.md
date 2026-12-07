@@ -1,5 +1,5 @@
 logseq-entity:: [[Logseq/Entity/Question]]
-see-also:: [[Obsidian/Q/Does Obsidian have a Collapse All feature, and can the collapse state live in the markdown?]], [[nvim/LSP/foldingRange]]
+see-also:: [[Obsidian/Plugin/Foldstate]], [[Obsidian/Q/Does Obsidian have a Collapse All feature, and can the collapse state live in the markdown?]], [[nvim/LSP/foldingRange]]
 
 - # Can fold state live in the Markdown file, the way [[Logseq]] stores [[Logseq/Block/Attribute/collapsed]], so that [[Obsidian]], [[Logseq]] and [[nvim]] show the same folds, and folding in any of them writes the state back to disk?
 	- ## [[AI Answer]]
@@ -11,7 +11,8 @@ see-also:: [[Obsidian/Q/Does Obsidian have a Collapse All feature, and can the c
 		- ## Obsidian
 			- Obsidian keeps fold state outside the note; [Folding - Obsidian Help](https://obsidian.md/help/folding) gives the fold commands, and [How Obsidian stores data](https://obsidian.md/help/data-storage) lists the vault's `.obsidian` configuration folder. No setting puts folds in the file.
 			- Plugins that do:
-				- [Foldstate](https://github.com/samhopwell/obsidian-foldstate) appends `%% fold %%` to a folded heading line on every fold and unfold, and folds marked headings when the note opens. Headings only; manual install.
+				- [Foldstate](https://github.com/samhopwell/obsidian-foldstate) appends `%% fold %%` to a folded heading line on every fold and unfold, and folds marked headings when the note opens. Headings only; in the community directory, 481 downloads.
+					- [[Obsidian/Plugin/Foldstate/Security-Analysis]] finds 1.0.3 safe to install; [[Obsidian/Plugin/Foldstate/Trade-Offs-Against-a-Self-Written-Collapsed-Plugin]] recommends a plugin that writes `collapsed:: true` for Logseq gardens.
 				- [Creases](https://github.com/liamcain/obsidian-creases) reads the same `%% fold %%` marker on headings and list items, but writes it only through its commands.
 				- [Logseq Style Fold](https://github.com/matsurimw/logseq-style-fold) writes Logseq's `collapsed:: true` line under a folded list item and folds it again on open, so a bullet outline keeps the same folds in Logseq and Obsidian. List items only; it can write `<!-- collapsed:: true -->` or `%% collapsed:: true %%` instead. Manual or BRAT install, about 94 downloads.
 				- [Persistent folded state](https://github.com/danrfletcher/obsidian-persistent-folded-state) and [Sync Folds](https://github.com/itsonlyjames/obsidian-sync-folds) keep folds in the plugin's `data.json`, not the note.
