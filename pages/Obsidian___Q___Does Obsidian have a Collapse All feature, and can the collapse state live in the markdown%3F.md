@@ -4,7 +4,7 @@ via:: [[PKM/Log/26/09/23 Wed - Stacked Discussions in Multi-Tier Gardens]]
 
 - # Does [[Obsidian]] have a Collapse All feature, and can the collapse state live in the markdown like [[Logseq/Block/Attribute/collapsed]]?
 	- ## [[AI Answer]]
-		- yes to Collapse All — it ships as [[Obsidian/Command/Fold all headings and lists]], which could
+		- yes to Collapse All — it ships as [[Obsidian/Command/Fold-all-headings-and-lists]], which could
 			- that could be bound to a [[Keyshort]].`collapsed:: true`.
 		- No to the collapse state living in markdown; Obsidian keeps fold state in `localStorage`. See [How Obsidian stores data](https://obsidian.md/help/data-storage)
 		- Two community plugins fix that by writing a `%% fold %%` comment onto the folded line, which is the closest thing Obsidian has to logseq's functionality.
