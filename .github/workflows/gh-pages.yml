@@ -24,12 +24,12 @@ jobs:
     steps:
       # lsg dates each page from the commits that touched its file. A blobless
       # clone holds every commit and tree without the repository's 11 GB of old files.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
           filter: blob:none
 
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@v10
 
       # To upgrade, set GARDENER_VERSION to a newer release tag and GARDENER_SHA256
       # to the hash in that release's logseq-gardener-x86_64-unknown-linux-gnu.tar.xz.sha256.
@@ -71,7 +71,7 @@ jobs:
           fi
 
       - name: Save lsg diagnostics
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: lsg-diagnostics
           path: ${{ runner.temp }}/lsg-diagnostics.txt
