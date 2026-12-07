@@ -1,0 +1,22 @@
+see-also:: [[My/AI/Rule/Dev/Workflow/Git Worktree PR]], [[My/Pref/Dev/Tool/git/Worktree]], [[My/AI/Rule/Dev/Workflow/Issue/GitHub]]
+
+- An agent that changes one of my knowledge gardens or my dotfiles carries the change all the way onto my machine, so I never finish it by hand. This holds for [[Claude Code]], [[Codex/CLI]], [[GitHub/CoPilot/CLI]] and every other agent my dotfiles configure.
+- # Where this applies
+	- [[My/Repo/GitHub/codekiln/logseq-encode-garden]], [[My/Repo/GitHub/codekiln/logseq-garden]], [[My/Repo/GitHub/codekiln/logseq]], and every other garden listed under My Knowledge Gardens on [[My/Repo]] in logseq-garden.
+	- [[My/Repo/GitHub/codekiln/dotfiles]] and dotfiles-history.
+	- A garden I share with teammates keeps the git workflow its own instructions state. Follow that workflow there, and tell me where it differs from this page; don't rewrite a team's convention.
+- # The flow
+	- 1. In the dotfiles, file a [[GitHub/Issue]] first, per [[My/AI/Rule/Dev/Workflow/Issue/GitHub]]. In a garden, a request in chat or in a journal is enough.
+	- 2. Make a worktree under `.worktrees/` of the checkout registered in ghq, per [[My/Pref/Dev/Tool/git/Worktree]] and [[My/AI/Rule/Work in ghq repos]]. The branch names the issue or request it serves.
+	- 3. Where the repo has an `openspec/` folder, a change to its conventions, tooling or config starts as an [[OpenSpec]] change in that worktree. A page or journal edit needs no OpenSpec change.
+	- 4. Commit named paths after the hooks pass, push the branch and open a pull request. A failing hook stops the flow; never work around it.
+	- 5. Squash-merge the pull request yourself, with `gh pr merge --squash --delete-branch`. In these repos the agent that opened the pull request merges it without waiting for my review.
+	- 6. After an OpenSpec change is implemented, sync its delta specs and archive it in a second pull request, merged the same way.
+	- 7. Remove the worktree with `git worktree remove`, then fast-forward the registered checkout's `main` to `origin/main`. When that checkout holds my uncommitted or staged work, leave it untouched and tell me what kept it from moving.
+	- 8. Finish with the `tend-dotfiles` skill from the dotfiles. It updates and applies the machine and records the run in dotfiles-history.
+- # The tend-dotfiles finish
+	- Never ask me to run `chezmoi apply`, `mise run update` or any other command to bring a merged change onto the machine. Asking me means the flow stopped early.
+	- When a managing agent runs several workers, a worker stops after step 7 and reports that it handed the finish to the managing agent. The managing agent runs one `tend-dotfiles` after every worker has merged.
+- # Small changes
+	- An agent's one-line journal entry or typo fix goes through the same flow, so the pull request shows an agent made it.
+	- My own edits go straight to `main`.
