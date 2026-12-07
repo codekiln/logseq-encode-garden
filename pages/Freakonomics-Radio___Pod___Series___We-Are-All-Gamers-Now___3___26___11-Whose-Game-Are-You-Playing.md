@@ -1,0 +1,202 @@
+logseq-entity:: [[Logseq/Entity/Podcast/Episode]], [[Logseq/Entity/Series]]
+created-by:: [[Person/Stephen-J-Dubner]]
+date-created:: [[2026/11/27]]
+readwise-link:: https://readwise.io/bookreview/65753426
+snipd-link:: https://share.snipd.com/episode/996ce6fb-b676-4581-89b3-dabf75714916
+
+- # [697. Whose Game Are You Playing?](https://freakonomics.com/podcast/whose-game-are-you-playing/)
+	- [[Freakonomics-Radio/Pod]], 2026-11-27. [[Person/Stephen-J-Dubner]] talks with the philosopher [[Person/C-Thi-Nguyen]] about his book *The Score: How to Stop Playing Somebody Else's Game* (2026). It is part three of the show's series *We Are All Gamers Now*.
+	- ## Notes
+		- Nguyen defines a game as taking on unnecessary obstacles on purpose, so the struggle to overcome them becomes the point. Two people can garden the same way while one is feeding a family and the other is playing a game ((7ccc44d5-cd73-4f7a-a793-7f0e9d51fb12)).
+		- A game's score is one the players chose and can change. An institution's metric is fixed and travels across contexts, so it evaluates life from someone else's distant point of view ((a6236b02-406e-4ecd-a777-53638e7e727e)). When a person adopts that metric as their own value, Nguyen calls it *value capture* ((94f72ad4-bccd-42ba-91e9-228f9002c74f)).
+		- A metric records something true and forgets everything that is hard to count: a like keeps the reaction and drops its depth ((648cabc4-bac7-4cf5-88e1-fef2e66d18e6)).
+		- He applies the same argument to AI art: researchers who scored art by viewing hours measured how hard it is to stop watching ((0d41b5dc-37cb-4ae0-8566-2b660145d141)).
+		- The book has two endings, one sad and one happy, so the reader picks which to live in ((913c1575-6351-4e78-80f8-6ff591fdca08)).
+		- [[Design/Q/How-can-a-team-find-its-own-design-principles-for-AI-built-software]] applies these ideas to the design rules a team hands its AI coding tools.
+	- ## Snips
+		- ### What a game is
+			- [06:26 — Social Design Shapes What We Value](https://share.snipd.com/snip/6216163c-de06-4f28-a967-b738d68464f7)
+				- C. Thi Nguyen connects games, art, and knowledge through how social design and technology change our values and reasoning.
+				- A philosopher’s remark that everything he studies is connected suddenly explained Nguyen’s intellectual identity to himself.
+				- [Readwise](https://readwise.io/open/1079847303)
+			- [06:56 — Play Is Part Of A Good Life](https://share.snipd.com/snip/eb2eac4d-c757-42da-bb25-e13a7d228296)
+				- Play should be intrinsically valuable, not merely justified by improved productivity or measurable skills.
+				- Nguyen rejects treating games as training for work, arguing that play itself belongs at the center of a good life.
+				- [Readwise](https://readwise.io/open/1079847387)
+			- [09:50 — Games Create Meaning Through Unnecessary Obstacles](https://share.snipd.com/snip/5e4aa7eb-a8df-43c5-bfee-84b6fd6a8d17)
+				- C. Thi Nguyen defines games as voluntarily accepting unnecessary obstacles so overcoming them becomes possible and meaningful.
+				- The definition explains why people enjoy puzzles and challenges they could simply avoid.
+				- [Readwise](https://readwise.io/open/1079848658)
+			- [11:10 — Games Turn Inefficiency Into Meaningful Struggle](https://share.snipd.com/snip/a2772058-0c9a-421a-945d-609c22ccb4fb)
+				- C. Thi Nguyen defines games as voluntarily taking on unnecessary obstacles to create meaningful struggle.
+				- Hiking and gardening become games when people choose difficult methods instead of efficient shortcuts, such as growing vegetables rather than buying them.
+				- [Readwise](https://readwise.io/open/1079849049)
+			- [11:57 — Games Turn Unnecessary Obstacles Into Meaning](https://share.snipd.com/snip/dc77d422-462b-4645-97b4-c24cd948ad66)
+				- Games make otherwise worthless goals meaningful by requiring inefficient, voluntary struggle toward them.
+				- A marathon illustrates the idea: reaching a point matters because you cannot simply take the fastest route.
+				- [Readwise](https://readwise.io/open/1079848732)
+			- [13:16 — Choose The Struggle That Brings You Joy](https://share.snipd.com/snip/6c617a4d-5e74-4193-b6da-fccb92a838d0)
+				- Games let us choose which difficult struggle and method best fit us.
+				- Nguyen hated running, tolerated trail running, then found pure joy in climbing.
+				- [Readwise](https://readwise.io/open/1079848787)
+			- [14:36 — The Same Activity Can Hide Two Different Games](https://share.snipd.com/snip/62e9eef1-28d1-49b2-9143-298f03e80dae)
+			  id:: 7ccc44d5-cd73-4f7a-a793-7f0e9d51fb12
+				- People choose games for the particular struggle and flavor they enjoy, not merely for difficulty.
+				- Two neighbors may garden identically, yet one feeds themselves while the other pursues an interesting challenge.
+				- [Readwise](https://readwise.io/open/1079849050)
+			- [15:10 — The Same Activity Can Be Work Or Play](https://share.snipd.com/snip/e3d1cb38-31bc-453a-8eb3-912627540a4f)
+				- C. Thi Nguyen says games are defined by choosing a difficult, meaningful method rather than merely pursuing an outcome.
+				- Two people may garden identically, yet one feeds themselves while the other chooses an enjoyable struggle.
+				- [Readwise](https://readwise.io/open/1079849059)
+		- ### Play and moving between rule worlds
+			- [16:20 — When Fun Quietly Turns Into Sorrow](https://share.snipd.com/snip/d92b3424-a153-448b-b909-83607236a9a7)
+				- C. Thi Nguyen lost roughly a year to Civilization’s optimization-heavy later stages, despite enjoying its opening puzzles.
+				- He realized people can falsely convince themselves they are having fun, as he did with the first Star Wars prequel.
+				- [Readwise](https://readwise.io/open/1079849467)
+			- [16:40 — Play Means Moving Between Rule Worlds](https://share.snipd.com/snip/7d3a6e28-f934-47c5-8262-a6a062621c68)
+				- C. Thi Nguyen defines play as shifting between different mindsets, perspectives, and rule sets rather than merely following a structured game.
+				- Reflecting on whether you enjoy a game lets you step back and choose which “rule world” to inhabit.
+				- [Readwise](https://readwise.io/open/1079849304)
+			- [17:41 — Playfulness Means Switching Between Rule Worlds](https://share.snipd.com/snip/819e4556-e477-44ab-801a-8a727696d379)
+				- C. Thi Nguyen defines playfulness as moving between different mindsets, perspectives, and rule sets.
+				- Reflecting that a game was boring or not worth playing is itself an act of playful self-awareness.
+				- [Readwise](https://readwise.io/open/1079849333)
+			- [19:21 — Games Are Toy Governments For Experimentation](https://share.snipd.com/snip/d71a6e08-8dc9-4917-8c97-05e749f873e1)
+				- Games occupy a valuable middle ground between rigid structure and unrestricted play, functioning like toy governments with rules designed for interesting action.
+				- Their detachment from ordinary consequences lets players experiment with strategies, bodies, incentives, and identities.
+				- [Readwise](https://readwise.io/open/1079849927)
+			- [20:42 — Games Are Toy Governments for Beautiful Choices](https://share.snipd.com/snip/de3fc8ee-beac-4b60-a6b5-4c5e3c2a1802)
+			  id:: 9807bd4b-7cfe-475c-b958-ff92e833c832
+				- Games balance structure and freedom by creating rule systems that shape action and skill for play rather than survival.
+				- Imperial models World War I through investors who profit by changing incentives instead of fighting.
+				- [Readwise](https://readwise.io/open/1079849709)
+			- [21:02 — Games Let Us Sculpt Alternative Social Systems](https://share.snipd.com/snip/01fef1df-3f38-490a-8b86-58eb0ae012e1)
+				- Games model governments and economies without real-world stakes, letting us explore how rules shape action and choice.
+				- In Imperial, players profit by changing investments and incentives rather than fighting directly.
+				- [Readwise](https://readwise.io/open/1079849837)
+			- [23:03 — Escapism Gets Games Profoundly Right And Wrong](https://share.snipd.com/snip/a67660df-a001-4822-9838-02e0772a468e)
+				- C. Thi Nguyen says escapism is both a deeply true description of play and a framing that gets games entirely wrong.
+				- Games can detach us from ordinary life while giving us freedom to sculpt and move between meaningful activities.
+				- [Readwise](https://readwise.io/open/1079849950)
+		- ### Metrics and value capture
+			- [26:54 — Metrics Become Someone Else’s Game](https://share.snipd.com/snip/1ffcdc04-b041-409b-b804-c120a76c6f03)
+			  id:: a6236b02-406e-4ecd-a777-53638e7e727e
+				- Fixed metrics evaluate life from a distant, centralized perspective, making page views or graduation rates institutional priorities.
+				- Games remain playful because players can step back and reject a scoring system that no longer feels fun.
+				- [Readwise](https://readwise.io/open/1079852692)
+			- [27:04 — Games Escape The Lock-In Of Metrics](https://share.snipd.com/snip/d5aec1cc-1129-45b5-b10e-95bfd31ce95d)
+			  id:: 373d3b69-d5d2-42ab-bf87-2dc693762861
+				- Games allow players to revise rules and scoring systems, while institutional metrics become powerful by remaining fixed and interoperable across contexts.
+				- Indie role-playing games demonstrate this freedom by replacing Dungeons & Dragons’ combat rewards with experience for creating shared backstory.
+				- [Readwise](https://readwise.io/open/1079852843)
+			- [32:18 — A Meaningful Life Requires Chosen Struggles](https://share.snipd.com/snip/20697800-a269-4f6f-bf0d-d2737c8cf786)
+				- Life is not literally a game because many obstacles are involuntary; meaningful living means choosing and sculpting activities wherever freedom remains.
+				- Metrics become dangerous when they replace personal values rather than merely helping people secure resources.
+				- [Readwise](https://readwise.io/open/1079853309)
+			- [32:20 — Life Is Not a Game When Obstacles Aren’t Voluntary](https://share.snipd.com/snip/73036d56-1095-4c32-8aab-1c4572a494cb)
+				- C. Thi Nguyen argues that meaningful life comes from choosing and sculpting activities, unlike life’s unavoidable demands to survive.
+				- Lorraine Daston’s distinction between flexible principles and mechanical rules clarifies why real life cannot function like a game.
+				- [Readwise](https://readwise.io/open/1079852964)
+			- [34:00 — Metrics Can Replace Your Actual Values](https://share.snipd.com/snip/53a3e0d3-0045-4612-b8df-3908cdf3c293)
+			  id:: 94f72ad4-bccd-42ba-91e9-228f9002c74f
+				- C. Thi Nguyen warns that measurable metrics can supplant personal values, a process he calls value capture.
+				- Money is useful only if people retain the ability to define what matters beyond shared metrics.
+				- [Readwise](https://readwise.io/open/1079853305)
+			- [35:20 — Likes Capture Connection By Erasing Depth](https://share.snipd.com/snip/b3d9edaa-0f56-417c-8a8e-d9a37be01589)
+			  id:: 648cabc4-bac7-4cf5-88e1-fef2e66d18e6
+				- Value capture occurs when convenient measurements quietly become a person’s values, narrowing attention to what institutions can count.
+				- Social-media likes record immediate positive reactions but erase depth, duration, and whether someone was genuinely transformed.
+				- [Readwise](https://readwise.io/open/1079854220)
+			- [37:17 — Likes Erase Depth From Human Connection](https://share.snipd.com/snip/3e87533c-9122-41b5-8f98-b08e7b2e8d35)
+				- Social media metrics reduce connection to a binary positive or negative reaction, capturing only a narrow slice of human experience.
+				- A like cannot distinguish deep emotional impact from a momentary “ha ha,” so the metric forgets depth.
+				- [Readwise](https://readwise.io/open/1079854221)
+			- [40:54 — Simple Scores Flatten Rich Human Responses](https://share.snipd.com/snip/9a89dd9c-b6a2-4f0b-b256-9c7cc1fbf64d)
+			  id:: 0933182b-0758-414c-982c-a53769b507ec
+				- Rotten Tomatoes compresses rich, divided reactions to art into a single percentage, flattening the dissent great works often provoke.
+				- Screen-time totals similarly treat cruddy videos and creative game design as equivalent because duration is easy to mechanize.
+				- [Readwise](https://readwise.io/open/1079994362)
+			- [42:54 — Metrics Capture What Is Easy To Count](https://share.snipd.com/snip/df12b213-1770-4446-b9cb-25ec4006b19b)
+				- Metrics provide true information about real things while narrowing attention to what can be mechanically counted.
+				- Screen time treats cruddy YouTube, Roblox creation, Minecraft architecture, and chess practice as equivalent.
+				- [Readwise](https://readwise.io/open/1079994373)
+			- [44:22 — Use Metrics Without Letting Them Rule](https://share.snipd.com/snip/3ce05ff5-7ee7-49aa-bb21-6a659ca8ce30)
+				- Use metrics as useful evidence, but do not let measurable outcomes automatically override joy, beauty, deliciousness, or community.
+				- Nguyen’s brie example shows that heart-health data informs a choice without deciding the whole value of eating.
+				- [Readwise](https://readwise.io/open/1079994427)
+			- [44:22 — Do Not Let Easy Metrics Override What Matters](https://share.snipd.com/snip/2c342446-2915-4f1a-98a6-187f38184013)
+				- Metrics capture real information but make easily counted outcomes dominate attention.
+				- Choose whether to eat brie by weighing life expectancy against joy, deliciousness, beauty, and community.
+				- [Readwise](https://readwise.io/open/1079994444)
+		- ### Metrics in education
+			- [47:42 — Education Suffers When Throughput Wins](https://share.snipd.com/snip/003ec4d6-7b08-4abd-9003-d158ae67c51d)
+				- Universities increasingly reward grants, throughput, and easy test results, sidelining philosophy, ethics, and co-taught courses that resist simple measurement.
+				- Easy exams can maximize student scores and evaluations while failing to measure education.
+				- [Readwise](https://readwise.io/open/1079994680)
+			- [48:16 — Ethics Can Slow Productivity For Good Reasons](https://share.snipd.com/snip/a6f79b2b-7984-4f58-9694-23029cb00ae8)
+				- Teaching ethics makes people pause to question whether their work helps or harms others.
+				- That reflection can reduce short-term productivity while improving long-term judgment.
+				- [Readwise](https://readwise.io/open/1079994531)
+			- [49:00 — Games Teach Better Ways To Motivate Students](https://share.snipd.com/snip/73b677bc-d281-4301-9bc5-1d2b876ce49b)
+			  id:: 149f0742-5df2-4983-83f4-28e47e996b0e
+				- Game design shows that forcing or rewarding behavior rarely creates genuine engagement; clever structures make participation feel voluntary.
+				- Party games cannot make people relax by awarding relaxation points; classroom incentives need freedom, interest, and direction.
+				- [Readwise](https://readwise.io/open/1079994635)
+			- [49:54 — Easy Tests Expose Broken Educational Metrics](https://share.snipd.com/snip/b4153d38-a4f8-4cc3-8fc6-c0320d9fd6c7)
+				- Student test scores and evaluations can reward teaching that optimizes appearances rather than meaningful education.
+				- Nguyen’s blunt example: make tests easy, and both metrics rise without capturing learning.
+				- [Readwise](https://readwise.io/open/1079994681)
+		- ### AI and art
+			- [51:28 — AI Art Mistakes Engagement For Quality](https://share.snipd.com/snip/a164c3d5-f48f-414a-b31f-2b4a1d6e0a36)
+			  id:: 0d41b5dc-37cb-4ae0-8566-2b660145d141
+				- AI researchers measured good art through Netflix engagement hours, confusing audience addiction with artistic quality.
+				- Nguyen argues that worthwhile art may make viewers stop, turn off the screen, and think.
+				- [Readwise](https://readwise.io/open/1079994911)
+			- [52:33 — Art History Suggests Technology Can Expand Creativity](https://share.snipd.com/snip/b06f04a5-b97b-4088-8fb8-e7ce8ce2492b)
+				- New technologies repeatedly trigger fears that they will ruin or replace art.
+				- Jay Dilla used drum machines to create intricate new forms of beat making instead.
+				- [Readwise](https://readwise.io/open/1079994984)
+			- [53:23 — Artistic AI Needs An Oddball Purpose](https://share.snipd.com/snip/cb3fe460-9eaf-440a-81f2-2592ab0f09f8)
+			  id:: 79488133-1d9e-4bc2-a254-a8823beb7aab
+				- AI becomes creatively valuable when artists tune it toward unusual purposes rather than optimizing generic metrics.
+				- Indie designers use LLMs to give game characters weird personalities, unlike corporations chasing measurable targets.
+				- [Readwise](https://readwise.io/open/1079995022)
+		- ### The book's two endings and protecting play
+			- [56:25 — Why Nguyen Gave His Book Two Endings](https://share.snipd.com/snip/332f53a8-7cce-4c2e-a87f-89c9f14fca49)
+			  id:: 913c1575-6351-4e78-80f8-6ff591fdca08
+				- Nguyen says a philosophy book should not dictate whether readers should be happy or sad about life.
+				- His two endings preserve reader choice while embodying his critique of subtly authoritarian structures.
+				- [Readwise](https://readwise.io/open/1079995468)
+			- [57:24 — Protect Playful Spaces From Metrics](https://share.snipd.com/snip/8cd2cfb6-6118-4aac-a3e5-7735741ce653)
+				- Metrics can dominate jobs and institutions, but you do not have to let them define every part of life.
+				- Nguyen compares fly-fishing styles: some are more productive, while others are simply more fun.
+				- [Readwise](https://readwise.io/open/1079995512)
+			- [57:24 — Keep External Scores Outside Your Play](https://share.snipd.com/snip/7e095aeb-3908-4d09-aa39-a9c798b75705)
+				- Protect unmeasured spaces in life and tailor activities toward what genuinely satisfies you, even when institutions reward efficiency.
+				- Nguyen’s fly-fishing example contrasts catching more fish with enjoying the difficult, inefficient method you actually chose.
+				- [Readwise](https://readwise.io/open/1079995987)
+			- [57:50 — When External Metrics Hijack Play](https://share.snipd.com/snip/8b0df563-ccfc-4778-968f-ae9939c735e6)
+			  id:: 941c5cf4-333c-4d38-8fd8-bb91fffdedc5
+				- Play loses its meaning when an external score becomes the goal instead of the experience.
+				- Nguyen illustrates this with catch-and-release fly fishing, where anglers pursue more fish despite releasing every catch.
+				- [Readwise](https://readwise.io/open/1079995571)
+			- [59:22 — Protect Life’s Free Spaces For Intrinsic Joy](https://share.snipd.com/snip/08cd3e45-7688-4888-9da3-d5a5b95ce5be)
+				- Nguyen argues that even when the world forces your choices, preserve free parts of life shaped around what you find satisfying and interesting.
+				- Such lives may look unproductive, yet thrive through communities built around creation and interesting motion.
+				- [Readwise](https://readwise.io/open/1079995997)
+			- [59:55 — Protect The Unproductive Parts Of Life](https://share.snipd.com/snip/879cb086-6612-4872-92cf-6bc5a5fbe42c)
+				- Meaningful activity need not produce measurable outcomes; people with some control can tailor life toward genuine satisfaction and interest.
+				- Vibrant communities of creators and “weirdos” are often dismissed as wasting life by serious, important observers.
+				- [Readwise](https://readwise.io/open/1079996016)
+			- [1:00:40 — Play Gives Life Meaning Beyond Productivity](https://share.snipd.com/snip/ea34c339-94ee-4c24-b19c-16bf0d753355)
+				- Nguyen argues that free time can be tailored toward activities we find satisfying, even when they produce no recognizable contribution.
+				- Vibrant communities of designers, geniuses, and “weirdos” are often dismissed as wasting life by serious people.
+				- [Readwise](https://readwise.io/open/1079996488)
+			- [1:01:38 — Play Belongs In Adult Life Too](https://share.snipd.com/snip/e5f86eb4-dd3e-49ac-9f0c-53569b6bcb03)
+				- Play is not childish waste: Roman gaming culture and children’s natural play suggest it remains central to human development and community.
+				- A healthier world would let productive ants and playful grasshoppers thrive together.
+				- [Readwise](https://readwise.io/open/1079996693)
+	- ## Sources
+		- [Episode page](https://freakonomics.com/podcast/whose-game-are-you-playing/)
+		- [Snipd episode](https://share.snipd.com/episode/996ce6fb-b676-4581-89b3-dabf75714916)
+		- [Readwise highlights](https://readwise.io/bookreview/65753426)
