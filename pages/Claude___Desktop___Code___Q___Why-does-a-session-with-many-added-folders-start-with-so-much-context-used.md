@@ -5,6 +5,7 @@ see-also:: [[AI/Context/Window]], [[AI/Agent/Manager]]
 	- ## [[AI Answer]]
 		- **Short answer:** the Code tab loads every added folder's instruction files when the session starts. It launches [[Claude/Code]] with a hidden `--instruction-dirs` option that lists the added folders. The command line does the opposite by default: a folder added with `--add-dir` gets file access and loads no `CLAUDE.md`.
 		- **Case:** a managing session with one primary repository and twelve added folders (knowledge gardens, dotfiles, work repositories and the ghq root) showed 218.9K of 400K used in `/context`. The added folders cost about 21K of it at start, almost all `CLAUDE.md` files and the files they import. The conversation itself held 114.8K, and MCP tools the desktop app loads up front held 31.5K.
+		- **Other harnesses:** [[AI/Agent/Harness/Explanation/What-Loads-Before-the-First-Message]] compares Claude Code with Codex, whose `--add-dir` folders also load no instructions.
 		- ### When Claude Code loads a `CLAUDE.md`
 			- [[Answer/Official]] from [How CLAUDE.md files load](https://code.claude.com/docs/en/memory#how-claude-md-files-load) and the sections it links:
 			- `~/.claude/CLAUDE.md` and `~/.claude/rules/*.md` load at start, before project files ([User-level rules](https://code.claude.com/docs/en/memory#user-level-rules)).
