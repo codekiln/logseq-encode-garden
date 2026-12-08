@@ -1,0 +1,29 @@
+logseq-entity:: [[Logseq/Entity/Question]]
+
+- # What's Vulkan vs regular in [[Steam]] when playing a game like Valheim, and how do I choose?
+- ## [[AI Answer]]
+	- **Short answer:** Both entries start the same game. They differ in the graphics API the game uses to hand its drawing to the [[GPU]]. "Play Valheim" starts it with the developer's default, which on Windows is DirectX 11. "Valheim using Vulkan" starts it with `-force-vulkan`, so it draws with Vulkan instead. Play with the default first, try Vulkan when the game crashes, stutters or runs slowly, and keep whichever runs better on that computer. On a Mac there is nothing to choose: Steam shows no prompt and Valheim draws with Apple's Metal.
+	- ## Where the choice comes from
+		- A game's developer registers launch entries with Steam for each platform, and can add entries that pass different command-line arguments. When the platform has more than one, Steam asks "Make a selection to launch Valheim" at each start.
+		- Valheim's entries, from the Steam client's cache of its launch configuration, read on [[2026-12-08 Tue]]:
+			- **Windows:** `valheim.exe` ("Play Valheim") and `valheim.exe -force-vulkan` ("Valheim using Vulkan").
+			- **Linux:** `valheim.x86_64` ("Play Valheim") and `valheim.x86_64 -force-glcore` ("Valheim using OpenGL").
+			- **macOS:** `valheim.app` alone.
+		- Each developer writes its own labels. Tabletop Simulator, for example, calls its entry "Vulkan (Experimental)".
+		- Valheim is built with Unity. [[Answer/Official]] from [Unity's player command-line arguments](https://docs.unity3d.com/Manual/PlayerCommandLineArguments.html): `-force-vulkan` makes the game "use Vulkan for rendering", and `-force-d3d11`, `-force-glcore` and `-force-metal` do the same for Direct3D 11, OpenGL and Metal. Other Unity games that offer a Vulkan entry use the same flag.
+	- ## What Vulkan is
+		- [Vulkan](https://www.vulkan.org/) is a graphics API from the Khronos Group, an industry consortium, and runs on Windows, Linux and Android. DirectX is Microsoft's graphics API for Windows and Xbox.
+		- Switching API changes how the game talks to the GPU driver, which can change frame rate, stutter and crashes. Which one runs better depends on the GPU and its driver.
+	- ## What Iron Gate has said
+		- [[Answer/Official]] from Iron Gate's Steam announcements:
+			- [Patch 0.146.8](https://store.steampowered.com/news/app/892970/view/4060529371701424005), 2021-02-25: Vulkan support was enabled in Windows builds through `-force-vulkan`. "This might fix some random crashes related to GPU drivers."
+			- [Patch 0.211.8](https://store.steampowered.com/news/app/892970/view/4613399405932100619), 2022-10-04: "The game launches with vulkan by default on Linux." OpenGL is the Linux alternative.
+			- [Valheim is now on Mac!](https://store.steampowered.com/news/app/892970/view/5746109972562695006), 2024-06-10.
+			- [Patch 0.221.12](https://store.steampowered.com/news/app/892970/view/1825093633184197), 2026-02-19: playing with Vulkan "might currently cause Valheim to be unstable and/or crash", and Iron Gate is working on a fix. The same patch fixed a Windows startup crash under Vulkan. No announcement since, through [Hotfix 1.0.32](https://store.steampowered.com/news/app/892970/view/1850460852999237) on 2026-11-30, says the instability is fixed.
+		- PC Gamer [benchmarked both on Windows](https://www.pcgamer.com/valheim-vulkan-api-performance) the day after 0.146.8 came out, on an RTX 3060 Ti. Average frame rates barely changed, and Vulkan had fewer slow frames (better 99th-percentile frame times) at 4K. That is one card on a 2021 build, so it says little about another computer today.
+	- ## How to choose
+		- **Windows:** play with "Play Valheim" first. Try "Valheim using Vulkan" when the game crashes, freezes, stutters or runs slower than expected. Play the same spot in each for a few minutes with an FPS counter on, such as Steam's own under Steam's In Game settings, and keep the one that runs smoother. If Vulkan crashes, go back to the default, since Iron Gate's February 2026 warning may still apply.
+		- **After a GPU driver update:** compare again if problems come back, because a new driver can change which API runs better.
+		- **Linux:** the default is already Vulkan. "Valheim using OpenGL" is the one to try when the game misbehaves.
+		- **macOS:** Steam has one entry, so it launches the game without asking. The game's log, `~/Library/Logs/IronGate/Valheim/Player.log`, shows it drawing with Metal: "Metal devices available: 1" on an Apple M2 Pro.
+		- **Stop the prompt:** pick an entry under Steam's Selected Launch Option setting. Steam says "You can view launch options and edit your selection from the gear icon on this app's Library page." Set it back to "Ask when starting game" to see the prompt again.
