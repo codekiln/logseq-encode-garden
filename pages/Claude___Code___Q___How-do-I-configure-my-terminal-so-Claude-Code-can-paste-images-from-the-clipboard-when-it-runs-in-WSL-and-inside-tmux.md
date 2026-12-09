@@ -1,0 +1,29 @@
+logseq-entity:: [[Logseq/Entity/Question]]
+
+- # How do I configure my terminal so [[Claude/Code]] can paste images from the clipboard when it runs in WSL (and inside [[tmux]])?
+	- Observed 2026-12-09 on Windows 11, WSL2 Ubuntu 24.04, Claude Code 2.1.339 in [[tmux]] 3.8 inside Windows Terminal: pressing `Ctrl+V` with a screenshot on the clipboard pastes text instead of the image.
+	- ## [[AI Answer]]
+		- **Short answer:** press `Alt+V` instead of `Ctrl+V`. Windows Terminal binds `Ctrl+V` to its own text paste, so Claude Code never receives the key. On WSL, Claude Code binds both `Ctrl+V` and `Alt+V` to image paste, and neither Windows Terminal nor tmux binds `Alt+V` by default. No config change is needed.
+		- [[Answer/Official]] from [Interactive mode - Claude Code Docs](https://code.claude.com/docs/en/interactive-mode): "On WSL, both `Ctrl+V` and `Alt+V` are bound; use `Alt+V` if your terminal intercepts `Ctrl+V`."
+		- **How the image reaches Claude Code**
+			- The image never travels through the terminal. The key press only tells Claude Code to look. Claude Code then runs `powershell.exe` through WSL interop and reads the Windows clipboard itself with `[System.Windows.Forms.Clipboard]::GetImage()`, saving it as PNG. This command is visible in the strings of the 2.1.339 Linux binary.
+			- So the terminal decides only one thing: whether the paste key reaches Claude Code as a key press. If the terminal turns the key into its own paste action, Claude Code receives the clipboard's text instead, and the image is lost.
+			- tmux `allow-passthrough`, `set-clipboard` and OSC 52 play no part in image paste. They matter for copying out of the terminal, not for this.
+		- **Windows Terminal**
+			- Its default actions bind `Ctrl+V`, `Ctrl+Shift+V` and `Shift+Insert` to paste. In the setup above, `settings.json` carries `{"id": "User.paste", "keys": "ctrl+v"}`, which confirms `Ctrl+V` is captured.
+			- Use `Alt+V` for images and keep `Ctrl+V` for text. That is the least surprising setup.
+			- If you want `Ctrl+V` to reach Claude Code, unbind it in Windows Terminal by replacing that entry with `{"id": null, "keys": "ctrl+v"}` in the `keybindings` array, per [Actions in Windows Terminal](https://learn.microsoft.com/en-us/windows/terminal/customize-settings/actions). Text paste then moves to `Ctrl+Shift+V`, because Claude Code's `Ctrl+V` only pastes images and reports "No image found in clipboard" otherwise.
+		- **[[WezTerm]]**
+			- WezTerm's default paste key is `Ctrl+Shift+V`, so `Ctrl+V` and `Alt+V` both reach the program, per [WezTerm default key assignments](https://wezterm.org/config/default-keys.html). Either key works unless your `wezterm.lua` binds one of them.
+		- **tmux**
+			- tmux passes `Alt+V` through as `Esc v` unless the root key table binds `M-v`. Check with `tmux list-keys -T root | grep -i 'M-v'`. In the setup above only copy mode binds `M-v`, so it is safe in a normal pane.
+			- `Ctrl+V` is not bound in tmux's root table by default either.
+			- The `powershell.exe` call needs WSL interop inside the pane. A tmux server started long ago can keep a stale `WSL_INTEROP` socket, and then every Windows command fails from that pane. Test with `powershell.exe -NoProfile -Command 'echo ok'` in the pane. If it fails, restart the tmux server from a fresh WSL shell.
+		- **If `Alt+V` still pastes nothing**
+			- Copy the image again with `Win+Shift+S` or the Snipping Tool. Copying an image file in Explorer puts a file reference on the clipboard, not a bitmap, and `GetImage()` returns nothing.
+			- Check what the clipboard holds: `powershell.exe -NoProfile -Sta -Command 'Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.Clipboard]::ContainsImage()'`. It prints `True` when an image is there.
+			- To move image paste to another key, add a Chat binding to `~/.claude/keybindings.json`, such as `{"context": "Chat", "bindings": {"ctrl+alt+v": "chat:imagePaste"}}`, per [Keybindings - Claude Code Docs](https://code.claude.com/docs/en/keybindings).
+		- **What to run**
+			- Copy a screenshot with `Win+Shift+S`, then press `Alt+V` at the Claude Code prompt. An `[Image #1]` chip should appear.
+			- `tmux list-keys -T root | grep -i 'M-v'` should print nothing.
+			- `powershell.exe -NoProfile -Command 'echo ok'` should print `ok` inside the tmux pane.
