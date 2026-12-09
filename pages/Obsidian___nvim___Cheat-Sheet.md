@@ -14,14 +14,21 @@ see-also:: [[Obsidian/CLI]], [[Marksman]], [[nvim/Plugin/render-markdown.nvim]]
 		  | `Ctrl+o` | Back to the page you came from | |
 		  | `Ctrl+i` | Forward again | |
 		  | `gx` | Open a URL in the browser | <https://help.obsidian.md/> |
+	- ## Open a link's page in the background, and keep this page
+		- In a browser you open a link in a background tab and stay on the page you are reading. Neovim has no single key for that. The nearest built-in takes two keys and leaves the linked page as a buffer in the buffer line at the top. These keys work in the LazyVim config as it is, with nothing added.
+		- `gd` then `<leader>bb` (`Space b b`) opens the linked page, then switches back to this page. The linked page stays in the buffer line. Try it on [[Obsidian/CLI]]
+		- Do it again on another link to queue a second page, such as [[Marksman]]. A heading link's page opens at that heading when you go to it.
+		- `Shift+l` and `Shift+h` move to the next and the previous buffer in the buffer line. `]b` and `[b` do the same.
+		- `<leader>,` lists the open buffers in a picker. Enter opens one.
+		- `<leader>bd` closes the buffer you are in and shows another one.
+		- `<leader>bb` switches to the other buffer, the one you were in last. Neovim's own key for that is `Ctrl+^`, which WezTerm may not send.
 	- ## Open a link's page in a split or a tab, and keep this page
-		- `gd` opens the linked page in the window you are in. To keep this page in view, open the linked page in a new window or a new tab. Try each key on [[Obsidian/CLI]].
-		- `Ctrl+w ]` splits the window and opens the linked page in the new window. You see two windows: the linked page below, with the cursor in it, and this page above. It follows the link because `tagfunc` is `v:lua.vim.lsp.tagfunc`, so the language server answers it as it answers `gd`.
+		- `gd` opens the linked page in the window you are in. To keep this page in view, open the linked page in a new window or a new tab. Neovim has no single key for a background tab either. Try each key on [[Obsidian/CLI]]
+		- `Ctrl+w ]` then `Ctrl+w T` then `gT` opens the linked page in a new tab and comes back to this page in the first tab. `gt` goes to the linked page's tab, and `gT` comes back. It follows the link because `tagfunc` is `v:lua.vim.lsp.tagfunc`, so the language server answers `Ctrl+w ]` as it answers `gd`.
+		- `Ctrl+w ]` alone splits the window and opens the linked page in the new window. You see two windows: the linked page below, with the cursor in it, and this page above.
 		- `Ctrl+w v` then `gd` splits side by side. You see two windows: this page on the left and the linked page on the right, with the cursor in it.
-		- `Ctrl+w ]` then `Ctrl+w T` opens the linked page in a new tab. You see two tabs: this page in the first, the linked page in the second, with the cursor in it. `gt` and `gT` move between tabs.
-		- `:tab split` then `gd` does the same: two tabs, this page in the first, the linked page in the second.
+		- `:tab split` then `gd` opens the linked page in a new tab, with the cursor in it.
 		- `Ctrl+w c` closes the window the cursor is in. In a tab with one window, it closes the tab.
-		- To stay in one window, press `gd`, then `Ctrl+^` to go back. `gd` keeps this page in the buffer list, and `Ctrl+^` returns to the page you came from. `Shift+h` goes to the previous buffer in the buffer line at the top, which is this page only when it sits just left of the linked page there.
 	- ## See what links to this page
 		- Put the cursor on the page's `# Title` heading and press `gr`. The picker lists every page that links here; Enter opens one.
 		- `gr` on any other heading lists the links to that heading.
