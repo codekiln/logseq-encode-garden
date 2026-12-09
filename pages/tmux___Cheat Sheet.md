@@ -58,6 +58,7 @@ tags:: [[Keyshorts]]
 		  | `Enter` (in copy mode)       | Copy selection                            |
 		  | `q`                          | Exit copy mode                            |
 		  | Movement in copy mode        | `h/j/k/l`, `w`, `b`, `PgUp/PgDn` etc.    |
+		- Search up in copy mode with `?`, then `n` to keep going up and `N` to go back down: [[tmux/Q/How-do-I-search-up-in-copy-mode]]
 	- ## Configuration (via `~/.tmux.conf`)
 		- Change prefix key: `unbind C-b` then `set-option -g prefix C-a`
 		- [[tmux/setw]] - note, you have to enter the prefix and then colon before entering these commands, e.g. `ctrl+b :` then type the words
