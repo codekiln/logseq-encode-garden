@@ -1,1 +1,2 @@
 - [Manual installation · The Omarchy Manual · DHH](https://learn.omacom.io/2/the-omarchy-manual/96/manual-installation)
+- Before installing beside Windows: [[Windows/BitLocker/Q/How-can-I-back-up-the-BitLocker-recovery-key-before-installing-Linux-beside-Windows]]
