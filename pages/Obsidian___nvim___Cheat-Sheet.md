@@ -47,6 +47,7 @@ see-also:: [[Obsidian/CLI]], [[Marksman]], [[nvim/Plugin/render-markdown.nvim]]
 		  | `:exe 'e Journals/'.strftime('%F').'.md'` | Today's journal |
 		- `<leader><space>` and `<leader>/` search the whole repository, so when the vault is a subfolder of its repository, each path shows with the vault folder in front of it.
 		- `obsidian daily:path` prints today's journal path, read-only.
+		- To count how often a phrase occurs, select it and press `*`: the `[2/3]` count covers this page, and `:vimgrep //gj **/*.md` then `:echo len(getqflist())` covers the vault. [[nvim/Q/How-do-I-count-how-many-times-my-visual-selection-occurs]]
 	- ## Open this page in the Obsidian app
 		- `:!obsidian open path="%:."`
 	- ## Preview the rendered page
