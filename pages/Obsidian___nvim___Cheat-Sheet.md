@@ -2,17 +2,26 @@ see-also:: [[Obsidian/CLI]], [[Marksman]], [[nvim/Plugin/render-markdown.nvim]]
 
 - # Obsidian in nvim Cheat Sheet
 	- Working in an [[Obsidian]] vault from [[LazyVim]]. Start nvim in the vault folder, so the paths below are vault paths, the same paths a `[[Folder/Page]]` link names.
-	- Links come from the [[Marksman]] language server. It follows a `[[link]]` in the page body; it skips links in the frontmatter, such as `prev:`, `next:` and `entities:`.
+	- Links come from the [[Marksman]] language server. It follows a link in the page body; it skips links in the frontmatter, such as `prev:`, `next:` and `entities:`. A link written inside backticks, such as `[[Obsidian/CLI]]`, is code, and Marksman doesn't follow it.
 	- `<leader>` is `Space`.
 	- ## Follow a link and come back
-		- | Key | Action |
-		  |-----|--------|
-		  | `gd` on a `[[Folder/Page]]` | Open the page |
-		  | `gd` on a `[[Folder/Page#Heading]]` | Open the page at that heading |
-		  | `K` on a link | Preview the linked page in a hover |
-		  | `Ctrl+o` | Back to the page you came from |
-		  | `Ctrl+i` | Forward again |
-		  | `gx` on a URL | Open it in the browser |
+		- Each key works on the link in its row. Put the cursor on that link and press the key.
+		- | Key | Action | Try it on |
+		  |-----|--------|-----------|
+		  | `gd` | Open the linked page | [[Obsidian/CLI]] |
+		  | `gd` on a heading link | Open the page at that heading | a link such as `[[Folder/Page#Heading]]` in an Obsidian vault |
+		  | `K` | Preview the linked page in a hover; the cursor stays here | [[Marksman]] |
+		  | `Ctrl+o` | Back to the page you came from | |
+		  | `Ctrl+i` | Forward again | |
+		  | `gx` | Open a URL in the browser | <https://help.obsidian.md/> |
+	- ## Open a link's page in a split or a tab, and keep this page
+		- `gd` opens the linked page in the window you are in. To keep this page in view, open the linked page in a new window or a new tab. Try each key on [[Obsidian/CLI]].
+		- `Ctrl+w ]` splits the window and opens the linked page in the new window. You see two windows: the linked page below, with the cursor in it, and this page above. It follows the link because `tagfunc` is `v:lua.vim.lsp.tagfunc`, so the language server answers it as it answers `gd`.
+		- `Ctrl+w v` then `gd` splits side by side. You see two windows: this page on the left and the linked page on the right, with the cursor in it.
+		- `Ctrl+w ]` then `Ctrl+w T` opens the linked page in a new tab. You see two tabs: this page in the first, the linked page in the second, with the cursor in it. `gt` and `gT` move between tabs.
+		- `:tab split` then `gd` does the same: two tabs, this page in the first, the linked page in the second.
+		- `Ctrl+w c` closes the window the cursor is in. In a tab with one window, it closes the tab.
+		- To stay in one window, press `gd`, then `Ctrl+^` to go back. `gd` keeps this page in the buffer list, and `Ctrl+^` returns to the page you came from. `Shift+h` goes to the previous buffer in the buffer line at the top, which is this page only when it sits just left of the linked page there.
 	- ## See what links to this page
 		- Put the cursor on the page's `# Title` heading and press `gr`. The picker lists every page that links here; Enter opens one.
 		- `gr` on any other heading lists the links to that heading.
