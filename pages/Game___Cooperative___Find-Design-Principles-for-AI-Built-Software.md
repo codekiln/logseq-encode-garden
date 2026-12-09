@@ -3,7 +3,7 @@ see-also:: [[Design/Q/How-can-a-team-find-its-own-design-principles-for-AI-built
 
 - # Find Design Principles for AI-Built Software
 	- A chain of cooperative games a team plays to write its own design plugin for the AI engines that build its software. Each game produces something the next game needs, and the last one produces the plugin.
-	- [[Person/Alistair-Cockburn]], in *Agile Software Development: The Cooperative Game*, describes software development as a cooperative game of invention and communication. Each round has two goals: finish the work at hand, and set up the next round. These games keep both goals. The team wins together or not at all, and the last game ends by putting the next round on the calendar.
+	- [[Person/Alistair-Cockburn]], in [[Person/Alistair-Cockburn/Book/06/Agile-Software-Development]], describes software development as a cooperative game of invention and communication. Each round has two goals: finish the work at hand, and set up the next round. These games keep both goals. The team wins together or not at all, and the last game ends by putting the next round on the calendar.
 	- ## What the team is solving for
 		- **X** is the set of instructions an AI engine needs to make software that has the qualities in Y and few of the qualities in Z. The plugin is X written down.
 		- **Y** is the set of qualities the team wants its software and websites to maximize.
