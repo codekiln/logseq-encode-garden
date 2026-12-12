@@ -1,0 +1,37 @@
+logseq-entity:: [[Logseq/Entity/Question]]
+see-also:: [[My/Dotfiles]], [[GitHub/CLI/EnvVar/GH_TOKEN]], [[Git/Credential Manager]], [[My/Pref/Dev/Tool/Secrets]]
+
+- # Where should [[GitHub/CLI]] store its token on [[WSL]] in my dotfiles?
+	- Asked [[2026-12-12 Sat]] for [codekiln/dotfiles issue 221 — Provide secure GitHub CLI credential storage on WSL](https://github.com/codekiln/dotfiles/issues/221), on Windows 11 with WSL2 Ubuntu 24.04.
+	- ## [[AI Answer]]
+		- **Short answer:** keep the token in `~/.config/gh/hosts.yml` with mode 600, and add a check to `mise run update` that fails when the file is readable by anyone else. A keyring breaks every unattended agent, and reading the token from Windows Git Credential Manager would loop back to `gh` itself.
+		- **What gh does without a keyring**
+			- [[Answer/Official]] from [gh auth login](https://cli.github.com/manual/gh_auth_login): "After completion, an authentication token will be stored securely in the system credential store." and "If a credential store is not found or there is an issue using it gh will fallback to writing the token to a plain text file."
+			- On macOS the system credential store is the Keychain. WSL Ubuntu has no Secret Service provider (`gnome-keyring-daemon` and `secret-tool` are not installed), so `gh` writes `~/.config/gh/hosts.yml`. `gh auth status` names that file, with the scopes `gist`, `read:org`, `repo` and `workflow`.
+			- [[Answer/Official]] from [gh environment](https://cli.github.com/manual/gh_help_environment): `GH_TOKEN` and `GITHUB_TOKEN` "takes precedence over previously stored credentials."
+		- **Who reads that token in my dotfiles**
+			- Git: `chezmoi/dot_gitconfig` resets the credential helper for `https://github.com` and `https://gist.github.com` to `!gh auth git-credential`. Windows Git Credential Manager stays the helper for every other host, but git asks `gh` for GitHub.
+			- mise: `chezmoi/dot_config/mise/config.toml` sets `github.credential_command = "gh auth token"`, per the dotfiles spec `mise-github-credential-command`.
+			- The interactive shell: the `gh()` function in `common.zsh` runs `env -u GITHUB_TOKEN -u GH_TOKEN gh "$@"`, so a stray token in the environment never wins over the stored one.
+			- Agents: `tend-dotfiles` workers, `claude -p` workers and scheduled tasks call `gh` and `git push` with nobody at the keyboard.
+			- So one token serves git, `gh`, mise and every agent, and wherever it lives has to be readable without a person present.
+		- **The options**
+			- **Keep `hosts.yml`, mode 600** (what this machine does now)
+				- Works for unattended sessions, and matches what `gh` does on any Linux box without a keyring.
+				- Any process running as me can read the file. A keyring does not change that much: once it is unlocked, any process running as me can ask it for the token too.
+				- Exposed on a stolen or copied disk image. The WSL virtual disk sits under the Windows profile, which BitLocker covers when it is on.
+			- **gnome-keyring through Secret Service**
+				- Needs `gnome-keyring` and `libsecret-tools` from apt, so it belongs in the `wsl:privileged` task.
+				- The keyring has to be unlocked in each WSL session. WSL has no graphical login to unlock it, so an agent or scheduled task fails until I unlock it by hand.
+				- Protects the token at rest while the keyring is locked, which on a machine I keep signed in is rarely.
+			- **A `gh` wrapper that sets `GH_TOKEN` from Windows Git Credential Manager**
+				- `git credential fill` for `github.com` goes to `gh auth git-credential`, per the gitconfig above, so the wrapper would get the token `gh` already has, or nothing once `hosts.yml` is gone. Making it work means taking GitHub back from `gh` in the shared gitconfig on WSL only.
+				- The `gh()` function unsets `GH_TOKEN`, so it would have to change, and the mise spec chose `credential_command` so mise follows whichever identity the shell is using.
+				- Whether a Git Credential Manager token carries `read:org` is unchecked. It needs Windows signed in, and it ties three tools to a Windows process.
+			- **1Password through `op` or `fnox exec`**
+				- Fits [[My/Pref/Dev/Tool/Secrets]], which leans toward [[My/Pref/Dev/Tool/Secrets/1Password/Environment]]s.
+				- Each read needs my approval in the 1Password app, which is the keyring's problem again: unattended agents stop. A 1Password service account avoids the prompt, but then it stores its own token, so the question just moves to where that token lives.
+		- **Recommendation for my dotfiles**
+			- Keep `hosts.yml`. The thing that matters is that one GitHub identity keeps working for git, `gh`, mise and agents, and that is what the file gives. The keyring and 1Password options secure the token by stopping those agents.
+			- Add a convergence assertion to step 5 of `mise run update` that `~/.config/gh/hosts.yml`, when it exists, has mode 600. It costs one `stat` and catches the only weakness the file has that I can fix.
+			- Close issue 221 with that decision. Revisit it when agents get their own GitHub identity in [codekiln/dotfiles issue 84 — Give agents their own GitHub identity](https://github.com/codekiln/dotfiles/issues/84): a separate agent token with narrower scopes reduces what my own token is exposed to more than a keyring would.
