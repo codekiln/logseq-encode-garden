@@ -1,0 +1,15 @@
+- # When a page exists in a Logseq graph
+	- A page joins the graph the first time any block references it as `[[X]]`. No file on disk is needed.
+		- From then on, typing `[[` offers it in autocomplete as if it had always been there.
+			- For example, write `[[My/AI/Rule]]` in today's journal for the first time. Tomorrow, typing `[[My/` anywhere completes to `[[My/AI/Rule]]`, though `pages/My___AI___Rule.md` doesn't exist.
+		- The hierarchy section at the bottom of each [[Logseq/Namespace]] ancestor lists it.
+			- Open `[[My/AI]]` and type into it, and `pages/My___AI.md` is created. Its hierarchy shows `My/AI/Rule` as a member of the graph, while `pages/My___AI___Rule.md` still doesn't exist.
+		- The page's file is created only when someone opens that page and types text into it.
+	- Block references don't make pages.
+		- A block is referenced as `((uuid))` or embedded as `{{embed ((uuid))}}`, with the UUID stored on the block as an `id::` property. See [[Logseq/Block/Id]].
+		- Logseq doesn't write `[[uuid]]`; that syntax doesn't appear in normal use.
+		- Logseq 0.10's database and its full-text search do list some block UUIDs as pages. Those entries are a storage artifact, not pages anyone linked to, and `[[` autocomplete isn't expected to offer them.
+	- ## Source and status
+		- Reported by [[Person/codekiln]] on [[2026-12-14 Mon]] from years of use of Logseq 0.10, not tested step by step.
+		- Where a detail is in doubt, confirm it in the Logseq desktop app with an agent that has computer use, or in Logseq's source, before relying on it.
+		- [[Person/codekiln/GitHub/logseq-gardener]] treats this as the definition of the page set for `[[` completion and namespace hierarchy in LazyVim.
