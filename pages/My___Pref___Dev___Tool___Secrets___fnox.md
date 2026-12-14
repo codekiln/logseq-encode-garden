@@ -6,3 +6,28 @@
 	- Option, not yet a preference: the fnox daemon caches resolved secrets in memory for an idle timeout, so repeated `fnox exec` calls against [[1Password]] stop asking for Touch ID after the first. It's off unless `fnox.toml` has `[daemon] enabled = true`.
 		- The cost: while the cache lives, any process running as codekiln, AI agents included, reads the secrets without a prompt, so the prompt no longer shows which agent is asking. See [[My/AI/Rule/Tell me before you ask 1Password for a secret]].
 		- Prototyping it for the B2 profiles in this garden is [codekiln/logseq-encode-garden#528](https://github.com/codekiln/logseq-encode-garden/issues/528).
+- # Which store, as of [[2026-12-14 Mon]]
+	- Checked against fnox at commit `e9a5d40` (2026-12-14, after v1.52.0) and the AWS Secrets Manager user guide.
+	- ## [[1Password]] through fnox
+		- For keys only I use on my machine, such as a personal API key for local tests: the item stays in 1Password, `fnox.toml` holds the reference, and the [[fnox/Golden Path]] sync cache serves daily reads.
+		- fnox resolves every 1Password secret in a provider with one `op inject` call, so one approval covers a whole `fnox exec`.
+		- Keep the cache's age key as a plain file where agents run tests unattended. A Secure Enclave key with `any-biometry` asks for Touch ID on each decrypt, and an unattended agent waits at that prompt.
+	- ## [[AWS/Secrets Manager]] through fnox
+		- For secrets a deployed workload also reads, or that need IAM scoping, an audit trail in CloudTrail, or automatic [[Secret/Rotation]].
+		- On my machine the `aws-sm` provider reads them with my SSO profile. Resolving several at once uses `BatchGetSecretValue`, which needs `"Resource": "*"` beside a `GetSecretValue` statement scoped to the app's prefix.
+		- Since v1.52.0, `fnox set` creates a secret that doesn't exist yet, and `kms_key_id` picks its KMS key.
+	- ## The AWS SDK directly
+		- Inside the deployed application, not through fnox. The app's IAM role reads the secret, with the AWS caching client or the local Workload Credentials Provider (formerly the Secrets Manager Agent) on `localhost:2773`.
+		- Neither cache invalidates on rotation: the caching client refreshes hourly by default and the local agent every 300 seconds. After a rotation the old value is labeled `AWSPREVIOUS`; the alternating-users strategy keeps both credentials valid through the gap.
+- # After rotating a secret
+	- Re-sync the fnox cache in every checkout and worktree that holds one; fnox cannot tell that a cached value is stale. Steps: [[fnox/How-To/Refresh-the-Sync-Cache-After-a-Rotation]].
+- # How an agent uses a secret it shouldn't see
+	- From weakest to strongest:
+		- `fnox exec --redact -- <command>`: the value lives in the child's environment and is redacted from its output. The agent's shell can still read it.
+		- `fnox mcp` with `tools = ["exec"]` and a `secrets` allowlist: the value stays out of the model's transcript. Same boundary as `exec`.
+		- `fnox proxy run --sandbox -- <command>`: the command holds a placeholder, and fnox injects the real value only into requests that match a rule. See [[fnox/Credential-Proxy]].
+	- ## Is the credential proxy worth it?
+		- For one command that calls one HTTPS API with a header key, yes, and it is a better first step than wrapping a whole [[Claude Code]] session. A LangSmith test run through a Python or Node client fits.
+		- As the default wrapper for my Claude Code sessions, not yet. Every host the session uses needs a rule or `allow_domains`, `~/.claude` needs `sandbox_allow_write`, `gh` loses its token directory, SigV4-signed AWS calls can't be proxied, and upstream hasn't tested macOS.
+		- It doesn't replace the cache refresh: it resolves keys at startup, from the sync cache when one exists.
+		- A Rust client on reqwest's `rustls-tls` feature, such as [[Langstar]], ignores `SSL_CERT_FILE` and would fail the proxy's TLS handshake until it loads native roots.
