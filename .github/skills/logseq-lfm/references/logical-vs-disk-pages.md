@@ -58,6 +58,15 @@ Example — this is complete and correct:
 ```
 No file `pages/AI___Concept___Attention Mechanism.md` is required for this link to work.
 
+## How Logseq's UI Treats a Logical Page
+
+- **Autocomplete from the first reference.** Once any block writes `[[My/AI/Rule]]`, typing `[[My/` anywhere offers `[[My/AI/Rule]]`, with no file on disk.
+- **Namespace hierarchy.** The hierarchy section at the bottom of `[[My/AI]]` lists `My/AI/Rule` while `pages/My___AI___Rule.md` doesn't exist.
+- **The file appears on first typing.** Logseq writes the page's file only when someone opens the page and types text into it.
+- **Block references don't make pages.** Blocks are referenced as `((uuid))` or `{{embed ((uuid))}}`; Logseq doesn't write `[[uuid]]`. Block UUIDs that Logseq 0.10's database or search lists as pages are a storage artifact, not pages.
+
+These four are reported from codekiln's use of Logseq 0.10, not tested step by step. Where one is in doubt, confirm it in the Logseq desktop app with computer use or in Logseq's source. The garden page `[[Logseq/Concept/Logical-Page]]` explains them for readers.
+
 ## Summary
 
 | Situation | What to do |
