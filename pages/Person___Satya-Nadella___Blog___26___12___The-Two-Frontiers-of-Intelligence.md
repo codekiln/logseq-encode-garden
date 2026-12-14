@@ -1,10 +1,10 @@
-created-by:: [[Person/Satya Nadella]]
+created-by:: [[Person/Satya-Nadella]]
 logseq-entity:: [[Logseq/Entity/Article/Blog]]
-see-also:: [[Person/Satya Nadella/Blog/26/06/14/A frontier without an ecosystem is not stable]], https://aidailybrief.ai/e/2026-12-13
+see-also:: [[Person/Satya-Nadella/Blog/26/06/14/A-frontier-without-an-ecosystem-is-not-stable]], https://aidailybrief.ai/e/2026-12-13
 
 - # [The Two Frontiers of Intelligence](https://www.linkedin.com/posts/satyanadella_the-two-frontiers-of-intelligence-there-share-7535369122793209856-22Dr/)
 	- ## Summary
-		- The essay builds on [[Person/Satya Nadella/Blog/26/06/14/A frontier without an ecosystem is not stable]]. Its main argument: besides the frontier of intelligence, there is a second frontier, the cost to reach an outcome. Few companies can move the first; most companies that act now can move the second.
+		- The essay builds on [[Person/Satya-Nadella/Blog/26/06/14/A-frontier-without-an-ecosystem-is-not-stable]]. Its main argument: besides the frontier of intelligence, there is a second frontier, the cost to reach an outcome. Few companies can move the first; most companies that act now can move the second.
 		- Sovereignty, in this telling, no longer means owning a model. It means building your advantage in the system around the models, so you can swap any model in and still improve on the outcomes you care about.
 	- ## Notes
 		- I found the essay through the [[Person/Nathaniel Whittemore/Pod]] episode [The AI Gap Is Becoming a Chasm](https://aidailybrief.ai/e/2026-12-13).
@@ -20,5 +20,5 @@ see-also:: [[Person/Satya Nadella/Blog/26/06/14/A frontier without an ecosystem 
 			- Not every company will move the frontier of intelligence; those cards have been dealt. Most companies can move the cost-to-outcome frontier if they try.
 		- ### Sovereignty means you can substitute any model
 			- People started talking about AI sovereignty when the US federal government banned the Fable and Mythos models in June 2026 (see [[Anthropic/Model/Claude/Fable/5]]). The point then was that a company relying on a model the government could take away on a few people's judgment was fragile, compared with one that used AI in a way that kept its own rules.
-			- This essay moves the definition: you are sovereign when you don't depend on any one model. That's a smart reframing, and it fits the [[Person/Satya Nadella/Learning/Loop]] from the June essay.
+			- This essay moves the definition: you are sovereign when you don't depend on any one model. That's a smart reframing, and it fits the [[Person/Satya-Nadella/Learning/Loop]] from the June essay.
 			- > "If you build your differentiation in the system around the models rather than within any one model, every breakthrough at the frontier of intelligence becomes an opportunity to compound your advantage. In fact, the true sovereignty test is whether you can substitute any model and still hill climb on an outcome that matters to you. And the true economic test is whether you can swap models to achieve that outcome with higher quality or at lower cost."
