@@ -27,4 +27,5 @@ see-also:: [[fnox/How To/Use Apple Secure Enclave Touch ID]]
 		- Preference for pairing [[fnox]] with a secret store is on [[My/Pref/Dev/Tool/Secrets/fnox]].
 	- ## Misconceptions
 		- The cache is not a replacement for the vault. A revoked or rotated secret stays readable from the cache until the next sync.
+			- Refresh steps, including worktrees: [[fnox/How-To/Refresh-the-Sync-Cache-After-a-Rotation]].
 		- Cached values are not portable. Each is encrypted to one person's key, and a Secure Enclave key works on only one Mac.
