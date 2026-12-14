@@ -1,0 +1,24 @@
+logseq-entity:: [[Logseq/Entity/Question]]
+
+- # Does [[Spotify]] [[Lossless Audio]] need anything beyond what [[Omarchy]] ships?
+	- Asked [[2026-12-14 Mon]] in [[Omarchy/Log/26/12/14-Mon]], after signing in to Spotify on [[My/Computer/Desktop]] and finding no Lossless option. Omarchy facts were read from the installed package, `omarchy 4.6.1-1` ([[Omarchy/v/4/6/1]]), under `/usr/share/omarchy`.
+	- ## [[AI Answer]]
+		- **Short answer:** yes, the native client. Omarchy sets Spotify up as a web app that opens open.spotify.com in Chromium, and Spotify Lossless works only in Spotify's apps, not in its web player. Install the client from Omarchy's own repository with `sudo pacman -S spotify`, then turn Lossless on in its settings. The [[My/Dotfiles]] don't need to change.
+		- **What Omarchy ships**
+			- A fresh install gets a `Spotify` launcher whose `Spotify.desktop` runs `omarchy-launch-webapp https://open.spotify.com/`, which starts the default Chromium-based browser with `--app=<url>`. No pacman, AUR, flatpak or snap package is installed.
+			- `omarchy-launch-spotify`, bound to SUPER+SHIFT+M, runs `/usr/bin/spotify` when it exists and falls back to the web app otherwise.
+			- Omarchy's pacman repository carries the native client: `omarchy/spotify` 1.3.12.2781. `extra/spotify-launcher` is the other Arch route.
+		- **Why the web app has no Lossless**
+			- [[Answer/Official]] from [Spotify Support: Lossless audio quality](https://support.spotify.com/us/article/lossless-audio-quality/): Lossless is for Premium on the mobile app 9.0.58 and later, the desktop app 1.2.67 and later, and some third-party devices. The web player isn't listed.
+			- [Spotify's launch post](https://newsroom.spotify.com/2025-09-10/lossless-listening-arrives-on-spotify-premium-with-a-richer-more-detailed-listening-experience/) names mobile, desktop and tablet plus Spotify Connect devices, FLAC at up to 24-bit/44.1 kHz, rolling out to Premium in over 50 markets including the UK and the US.
+			- Lossless is off by default on each device: profile, then Settings and privacy, then Media quality, then Lossless.
+		- **The spotify.com Linux download page isn't the route on Arch**
+			- [Spotify for Linux](https://www.spotify.com/uk/download/linux/) offers only `snap install spotify` and an apt repository for Debian-based systems, and says Linux is "currently not a platform that we actively support".
+			- Community reports say the Linux client gained Lossless with the 1.2.74 builds around October 2025 ([Spotify Community: Linux desktop client missing Lossless](https://community.spotify.com/t5/Desktop-Linux/Linux-Desktop-Client-Missing-Lossless-Audio-Support/td-p/7141916/page/7)). Omarchy's 1.3.12 is past both that and the official 1.2.67 floor.
+		- **Steps**
+			- `sudo pacman -S spotify`
+			- Open Spotify with SUPER+SHIFT+M, which now starts the native client, and turn on Lossless under Media quality.
+			- The launcher's `Spotify` entry from Omarchy still opens the web app. The native package may add a second entry; removing the web-app one is optional tidying.
+			- To hear the difference, use wired output. Bluetooth re-encodes the stream lossily ([[Audio/Lossless]]).
+		- **Dotfiles** — nothing in them mentions Spotify, and none of this needs a change. Listing `spotify` in the dotfiles' Omarchy package task would make the native client come back on a new machine; that's optional.
+		- **Not confirmed** — that the Lossless option appears in client 1.3.12 on this machine, since nothing was installed; whether the web player has gained Lossless since late 2025; and the Premium tier and market of this account. Spotify hasn't stated officially that its Linux client supports Lossless.
