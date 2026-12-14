@@ -1,0 +1,47 @@
+logseq-entity:: [[Logseq/Entity/Question]]
+see-also:: [[My/Dotfiles/Technique/Track Default Configs]], [[GitHub/CLI/Q/Where-should-gh-store-its-token-on-WSL]]
+
+- # How should my [[My/Dotfiles]] fit [[Omarchy]]?
+	- Asked [[2026-12-13 Sun]] while setting up my first Omarchy machine from the macOS dotfiles, in [codekiln/dotfiles issue 440](https://github.com/codekiln/dotfiles/issues/440) and [pull request 441](https://github.com/codekiln/dotfiles/pull/441). The full design is the OpenSpec change [omarchy-workstation-profile](https://github.com/codekiln/dotfiles/tree/main/openspec/changes/omarchy-workstation-profile).
+	- Every Omarchy fact on this page was observed on that machine on [[Omarchy/v/4/6/1]]: `omarchy version` prints `4.6.1-1`, the pacman package is `omarchy 4.6.1-1`, and the kernel is `7.3.6-17-omarchy`. Omarchy changes quickly, and AI engines have given me wrong Omarchy advice from memory more than once, so check a fact here against the installed version before relying on it after an upgrade.
+	- ## [[AI Answer]]
+		- **Short answer:** treat Omarchy as macOS minus a named list of exclusions. For the tools my dotfiles already configure, the dotfiles' configs replace Omarchy's, and each Omarchy original stays beside the managed one with an `.omarchy` suffix, so trying Omarchy's version later is a rename.
+		- **How to recognize Omarchy**
+			- `/etc/os-release` has `NAME="Omarchy"`, `ID=omarchy`, `ID_LIKE=arch` and `BUILD_ID="4.6.1"`.
+			- [[chezmoi]] exposes `ID` as `.chezmoi.osRelease.id`, so a template can test for `omarchy`, and plain Arch (`ID=arch`) falls through to whatever the dotfiles do for other Linux systems. macOS has no os-release file, so read the value with an empty default.
+		- **What Omarchy ships that a chezmoi and mise dotfiles setup also manages**
+			- [[mise]] — the pacman package `mise-bin`, at `/usr/bin/mise`. There is no Homebrew, so Homebrew targets such as a `Brewfile` don't apply, and a script that looks for mise only at Homebrew paths or `~/.local/bin` won't find it.
+			- [[nvim]] — `~/.config/nvim` is a [[LazyVim]] setup. `lua/plugins/theme.lua` is a symlink to `~/.local/state/omarchy/current/theme/neovim.lua`, which is how Omarchy's theme switcher recolors Neovim. Beside it are `omarchy-theme-hotreload.lua`, `all-themes.lua`, `lualine-transparent.lua` and `plugin/after/transparency.lua`.
+				- The plugins come preinstalled as shallow git clones in `~/.local/share/nvim/lazy`. [[lazy.nvim]]'s lockfile restore could not move them back to the older commits my `lazy-lock.json` pins.
+			- [[tmux]] — `~/.config/tmux/tmux.conf` sets the prefix to `C-Space`, with `C-b` as a second prefix.
+			- [[Lazygit]] — `~/.config/lazygit/config.yml`, empty.
+			- [[Git]] — `~/.config/git/config`, Git's XDG config file, sets `push.autoSetupRemote`, `diff.algorithm histogram`, `diff.mnemonicPrefix`, `commit.verbose`, `column.ui`, `branch.sort`, `tag.sort`, `rerere.enabled`, `rerere.autoupdate`, and `init.defaultBranch master`.
+			- [[herdr]] — `~/.config/herdr/config.toml`, whose first line says it mirrors Omarchy's tmux config. This one is easy to miss: the first draft of my design missed it, and a `chezmoi status` dry run caught it.
+			- The shell — `~/.bashrc` sources `/usr/share/omarchy/default/bash/env-bootstrap`, which even non-interactive shells need, and then `"$OMARCHY_PATH/default/bash/rc"`. The login shell is bash, and zsh is not installed.
+			- The terminal — foot. Ghostty, Alacritty and kitty are not installed.
+			- Apps from pacman — `1password`, `1password-cli`, `obsidian`, `docker` and `claude-code`.
+			- GNOME Keyring runs, so `gh auth login --web` stores its token in the keyring. Which `gh` git should use is its own question: [[Omarchy/Q/Which-git-credential-helper-should-my-dotfiles-use-on-Omarchy]].
+		- **What my dotfiles do about it**
+			- Omarchy gets its own section in `chezmoi/.chezmoiignore`: every target macOS receives, minus a commented list of macOS-only targets, Homebrew targets, Omarchy's bash startup files and terminal configs, and the [[rclone]] publishing remote. A test renders the Omarchy and macOS target sets and fails when they differ by anything other than that list.
+			- The dotfiles' Neovim, tmux, lazygit, herdr and shared Git configs replace Omarchy's, because those are the configs I already work in on the Mac. A `run_once_before_` script first keeps Omarchy's versions: it moves `~/.config/nvim` to `~/.config/nvim.omarchy` whole, and copies the other four files to the same path with `.omarchy` appended.
+			- Neovim is moved rather than copied because chezmoi leaves files it does not manage. Omarchy's `theme.lua` and transparency plugins would otherwise stay in `lua/plugins` and set a second color scheme beside the dotfiles' one.
+			- `~/.bashrc` and `~/.bash_profile` are never removed or replaced, even though `.chezmoiremove` names them for a macOS migration.
+			- Replacing Omarchy's Git file drops the settings listed above and changes `init.defaultBranch` to `main`. `~/.config/git/config.omarchy` keeps them for comparison.
+		- **Lessons for anyone bringing dotfiles to Omarchy**
+			- Run `chezmoi status` before the first `chezmoi apply`. chezmoi replaces an unmanaged file without asking, and the status listing is what shows a config you didn't know Omarchy shipped.
+			- Keep Omarchy's copy of every config you replace, next to it. Omarchy's theme switcher and its own defaults are worth comparing against once you know the system better.
+			- Leave `~/.bashrc` in place even if you switch the login shell: it sources Omarchy's `env-bootstrap`, which even non-interactive bash shells need.
+			- `chezmoi init --source <dir>` did not remember the source directory. Writing `sourceDir` into `~/.config/chezmoi/chezmoi.toml` fixed it.
+		- **Decided: the login shell is [[zsh]]**
+			- Decided [[2026-12-13 Sun]]. My shared shell setup, autosuggestions and syntax highlighting are all zsh plugins, and on bash they would sit unused. zsh is not installed on Omarchy by default, so the dotfiles change that makes the switch installs it, and Omarchy's bash files stay where they are.
+		- **Open questions**
+			- These don't block a usable machine; each has a default that is easy to undo.
+			- 1. Should Neovim and tmux follow Omarchy's theme switcher?
+				- Omarchy recolors Neovim through `lua/plugins/theme.lua`, the symlink into the current Omarchy theme. My dotfiles set [[Catppuccin/Mocha]] in Neovim to match the rest of my tools on the Mac.
+				- Following Omarchy would mean leaving the dotfiles' color scheme out on Omarchy and adding Omarchy's theme link and plugins to the managed config. Omarchy's theme plugins would then show up in `lazy-lock.json`, which macOS shares.
+				- Default for now: Catppuccin Mocha, with Omarchy's original config in `~/.config/nvim.omarchy` for comparison.
+			- 2. Should Omarchy get the rclone publishing remote?
+				- The remote reads its keys from a mounted [[1Password/Environment]]. The 1Password desktop app is installed on Omarchy, but whether 1Password Environments mount on Linux is unchecked.
+				- Default for now: Omarchy does not get the remote.
+			- 3. How should Omarchy install the GUI apps my `Brewfile` declares on macOS?
+				- [[Logseq]], [[CursorAI]] and [[Claude/Desktop]] have no pacman or AUR declaration in the dotfiles yet, so a new Omarchy machine doesn't get them from the install sequence.
