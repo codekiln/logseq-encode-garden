@@ -16,7 +16,7 @@ created-date:: [[2025/06]]
 					- "there's lots of fanfare, no disrespect, very intelligent people that made these quotes"
 					- "I think they're probably wrong. Not because I don't think AI coding is going somewhere important, but probably because they haven't actually touched a production system in a very long time"
 					- #### Recent Industry Claims (2025)
-						- **[[Person/Satya Nadella]] (Microsoft CEO)**: "as much as 30% of Microsoft code is written by AI" (April 29, 2025)
+						- **[[Person/Satya-Nadella]] (Microsoft CEO)**: "as much as 30% of Microsoft code is written by AI" (April 29, 2025)
 						- **Anthropic CEO** [[Person/Dario Amodei]]: "in 3 to 6 months, AI will be writing 90% of the code software developers were in charge of" (March 13, 2025)
 						- [[Person/Mark Zuckerberg]] (Meta CEO): "AI will write most of Meta's code within 12 to 18 months" (April 30, 2025)
 				- #### Reality of Large Codebases
