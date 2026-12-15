@@ -1,0 +1,25 @@
+see-also:: [[My/AI/Rule/Dev/Workflow/Knowledge-Garden-Change-End-to-End]], [[My/Repo/GitHub/codekiln/dotfiles]]
+
+- Split the work in my dotfiles, and in any setup you write for me, by whether it needs me present. Work that needs my fingers or my face, a `sudo` password or Touch ID, goes into one privileged task per machine. Everything else is a chore, and chores run unattended.
+- [[My Note]] [[2026-12-15 Tue]]
+	- Many dotfiles tasks are chores, and I run them when I'm Away From Keyboard (AFK). That's why I separate the items that must require my human fingers or face from the items that don't; then most of the time I can ask my agents to go converge my dotfiles and it just works. But then, I take the time maybe once a week to run a single privileged task and use my touchid or sudo password on computers that don't have that.
+	- If I need sudo, then I want to be able to do it right at the start, and then be able to be AFK for the rest.
+	- I want to minimize the exposure to sudo for most things.
+	- LOTS of things happened before my sudo password was needed, which indicates to me that there's a good chance that things have been put in the omarchy:privileged mise task which are not, in fact, privileged.
+- # Why
+	- `omarchy:privileged` once downloaded 193 MB and built an AUR package before it asked for my password, then stopped mid-run to ask.
+	- My agents converge my dotfiles while I'm away. A chore that stops at a prompt stops the whole run, and nobody is there to answer.
+	- I sit down for the privileged task about once a week. A prompt in the middle of it means I have to watch a download or a build for the moment it asks, which is the time this split exists to save.
+- # How
+	- Chores run unattended: `chezmoi apply`, `mise run update`, and the agents' tend-dotfiles runs. They never prompt. When one finds work that needs root, it warns and names the privileged task.
+	- The privileged task holds only what needs root, one per machine: `omarchy:privileged`, `wsl:privileged`, `brew:privileged`.
+	- Check first. Work out what is missing before asking for anything, and exit without asking on a machine that is already set up.
+	- Say in one line what needs root, then ask once, at the very start, before any work: `sudo -v`. On a Mac where `sudo` uses Touch ID through `pam_tid` (see [[Mac/OS/Q/How does Touch ID for sudo (PAM) work?]]), that one prompt can be my finger. My dotfiles don't set up `pam_tid` yet, and `brew:privileged` reads the password itself, so on my Macs it asks for the password.
+	- After that, the run finishes without me however long it takes: no prompt, no confirmation, no second password when a step outlasts the sudo timeout. Keep the credential alive with a background `sudo -n -v` loop; `-n` means the loop itself can never prompt. Pass `--noconfirm`, `-y` or the tool's equivalent to every installer.
+	- End with one line saying the run finished or failed, so I can glance at the terminal later.
+	- Keep sudo small. Run only the commands that need root through `sudo` (pacman, apt, chsh). Never run the whole script, a build, a download or `mise` as root.
+	- The credential lasts only for the run. A trap stops the refresh loop and runs `sudo -k` at exit, on failure and on Ctrl-C too. Never add a `NOPASSWD` sudoers rule or anything else that widens sudo past the run.
+	- Anything in the privileged task that could run unattended is misplaced. Move it to the unattended path. Building an AUR package needs no root, so `mise run update` builds it and `omarchy:privileged` only installs it with `pacman -U`.
+	- When a step really can't move, say why in the task's design.
+- # Where my dotfiles record it
+	- The OpenSpec spec `privileged-task-split` in my dotfiles states this rule, with the design and step-by-step audit in the archived [[OpenSpec]] change `2026-12-15-privileged-tasks-need-me-once`: [dotfiles#486](https://github.com/codekiln/dotfiles/pull/486), [openspec/specs/privileged-task-split/spec.md](https://github.com/codekiln/dotfiles/blob/main/openspec/specs/privileged-task-split/spec.md).
