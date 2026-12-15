@@ -1,0 +1,73 @@
+logseq-entity:: [[Logseq/Entity/Podcast/Episode]]
+created-by:: [[Person/Shawn @swyx Wang]]
+date-created:: [[2026/12/13]]
+readwise-link:: https://readwise.io/bookreview/66002821
+snipd-link:: https://share.snipd.com/episode/dd47beff-a7f7-4a75-ba2c-bc632daff353
+
+- # [⚡ Silicon Valley Is Reward Hacking — Jessy Huang](https://www.youtube.com/watch?v=c6005rsvdAg)
+	- [[Latent Space/Pod]], 2026-12-13, 33 min. [[Person/Shawn @swyx Wang]] talks with [[Person/Jessy-Huang]], a startup operator and investor, about how founders and venture investors game startup metrics, and what an engineer should check before joining a startup.
+	- ## Notes
+		- Huang frames Silicon Valley as reward hacking under [[Goodhart's Law]]: founders are the policy, venture capital is the reward model, and annual recurring revenue (ARR) is the reward. Founders annualize one strong month, sign friendly letters of intent and buy GitHub stars, and investors reward it because they sell to the next investor ([01:07](https://share.snipd.com/snip/cb292dce-94cb-40b4-a516-62d13ab84e25)).
+		- Investors who follow FOMO and traction instead of diligence are chasing beta, and their return is beta: the return of the hot sector. Huang's framework for joining a startup describes where alpha comes from for an employee: join near the company's inflection point, where there is a power vacancy to rise into ([10:00](https://share.snipd.com/snip/2666961b-5f60-42a8-a244-e2608a2f8f9c)). See [[Investing/Concept/Beta]] and [[Investing/Concept/Alpha]].
+	- ## Snips
+		- ### Startups game every funding cycle
+			- [00:24 — Startups Learn to Game Every Funding Cycle](https://share.snipd.com/snip/26932e9c-cb8c-4a98-8927-dfcca65fdfde)
+				- Jessy Huang sees manufactured startup metrics as a recurring game rather than a moral anomaly.
+				- Founders annualize one strong month, sign friendly LOIs, and buy GitHub stars to manufacture traction.
+				- [Readwise](https://readwise.io/open/1082594087)
+			- [01:07 — Silicon Valley Runs On Reward Hacking](https://share.snipd.com/snip/cb292dce-94cb-40b4-a516-62d13ab84e25)
+				- Startups and investors jointly optimize for metrics that attract the next funding round rather than durable business value.
+				- Jessy Huang frames founders as policy, venture capital as reward model, and ARR as the reward being hacked.
+				- [Readwise](https://readwise.io/open/1082594149)
+			- [01:07 — Silicon Valley Startups Reward Hack Goodhart's Law](https://share.snipd.com/snip/e8abe72f-3ad8-4bda-aab1-f360e722f3b3)
+				- Jessy Huang argues Silicon Valley founders reward-hack because capital markets and technical innovation operate on mismatched time horizons.
+				- Founders become policies, VCs reward models, and ARR the reward, so startups learn to game the target.
+				- [Readwise](https://readwise.io/open/1082594139)
+		- ### Check the numbers before joining
+			- [02:16 — VCs Incentivize Startups To Game Valuations](https://share.snipd.com/snip/c32a3138-95ba-4c93-9037-bc0e00b9757d)
+				- Jessy Huang argues that venture capital rewards founders who manufacture metrics and quickly repackage companies for the next investor.
+				- Startups, AI, crypto, and SaaS become interchangeable assets differentiated mainly by scale and flipping horizon.
+				- [Readwise](https://readwise.io/open/1082594224)
+			- [02:16 — Audit Startup Metrics Beyond Headline ARR](https://share.snipd.com/snip/96d676c7-4b05-4051-b25a-001630c8ff2a)
+				- Evaluate headline traction by checking cash collected, recurring revenue, and weak months rather than signed documents or annualized peaks.
+				- A two-week $3 million order can become an misleading $80 million ARR narrative when founders extrapolate aggressively.
+				- [Readwise](https://readwise.io/open/1082594260)
+			- [04:25 — Evaluate Startup Valuations Before Joining](https://share.snipd.com/snip/4a13393e-f590-4a2e-9a29-d62c37e56cc6)
+				- Engineers should determine whether their incoming startup valuation is overvalued or undervalued.
+				- If undervalued, ask when the next valuation arrives and what will drive its increase.
+				- [Readwise](https://readwise.io/open/1082594349)
+			- [04:25 — Reverse Interview The Investors Before Joining](https://share.snipd.com/snip/20e66d56-fb07-42b1-83e4-a23fa572f08c)
+				- Reverse-interview a company’s board and investors before accepting an offer, asking why they invested and how valuation could change.
+				- Treat signal, mindshare, and traction as distinct from product-market fit and sustainable unit economics.
+				- [Readwise](https://readwise.io/open/1082594402)
+			- [05:48 — Hype And Users Cannot Replace AI Unit Economics](https://share.snipd.com/snip/2c026338-494a-47c2-b7b3-ed6a0fc1e15b)
+				- Signal, mindshare, and traction do not equal product-market fit without sustainable unit economics.
+				- Character AI had 12 million users, yet each additional user increased losses and the company was marked to zero.
+				- [Readwise](https://readwise.io/open/1082594586)
+			- [06:26 — Why User Growth Could Not Save Character.AI](https://share.snipd.com/snip/4e4a7913-32ab-499d-89be-9f1fb6c7f984)
+				- Jessy Huang cites Character.AI’s 12 million users as an example of impressive adoption without viable economics.
+				- Because each additional user increased losses, popularity could not sustain the company once investors stopped funding the narrative.
+				- [Readwise](https://readwise.io/open/1082594604)
+		- ### VCs chase FOMO over diligence
+			- [08:08 — VCs Optimize For FOMO Over Due Diligence](https://share.snipd.com/snip/e8fa943a-fccf-45d0-b04a-69f0a27d8221)
+				- Jessy Huang argues that many VCs’ first principle is FOMO and visible traction, not first-principles analysis.
+				- Investors may prioritize looking impressive to friends and LPs over rigorously evaluating the business.
+				- [Readwise](https://readwise.io/open/1082594800)
+			- [08:39 — VCs Often Optimize For FOMO Over Diligence](https://share.snipd.com/snip/97f24252-f46c-4e5e-900b-55ea503063e4)
+				- Many investors prioritize appearing early in hot deals over asking difficult diligence questions.
+				- Founders can switch to friendlier investors, rewarding those who avoid scrutiny and chase visible traction.
+				- [Readwise](https://readwise.io/open/1082594857)
+			- [09:07 — VCs Chase FOMO Over Due Diligence](https://share.snipd.com/snip/01362db4-55e7-4708-9799-7a2495ca9aee)
+				- Many investors prioritize appearing early in hot deals over asking difficult diligence questions.
+				- Founders often choose the nicest investor, rewarding VCs who avoid challenging questions.
+				- [Readwise](https://readwise.io/open/1082595193)
+		- ### Alpha and beta
+			- [10:00 — Alpha vs. Beta in the Episode](https://share.snipd.com/snip/2666961b-5f60-42a8-a244-e2608a2f8f9c)
+				- Snipd's AI answer to codekiln's question about alpha and beta. Beta is riding an existing trend or market wave, such as investing in a hot AI sector. Alpha isn't defined in the episode; it is implied as the edge specific to a company or strategy.
+				- In the transcript, Jessy Huang says "if you're chasing beta, your turn is beta, right?" and that beta "just by definition means the best risk-adjusted return." She then gives her framework for choosing a startup to join: an inflection point on one axis and a power vacancy on the other.
+				- Concepts: [[Investing/Concept/Beta]], [[Investing/Concept/Alpha]]
+				- [Readwise](https://readwise.io/open/1082595519)
+	- ## Sources
+		- [YouTube recording](https://www.youtube.com/watch?v=c6005rsvdAg)
+		- [Snipd episode](https://share.snipd.com/episode/dd47beff-a7f7-4a75-ba2c-bc632daff353)
+		- [Readwise highlights](https://readwise.io/bookreview/66002821)
