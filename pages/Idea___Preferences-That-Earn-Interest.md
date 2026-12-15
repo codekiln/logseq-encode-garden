@@ -1,4 +1,4 @@
-see-also:: [[Idea/Preferences-That-Earn-Interest/Discussion]], [[My/Pref/Writing]], [[My/AI/Rule/Store memory where every agent can read it]], [[My/Principle/Balance/Risk vs Reward/wrt Privacy - Make Things As Public As They Can Be]], [[My/Belief/Privacy/Incurs Incremental Cost]]
+see-also:: [[Idea/Preferences-That-Earn-Interest/Discussion]], [[Person/Satya-Nadella/Blog/26/12/The-Two-Frontiers-of-Intelligence]], [[My/Pref/Writing]], [[My/AI/Rule/Store memory where every agent can read it]], [[My/Principle/Balance/Risk vs Reward/wrt Privacy - Make Things As Public As They Can Be]], [[My/Belief/Privacy/Incurs Incremental Cost]]
 
 - # Preferences That Earn Interest
 	- Everything I tell an AI agent should keep paying off after that session ends, in every harness from every model provider, without crossing the privacy boundaries between the parts of my life.
@@ -25,6 +25,9 @@ see-also:: [[Idea/Preferences-That-Earn-Interest/Discussion]], [[My/Pref/Writing
 			- In biology, a cell membrane is selectively permeable: it lets some things through and keeps others in. I want something similar for information.
 			- Little silos between the areas of my life, drawn by principle. When I give an agent writing feedback in a more constrained environment, some details of that feedback stay inside it. Other parts are general purpose and can apply more widely: to my wider work, or to my writing across my whole life.
 			- Writing rules would have generalized versions that cross the membranes, while the specifics stay where they came from.
+		- ## What influenced this: the second frontier
+			- [[Person/Satya-Nadella/Blog/26/12/The-Two-Frontiers-of-Intelligence]] made me want a learning loop around writing quality. Besides the frontier of intelligence there is a second frontier: the cost to reach an outcome. Start with a frontier model, write a benchmark, collect traces, then tune cheaper models against that benchmark until they match.
+			- That's the shape I expect here: a loop that gradually converges on writing I find high quality, while needing less context and cheaper models over time. The test Satya gives fits my harnesses too: can I substitute any model and still hill climb on an outcome that matters to me?
 		- ## The hard requirement: many harnesses, many providers
 			- My agents run in many harnesses from many model providers. All of them need access to one system that helps them converge and hill climb on my preferences, in a way that respects these membranes.
 		- ## Open question

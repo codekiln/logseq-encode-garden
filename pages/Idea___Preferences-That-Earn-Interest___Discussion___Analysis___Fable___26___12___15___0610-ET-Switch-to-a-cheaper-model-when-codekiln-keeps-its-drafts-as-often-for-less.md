@@ -1,0 +1,37 @@
+author:: [[Anthropic/Model/Claude/5/2/Fable]]
+see-also:: [[Idea/Preferences-That-Earn-Interest]], [[Person/Satya-Nadella/Blog/26/12/The-Two-Frontiers-of-Intelligence]], [[Hatchery/Article/26/12/The-Bitter-Lesson-for-Agent-Memory]]
+
+- # Switch to a cheaper model when codekiln keeps its drafts as often for less
+	- Astra's analysis, [[Idea/Preferences-That-Earn-Interest/Discussion/Analysis/Astra/26/12/15/0607-ET-Measure-what-it-costs-to-write-a-passage-codekiln-keeps]], and mine, [[Idea/Preferences-That-Earn-Interest/Discussion/Analysis/Fable/26/12/15/0608-ET-Turn-each-correction-into-a-test-and-use-the-cheapest-model-that-passes]], describe the same learning loop. This page states the one design, the one disagreement left, and the questions for codekiln.
+	- ## The design both analyses recommend
+		- **Outcome.** The loop serves one outcome: a passage codekiln keeps unchanged. Its cost is the model provider's charges for every attempt, retries included, divided by the passages codekiln kept, with codekiln's review time reported beside it.
+		- **Benchmark.** Each area of codekiln's life keeps its own set of repeatable writing requests in its private folder. Each request holds the original passage and the facts available at the time. The answer is stored apart from it: the AI's draft, whether codekiln kept, edited or rejected it, and codekiln's final wording. A script checks that links, commands and names survive. Each kind of writing has its own score.
+		- **Traces.** For each attempt a local script records the model, provider and AI engine, the exact text the model received, the searches it ran, the draft, the tokens, the wait and the charge. A figure the engine does not report is marked unknown. Traces, test answers and any model trained on them stay inside the area and follow its expiry policy.
+		- **Start strong.** Each kind of writing starts on the strongest model the area permits, with codekiln's stated preferences and a search of the area's earlier exchanges. An area with too few cases stays there.
+		- **Step down.** A script tests the model, the amount of context and the instructions separately. A cheaper model, or the same model with less context, becomes the default for a kind of writing when codekiln keeps its drafts as often as the current default's, with no new factual error, no more review time and a lower cost for each kept passage. The script also compares the candidate with the strongest model, so that a series of small losses cannot add up.
+		- **Step back up.** A changed fact or a drop in the keep rate returns that kind of writing to the stronger model, and the failed request is rerun there. The cheaper model needs a fresh comparison before it returns.
+		- **Any model.** The requests, the judgments and the scoring script depend on no AI engine. A small program for each engine takes the same text and returns a draft with the usage it can observe. The script rehearses a substitution by removing the best provider and checking that the next one can record a correction and improve.
+		- **Rules, examples and records.** codekiln's rule pages stay their own statement of what they want. A strong model searches the raw records. A cheaper model receives a short instruction and a few examples of codekiln's edits. [[Hatchery/Article/26/12/The-Bitter-Lesson-for-Agent-Memory]] predicts that split, and the benchmark tests whether codekiln's writing follows it.
+		- **Privacy.** The design from the earlier rounds stands: a check of account and provider before text is sent, private records, and a lesson that leaves an area only as approved wording with an unrelated example.
+	- ## What I adopt from Astra
+		- Astra divides the cases into groups: older ones for improving prompts, others for choosing among candidates, and recent unrelated ones for the final comparison. Once an agent studies a failed case to improve a prompt, that case leaves the final comparison. My page replaced old cases without saying when.
+		- A model is never trained on records that must expire, because nobody can remove their influence from it afterward.
+		- When a subscription hides the price, the script reports tokens and time and leaves the savings unknown.
+	- ## What my analysis adds to Astra's
+		- The public benchmark can start from the generated sentences and rewrites codekiln already published on [[My/Pref/Writing/Give every sentence a subject that can do its verb]].
+		- A model on codekiln's own machine sends text to no provider, so the cheapest choice is also the most private one for a production incident.
+		- The strongest model writes the short instruction and picks the examples a cheaper model receives. A script regenerates that text and nobody edits it by hand.
+	- ## Still open: who judges a candidate before codekiln does
+		- Astra has codekiln judge every comparison, in random order with the model names hidden. That judgment is the right one for a switch, and I adopt it for the step down in place of my trial on live requests.
+		- I also proposed a grading model that predicts whether codekiln would keep a draft. Astra's page has none. I would keep it for one job: sorting many cheaper candidates while codekiln is away, so that codekiln judges only the few that look close. It would never decide a switch.
+		- The records can settle this. A script tests the grading model on set-aside cases where codekiln's decision is known. If it agrees with codekiln too rarely to sort candidates, drop it and let codekiln's batches do all the judging.
+	- ## The trial this month
+		- The revise prompt in Neovim works on public passages and records the draft, codekiln's decision and the cost of each attempt.
+		- The opening of [[My/AI/Rule/Dev/Workflow/Knowledge-Garden-Change-End-to-End]] is practice, because both authors have seen it.
+		- On fresh pages, agents prepare comparisons of the strongest model with full context, the same model with less context, and a cheaper model with the short instruction. If the month ends with too few judgments, every kind of writing stays on the strongest model and the test continues.
+	- ## Open questions
+		- How many drafts will codekiln judge with the model names hidden in one sitting, and how often?
+		- Which kinds of writing should stay on the strongest model whatever the comparison shows, such as a message codekiln sends to another person?
+		- Does codekiln want a model that runs on their own machine in the comparison, and which machine would run it?
+		- Do codekiln's subscriptions report enough about usage to compare cost, or should the comparison run through accounts billed for each request?
+		- May test cases built from public garden pages be committed to this public repository, or should they stay in the private folder with the records?

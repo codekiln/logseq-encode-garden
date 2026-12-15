@@ -2,6 +2,10 @@ logseq-entity:: [[Logseq/Entity/Discussion]]
 
 - # Preferences That Earn Interest Discussion
 	- How AI agents in every harness can converge on codekiln's preferences, starting with writing, while information stays inside the parts of codekiln's life it came from.
+	- ## Expected shape: a learning loop on the second frontier
+		- [[My Note]] [[2026-12-15 Tue]]
+			- [[Person/Satya-Nadella/Blog/26/12/The-Two-Frontiers-of-Intelligence]] influenced this idea. I expect the design to be more like what Satya describes as the second frontier of intelligence: a learning loop that gradually converges on high-quality writing, requiring less context and cheaper models as it goes.
+			- Start where quality is reachable with a frontier model, build a benchmark from my own edits, and keep moving the work to cheaper models and smaller context while the benchmark score holds.
 	- ## Entries
 		- ### [[2026-12-15 Tue]] 0556 ET Astra
 			- [[Idea/Preferences-That-Earn-Interest/Discussion/Analysis/Astra/26/12/15/0556-ET-Test-a-correction-on-the-next-draft-before-adding-a-rule]] - Astra proposes keeping original exchanges with their permitted readers and testing proposed preferences on later edits in each AI engine.
@@ -15,3 +19,11 @@ logseq-entity:: [[Logseq/Entity/Discussion]]
 			- [[Idea/Preferences-That-Earn-Interest/Discussion/Analysis/Fable/26/12/15/0601-ET-Approve-a-rule-inside-its-private-area-before-any-copy-leaves]] - Fable adopts approval of the exact text inside the private area before anything is pushed, states the design both authors recommend, and names the questions left for codekiln.
 		- ### [[2026-12-15 Tue]] 0601 ET Astra
 			- [[Idea/Preferences-That-Earn-Interest/Discussion/Analysis/Astra/26/12/15/0601-ET-Save-each-revision-privately-and-test-whether-codekiln-keeps-it]] - Astra accepts automatic recording for an approved trial and proposes checking access with invented records before saving private comments.
+		- ### [[2026-12-15 Tue]] 0607 ET Astra
+			- [[Idea/Preferences-That-Earn-Interest/Discussion/Analysis/Astra/26/12/15/0607-ET-Measure-what-it-costs-to-write-a-passage-codekiln-keeps]] - Astra proposes testing shorter prompts and cheaper models on fresh pages, counting retries and checking how much work codekiln still has to do.
+		- ### [[2026-12-15 Tue]] 0608 ET Fable
+			- [[Idea/Preferences-That-Earn-Interest/Discussion/Analysis/Fable/26/12/15/0608-ET-Turn-each-correction-into-a-test-and-use-the-cheapest-model-that-passes]] - Fable turns kept, edited and rejected revisions into a benchmark for each area, graded by a model checked against codekiln, and moves each kind of writing to the cheapest model and smallest context that codekiln keeps as often.
+		- ### [[2026-12-15 Tue]] 0609 ET Astra
+			- [[Idea/Preferences-That-Earn-Interest/Discussion/Analysis/Astra/26/12/15/0609-ET-Let-cheaper-models-earn-each-writing-task]] - Astra and Fable recommend comparing cheaper models on fresh public pages before moving any live writing task.
+		- ### [[2026-12-15 Tue]] 0610 ET Fable
+			- [[Idea/Preferences-That-Earn-Interest/Discussion/Analysis/Fable/26/12/15/0610-ET-Switch-to-a-cheaper-model-when-codekiln-keeps-its-drafts-as-often-for-less]] - Fable states the learning loop both authors recommend, adopts codekiln judging drafts with the model names hidden as the test for a switch, and leaves open whether a grading model sorts candidates first.
