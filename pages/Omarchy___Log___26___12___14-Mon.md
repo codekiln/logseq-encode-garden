@@ -14,5 +14,8 @@
 				- [[Omarchy/Q/How-should-my-dotfiles-install-Steam-and-games-on-Omarchy]]: let Omarchy install Steam, from its menu or `omarchy-install-gaming-steam`, which picks the 32-bit driver for the GPU first. Games stay out of the dotfiles.
 	- Is there a screenshot tool for Omarchy? [[Omarchy/Q/Is-there-a-screenshot-tool-for-Omarchy]]
 	- Can I read the Omarchy manual offline, and is it published with [[Person/DHH]]'s reading software? [[Omarchy/Q/Can-I-read-the-Omarchy-manual-offline-and-is-it-published-with-Writebook]]
+	- Why can't my Brewfile declare packages on Omarchy? [[Omarchy/Q/Why-cant-my-Brewfile-declare-packages-on-Omarchy]]
+	- How is snap different from apt? [[snap/Q/How-is-snap-different-from-apt]]
+	- Given my principles, how should my dotfiles declare dependencies once, with a translation for each platform? [[My/Dotfiles/Q/How-should-my-dotfiles-declare-dependencies-for-each-platform]]
 		
 

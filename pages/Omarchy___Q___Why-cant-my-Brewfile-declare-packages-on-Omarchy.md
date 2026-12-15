@@ -1,0 +1,10 @@
+logseq-entity:: [[Logseq/Entity/Question]]
+
+- # Why can't my [[brew/file]] declare packages on [[Omarchy]]?
+	- Asked [[2026-12-14 Mon]] in [[Omarchy/Log/26/12/14-Mon]], while working out how [[My/Dotfiles]] should declare the Spotify app ([[Omarchy/Q/Does-Spotify-Lossless-need-anything-beyond-what-Omarchy-ships]]). [[Brew]] is written in Ruby, which [[Person/DHH]] favors, and it runs on Linux.
+	- ## [[AI Answer]]
+		- **Short answer:** Homebrew runs on Linux, but it cannot install desktop apps like Spotify there, and for command-line tools it would be a second package manager competing with [[pacman]]. The dotfiles need one declared package list with an install step per platform: Brewfile entries on macOS, pacman packages on Omarchy.
+		- **Desktop apps** — Homebrew installs them as casks, and Linux cask support covers fonts, AppImages and casks that ship a Linux binary ([Homebrew on Linux](https://docs.brew.sh/Homebrew-on-Linux), [Homebrew 6.0.0](https://brew.sh/2026/06/11/homebrew-6.0.0/)). The `spotify` cask requires macOS 13 or later and downloads a `.dmg`; its `x86_64_linux` entry points at the Intel Mac `.dmg` ([cask API](https://formulae.brew.sh/api/cask/spotify.json)). A `cask "spotify"` line fails on Omarchy.
+		- **Command-line tools** — formulae do work on Linux, installed under `/home/linuxbrew/.linuxbrew` with their own copies of libraries and their own entry on PATH. That entry can hide system tools: two open Omarchy issues report Homebrew's `dbus-monitor` putting the lock-before-suspend service into a restart loop ([omacom/omarchy#7412](https://github.com/omacom/omarchy/issues/7412), [omacom/omarchy#19331](https://github.com/omacom/omarchy/issues/19331)).
+		- **Ruby** — Omarchy itself is bash scripts plus pacman and [[mise]]. Its history has no move toward Homebrew, which appears only in bug reports from people who added it. Ruby reaches Omarchy as a language that mise installs.
+		- **Next** — the shape of a cross-platform package list is open question 3 of [[Omarchy/Q/How-should-my-dotfiles-fit-Omarchy]].
