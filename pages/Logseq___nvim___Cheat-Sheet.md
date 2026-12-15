@@ -16,9 +16,19 @@ see-also:: [[Obsidian/nvim/Cheat-Sheet]], [[Person/codekiln/GitHub/logseq-garden
 		  | `zuw`        | Undo `zw`                                                                        |
 		  | `zG` / `zW`  | Same as `zg` / `zw`, for this session only                                       |
 		  | `<leader>us` | Toggle spell checking in this window                                             |
-		- `zg` writes to `~/.config/nvim/spell/en.utf-8.add`: `spellfile` is empty, and `~/.config/nvim` is the first folder in `runtimepath`. chezmoi doesn't manage that file, so the list stays on one machine.
+		- `zg` writes to `~/.local/share/nvim/site/spell/en.utf-8.add`. `chezmoi apply` merges that list with the copy in the dotfiles, and `tend-dotfiles` records it there, so every machine gets the same words.
 		- Spell skips `[[page links]]`, `#[[tag links]]` and `` `code` ``, which Tree-sitter marks `@nospell`.
 		- Spell flags bare URLs, `#tags` without brackets, words in property lines that aren't in the dictionary, the hex parts of a `((block ref))` id, and names such as `codekiln`, `nvim` and `lsg`.
+	- ## Add every real word on the page at once
+		- The `nvim-spell-review` agent skill reads every word spell check underlines in the page, adds the names, tools and terms with `:spellgood`, and lists the typos with a suggestion and the words it was unsure of. It leaves the page's text alone.
+		- | Key          | Action                                                                     |
+		  | ------------ | -------------------------------------------------------------------------- |
+		  | `<leader>az` | Send `Use the nvim-spell-review skill on @<file>` to the sidekick.nvim CLI |
+		  | `<leader>ap` | sidekick.nvim's prompt picker; `spell` sends the same prompt               |
+		- From an agent in another tmux pane, name the page or the pane nvim runs in: "Use the nvim-spell-review skill on pane `%4`".
+		- The underlines clear at once in the nvim the agent read; another running nvim sees the new words after a restart.
+		- A word added in lowercase passes every case. A capitalised one, such as `Omarchy`, passes `Omarchy` and `OMARCHY` and still flags `omarchy`, so the skill adds a proper noun in its owner's case and everything else in lowercase.
+		- Take a word back with `zug` on it, or `:spellundo <word>`.
 	- ## What draws the underlines and diagnostics
 		- | Source                               | What it marks                                                                                                                | Hide it      |
 		  | ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- | ------------ |
@@ -33,7 +43,7 @@ see-also:: [[Obsidian/nvim/Cheat-Sheet]], [[Person/codekiln/GitHub/logseq-garden
 			- Diagnostics in this buffer only: `:lua vim.diagnostic.enable(not vim.diagnostic.is_enabled({ bufnr = 0 }), { bufnr = 0 })`
 			- markdownlint only: `:lua vim.diagnostic.enable(false, { ns_id = require("lint").get_namespace("markdownlint-cli2") })`
 	- ## Ignore what isn't a spelling error
-		- **Vim `spell`**: `zg` on each word, such as a name or a tag, adds it to the word list above. For a page full of URLs or properties, `<leader>us` turns spell off in that window; it comes back when the buffer is opened again.
+		- **Vim `spell`**: `zg` on each word, such as a name or a tag, adds it to the word list above; `<leader>az` adds every real word on the page. For a page full of URLs or properties, `<leader>us` turns spell off in that window; it comes back when the buffer is opened again.
 		- **markdownlint-cli2**: the garden's `.markdownlint.yaml` turns off the rules that report Logseq's own format: MD007, MD009, MD010, MD013, MD022, MD041 and MD047. A rule that should stay quiet on every page is turned off there too.
 		- **`lsg`**: each finding is a real link or date problem, and the server has no ignore list. `<leader>ca` offers its fixes, see [[LazyVim/Keyshort/Code Action]]:
 			- "Create the page …" on a link to a page that has no file.
@@ -99,4 +109,4 @@ see-also:: [[Obsidian/nvim/Cheat-Sheet]], [[Person/codekiln/GitHub/logseq-garden
 			- `gq` runs LazyVim's formatter, prettier, in place of the block-aware wrap.
 			- Blocks written `collapsed:: true` open expanded.
 		- No key hides diagnostics in one buffer or from one source; the commands above do it.
-		- The spell word list is per machine, and spell has no garden-wide way to skip URLs, `#tags`, property lines or block-ref ids.
+		- Spell has no garden-wide way to skip URLs, `#tags`, property lines or block-ref ids.
