@@ -6,7 +6,7 @@
 		- First of all, I will discuss two foundational capabilities to achieve true autonomy: automatic testing to verify correctness without human validation, and advanced context management to maintain coherence across complex, long-horizon tasks.
 		- With autonomy established, parallelization becomes the key to delivering a compelling user experience. Sequential execution forces users to wait extensively before seeing progress, breaking the development flow. This talk explores parallelization models (task-level parallelism, out-of-order execution, plan decomposition, etc.) and their tradeoffs in latency, resource consumption, and correctness guarantees.
 	- ## Semi-Async Valley of Death
-		- Published by [[Person/Shawn @swyx Wang]]
+		- Published by [[Person/Shawn-swyx-Wang]]
 		- [Cognition | Introducing SWE-grep and SWE-grep-mini: RL for Multi-Turn, Fast Context Retrieval](https://cognition.ai/blog/swe-grep#fast-context-as-the-first-step-to-fast-agents)
 		- ![The Semi-Async Valley of Death](https://cdn.sanity.io/images/2mc9cv2v/production/a6e3d6c7846969e2a87835210c532ba7b1bad617-2198x1600.png)
 	- ## From Copilots to Autonomous Agents

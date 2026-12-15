@@ -7,7 +7,7 @@ tags:: [[Logseq/Slideshow]]
 			  `babel-blade`: **solving the GraphQL double declaration Problem**
 			  ![image.png](../assets/image_1742292361076_0.png){:height 331, :width 397}
 			  [swyx 🌉 on X - link](https://x.com/swyx/status/1046108066037583872)
-			- [[Wayfair]] threw a great party. Got to know [[Person/Shawn @swyx Wang]], who at that time was working at [[Netlify]] as a DevRel.
+			- [[Wayfair]] threw a great party. Got to know [[Person/Shawn-swyx-Wang]], who at that time was working at [[Netlify]] as a DevRel.
 			- ... Time Passes ...
 			- Now my favorite AI podcast is ... [[The Latent Space Podcast]]
 			- {{embed ((67d943c3-9827-4274-9daa-b2069d73d4b0))}}
