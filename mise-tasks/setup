@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+#MISE description="First-time setup: install tools and Git hooks, then generate AI config. Safe to rerun."
+set -euo pipefail
+# See [[My/Pref/Dev/Repo/Setup]].
+mise install
+lefthook install
+if [[ -f rulesync.jsonc ]]; then
+  rulesync generate
+fi

@@ -2,6 +2,9 @@
 
 My little [Knowledge Garden](https://codekiln.github.io/logseq-encode-garden/#/page/knowledge%2Fgarden)
 
+First-time setup: `mise run setup`. It installs the pinned tools and the Git hooks
+and generates each AI tool's config; it is safe to rerun.
+
 ## Ask My Agent Anything About Me
 
 Want to get to know me? Clone this repo and ask my agent questions about me,

@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+#MISE description="Fail when the committed AI config differs from what .rulesync/ generates, or generated files are untracked"
+set -euo pipefail
+# This garden commits rulesync's output, so a stale or uncommitted copy reaches
+# every reader. See [[My/Pref/Dev/Repo/Setup]].
+#
+# `rulesync generate --check` reports false drift here (rulesync 47): two targets
+# write the same .agents/skills files, so its dry run never matches. Regenerating
+# and asking git is exact.
+generated=(.agents .claude .codex .cursor .github AGENTS.md CLAUDE.md)
+if ! out=$(rulesync generate 2>&1); then
+  echo "$out" >&2
+  exit 1
+fi
+# Compare with the index, so staged generated files count as committed.
+drift=$(git diff --name-only -- "${generated[@]}"; git ls-files --others --exclude-standard -- "${generated[@]}")
+if [[ -n "$drift" ]]; then
+  echo "rulesync:check: generated AI config doesn't match .rulesync/. Review and commit:" >&2
+  echo "$drift" >&2
+  exit 1
+fi

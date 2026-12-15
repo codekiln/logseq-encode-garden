@@ -24,6 +24,11 @@ node = "lts"
 # uses the globally installed lsg here. See [[Person/codekiln/GitHub/logseq-gardener]].
 "github:codekiln/logseq-gardener" = "latest"
 
+# Install the Git hooks whenever a shell enters the repository. See
+# [[My/Pref/Dev/Repo/Setup]]; `mise run setup` does the rest.
+[hooks]
+enter = "lefthook install"
+
 [env]
 # mise's npm backend (aube) refuses packages under its lowDownloadThreshold
 # (1000 weekly downloads) to catch typosquats. @readwise/cli is the vendor's own,
