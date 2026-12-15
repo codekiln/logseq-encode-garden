@@ -1,4 +1,4 @@
-created-by:: [[Latent Space]]
+created-by:: [[Latent-Space]]
 date-created:: [[2026/08/20]]
 logseq-entity:: [[Logseq/Entity/Article]]
 readwise-link:: https://read.readwise.io/read/01m0gfjwrjsf18vzchms81ep69

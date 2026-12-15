@@ -11,4 +11,4 @@ logseq-entity:: [[Logseq/Entity/Company]]
 		- [[Person/Ratch Sujithan]]
 	- ## In this garden
 		- [[AI/ES/25/ws/3/How Clay Performs Agent Evaluation]]
-		- [[Latent Space/Pod/26/11 How Clay Builds GTM Agents with Jeff Barg]]
+		- [[Latent-Space/Pod/26/11-How-Clay-Builds-GTM-Agents-with-Jeff-Barg]]

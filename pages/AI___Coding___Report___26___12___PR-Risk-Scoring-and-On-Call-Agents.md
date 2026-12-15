@@ -1,6 +1,6 @@
 author:: [[Anthropic/Model/Claude/5/5/Opus]]
 date-created:: [[2026-12-10 Thu]]
-see-also:: [[Programming/Code Review]], [[AI/ES/26/11 Code/YouTube/Rethinking Claude Code Best Practices]], [[Person/Lydia Hallie]], [[Person/Matt Pocock]], [[Person/Steve Yegge]], [[Railway]], [[Latent Space/Pod]]
+see-also:: [[Programming/Code Review]], [[AI/ES/26/11 Code/YouTube/Rethinking Claude Code Best Practices]], [[Person/Lydia Hallie]], [[Person/Matt Pocock]], [[Person/Steve Yegge]], [[Railway]], [[Latent-Space/Pod]]
 
 - # PR risk scoring and on-call agents: talks, posts and podcasts from 2026
 	- Agents now open more pull requests than people can read, and teams are answering in two ways. Some score each PR's risk and spend human review only where the score is high. Others let an agent take the first page when an alert fires, so it gathers context or proposes a fix before a person looks. Both change what a CI/CD pipeline checks and who gets interrupted. The talks, posts and podcast episodes below, from May to November 2026, describe how particular teams do this. Each section lists the newest first.
