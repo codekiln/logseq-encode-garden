@@ -1,0 +1,31 @@
+see-also:: [[Idea/Preferences-That-Earn-Interest/Discussion]], [[My/Pref/Writing]], [[My/AI/Rule/Store memory where every agent can read it]], [[My/Principle/Balance/Risk vs Reward/wrt Privacy - Make Things As Public As They Can Be]], [[My/Belief/Privacy/Incurs Incremental Cost]]
+
+- # Preferences That Earn Interest
+	- Everything I tell an AI agent should keep paying off after that session ends, in every harness from every model provider, without crossing the privacy boundaries between the parts of my life.
+	- [[My Note]] [[2026-12-15 Tue]]
+		- ## The goal
+			- Six months or a year from now, I want everything I tell an AI to stop being limited to the session I said it in. Instead, it earns interest: each correction makes every later session better.
+			- I don't want to give AI instructions one at a time in individual context windows anymore. I want systems that converge on, and hill climb towards, a representation of my needs.
+		- ## What prompted this
+			- I had [[My/AI/Rule/Dev/Workflow/Knowledge-Garden-Change-End-to-End]] open, a page an AI drafted in my garden, and its first sentence is terrible writing. I wanted an AI to revise it, and most of the page, against my writing rules and preferences.
+			- Writing is surprisingly tricky for large language models. They can one-shot a video game, but they can't write the opening sentence of a paragraph to save their lives.
+		- ## A naive first take
+			- In a world without information silos, I would keep one global log file.
+			- In [[nvim]] I would associate a buffer with an AI session, select some text, and use a built-in prompt to send it to an agent, the way the [[nvim/Plugin/sidekick.nvim]] spell review prompt works. The prompt would say: revise this according to my preferences.
+			- The request would be recorded in a user-level file along with my comments.
+			- The agent would revise the writing with rules that are informed by, improved with, and maybe evaluated against my whole history of edits to AI writing, accumulated in that user directory.
+			- Over time, AI would learn to write in a way that doesn't annoy me.
+		- ## The constraint: I keep information silos
+			- When I triage a production issue, those interactions need a level of privacy and confidentiality separate from the rest of my work life.
+			- My work life needs to stay separate from my home life, within reason.
+			- Anonymized versions of some pieces of writing might be able to cross. Each machine and each session might record certain lessons, with certain redacted quotes added to the record.
+		- ## Raw transcripts versus compressed lessons
+			- On [[2026-12-14 Mon]] I noted an essay a colleague pointed me to, [[Hatchery/Article/26/12/The-Bitter-Lesson-for-Agent-Memory]]. It found that giving an agent the raw transcripts outperformed any compressed, intermediate representation of lessons learned.
+		- ## Selectively permeable membranes
+			- In biology, a cell membrane is selectively permeable: it lets some things through and keeps others in. I want something similar for information.
+			- Little silos between the areas of my life, drawn by principle. When I give an agent writing feedback in a more constrained environment, some details of that feedback stay inside it. Other parts are general purpose and can apply more widely: to my wider work, or to my writing across my whole life.
+			- Writing rules would have generalized versions that cross the membranes, while the specifics stay where they came from.
+		- ## The hard requirement: many harnesses, many providers
+			- My agents run in many harnesses from many model providers. All of them need access to one system that helps them converge and hill climb on my preferences, in a way that respects these membranes.
+		- ## Open question
+			- What general-purpose system would let AI agents across harnesses converge on my preferences, writing first, without making me give up privacy between my work and personal life, or between areas within my work?
