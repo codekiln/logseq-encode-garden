@@ -25,7 +25,7 @@ created-by:: [[Person/Michael Yong]]
 					- #Goals
 						- > In the past week, I've averaged ~30 tasks running on terragon a day. Locally, I'm often testing and finishing up a task that was started by a background agent.
 					- [[Remind/s Me of]]
-						- {{embed [[Latent Space/Pod/25/06/Solomon Hykes with Dagger to Contain Agent Chaos/Agentic Impetus]]}}
+						- {{embed [[Latent-Space/Pod/25/06/Solomon-Hykes-with-Dagger-to-Contain-Agent-Chaos/Agentic-Impetus]]}}
 			- #Learned
 				- [[AI/Coding/Idea/25/07/Tools for Context Switching]]
 					- In time, I imagine that we will develop assistive technologies specifically to aid us with context switching in a concurrent workstream world!

@@ -24,4 +24,5 @@ see-also:: [[My/Pref/Logseq/Namespaces/Should-be/Slugified]], [[My/Principle/Dis
 		- ## How it relates to slugified namespaces
 			- [[My/Pref/Logseq/Namespaces/Should-be/Slugified]] applies this principle to spaces: a hyphen in place of a space keeps a namespace usable as a URL path. This principle asks the same of every character in a name, and adds the spoken and typed form as a fourth place the name has to work.
 		- ## Where it applies in the garden
+			- The published site is the one [[Person/codekiln/GitHub/logseq-gardener]] builds from this garden, so a page's Logseq path is also its URL path there.
 			- [[Logseq/Entity/Music/Note]] names a black key `Music/Note/<octave>/<letter>-sharp`, with an alias such as `G-sharp-4`.

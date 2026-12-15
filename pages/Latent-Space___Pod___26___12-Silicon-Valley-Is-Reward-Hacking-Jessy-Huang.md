@@ -5,7 +5,7 @@ readwise-link:: https://readwise.io/bookreview/66002821
 snipd-link:: https://share.snipd.com/episode/dd47beff-a7f7-4a75-ba2c-bc632daff353
 
 - # [⚡ Silicon Valley Is Reward Hacking — Jessy Huang](https://www.youtube.com/watch?v=c6005rsvdAg)
-	- [[Latent Space/Pod]], 2026-12-13, 33 min. [[Person/Shawn @swyx Wang]] talks with [[Person/Jessy-Huang]], a startup operator and investor, about how founders and venture investors game startup metrics, and what an engineer should check before joining a startup.
+	- [[Latent-Space/Pod]], 2026-12-13, 33 min. [[Person/Shawn @swyx Wang]] talks with [[Person/Jessy-Huang]], a startup operator and investor, about how founders and venture investors game startup metrics, and what an engineer should check before joining a startup.
 	- ## Notes
 		- Huang frames Silicon Valley as reward hacking under [[Goodhart's Law]]: founders are the policy, venture capital is the reward model, and annual recurring revenue (ARR) is the reward. Founders annualize one strong month, sign friendly letters of intent and buy GitHub stars, and investors reward it because they sell to the next investor ([01:07](https://share.snipd.com/snip/cb292dce-94cb-40b4-a516-62d13ab84e25)).
 		- Investors who follow FOMO and traction instead of diligence are chasing beta, and their return is beta: the return of the hot sector. Huang's framework for joining a startup describes where alpha comes from for an employee: join near the company's inflection point, where there is a power vacancy to rise into ([10:00](https://share.snipd.com/snip/2666961b-5f60-42a8-a244-e2608a2f8f9c)). See [[Investing/Concept/Beta]] and [[Investing/Concept/Alpha]].

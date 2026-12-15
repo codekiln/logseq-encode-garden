@@ -4,7 +4,7 @@
 	- ## Podcast and source entries
 		- 1. [[Person/Steve Yegge/YouTube/26/02/Beyond Instructions How Beads Lets AI Agents Build Like Engineers]] (with Joe Reis; AI Engineer World's Fair talk and #Snipd transcript) [^1]
 		- 2. AI Tinkerers, "Beyond Instructions: How Beads Lets AI Agents Build Like Engineers" (edited article/transcript) [^2]
-		- 3. [[Latent Space/Pod]], "Steve Yegge's Vibe Coding Manifesto: Why Claude Code Isn't It & What Comes After the IDE" [^3]
+		- 3. [[Latent-Space/Pod]], "Steve Yegge's Vibe Coding Manifesto: Why Claude Code Isn't It & What Comes After the IDE" [^3]
 	- ## What "land the plane" is
 		- "Land the plane" is a scripted end-of-session cleanup protocol that [[Person/Steve Yegge]] gives to his AI coding agents.
 		- When he says "let's land the plane," the agent runs a checklist of wrap-up tasks so the repo, issues, and context are left in a clean, ready-to-resume state [^1], [^2].

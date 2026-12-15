@@ -57,7 +57,7 @@ tags:: [[Logseq/Slideshow]]
 		  * submit merge requests to GitHub, GitLab, etc
 		  * check out a ticket and start working on it
 		  * introspect into database, etc
-	- ## Side-note - [[Latent Space/Blog/25/03/Why MCP Won]]
+	- ## Side-note - [[Latent-Space/Blog/25/03/Why-MCP-Won]]
 		- this talk possibly contributed to MCP going viral in [[2025/03]] 
 		  > At current pace, **MCP will overtake OpenAPI in July**
 		  ![MCP going viral](https://substackcdn.com/image/fetch/w_1272,c_limit,f_webp,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F3c23222d-bb03-445b-9806-483eb06c3b75_2554x1640.png)

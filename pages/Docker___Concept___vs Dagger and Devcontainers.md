@@ -49,4 +49,4 @@
 		- [[DevContainer]]
 		- [[Docker/Compose]]
 		- [[GitHub/Codespace]]
-		- [[Latent Space/Pod/25/06/Solomon Hykes with Dagger to Contain Agent Chaos/Agentic Impetus]]
+		- [[Latent-Space/Pod/25/06/Solomon-Hykes-with-Dagger-to-Contain-Agent-Chaos/Agentic-Impetus]]

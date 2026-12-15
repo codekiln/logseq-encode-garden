@@ -8,7 +8,7 @@ date-created:: [[2025-06-04 Wed]]
 		- {{video https://www.youtube.com/watch?v=z4zXicOAF28}}
 			- # {{youtube-timestamp 915}} Welcome and Opening Keynotes
 				- ## {{youtube-timestamp 915}} Welcome to AI Engineer - Laurie Voss (LlamaIndex)
-				- ## {{youtube-timestamp 1337}} Designing AI-Intensive Applications - [[Person/Shawn @swyx Wang]] ([[Latent Space]])
+				- ## {{youtube-timestamp 1337}} Designing AI-Intensive Applications - [[Person/Shawn @swyx Wang]] ([[Latent-Space]])
 					- {{youtube-timestamp 1642}} [[1927]] [[Physics/History/Solvey Conference]] with [[Person/Albert Einstein]]
 				- ## {{youtube-timestamp 2146}} Spark to System: Building the Open Agentic Web - Asha Sharma (Microsoft)
 				- ## {{youtube-timestamp 3542}} State of Startups and AI 2025 - Sarah Guo (Conviction)
