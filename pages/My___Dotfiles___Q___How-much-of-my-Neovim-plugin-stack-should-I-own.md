@@ -1,0 +1,31 @@
+logseq-entity:: [[Logseq/Entity/Question]]
+see-also:: [[My/Dotfiles/Process/Adding a New Global Dependency/Idea]], [[My/Pref/Dev/Management/Configuration/Dependency/Version-Pinning]]
+
+- # When a Neovim plugin I depend on has a bug upstream may not fix, should I fork it, replace it with my own code, or keep vetted forks of every plugin?
+	- Asked [[2026-12-15 Tue]] while reading the [lsg Neovim cheat sheet](https://codekiln.github.io/logseq-gardener/lsg/Ref/Neovim%20Cheat%20Sheet/) in Neovim. Its tables sit in nested Logseq blocks, and [[nvim/Plugin/render-markdown.nvim]] drew each table's top and bottom borders a few columns left of its rows. The goal behind the question is [[Person/codekiln/GitHub/logseq-gardener]] reaching the point where LazyVim replaces the Logseq app.
+	- [[My Note]] [[2026-12-15 Tue]]
+		- I can't really review all those plugin updates. I just don't have the time. But what I could do is have my agents review them.
+	- ## [[AI Answer]]
+		- **Short answer:** fork the one plugin and carry the patch, keep Logseq meaning in `lsg lsp` rather than in a new renderer, and vet the rest of the plugins with agents reading each update rather than with a fork of each.
+		- **The bug** — render-markdown pads a table's borders by the number of characters before the table, and draws the rows at their screen width. A tab is one character and up to `tabstop` columns wide, and Logseq indents blocks with tabs, so the borders sit one column left per tab at `tabstop=2`. A plain `.md` file with a tab-indented table under a list item shows the same shift, with no Logseq involved.
+		- **Would upstream care?** A maintainer's fair first question is why anyone indents tables with tabs. The answer rests on standards and on the plugin's own tests:
+			- The [CommonMark spec](https://spec.commonmark.org/0.31.2/#tabs) treats tabs in block structure as tab stops of 4, and the examples in that section put tab-indented content inside list items.
+			- The [GFM spec](https://github.github.com/gfm/#tables-extension-) makes a table a leaf block, and a list item can hold any leaf block.
+			- The plugin already tests a table in a list (`grid without wrap in list` in `tests/table_spec.lua`, indented with spaces) and already corrects for tabs in code blocks by reading `tabstop`. The border is one code path that skips a correction the plugin makes elsewhere.
+			- [[Obsidian]] indents nested lists with tabs by default, so the case reaches far more people than Logseq users.
+			- codekiln expects a merge is unlikely, so the plan doesn't wait for one.
+		- **The three options**
+			- **Fork the plugin and point the dotfiles at the fork.** Done on 2026-12-15: the fix and a test are on `fix/table-border-tab-indent` of [codekiln/render-markdown.nvim](https://github.com/codekiln/render-markdown.nvim), and [dotfiles #490](https://github.com/codekiln/dotfiles/pull/490) loads it with a pinned comment that names what ends the pin. The cost is rebasing one small patch when plugins are advanced. If upstream merges it, the fork goes away.
+			- **Give lsg its own Markdown renderer.** Not for plain Markdown. Rebuilding tables, headings, code blocks, wrapping and concealment is months of work to fix one line, and a Lua renderer would only serve Neovim, where `lsg lsp` serves any editor. The line to draw: what a plain `.md` file shows wrong belongs to the renderer; what only Logseq syntax shows wrong (block refs, embeds, queries, properties) belongs to `lsg`, delivered through LSP features such as inlay hints, semantic tokens, document links and folding ranges.
+			- **Keep vetted forks of every plugin, like a private package proxy.** The risk is real: each of the 43 plugins in `lazy-lock.json` runs Lua with full user permissions. But forking all of them means maintaining 43 upstreams. `lazy-lock.json` already pins each one to a commit, so nothing changes until an update; the gap is that nobody reads the diffs of that update.
+		- **Who reads the diffs** — codekiln's agents, not codekiln. That fills the gap without the forks:
+			- Advancing plugins becomes a pull request against the dotfiles that changes `lazy-lock.json`, the same as any other agent change ([[My/AI/Rule/Dev/Workflow/Knowledge-Garden-Change-End-to-End]]).
+			- An agent reads each plugin's commits between the old and new lock entries and flags what widens its reach: new shell commands, network calls, downloaded binaries, obfuscated code, a change of maintainer or repository owner.
+			- A plugin with nothing flagged moves forward. A flagged one stays at its old commit with a written reason, and comes to codekiln only then.
+			- This is [[Dependency/Update/Automation]] with an agent in the reviewer's seat, and it guards against the attacks in [[AI/Security/Attack/Agentic/Tool Chain/Poisoning]] arriving through a plugin update.
+			- A fork then marks a plugin that carries a patch, not one that is distrusted.
+		- **Related**
+			- [[My/Dotfiles/Process/Justifying Dependencies via Spaced Repetition/Idea]] asks whether each dependency still earns its place; this page asks how much of it to own.
+			- [[My/Pref/Dev/Tool/Prefer Well-Maintained Projects]] is the test a plugin passes before it is adopted; a fork is the fallback when a well-maintained project still won't take a fix.
+			- [[My/Principle/Simplify/Minimize Surface Area]] is why one patch beats a renderer written from scratch.
+			- [[My/Pref/Dev/Tool/logseq-gardener/Parity-With-Logseq]] sets what `lsg` owns: what the Logseq app shows, which a general Markdown renderer will never know about.
