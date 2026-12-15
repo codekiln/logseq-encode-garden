@@ -1,4 +1,4 @@
-# [[Person/Chip Huyen]] (CH) and [[Person/Shawn @swyx Wang]] (SW) Fireside Chat with [[Person/Tim O'Reilly]]
+# [[Person/Chip Huyen]] (CH) and [[Person/Shawn-swyx-Wang]] (SW) Fireside Chat with [[Person/Tim O'Reilly]]
 	- ## [[My Notes]]
 		- 13:43 CH prompt engineer is very underrated
 		- 13:46 quote from chat
@@ -10,10 +10,10 @@
 			- Event-Driven multi-agent systems
 		- 13:51 quote from chat [[Guide]]s
 			- TODO [AI Engineer Roadmap](https://roadmap.sh/ai-engineer)  check this out
-			- TODO On AI in general: [https://karpathy.ai/zero-to-hero.html](https://karpathy.ai/zero-to-hero.html) [[Person/Andrej Karpathy]] check out
-			- On AI coding: [https://aicode.guide](https://aicode.guide/)
-			- On AI Engineering: [https://roadmap.sh/ai-engineer](https://roadmap.sh/ai-engineer)
-			- On LLM: [https://github.com/mlabonne/llm-course](https://github.com/mlabonne/llm-course)
+			- TODO On AI in general: [https://karpathy.ai/zero-to-hero.html](https://karpathy.ai/zero-to-hero.html) [[Person/Andrej Karpathy]] check out
+			- On AI coding: [https://aicode.guide](https://aicode.guide/)
+			- On AI Engineering: [https://roadmap.sh/ai-engineer](https://roadmap.sh/ai-engineer)
+			- On LLM: [https://github.com/mlabonne/llm-course](https://github.com/mlabonne/llm-course)
 		-
 	- ## [[AI Notes]]
 		- ### Intro Slide

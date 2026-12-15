@@ -8,7 +8,7 @@ see-also:: [[Knowledge Gardener]], [[Knowledge/Concept/Knowledge Base vs Knowled
 	- ## [[Examples]] of [[Knowledge Gardens]]
 		- ### Other Examples of Knowledge Gardens
 			- [A Brief History & Ethos of the Digital Garden](https://maggieappleton.com/garden-history/) by [[Person/Maggie Appleton]]
-			- [Learn In Public](https://www.swyx.io/learn-in-public) by [[Person/Shawn @swyx Wang]]
+			- [Learn In Public](https://www.swyx.io/learn-in-public) by [[Person/Shawn-swyx-Wang]]
 			- [James' Digital Garden](https://wiki.jamesravey.me/) by [[Person/James Ravenscroft]]
 			- [jzhao.xyz](https://jzhao.xyz/) by [[Person/Jacky Zhao]]
 			- [Introduction - The Blue Book](https://lyz-code.github.io/blue-book/) by [[Person/Lyz]]
