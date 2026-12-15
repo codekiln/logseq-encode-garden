@@ -1,6 +1,6 @@
 logseq-entity:: [[Logseq/Entity/Question]]
 
-- # Does [[Spotify]] [[Lossless Audio]] need anything beyond what [[Omarchy]] ships?
+- # Does [[Spotify]] [[Lossless-Audio]] need anything beyond what [[Omarchy]] ships?
 	- Asked [[2026-12-14 Mon]] in [[Omarchy/Log/26/12/14-Mon]], after signing in to Spotify on [[My/Computer/Desktop]] and finding no Lossless option. Omarchy facts were read from the installed package, `omarchy 4.6.1-1` ([[Omarchy/v/4/6/1]]), under `/usr/share/omarchy`.
 	- ## [[AI Answer]]
 		- **Short answer:** yes, the native client. Omarchy sets Spotify up as a web app that opens open.spotify.com in Chromium, and Spotify Lossless works only in Spotify's apps, not in its web player. Install the client from Omarchy's own repository with `sudo pacman -S spotify`, then turn Lossless on in its settings. The [[My/Dotfiles]] don't need to change.

@@ -1,4 +1,4 @@
-alias:: [[Lossy]], [[Lossy Compression]]
+alias:: [[Lossy]], [[Lossy-Compression]]
 logseq-entity:: [[Logseq/Entity/Term]]
 
 - # Lossy

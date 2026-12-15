@@ -1,4 +1,4 @@
-alias:: [[Lossless Audio]]
+alias:: [[Lossless-Audio]]
 logseq-entity:: [[Logseq/Entity/Term]]
 
 - # Lossless Audio
