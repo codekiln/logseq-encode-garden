@@ -7,5 +7,5 @@
 	- The registered copy is inside `ghq root` ([[ghq/root]]).
 	- The current checkout and the registered copy have the same Git common directory.
 	- The current repository root is either the registered copy or a linked worktree under its `.worktrees/` or `.claude/worktrees/` directory, following [[My/Pref/Dev/Tool/git/Worktree]].
-- After the checks pass, in a fresh clone, a new worktree, or a checkout whose Git hooks aren't installed, run `mise run setup` before other work, per [[My/Pref/Dev/Repo/Setup]].
+- After the checks pass, in a fresh clone, or a clone whose Git hooks aren't installed, run `mise run setup` before other work, per [[My/Pref/Dev/Repo/Setup]].
 - You don't need to tell me about your thought process as you verify you are working in the right directory.
