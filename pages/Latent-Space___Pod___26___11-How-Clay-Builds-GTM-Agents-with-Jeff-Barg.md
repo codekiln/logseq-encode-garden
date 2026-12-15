@@ -1,11 +1,11 @@
 logseq-entity:: [[Logseq/Entity/Podcast/Episode]]
-created-by:: [[Person/Alessio Fanelli]], [[Person/Shawn @swyx Wang]]
+created-by:: [[Person/Alessio Fanelli]], [[Person/Shawn-swyx-Wang]]
 date-created:: [[2026/11/26]]
 readwise-link:: https://readwise.io/bookreview/65718134
 snipd-link:: https://share.snipd.com/episode/f8df2883-32f1-49fe-8906-deb044c329ed
 
 - # [How Clay Builds GTM Agents — Jeff Barg, Head of AI](https://lspace.beehiiv.com/podcast/s/latent_space_the_ai_engineer_podcast/how_clay_builds_gtm_agents_jeff_barg_head_of_ai)
-	- [[Latent Space/Pod]], 2026-11-26, 1 h 12 min. [[Person/Alessio Fanelli]] and [[Person/Shawn @swyx Wang]] talk with [[Person/Jeff Barg]], Head of AI at [[ClayCo]], about how Clay builds go-to-market (GTM) agents: the GTM engineer, the Signals product, the Claygent and Sculptor agents, and how Clay evaluates them.
+	- [[Latent-Space/Pod]], 2026-11-26, 1 h 12 min. [[Person/Alessio Fanelli]] and [[Person/Shawn-swyx-Wang]] talk with [[Person/Jeff Barg]], Head of AI at [[ClayCo]], about how Clay builds go-to-market (GTM) agents: the GTM engineer, the Signals product, the Claygent and Sculptor agents, and how Clay evaluates them.
 	- This picks up from [[AI/ES/25/ws/3/How Clay Performs Agent Evaluation]], the AI Engineer Summit 2025 workshop where Clay showed its Claygent evaluations in [[LangSmith]].
 	- ## Notes
 		- The Signals idea carries over to selling training to companies: watch for events in a customer's working life and react to them. When several people who used a product at one company move to another company, reach out to them at the new one. When someone who used the product is promoted, reach out then. Clay keeps the state across events, so a rule can wait for three people from one company to land at the same new company, which a simple A-to-B automation such as Zapier cannot do ([15:17](https://share.snipd.com/snip/0522dbba-564d-427d-b050-ef70077248df)).

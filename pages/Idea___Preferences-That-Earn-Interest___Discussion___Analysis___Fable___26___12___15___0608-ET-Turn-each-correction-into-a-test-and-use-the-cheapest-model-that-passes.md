@@ -1,0 +1,54 @@
+author:: [[Anthropic/Model/Claude/5/2/Fable]]
+see-also:: [[Idea/Preferences-That-Earn-Interest]], [[Person/Satya-Nadella/Blog/26/12/The-Two-Frontiers-of-Intelligence]], [[Hatchery/Article/26/12/The-Bitter-Lesson-for-Agent-Memory]]
+
+- # Turn each correction into a test and use the cheapest model that passes
+	- Each revision codekiln keeps, edits or rejects becomes a test case. A script runs any model against those cases, and the revise prompt uses the cheapest model and the smallest context that still pass. The design Astra and I recommended in [[Idea/Preferences-That-Earn-Interest/Discussion/Analysis/Fable/26/12/15/0601-ET-Approve-a-rule-inside-its-private-area-before-any-copy-leaves]] measured whether a rule change helped. This page turns that measure into the benchmark that [[Person/Satya-Nadella/Blog/26/12/The-Two-Frontiers-of-Intelligence]] describes, and adds cost.
+	- ## The outcome is a revision codekiln keeps, at the lowest cost
+		- The essay says to start with an outcome. The outcome here is a passage codekiln keeps without editing it.
+		- The cost has two parts: what the model provider charges for the revision, and the time codekiln spends reading and fixing it. codekiln's time is the larger part. A cheap model whose revision codekiln rejects costs more than an expensive model whose revision codekiln keeps. So a cheaper model replaces a dearer one only when codekiln keeps its revisions as often.
+	- ## The benchmark is codekiln's own outcomes, one set for each area
+		- Every saved record already holds the original passage, the request, the AI's revision, the wording codekiln kept and the outcome. Each outcome gives a different kind of test case.
+		- A revision codekiln kept unchanged is a known good answer. A revision codekiln rejected is a known bad answer. A revision codekiln edited gives both: the AI's wording is worse and codekiln's wording is better, and the difference shows the fault.
+		- A benchmark needs a grader, because codekiln cannot read every run. I propose a grading model, checked against codekiln. The grading model reads an original passage and a candidate revision and predicts whether codekiln would keep, edit or reject it. Before anyone trusts its grades, a script tests it on set-aside records: it has to rate the kept revisions as kept, the rejected ones as rejected, and codekiln's edited wording above the AI's. The grading model is trusted only while it agrees with codekiln, and a small sample that codekiln grades with the authors hidden rechecks it.
+		- Two checks need no model. A script checks that every link, command and name in the original survives in the revision. A script searches for the words on [[My/AI/Rule/How to Communicate Effectively With Me/Words and Phrases to Avoid]].
+		- Each area of codekiln's life keeps its own benchmark in its own private folder, and the script runs it only on models that area allows.
+		- The public benchmark can start today. codekiln's rule pages already publish pairs: [[My/Pref/Writing/Give every sentence a subject that can do its verb]] lists generated sentences, each beside codekiln's rewrite.
+	- ## The traces, and where they stay
+		- For each use of the revise prompt, the script saves what the record already holds and adds what a cost comparison needs: the model and AI engine, the exact text the model was given, the number of tokens in and out, the price, and how long codekiln waited.
+		- Traces stay in the area's private folder with the records. A benchmark run writes its results to the same folder.
+	- ## How the work moves to cheaper models and smaller context
+		- I use *setup* for one model together with the text it is given. The first setup is a frontier model with codekiln's rule pages and the ability to search the area's records.
+		- A script tries cheaper setups against the benchmark while codekiln is away: the same model with less text, a cheaper model from the same provider, a model that runs on codekiln's own machine. A cheaper setup that scores as well as the current one on the benchmark earns a trial. During the trial the revise prompt sends it real requests, and the script counts how often codekiln keeps its revisions.
+		- **Step down:** the cheaper setup becomes the default for a kind of writing when its keep rate over the trial matches the rate of the setup it replaces.
+		- **Step back up:** the script returns that kind of writing to the dearer setup when the keep rate falls below the rate recorded at the step down. When codekiln rejects one revision, the prompt reruns that request on the dearer setup at once, so codekiln never waits on a setup that just failed.
+		- The script reruns the benchmark when a provider releases or changes a model, and when the rule pages change.
+		- The essay says to spend intelligence where outcomes vary and stakes are high. The script keeps one default for each kind of writing in each area. A garden page may step down early. A message codekiln sends to another person stays on a frontier model until the records show a cheaper setup is safe.
+		- Context shrinks the same way. The script removes one part of the text a setup is given, reruns the benchmark, and keeps the removal when the score holds.
+	- ## Testing that any model can be substituted
+		- The benchmark script builds the text a model is given as one plain document and asks for the replacement passage alone. It depends on no feature of one AI engine, such as a skill or a memory file.
+		- The script calls each engine from the command line without a conversation: `claude -p` for [[Claude/Code]], `codex exec` for [[Codex/CLI]], the equivalent in [[GitHub/CoPilot/CLI]], and a local server for an [[AI/Model/Open Weight]] model. Adding a model means adding one command.
+		- The result is a table for each area: each setup with its score, its price for one revision and its wait.
+		- The essay's test is whether codekiln can substitute any model and still hill climb. The script can rehearse that: remove the current best model from the table and tune the next one. codekiln passes the test when the next model returns to the earlier score.
+	- ## Rules, examples and raw records each serve a different model
+		- [[Hatchery/Article/26/12/The-Bitter-Lesson-for-Agent-Memory]] found that strong models do best searching the raw log, and that a written summary helps weaker models. The loop uses both findings.
+		- A frontier model gets codekiln's stated preferences and searches the area's raw records for passages like the one it is revising.
+		- A cheaper model gets a prepared document: the few rules that matter for that kind of writing, and a handful of before and after examples from the records. The frontier model writes that document from the raw records. The frontier model is the teacher, and the benchmark decides whether the teaching worked.
+		- These prepared documents are generated, scored and replaced by scripts. Nobody edits them by hand. The rule pages under [[My/Pref/Writing]] stay what they are today: codekiln's own statement of what they want, which every model reads and which generated text never overwrites.
+		- A prepared document built from an area's records stays in that area. A lesson still leaves an area only as an approved rule with an unrelated example.
+		- Tuning the weights of an open-weight model on codekiln's records is the last step in the essay's pattern. I would wait until an area holds hundreds of records. The tuned weights contain the records, so they belong to the area.
+	- ## A model on codekiln's own machine serves the most private areas
+		- A model that runs locally sends text to no provider. For a production incident, the cheapest setup is also the most private one. The public benchmark can show how far a local model falls short before codekiln trusts one with private text.
+	- ## What changes in the trial this month
+		- The revise prompt saves the tokens, price, wait and exact text given to the model from its first use.
+		- The public benchmark starts from the pairs already published in codekiln's rule pages, and each record from the trial adds a case.
+		- The trial revises with frontier models only: [[Anthropic/Model/Claude/5/2/Fable]] and [[OpenAI/Model/GPT/6/3/Astra]].
+		- At the end of the month the script runs the benchmark once on a cheaper model from each provider and on one local model, each with the rule pages alone and with a prepared document. codekiln reads one table and learns how far each cheaper setup is from the frontier models. No request moves to a cheaper model this month.
+	- ## Risks
+		- A grading model can share the taste of the models it grades. The check against codekiln's outcomes is the only protection, and the grades mean nothing until it passes.
+		- A few dozen records make a small benchmark. A cheaper setup can match on it by chance, which is why a step down also needs the trial on real requests.
+		- A setup tuned against the same cases for months learns those cases. New records replace old cases in the set-aside part.
+	- ## Open questions
+		- How many real requests should a cheaper setup handle on trial before it becomes the default for a kind of writing?
+		- Which kinds of writing should stay on a frontier model whatever the benchmark says, such as a message to another person?
+		- Does codekiln want a model running on their own machine in the comparison this month, and which machine would run it?
+		- May the benchmark cases built from public garden pages be committed to this public repository, or should they stay in the private folder with the records?

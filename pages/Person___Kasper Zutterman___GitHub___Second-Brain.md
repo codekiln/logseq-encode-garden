@@ -574,7 +574,7 @@ date-created:: [[2020-06-01 Mon]]
 			- Garden: [https://github.com/dufferzafar/notes](https://github.com/dufferzafar/notes)
 			- Twitter: [https://twitter.com/dufferzafar](https://twitter.com/dufferzafar)
 			- TODO import as a [[Knowledge Gardener]]
-		- ### [[Person/Shawn @swyx Wang]]
+		- ### [[Person/Shawn-swyx-Wang]]
 			- Garden: [https://www.swyx.io/writing](https://www.swyx.io/writing)
 			- Twitter: [https://twitter.com/swyx](https://twitter.com/swyx)
 			- TODO import as a [[Knowledge Gardener]]

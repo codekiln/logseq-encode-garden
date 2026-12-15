@@ -42,7 +42,7 @@ see-also:: [[Logseq/Entity/Definition/Discussion]], [[Software/Inheritance/Multi
 		- For now, keep the rule on [[Logseq/Entity/Podcast/Episode]] with a pointer from [[Logseq/Entity/YouTube]]. Only two pages in the garden are both an episode and a video: [[Person/Gergely Orosz/Pod/26/09 Design Engineering with Maggie Appleton]] and [[Person/Cal Newport/Pod/26/08 Rethinking the Deep Life Stack (Again!)]]. Make a combination page when the section grows too long for the Episode page, or when a second combination needs the same rules. Try a trait page first for the video-notes rules, since they already apply to videos that are not podcasts.
 	- ## Show pages that carry the wrong marker or none
 		- [[GitP]] and [[GitP/A]], the pages for the Ghost in the Patch podcast and its Alpha version, are marked as episodes but each describes a show.
-		- Only [[Person/Cal Newport/Pod]] is marked with [[Logseq/Entity/Podcast]] so far. [[Hard Fork/Pod]], [[Latent Space/Pod]], and [[Person/Nathaniel Whittemore/Pod]] already have the shape of a show page and can take the marker.
+		- Only [[Person/Cal Newport/Pod]] is marked with [[Logseq/Entity/Podcast]] so far. [[Hard Fork/Pod]], [[Latent-Space/Pod]], and [[Person/Nathaniel Whittemore/Pod]] already have the shape of a show page and can take the marker.
 	- ## Open questions
 		- Should child definition pages declare `logseq-entity-hierarchy-type::` in frontmatter?
 		- Should [[Logseq/Entity/Person/Musician]], [[Logseq/Entity/Person/Knowledge Gardener]] and [[Logseq/Entity/Book/User Guide]], and the instance pages that follow them, mark the child entity alone? If so, what query should list every person in the garden?

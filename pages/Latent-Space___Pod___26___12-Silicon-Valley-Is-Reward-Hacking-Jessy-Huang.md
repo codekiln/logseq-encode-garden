@@ -1,0 +1,518 @@
+logseq-entity:: [[Logseq/Entity/Podcast/Episode]], [[Logseq/Entity/YouTube]]
+created-by:: [[Person/Shawn-swyx-Wang]]
+date-created:: [[2026/12/13]]
+readwise-link:: https://readwise.io/bookreview/66002821
+snipd-link:: https://share.snipd.com/episode/dd47beff-a7f7-4a75-ba2c-bc632daff353
+
+- # [⚡ Silicon Valley Is Reward Hacking — Jessy Huang](https://www.youtube.com/watch?v=c6005rsvdAg)
+	- [[Latent-Space/Pod]], 2026-12-13, 33 min. [[Person/Shawn-swyx-Wang]] talks with [[Person/Jessy-Huang]], a startup operator and investor, about how founders and venture investors game startup metrics, and what an engineer should check before joining a startup.
+	- ## Still listening
+		- codekiln hasn't finished this episode, and this page will be revisited. The snips so far run to {{youtube-timestamp 711}}, in the Video section's chapter "Letters of intent and GitHub stars". The chapters from {{youtube-timestamp 730}} on have a transcript but no snips yet.
+		- TODO Finish the episode, then import the new snips from [Readwise](https://readwise.io/bookreview/66002821) into the chapter under ## Video that contains each one, and revise the lessons below
+	- ## Lessons learned
+		- Lessons 1 to 5 come from the part codekiln has heard and snipped. Lessons 6 to 8 come from the transcript of the rest, and get checked against codekiln's own snips on the next pass.
+		- 1. **Startup metrics get reward hacked.** Founders are the policy, venture capital is the reward model and ARR is the reward, so founders learn to game it: annualize a two-week $3M order into "$80M ARR", schedule every signing into one month and multiply it by 12, sign friendly letters of intent, buy GitHub stars at six cents each. Huang holds no judgment against it. Capital markets and technical innovation run on different time horizons, so the same game comes back every hype cycle. See [[Goodhart's Law]].
+		- 2. **Investors are rewarded for playing along.** Every asset, startup or stock, AI or crypto, is something to flip to the next buyer at a higher valuation, so a VC is paid when the next VC marks the company up. Many investors are "first-principled to FOMO and traction"; an investor who asks hard questions loses the deal to a nicer one. Chasing beta returns beta, and beta has paid well for four years. See [[Investing/Concept/Beta]] and [[Investing/Concept/Alpha]].
+		- 3. **Before joining, interview the company's numbers and investors.** Ask how much cash hit the bank rather than what was signed, ask for the worst month rather than the average, find out whether you come in at an overvalued or undervalued price, and ask the board and investors why they invested and what would drive the next valuation.
+		- 4. **Signal, mindshare and traction are not product-market fit.** Without unit economics that work, more users mean bigger losses. [[Character.AI]] had 12 million users and was still marked to zero, and Huang expects the same for many more AI companies.
+		- 5. **Choose a startup on two axes: inflection point and power vacancy.** Join right as the company reaches its inflection point, into a company that lets a high-agency person take on more and rise. People at a company optimize for achievement, relationships or power, and impact takes power. Before the inflection point, the company may not survive; after it with no vacancy, you are a passenger on a great ride. Avoid a company already full of politics. Huang joined a startup early that became a unicorn within a year, backed by [[Andreessen-Horowitz]].
+		- 6. **Hiring is where power comes from, so alignment matters.** The first non-technical hire who hires everyone under them becomes the COO or chief of staff. A founder has to watch that person: someone misaligned who builds the org can push the founder out. "Alignment is not just an AI problem." Hire missionaries early, because success attracts mercenaries who look like missionaries, and missionary employees need a missionary founder.
+		- 7. **Twelve shots in life.** You get a limited number of big bets, so take shots with asymmetric upside, play the best strategy over a long horizon rather than to win every bet, and enjoy the journey.
+		- 8. **Three curves of AI: god, prod and plot.** The god curve is AI hitting jackpots, where a thousand tries need one win. The prod curve is AI in production, where compounding errors, intent drift and state drift still need a human to steer; Huang works here, using formal verification to check software correctness and as a reward signal. The plot curve is capturing a whole vertical, where Huang expects the most long-term product-market fit. Swyx's "agent labs" are close to this: [[Harvey-AI]] in law, [[OpenEvidence]] in medicine, [[Sierra-AI]] in support and [[Cognition-AI]] in coding. A "double fundraise", a round plus a cheaper friends-and-family tranche, can look like two valuation jumps: "it's all accounting and storytelling."
+	- ## Notes
+		- Huang frames Silicon Valley as reward hacking under [[Goodhart's Law]]: founders are the policy, venture capital is the reward model, and annual recurring revenue (ARR) is the reward. Founders annualize one strong month, sign friendly letters of intent and buy GitHub stars, and investors reward it because they sell to the next investor ([01:07](https://share.snipd.com/snip/cb292dce-94cb-40b4-a516-62d13ab84e25)).
+		- Investors who follow FOMO and traction instead of diligence are chasing beta, and their return is beta: the return of the hot sector. Huang's framework for joining a startup describes where alpha comes from for an employee: join near the company's inflection point, where there is a power vacancy to rise into ([10:00](https://share.snipd.com/snip/2666961b-5f60-42a8-a244-e2608a2f8f9c)). See [[Investing/Concept/Beta]] and [[Investing/Concept/Alpha]].
+	- ## Sources
+		- [YouTube recording](https://www.youtube.com/watch?v=c6005rsvdAg), titled "⚡ How Silicon Valley Fakes Its Numbers — Jessy Huang" on YouTube
+		- [Snipd episode](https://share.snipd.com/episode/dd47beff-a7f7-4a75-ba2c-bc632daff353)
+		- [Readwise highlights](https://readwise.io/bookreview/66002821)
+		- [Jessy Huang's original post](https://x.com/goodhartproof/status/2113388631734075621)
+		- Transcript: each chapter's transcript under ## Video is the [YouTube recording](https://www.youtube.com/watch?v=c6005rsvdAg)'s English auto-captions, split into speakers and lightly corrected for names; each snip's transcript is Snipd's. [[Latent-Space/Pod]] published no written transcript for this lightning episode.
+	- ## People and companies
+		- People: [[Person/Shawn-swyx-Wang]], host; [[Person/Jessy-Huang]], guest
+		- Companies: [[Character.AI]], [[Andreessen-Horowitz]], [[Sequoia-Capital]], [[OpenAI]], [[Google]], [[CursorAI]], [[Harvey-AI]], [[OpenEvidence]], [[Sierra-AI]], [[Cognition-AI]], [[Plaud]]
+	- ## Video
+		- {{video https://www.youtube.com/watch?v=c6005rsvdAg}}
+			- ### {{youtube-timestamp 0}} The games startups play
+				- #### {{youtube-timestamp 24}} Startups Learn to Game Every Funding Cycle
+					- Snipd: https://share.snipd.com/snip/26932e9c-cb8c-4a98-8927-dfcca65fdfde
+					- Jessy Huang sees manufactured startup metrics as a recurring game rather than a moral anomaly.
+					- Founders annualize one strong month, sign friendly LOIs, and buy GitHub stars to manufacture traction.
+					- [Readwise](https://readwise.io/open/1082594087)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Shawn-swyx-Wang]]
+							- {{youtube-timestamp 24}} Basically, we're going to talk about how startups are playing the game as far as faking numbers but also not quite faking so i'm going to read this out okay so you said you have been a text It's a texting for a couple months now you learn games that people play you land 3 million lab order in two weeks and then you multiply by 26 so you estimate 80 percent 80 million as your Annual recurring revenue based on the 3 million lab order. Number two, schedule all orders to be signed in the same month and multiply best month by 12. That's a fun trick. And that's also technically true. Sign $5 million LOIs for friends companies and then buy GitHub stars at $0.06 each. So what was your background behind this? What prompted you to spill all the tea?
+						- [[Person/Jessy-Huang]]
+							- {{youtube-timestamp 67}} Yeah, so well, okay, so first of all, just to clarify, I think I actually hold no judgment against these things.
+				- #### {{youtube-timestamp 67}} Silicon Valley Startups Reward Hack Goodhart's Law
+					- Snipd: https://share.snipd.com/snip/e8abe72f-3ad8-4bda-aab1-f360e722f3b3
+					- Jessy Huang argues Silicon Valley founders reward-hack because capital markets and technical innovation operate on mismatched time horizons.
+					- Founders become policies, VCs reward models, and ARR the reward, so startups learn to game the target.
+					- [Readwise](https://readwise.io/open/1082594139)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Jessy-Huang]]
+							- {{youtube-timestamp 67}} Yeah, so well, okay, so first of all, just to clarify, I think I actually hold no judgment against these things. I think it's kind of just a recurring game for every single cycle. And I've seen this a few times already. And at the end of the day, I think there's two things going on. One is like the capital markets game. The other is like the technical innovation game. And I think because the time horizon don't actually always intersect that like people have to play certain like multiple games at once in order to kind of like get what they need and want. But I think an interesting mental model for this is like everyone at SF is just reward hacking because like SF runs on Goodhart's Law. My handle is also kind of like an oxymoron there, like goodhartproof.
+						- [[Person/Shawn-swyx-Wang]]
+							- {{youtube-timestamp 110}} Yeah. When did you get that handle?
+						- [[Person/Jessy-Huang]]
+							- {{youtube-timestamp 111}} Yeah, like very recently, because I feel like I feel like that's like a very interesting lens to view many things that's that's occurring right now. Like if you think about it, like founders and SF are like the policy. VC is like the reward model and like ARR is the reward.
+				- #### {{youtube-timestamp 67}} Silicon Valley Runs On Reward Hacking
+					- Snipd: https://share.snipd.com/snip/cb292dce-94cb-40b4-a516-62d13ab84e25
+					- Startups and investors jointly optimize for metrics that attract the next funding round rather than durable business value.
+					- Jessy Huang frames founders as policy, venture capital as reward model, and ARR as the reward being hacked.
+					- [Readwise](https://readwise.io/open/1082594149)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Jessy-Huang]]
+							- {{youtube-timestamp 67}} Yeah, so well, okay, so first of all, just to clarify, I think I actually hold no judgment against these things. I think it's kind of just a recurring game for every single cycle. And I've seen this a few times already. And at the end of the day, I think there's two things going on. One is like the capital markets game. The other is like the technical innovation game. And I think because the time horizon don't actually always intersect that like people have to play certain like multiple games at once in order to kind of like get what they need and want. But I think an interesting mental model for this is like everyone at SF is just reward hacking because like SF runs on Goodhart's Law. My handle is also kind of like an oxymoron there, like goodhartproof.
+						- [[Person/Shawn-swyx-Wang]]
+							- {{youtube-timestamp 110}} Yeah. When did you get that handle?
+						- [[Person/Jessy-Huang]]
+							- {{youtube-timestamp 111}} Yeah, like very recently, because I feel like I feel like that's like a very interesting lens to view many things that's that's occurring right now. Like if you think about it, like founders and SF are like the policy. VC is like the reward model and like ARR is the reward. So once you have that reward target, like people just kind of learn to game it.
+				- Transcript
+				  collapsed:: true
+					- [[Person/Shawn-swyx-Wang]]
+						- {{youtube-timestamp 3}} Awesome. We're here in the remote studio with a unusual episode. Like usually we have like a startup founder who's like talking about their startup. Here we're just talking about just a general landscape of things. Jessy, welcome to the show.
+					- [[Person/Jessy-Huang]]
+						- {{youtube-timestamp 16}} Thank you for having me.
+					- [[Person/Shawn-swyx-Wang]]
+						- {{youtube-timestamp 17}} I'm going to bring this up because this was like fairly recent and I think I've seen a little bit of this. You've seen more than me. Basically, we're going to talk about how startups are playing the game as far as faking numbers but also not quite faking. So, I'm going to read this out. Okay, so you said you've been at this as a texting for a couple months now and you learn games that people play. You land a 3 million lab order in 2 weeks and then you multiply by 26. So, you estimate 80 million as your annual recurring revenue based on the 3 million lab order.
+						- {{youtube-timestamp 50}} Number two, schedule all orders to be signed the same month and multiply best month by 12. That's a fun trick. That also like technically true. Design $5 million LOIs for friends companies. And then buy GitHub stars at 6 cents each. So, what was your background behind this? Like what what what prompted you to like spill all the tea?
+					- [[Person/Jessy-Huang]]
+						- {{youtube-timestamp 67}} Yeah, so well, okay. So, first of all, just to clarify, I think I actually hold no judgment against these things. I think it's kind of just a recurring game for every single cycle and I've seen this a few times already. And at the end of the day is I think there's two things going on. One is like the capital markets game. The other is like the technical innovation game. And I think because the time horizon don't actually always intersect that like people have to play certain like multiple games at once in order to kind of like what get what they need and want. But I think an interesting mental model for this is is like everyone as I said is just reward hacking because like SF runs on Goodhart's law. My handle is also kind of like an oxymoron there like Goodhart proof.
+			- ### {{youtube-timestamp 99}} Goodhart’s Law in Silicon Valley
+				- #### {{youtube-timestamp 136}} VCs Incentivize Startups To Game Valuations
+					- Snipd: https://share.snipd.com/snip/c32a3138-95ba-4c93-9037-bc0e00b9757d
+					- Jessy Huang argues that venture capital rewards founders who manufacture metrics and quickly repackage companies for the next investor.
+					- Startups, AI, crypto, and SaaS become interchangeable assets differentiated mainly by scale and flipping horizon.
+					- [Readwise](https://readwise.io/open/1082594224)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Shawn-swyx-Wang]]
+							- {{youtube-timestamp 136}} I think for engineers or researchers who have never really had any concept of like what it means to be capital markets and all these things. The reason I think this is an episode that I want to highlight is that I have a lot of friends who ask me like, hey, is this a good startup to join? And they have a lot of like really positive headline numbers that seem like really incredible. And so I think that's the trick. My problem is it seems like you can only pull this trick one time in your life, right? Because then the second round or the next round that you raise, like what trick are you left to pull, right? Like the investors who went in on the previous rounds will know so like it seems like a pretty short-term game i think everyone is playing this game because kind of like it's vcs are also
+						- [[Person/Jessy-Huang]]
+							- {{youtube-timestamp 179}} Incentivized to do that because like one of the comments i left was like you know like if you view it from the capital markets lens, no matter what underlying asset you're buying into, Whether it's startups versus like big corp stocks, whether it's AI versus crypto versus, you know, like marketplaces versus SaaS versus fiber, like all the way before like the dotcom Bubble, like every single thing is just an asset that the only difference is the scale of that asset and over what time horizon can you flip that asset to make profit so i think in a way vcs Also encourage this game because they are incentivized to sell to the next vc who is able to quickly essentially
+				- #### {{youtube-timestamp 136}} Audit Startup Metrics Beyond Headline ARR
+					- Snipd: https://share.snipd.com/snip/96d676c7-4b05-4051-b25a-001630c8ff2a
+					- Evaluate headline traction by checking cash collected, recurring revenue, and weak months rather than signed documents or annualized peaks.
+					- A two-week $3 million order can become an misleading $80 million ARR narrative when founders extrapolate aggressively.
+					- [Readwise](https://readwise.io/open/1082594260)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Shawn-swyx-Wang]]
+							- {{youtube-timestamp 136}} I think for engineers or researchers who have never really had any concept of like what it means to be capital markets and all these things. The reason I think this is an episode that I want to highlight is that I have a lot of friends who ask me like, hey, is this a good startup to join? And they have a lot of like really positive headline numbers that seem like really incredible. And so I think that's the trick. My problem is it seems like you can only pull this trick one time in your life, right? Because then the second round or the next round that you raise, like what trick are you left to pull, right? Like the investors who went in on the previous rounds will know so like it seems like a pretty short-term game i think everyone is playing this game because kind of like it's vcs are also
+						- [[Person/Jessy-Huang]]
+							- {{youtube-timestamp 179}} Incentivized to do that because like one of the comments i left was like you know like if you view it from the capital markets lens, no matter what underlying asset you're buying into, Whether it's startups versus like big corp stocks, whether it's AI versus crypto versus, you know, like marketplaces versus SaaS versus fiber, like all the way before like the dotcom Bubble, like every single thing is just an asset that the only difference is the scale of that asset and over what time horizon can you flip that asset to make profit so i think in a way vcs Also encourage this game because they are incentivized to sell to the next vc who is able to quickly essentially 10x their you know like current valuation so it you know i definitely No criticism. I think it's just, I think if people want to like figure out what companies to join, it's very important to understand the nuance of some of these hype numbers. Like for example, it's not just document signed, but you know, how much revenue is actually coming in, hitting the bank. And you know, what's the worst months instead of just hearing like an average number because everyone else is around it isn't like once they're incentive aligned they're they're incentive Aligned to keep playing this game so just don't be kind of
+				- Transcript
+				  collapsed:: true
+					- [[Person/Shawn-swyx-Wang]]
+						- {{youtube-timestamp 110}} Yeah, when did you get that handle?
+					- [[Person/Jessy-Huang]]
+						- {{youtube-timestamp 111}} Yeah, like very recently cuz I feel like I feel like that's like a very interesting lens to view many things that's that's occurring right now. Like if think about it, like founders in SF are like the policy, VC is like the reward model, and like ARR is the reward. So, once you have that reward target target, like people just kind of learn to game it. And but this happens all the time. Like, every single like hype cycle, basically.
+					- [[Person/Shawn-swyx-Wang]]
+						- {{youtube-timestamp 136}} I think for engineers or researchers who have never really had any concept of like what it means to be capital markets and all these things. The reason I think this is an episode that I want to highlight is that I have a lot of friends who ask me, like, "Hey, is this a good startup to join?" And they have a lot of like really positive headline numbers that seem like really incredible. And so, I I think that's the the the trick. My problem is, it seems like you can only pull this trick one time in your life, right? Because then the second round or the next round that you raise, like, what trick are you left to pull, right? Like, the the investors who went in on the previous rounds will know.
+						- {{youtube-timestamp 171}} So, like, it seems like a pretty short-term game.
+					- [[Person/Jessy-Huang]]
+						- {{youtube-timestamp 174}} I think everyone is playing this game because, kind of like, it's VCs are also incentivized to do that. Because, like, one of the comments I left was like, you know, like if you if you are from the capital markets lens, no matter what underlying asset you're buying into whether it's startups versus, like, big corp stocks, whether it's AI versus crypto versus, you know, like marketplaces versus SaaS versus fiber, like all the way before, like, the dot-com bubble like every single thing is just an asset that.
+						- {{youtube-timestamp 206}} The only difference is the scale of that asset and over what time horizon can you flip that asset to make profit. So, I think in a way VCs also encourage this game because they are incentivized to sell to the next VC who's able to quickly essentially 10x their, you know, like current valuation. So, it you know, I've definitely no criticism. I think it's just I think if people wanted like figure out what companies to join, it's very important to understand the nuance of some of these hype numbers. Like, for example, it's not just document signed, but, you know, how much revenue's actually coming in hitting the bank.
+			- ### {{youtube-timestamp 230}} Questions to ask before joining a startup
+				- #### {{youtube-timestamp 265}} Evaluate Startup Valuations Before Joining
+					- Snipd: https://share.snipd.com/snip/4a13393e-f590-4a2e-9a29-d62c37e56cc6
+					- Engineers should determine whether their incoming startup valuation is overvalued or undervalued.
+					- If undervalued, ask when the next valuation arrives and what will drive its increase.
+					- [Readwise](https://readwise.io/open/1082594349)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Shawn-swyx-Wang]]
+							- {{youtube-timestamp 265}} I i wrote a article in the past about how to reverse interview uh in other words, like you have an offer from a company. Now it's your time to actually interview them about like, like why you, why invested? Like what's interesting about the company and all these things. So I have a list of this. This is for investors. So basically I was, I was weighing an opportunity and I talked to the company's board and investors and they were trying to sell me on why to join them. And so here's some questions you can ask about why you invested and they should have good answers for all these. Otherwise, they might be a bad investor, right? I think we don't really have sympathy for investors if they get suckered because there's their whole job is to do due diligence and know the tricks and not be tricked right so if you got Tricks too bad for you you're learning the game but i think for engineers it is not their job to know all these tricks it's just they're just they're just there to work but then like they Get caught up in the tricks because that is that becomes your expected compensation is like these valuations that are not real exactly exactly and yeah I think the people should really
+						- [[Person/Jessy-Huang]]
+							- {{youtube-timestamp 327}} Figure out what valuation they're coming in and whether that's overvalue or undervalue,
+				- #### {{youtube-timestamp 265}} Reverse Interview The Investors Before Joining
+					- Snipd: https://share.snipd.com/snip/20e66d56-fb07-42b1-83e4-a23fa572f08c
+					- Reverse-interview a company’s board and investors before accepting an offer, asking why they invested and how valuation could change.
+					- Treat signal, mindshare, and traction as distinct from product-market fit and sustainable unit economics.
+					- [Readwise](https://readwise.io/open/1082594402)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Shawn-swyx-Wang]]
+							- {{youtube-timestamp 265}} I i wrote a article in the past about how to reverse interview uh in other words, like you have an offer from a company. Now it's your time to actually interview them about like, like why you, why invested? Like what's interesting about the company and all these things. So I have a list of this. This is for investors. So basically I was, I was weighing an opportunity and I talked to the company's board and investors and they were trying to sell me on why to join them. And so here's some questions you can ask about why you invested and they should have good answers for all these. Otherwise, they might be a bad investor, right? I think we don't really have sympathy for investors if they get suckered because there's their whole job is to do due diligence and know the tricks and not be tricked right so if you got Tricks too bad for you you're learning the game but i think for engineers it is not their job to know all these tricks it's just they're just they're just there to work but then like they Get caught up in the tricks because that is that becomes your expected compensation is like these valuations that are not real exactly exactly and yeah I think the people should really
+						- [[Person/Jessy-Huang]]
+							- {{youtube-timestamp 327}} Figure out what valuation they're coming in and whether that's overvalue or undervalue, whether, for example, if it's undervalue, like when is the next valuation going to come and What causes that valuation to kind of like inflate, right? Because, and also like how incentivize your current VCs to push that deal to be even like 10X more. But I think people need to be really sensitive to valuation because one big thing I've learned in the past is that signal, mindshare, traction do not equal to PMF. Like you can have all the hype right now, but if you don't actually have unit economics that work, that would sustain real PMF over a long horizon, then ultimately you're buying into A short horizon asset that,
+				- #### {{youtube-timestamp 348}} Hype And Users Cannot Replace AI Unit Economics
+					- Snipd: https://share.snipd.com/snip/2c026338-494a-47c2-b7b3-ed6a0fc1e15b
+					- Signal, mindshare, and traction do not equal product-market fit without sustainable unit economics.
+					- Character AI had 12 million users, yet each additional user increased losses and the company was marked to zero.
+					- [Readwise](https://readwise.io/open/1082594586)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Jessy-Huang]]
+							- {{youtube-timestamp 346}} But I think people need to be really sensitive to valuation because one big thing I've learned in the past is that signal, mindshare, traction do not equal to PMF. Like you can have all the hype right now, but if you don't actually have unit economics that work, that would sustain real PMF over a long horizon, then ultimately you're buying into A short horizon asset that, you know, whether you're buying as a VC or as an employee, basically paying with your time, the best time to exit is like not going to be too far from when you Join. Like, because there's like a lot of, I think even character AI, right? Like maybe... It's a zero, right?
+						- [[Person/Shawn-swyx-Wang]]
+							- {{youtube-timestamp 388}} Yeah, it's like they have 12 million users.
+						- [[Person/Jessy-Huang]]
+							- {{youtube-timestamp 391}} I get that like their core members got Aqua hired back to, I think, Google a few years ago already. And so they've been kind of lingering. But still, like, look at their numbers. They have 12 million users that are using this product. But the unit economics do not work. And they, you know, have to be marked to a zero. Like more people use them, the less they actually, the more money that they lose and there's no one else to buy into that narrative. So they were hyped for some point, but that was basically, I think I expect this to be, to happen to a lot more AI companies because the unit economics are super tricky these days.
+				- Transcript
+				  collapsed:: true
+					- [[Person/Jessy-Huang]]
+						- {{youtube-timestamp 242}} And, you know what's the worst months instead of just hearing like an average number because everyone else is around it is in like once they're incentive aligned they're they're incentive aligned to keep playing this game. So just don't be kind of like I guess not like fooled but like basically it's all game of narratives and and statistics right? It's it's how you tell the story. Yeah.
+					- [[Person/Shawn-swyx-Wang]]
+						- {{youtube-timestamp 265}} Yeah, I I wrote a article in the past about how to reverse interview. In other words, like you have an offer from a company. Now is your time to actually interview them about like like why you why you invested like what's interesting about the company and all these things. So I have a list of this. This is for investors. So basically I was I was weighing an opportunity and I talked to the company's board and investors and I they were trying to sell me on why to join them. And so here's some questions you can ask about why you invested and and they should have good answers for all these.
+						- {{youtube-timestamp 296}} Otherwise they might be a bad investor, right? Like I think we don't really have sympathy for investors if they get suckered because there's their whole job is to do do do diligence and know the tricks and not be tricked, right? So if you got tricked, too bad for you. You're learning the game. But I think for engineers it is not their job to know all these tricks. It's just they're just they're just there to work. But then like they get caught up in the tricks because that is that becomes your expected compensation is like these valuations that are not real.
+					- [[Person/Jessy-Huang]]
+						- {{youtube-timestamp 324}} Exactly. Exactly. And yeah, I think the people should really figure out at what valuation they're coming in and whether that's overvalued or undervalued. Whether for example, if it's undervalued like when is the next valuation going to come and what causes that valuation to kind of like inflate, right? Because and also like how incentivized are these your current VCs to push that deal to be even like 10x more. But I think people need to be really sensitive to valuation because one big thing I've learned in the past is that signal, mindshare, traction do not equal to PMF. Like you can have all the hype right now, but if you don't actually have unit economics that work that would sustain real PMF over a long horizon, then ultimately you're buying into a short horizon asset that, you know, right, whether you're buying as a VC or as an employee, you're basically paying with your time. The The best time to exit is like not going to be too far from when you join. Like I cuz there's like a lot of I think even Character AI, right? Like maybe it's
+			- ### {{youtube-timestamp 384}} AI margins and the cost of another user
+				- #### {{youtube-timestamp 386}} Why User Growth Could Not Save Character.AI
+					- Snipd: https://share.snipd.com/snip/4e4a7913-32ab-499d-89be-9f1fb6c7f984
+					- Jessy Huang cites Character.AI’s 12 million users as an example of impressive adoption without viable economics.
+					- Because each additional user increased losses, popularity could not sustain the company once investors stopped funding the narrative.
+					- [Readwise](https://readwise.io/open/1082594604)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Jessy-Huang]]
+							- {{youtube-timestamp 385}} Like maybe... It's a zero, right?
+						- [[Person/Shawn-swyx-Wang]]
+							- {{youtube-timestamp 388}} Yeah, it's like they have 12 million users.
+						- [[Person/Jessy-Huang]]
+							- {{youtube-timestamp 391}} I get that like their core members got Aqua hired back to, I think, Google a few years ago already. And so they've been kind of lingering. But still, like, look at their numbers. They have 12 million users that are using this product. But the unit economics do not work. And they, you know, have to be marked to a zero. Like more people use them, the less they actually, the more money that they lose and there's no one else to buy into that narrative. So they were hyped for some point, but that was basically, I think I expect this to be, to happen to a lot more AI companies because the unit economics are super tricky these days. Not like the SaaS era where AR is a given, right? Like AI companies have more of like a manufacturing business in a way, like the cost of producing next good is like, it scales as there's more usage, right? So I mean, even though token cost decreases over time, but still, you don't really know. No one knows. Most of it is just subsidizing with short-term VC money.
+				- Transcript
+				  collapsed:: true
+					- [[Person/Shawn-swyx-Wang]]
+						- {{youtube-timestamp 387}} It's a zero, right?
+					- [[Person/Jessy-Huang]]
+						- {{youtube-timestamp 388}} Yeah, it's like they have 12 million users. I get that like their core members got acquired back to I think Google a few years ago already and so they've been kind of lingering, but still like look look at their numbers. They have 12 million users that are using this product, but there the unit economics do not work and they you know, have to be marked to a zero. Like more people use them, the less they actually they're the more money that they that they lose and there's no one else to buy into that narrative. So they were hyped for some point, but that was basically it. I think I I expect this to be to happen to a lot more AI companies because the unit economics are super tricky these days. It's not like the SaaS era where AI is given, right? Like AI companies have more of like a manufacturing business in a way. Like the cost of producing next good is like it it scales as there's more usage, right? So I mean even even though token cost decreases over time, but but still you don't really know. No one knows.
+						- {{youtube-timestamp 445}} Most of it is just subsidizing with short-term VC money. So yeah.
+			- ### {{youtube-timestamp 450}} The $3M order and the best month trick
+				- #### {{youtube-timestamp 488}} VCs Optimize For FOMO Over Due Diligence
+					- Snipd: https://share.snipd.com/snip/e8fa943a-fccf-45d0-b04a-69f0a27d8221
+					- Jessy Huang argues that many VCs’ first principle is FOMO and visible traction, not first-principles analysis.
+					- Investors may prioritize looking impressive to friends and LPs over rigorously evaluating the business.
+					- [Readwise](https://readwise.io/open/1082594800)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Shawn-swyx-Wang]]
+							- {{youtube-timestamp 488}} What is crazy? I personally have never seen this, where you take a two-week revenue thing and then you multiply by 52 weeks or whatever, half of 52 weeks. Yeah, I've never seen this one. I hope it doesn't happen too often.
+						- [[Person/Jessy-Huang]]
+							- {{youtube-timestamp 503}} Usually, as you pair multiple of these together, it's not just a single thing. Yeah, yeah.
+						- [[Person/Shawn-swyx-Wang]]
+							- {{youtube-timestamp 508}} So that leads into your second one where you basically co-locate all the things and say like your month ARR is this, right? Like, because you obviously annualize by 12. This one I've seen maybe a couple times. Then, I mean, you know, it's just like, obviously the moment after you do the fundraise, your AR is going to fall down again, right? Because you pulled forward or you pulled backward all your deals. So I think that's the tricky thing, which is it seems like such a short game that your investor will be upset with you. And why would you do that if you're trying to build a long-term relationship with your investor?
+						- [[Person/Jessy-Huang]]
+							- {{youtube-timestamp 547}} It's funny. A lot of people think that VCs are not first-principled. They just kind of buy into FOMO. But I think that exactly explains their mentality, their first principle to FOMO and traction.
+				- #### {{youtube-timestamp 519}} VCs Often Optimize For FOMO Over Diligence
+					- Snipd: https://share.snipd.com/snip/97f24252-f46c-4e5e-900b-55ea503063e4
+					- Many investors prioritize appearing early in hot deals over asking difficult diligence questions.
+					- Founders can switch to friendlier investors, rewarding those who avoid scrutiny and chase visible traction.
+					- [Readwise](https://readwise.io/open/1082594857)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Shawn-swyx-Wang]]
+							- {{youtube-timestamp 519}} This one I've seen maybe a couple times. Then, I mean, you know, it's just like, obviously the moment after you do the fundraise, your AR is going to fall down again, right? Because you pulled forward or you pulled backward all your deals. So I think that's the tricky thing, which is it seems like such a short game that your investor will be upset with you. And why would you do that if you're trying to build a long-term relationship with your investor?
+						- [[Person/Jessy-Huang]]
+							- {{youtube-timestamp 547}} It's funny. A lot of people think that VCs are not first-principled. They just kind of buy into FOMO. But I think that exactly explains their mentality, their first principle to FOMO and traction.
+						- [[Person/Shawn-swyx-Wang]]
+							- {{youtube-timestamp 558}} So I will co-sign that. If people are listening to Jessy and wondering, isn't their job to be professional investors, to actually do diligence? No, actually, a lot of investors do not. And they literally want to look good in front of their friends and their LPs. That is by far the more important thing that they are like, oh yeah, I was in this hot deal and it was marked out by Sequoia. So yeah, I will co-sign that as like something I see a lot. The investors were honest with me, tell me that that is what they're doing and they know and it sucks and blah, blah, blah. But that's the only way they can get deals. Because if you are doing due diligence, if you're asking hard questions, guess what? The founders will go to someone else who is nicer to them. And guess who's super nice? Someone who doesn't ask any questions.
+						- [[Person/Jessy-Huang]]
+							- {{youtube-timestamp 600}} That's exactly right. Yeah. I think at the end of the day, if you're chasing beta, your turn is beta, right?
+				- Transcript
+				  collapsed:: true
+					- [[Person/Shawn-swyx-Wang]]
+						- {{youtube-timestamp 451}} So let me go over some of these, right? It's land a 3 million lab order in 2 weeks. On honestly, that's pretty good. I would say that that's on the top end of like an RL data environment startup, right?
+					- [[Person/Jessy-Huang]]
+						- {{youtube-timestamp 462}} Yeah. Yeah, it's it's very helpful that the founders may have come from like a big like a RL data company before. So exactly.
+					- [[Person/Shawn-swyx-Wang]]
+						- {{youtube-timestamp 470}} Yeah. Well, which is usually let's say you worked at OpenAI, you sell your your your OpenAI friend some kind of order. OpenAI will probably frown on that and I mean there has to be some kind of procurement process, but it's not impossible that you you if you worked at the lab, you know exactly what they the labs need. Like And not crazy and out of the question. Um, what is crazy? I personally have never seen this where you take a two-week revenue thing and then you multiply by 52 weeks or like, you know, whatever half of 52 weeks. Yeah, I've never seen this one. I hope it doesn't happen too too often.
+					- [[Person/Jessy-Huang]]
+						- {{youtube-timestamp 503}} Usually as you pair multiple of these together, it's not just like a single thing.
+					- [[Person/Shawn-swyx-Wang]]
+						- {{youtube-timestamp 508}} Yeah, yeah. So so that that go leads into your second one where you basically uh co-locate all the things and say like your month ARR is this, right? Like cuz you obviously annualize by 12. This one I've seen maybe a couple times. Then I mean it's you know, it's just like obviously the moment after you after you do the fund raise, your ARR is going to fall down again, right? Cuz you pulled forward or you kept you you pulled backward all your deals. So I think that's the tricky thing which is it seems like a such a short game that like your investor will be upset with you and like why would you do that if if, you know, you're trying to build a long-term relationship with your investor?
+			- ### {{youtube-timestamp 546}} Why investors might skip the hard questions
+				- #### {{youtube-timestamp 547}} VCs Chase FOMO Over Due Diligence
+					- Snipd: https://share.snipd.com/snip/01362db4-55e7-4708-9799-7a2495ca9aee
+					- Many investors prioritize appearing early in hot deals over asking difficult diligence questions.
+					- Founders often choose the nicest investor, rewarding VCs who avoid challenging questions.
+					- [Readwise](https://readwise.io/open/1082595193)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Jessy-Huang]]
+							- {{youtube-timestamp 547}} It's funny. A lot of people think that VCs are not first-principled. They just kind of buy into FOMO. But I think that exactly explains their mentality, their first principle to FOMO and traction.
+						- [[Person/Shawn-swyx-Wang]]
+							- {{youtube-timestamp 558}} So I will co-sign that. If people are listening to Jessy and wondering, isn't their job to be professional investors, to actually do diligence? No, actually, a lot of investors do not. And they literally want to look good in front of their friends and their LPs. That is by far the more important thing that they are like, oh yeah, I was in this hot deal and it was marked out by Sequoia. So yeah, I will co-sign that as like something I see a lot. The investors were honest with me, tell me that that is what they're doing and they know and it sucks and blah, blah, blah. But that's the only way they can get deals. Because if you are doing due diligence, if you're asking hard questions, guess what? The founders will go to someone else who is nicer to them. And guess who's super nice? Someone who doesn't ask any questions.
+						- [[Person/Jessy-Huang]]
+							- {{youtube-timestamp 600}} That's exactly right. Yeah. I think at the end of the day, if you're chasing beta, your turn is beta, right? So I think it's...
+						- [[Person/Shawn-swyx-Wang]]
+							- {{youtube-timestamp 608}} But beta has been great. For the last four years, beta has been fantastic.
+						- [[Person/Jessy-Huang]]
+							- {{youtube-timestamp 613}} That's actually true. That's actually true. And, you know, I think it is beta in a way. It just by definition means the best risk-adjusted return, right? And they're looking to redeploy that money now. I think a lot of the big...
+						- [[Person/Shawn-swyx-Wang]]
+							- {{youtube-timestamp 624}} I mean, Cursor exiting has funded a lot of beta players to be like, yeah, I know I'm hot shit.
+				- #### {{youtube-timestamp 600}} Alpha vs. Beta in the Episode
+					- Snipd: https://share.snipd.com/snip/2666961b-5f60-42a8-a244-e2608a2f8f9c
+					- Snipd's AI answer to codekiln's question about alpha and beta. Beta is riding an existing trend or market wave, such as investing in a hot AI sector. Alpha isn't defined in the episode; it is implied as the edge specific to a company or strategy.
+					- In the transcript, Jessy Huang says "if you're chasing beta, your turn is beta, right?" and that beta "just by definition means the best risk-adjusted return." She then gives her framework for choosing a startup to join: an inflection point on one axis and a power vacancy on the other.
+					- Concepts: [[Investing/Concept/Beta]], [[Investing/Concept/Alpha]]
+					- [Readwise](https://readwise.io/open/1082595519)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Jessy-Huang]]
+							- {{youtube-timestamp 600}} That's exactly right. Yeah. I think at the end of the day, if you're chasing beta, your turn is beta, right? So I think it's...
+						- [[Person/Shawn-swyx-Wang]]
+							- {{youtube-timestamp 608}} But beta has been great. For the last four years, beta has been fantastic.
+						- [[Person/Jessy-Huang]]
+							- {{youtube-timestamp 613}} That's actually true. That's actually true. And, you know, I think it is beta in a way. It just by definition means the best risk-adjusted return, right? And they're looking to redeploy that money now. I think a lot of the big...
+						- [[Person/Shawn-swyx-Wang]]
+							- {{youtube-timestamp 624}} I mean, Cursor exiting has funded a lot of beta players to be like, yeah, I know I'm hot shit. I'm a rockstar AI investor.
+						- [[Person/Jessy-Huang]]
+							- {{youtube-timestamp 634}} Yeah, for sure. I think from an individual perspective, if you're looking to join a company, because for me, I've had the luck of being able to join a startup super early and in a year having it like take Off just become like multi-billion dollar unicorn Andreessen poureded like a few hundred thousand a few hundred million dollars into it i think the mental framework i have is like looking At it from a x and y axis like x being like has this startup just reached inflection point y axis being like is there power vacancy at the company i think that's yes, yes. Power vacancy?
+						- [[Person/Shawn-swyx-Wang]]
+							- {{youtube-timestamp 670}} Power vacancy. Please say more. Okay. Oh, okay, okay, okay. Okay, wait, wait. So I was going to go over, there's two points. I'm going to abandon these two, okay? So this one I've seen before. By the way, I've seen $1 billion LOI.
+						- [[Person/Jessy-Huang]]
+							- {{youtube-timestamp 685}} This happens from small to big companies. I mean, all the big players are doing that. It's like, you know, $500 billion.
+						- [[Person/Shawn-swyx-Wang]]
+							- {{youtube-timestamp 694}} Sometimes it's real. Sometimes it's real. You know, like don't treat it as like purely a bad thing. And then I think GitHub Stars. Yeah. Yeah, GitHub Stars, there's been a few exposés about it. I feel like most investors now discount GitHub Stars because you've seen enough high GitHub startups companies that don't work. So, yeah. Okay, but I want to go back to this mental model that you have. You said that you have a bunch of mental models. This is a very important one, actually. This is probably the single most important idea in joining a startup that is early, but you're not a founding employee. You're not a founder. This is the third most important thing you can do in a company. So explain what it is.
+						- [[Person/Jessy-Huang]]
+							- {{youtube-timestamp 730}} So first, power vacancy just means that, so before even that, right? So I think there's three types of people at a company, people who optimize for achievement, people who optimize for relationships, and people who optimize for power. And oftentimes I see most people who are in it for the right reasons, optimized for the first and the second reason, like for achievement and for relationship. But ultimately, in order to have the most impact at a company, you need to have power. And often what power vacancy means is that the company encourages and welcomes any high agency individual to be really empowered to do a lot of things within the company and quickly Rise up. Like I have helped friends who sort of like joined like series B or C companies where they started off as like the most junior person. And within a year, they're like the chief of staff functionally at that company is like three, 400 people. So I think you want to, if you're like high agency, you have like a lot of ambition. I think finding that type of playground is super important, like where that environment sets you up for success. On the flip side is if you've noticed that there's already a lot of politics going on at the company, then I think it will be very, very hard. Like even if it's like a company that's going to be high growth, think it would be very it would be it would be intense and dirty so going back to the x y axis right like i think if you on the Other hand inflection point just means that this company is just about to hit something big and you join right before or right after it because if you join too early before then you would Have to grind for a while like gravity is pulling you down by the second by the day and burnout doesn't come from you working too hard burnout comes from you having to sort of like push for Things and yet there's no wave to support you so like if you join too early that's before the inflection point that's like kind of like a founder life generally um so it's like the grind But um if you join after the inflection point, and yet there is no power of vacancy, like there is people have already like gotten their spot within that company, then it's very hard for You to rise up in the company. So you kind of become a passenger. It's like a great ride, but every seat has already been taken. Obviously, I think if you're agentic enough, then you can always find your seat. But the best intersection is there's a lot of wave lifting you. And there's some welcoming atmosphere and sort of empty seats that you could actually climb and gravitate in. Basically, if you could show you're capable, you're able to be a top five team member of the company. Which is also super important because a lot of the exit games that people can play now is to be acquired. But a lot of the companies are not willing to acquire an entire huge team. So what they do is they end up acquiring the most core, like 10 people. So you want to be a part of that. Yeah, so like regardless, I think it's like if you, whatever the exit thing is, like you want to be in that spot.
+						- [[Person/Shawn-swyx-Wang]]
+							- {{youtube-timestamp 911}} And so for most people, they're also not used to this thinking about power this way. I wrote another essay four years ago talking about the sort of three ladder class system. Either you're chasing money, you're chasing respect or you're chasing power. So I think it's like doesn't map exactly one to one with your thing. But the people that do understand the hierarchy well actually chase power. And I think that's something that I've encountered maybe three times in my career. And I've seen people who maybe, like, I don't know if it's intentional, maybe they're just instinctive, maybe they have good advisors, whatever. But like you can see them when they go for power that they really know how to leverage it. This is not like a cynical thing. Like you get the power, you need to produce value with the power. But I think that people who see their jobs as power play, as opposed to, I was given a job, here's my job description. I do the job description and then I go home. That is the difference between someone who does super well at a startup versus a normal startup employee.
+						- [[Person/Jessy-Huang]]
+							- {{youtube-timestamp 973}} Yeah, yeah. On the contrary, ideally you don't join a company where someone already comes in with that mentality of like, I'm going to play power games.
+						- [[Person/Shawn-swyx-Wang]]
+							- {{youtube-timestamp 981}} I think it's okay. Yeah, so I've seen multiple people, they just recognize each other and then they they're like okay you're doing that i'm doing this we will work together we'll together we'll make this
+						- [[Person/Jessy-Huang]]
+							- {{youtube-timestamp 992}} Company yeah incredible right as long as the company is positively growing like the pie is big as long as like that person's mind is in it to create the pie bigger instead of trying to split The existing pie because power can very much so be a zero-sum game if the pie isn't growing and the other people don't have the intention to grow the pie. So, yeah.
+						- [[Person/Shawn-swyx-Wang]]
+							- {{youtube-timestamp 1014}} The other thing I want to double-check with you, this used to be true p...
+				- #### {{youtube-timestamp 602}} Find Power at a Startup’s Inflection Point
+					- Snipd: https://share.snipd.com/snip/e69ebf2e-1834-45a7-b7ae-16fd8bd2cd59
+					- Jessy Huang evaluates startup opportunities on two axes: whether the company has reached an inflection point and whether a power vacancy exists.
+					- Her framework comes from joining an early startup that became a multibillion-dollar unicorn within a year.
+					- [Readwise](https://readwise.io/open/1082607128)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Jessy-Huang]]
+							- {{youtube-timestamp 602}} I think at the end of the day, if you're chasing beta, your turn is beta, right? So I think it's...
+						- [[Person/Shawn-swyx-Wang]]
+							- {{youtube-timestamp 608}} But beta has been great. For the last four years, beta has been fantastic.
+						- [[Person/Jessy-Huang]]
+							- {{youtube-timestamp 613}} That's actually true. That's actually true. And, you know, I think it is beta in a way. It just by definition means the best risk-adjusted return, right? And they're looking to redeploy that money now. I think a lot of the big...
+						- [[Person/Shawn-swyx-Wang]]
+							- {{youtube-timestamp 624}} I mean, Cursor exiting has funded a lot of beta players to be like, yeah, I know I'm hot shit. I'm a rockstar AI investor.
+						- [[Person/Jessy-Huang]]
+							- {{youtube-timestamp 634}} Yeah, for sure. I think from an individual perspective, if you're looking to join a company, because for me, I've had the luck of being able to join a startup super early and in a year having it like take Off just become like multi-billion dollar unicorn Andreessen poureded like a few hundred thousand a few hundred million dollars into it i think the mental framework i have is like looking At it from a x and y axis like x being like has this startup just reached inflection point y axis being like is there power vacancy at the company i think that's yes, yes. Power vacancy?
+						- [[Person/Shawn-swyx-Wang]]
+							- {{youtube-timestamp 670}} Power vacancy. Please say more. Okay. Oh, okay,
+				- #### {{youtube-timestamp 650}} Find The Inflection Point And Empty Seat
+					- Snipd: https://share.snipd.com/snip/60523590-333e-46a6-8eb1-576d0cc5dc91
+					- The best startup opportunities combine an approaching inflection point with a genuine vacancy for new people to gain influence.
+					- Joining after growth but after every important role is filled leaves employees as passengers on an otherwise excellent ride.
+					- [Readwise](https://readwise.io/open/1082607192)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Jessy-Huang]]
+							- {{youtube-timestamp 649}} Like multi-billion dollar unicorn Andreessen poureded like a few hundred thousand a few hundred million dollars into it i think the mental framework i have is like looking at it from a X and y axis like x being like has this startup just reached inflection point y axis being like is there power vacancy at the company i think that's yes, yes. Power vacancy?
+						- [[Person/Shawn-swyx-Wang]]
+							- {{youtube-timestamp 670}} Power vacancy. Please say more. Okay. Oh, okay, okay, okay. Okay, wait, wait. So I was going to go over, there's two points. I'm going to abandon these two, okay? So this one I've seen before. By the way, I've seen $1 billion LOI.
+						- [[Person/Jessy-Huang]]
+							- {{youtube-timestamp 685}} This happens from small to big companies. I mean, all the big players are doing that. It's like, you know, $500 billion.
+						- [[Person/Shawn-swyx-Wang]]
+							- {{youtube-timestamp 694}} Sometimes it's real. Sometimes it's real. You know, like don't treat it as like purely a bad thing. And then I think GitHub Stars. Yeah. Yeah, GitHub Stars, there's been a few exposés about it. I feel like most investors now discount GitHub Stars because you've seen enough high GitHub startups companies that don't work. So, yeah. Okay, but I want to go back to this mental model that you have. You said that you have a bunch of mental models. This is a very important one, actually. This is probably the single most important idea in joining a startup that is early, but you're not a founding employee.
+				- Transcript
+				  collapsed:: true
+					- [[Person/Jessy-Huang]]
+						- {{youtube-timestamp 547}} It's funny a lot of people think that VCs are not first principled. Like they just kind of buy into FOMO, but I think that exactly explains their mentality. They're first principled to FOMO and traction.
+					- [[Person/Shawn-swyx-Wang]]
+						- {{youtube-timestamp 557}} Yes. So so I will I will co-sign that. Uh if if people are listening to Jessy and wondering like isn't their job to be like professional investors, right? Like to actually do due diligence. No, actually a lot of investors do not. And they they literally want to look good in front of their friends and their LPs. That is by far the more important thing that they are like, "Oh yeah, I was in this hot deal and it was marked up by Sequoia." So yeah, I don't I will co-sign that as like something I see a lot. The investors who are honest with me tell me that that is what they're doing and they know and it's it sucks and blah blah blah, but that's the only way they can get deals. Because if you are doing due diligence, if you're asking hard questions, guess what? The founders will go to someone else who is nicer to them.
+						- {{youtube-timestamp 598}} And guess who's super nice? Someone who doesn't ask any questions.
+					- [[Person/Jessy-Huang]]
+						- {{youtube-timestamp 600}} That's exactly right. Yeah. Yeah, I I think at the end of the day if you're chasing beta, you're you're you're you're you're a churner's beta, right? So I think it's
+					- [[Person/Shawn-swyx-Wang]]
+						- {{youtube-timestamp 609}} But beta's been great. For the last 4 years, beta has been fantastic.
+					- [[Person/Jessy-Huang]]
+						- {{youtube-timestamp 613}} That's that's actually true. That's actually true. And you know, I think it is beta in a way. It just by definition means the best risk-adjusted return, right? So, and they're looking to redeploy that money now now that they're like I think a lot of the big
+					- [[Person/Shawn-swyx-Wang]]
+						- {{youtube-timestamp 626}} Cursor exiting has funded a lot of beta players to be like, "Yeah, I know it and I'm hot I'm a rockstar AI investor."
+					- [[Person/Jessy-Huang]]
+						- {{youtube-timestamp 634}} Yeah, for sure. I think, I think from individual perspective, if you're looking to join a company, because for me, I, I've had the, the luck of being able to join a startup super early and in a year having it like take off, just become like multi-billion dollar unicorn, Andreessen poured like a few hundred thousand, a few, a few hundred million dollars into it. I think the mental framework I have is like looking at it from a X and Y axis. Like X being like has this startup just reach inflection point? Y axis being like is there a power vacancy at the company? I think that's Yes.
+					- [[Person/Shawn-swyx-Wang]]
+						- {{youtube-timestamp 669}} Power vacancy?
+					- [[Person/Jessy-Huang]]
+						- {{youtube-timestamp 670}} Power vacancy.
+					- [[Person/Shawn-swyx-Wang]]
+						- {{youtube-timestamp 672}} Please say more. Okay, I Okay, okay, okay. Okay, wait, wait. So, I was going to go over There's There's two points I'm going to abandon these two, okay? So, this one I've seen I've seen before. By the way, I've seen $1 billion LOI and it and
+			- ### {{youtube-timestamp 678}} Letters of intent and GitHub stars
+				- #### {{youtube-timestamp 711}} Find Startups With Power Vacancies
+					- Snipd: https://share.snipd.com/snip/9ffffdcf-939b-4863-8ac2-b4757db08b27
+					- High-agency people maximize impact by joining companies that empower them to rise quickly and take ownership.
+					- Jessy saw junior hires become functional chiefs of staff within a year at Series B or C companies.
+					- [Readwise](https://readwise.io/open/1082607492)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Shawn-swyx-Wang]]
+							- {{youtube-timestamp 710}} Okay, but I want to go back to this mental model that you have. You said that you have a bunch of mental models. This is a very important one, actually. This is probably the single most important idea in joining a startup that is early, but you're not a founding employee. You're not a founder. This is the third most important thing you can do in a company. So explain what it is.
+						- [[Person/Jessy-Huang]]
+							- {{youtube-timestamp 730}} So first, power vacancy just means that, so before even that, right? So I think there's three types of people at a company, people who optimize for achievement, people who optimize for relationships, and people who optimize for power. And oftentimes I see most people who are in it for the right reasons, optimized for the first and the second reason, like for achievement and for relationship. But ultimately, in order to have the most impact at a company, you need to have power. And often what power vacancy means is that the company encourages and welcomes any high agency individual to be really empowered to do a lot of things within the company and quickly Rise up. Like I have helped friends who sort of like joined like series B or C companies where they started off as like the most junior person. And within a year, they're like the chief of staff functionally at that company is like three, 400 people. So I think you want to, if you're like high agency, you have like a lot of ambition. I think finding that type of playground is super important, like where that environment sets you up for success. On the flip side is if you've noticed that there's already a lot of politics going on at the company, then I think it will be very, very hard.
+				- Transcript
+				  collapsed:: true
+					- [[Person/Jessy-Huang]]
+						- {{youtube-timestamp 685}} time. It this happens from small to big companies. I mean, all the big players are doing that. It's like, you know, $500 billion of type of
+					- [[Person/Shawn-swyx-Wang]]
+						- {{youtube-timestamp 694}} No, but sometimes it's real. Sometimes it's real, you know? Like don't don't treat it as like purely a bad thing. And then I think GitHub stars
+					- [[Person/Jessy-Huang]]
+						- {{youtube-timestamp 700}} Yeah.
+					- [[Person/Shawn-swyx-Wang]]
+						- {{youtube-timestamp 700}} Yeah, GitHub stars there's been a few exposés about it. I I feel like the most investors now discount GitHub stars cuz you've seen enough high GitHub stars companies that don't work. So, yeah. Okay, but I want to go back to this mental model that you have. You said that you have a bunch of mental models. This is a very important one, actually. This is probably the single most important idea in joining a startup that is early, but you're not the found you're not founding employee, you're not founder. This is the This is the third most important thing you can do at a company. So, so So, explain what it is.
+			- ### {{youtube-timestamp 730}} What Jessy calls a power vacancy
+			  collapsed:: true
+				- Transcript
+				  collapsed:: true
+					- [[Person/Jessy-Huang]]
+						- {{youtube-timestamp 730}} So, The power vacancy just means that so before even that, right? So I think there's three types of people at a company. People who optimize for achievement, people who optimize for relationships, and people who optimize for power. And often times I see most people who are in it for the right reasons optimize for the first and the second reason, like for achievement and for relationship. But ultimately in order to have the most impact at a company, you need to have power. And often what power vacancy means that is is that encourages and welcomes any like high agency individual to be really empowered to do a lot of things within the company and quickly rise up. Like I have helped friends who sort of like joined like series B or C companies where they started off as like the most junior person and within a year they're like the chief of staff functionally at the company. It's like 3-400 people. So I think you want to if you're like high agency, you have like a lot of ambition.
+						- {{youtube-timestamp 790}} I think finding that type of playground is super important. Like where that environment sets you up for success. On the flip side is if you've noticed that there's already a lot of like politics going on at the company, then I think it would be very very hard. Like even if it's like a company that's going to be high growth, I think it would be very it would be it would be intense and dirty. So going back to the XY axis, right? Like I think if you on the other hand inflection point just means that this company is just about to hit something big and you join right before or right after it. Because if you join too early before then it you would have to grind for a while.
+						- {{youtube-timestamp 827}} Like gravity is pulling you down by the second, by the day. And burnout doesn't come from you working too hard. Burnout comes from you having to sort of like push for things and yet there's no wave to support you. So like if you join too early, that's before the inflection point, that's like kind of like a founder life generally. So it's like the grind. But if you join after the inflection point and yet there is no power of vacancy, like there is people have already like gotten their spot within that company, then it's very hard for you to rise up in the company.
+						- {{youtube-timestamp 858}} So you kind of become a passenger. It's like a great ride, but every seat has already been taken. Obviously, I think if you're agentic enough, then you can always find your seat, but the best intersection is is like there's a lot of wave lifting you and there's some welcoming atmosphere and sort of empty seats that you could you could actually climb and gravitate and like basically if you could show you're capable you you're able to be like a top like top five team member of the company. Which is also super important because a lot of the exit games that people can play now is is to be acquired, but a lot of the companies are not willing to acquire an entire huge team.
+						- {{youtube-timestamp 898}} So what they do is they end up acquiring the most core like 10 people. So you want to be a part of that. At like yeah, so like regardless, I think it's it's like if you whatever the exit thing is like you want to be in that spot.
+					- [[Person/Shawn-swyx-Wang]]
+						- {{youtube-timestamp 911}} And so so for most people they're also not used to this thinking about power this way. I wrote another essay four years ago talking about the sort of three ladder class system. Either you're chasing money, you're chasing respect, or you're chasing power. So I think it's like doesn't map exactly one to one with your thing. But the people that do uh understand the hierarchy well, actually chase power. And I think that's something that I've encountered maybe three times in my career, and I've seen people who maybe, like, I don't know if it's intentional, maybe they have just instinctive, maybe they have good advisors, whatever, but like, you can see them when they go for power that they really know how to leverage it.
+						- {{youtube-timestamp 952}} This is not like a cynical thing. Like you get the power, you need to produce value with the power. But I think that people who see their jobs as power play as opposed to I was given a job, here's my job description, I do the job description, and then I go home. That is very That's the difference between someone who does super well at a startup versus a normal startup employee.
+					- [[Person/Jessy-Huang]]
+						- {{youtube-timestamp 973}} Yeah. Yeah. On the on the contrary, ideally you don't join a company where someone already comes in with that mentality of like I'm going to play power games.
+					- [[Person/Shawn-swyx-Wang]]
+						- {{youtube-timestamp 981}} it's okay. Yeah. Though so I've I've seen multiple people they just they just they recognize each other and then they they're like, "Okay, you're doing that, I'm doing this. We will work together. We'll work together. We'll make this company
+					- [[Person/Jessy-Huang]]
+						- {{youtube-timestamp 993}} Yeah.
+					- [[Person/Shawn-swyx-Wang]]
+						- {{youtube-timestamp 994}} incredible, right?
+					- [[Person/Jessy-Huang]]
+						- {{youtube-timestamp 995}} As long as the company is positively growing, like the pie is big as long as like that person's mind is in it to create the pie bigger instead of trying to split the existing pie. Because power can very much so be a zero-sum game. If the pie isn't growing and the other people don't have the willing the intention to grow the pie. So, yeah.
+					- [[Person/Shawn-swyx-Wang]]
+						- {{youtube-timestamp 1014}} Yeah. The other thing I want to double-check with you, this used to be true pre-AI. I'm not sure if it's so true anymore. Power is a lot of mostly due to re-hiring and recruiting. So, the the idea is that you are the first non-technical hire at a technical company and then you hire everyone underneath you. Therefore, you become COO, right? Or chief of staff. Right. So, that's a very common pattern for a first non-technical hire, which is like yeah, you have you are the chief business officer, COO, or president to the technical people that are all the founders and the engineers and researchers. And good job, you know, you you turn them into a real business because obviously a a real company needs all these things. But that's like that's an example. I've seen this for head of product and I've seen this for head of sales as well. So, I think that a lot of times basically if you land and the founders don't know about this power dynamic and you basically hire everyone importance. So, you you land you you basically hire everyone in the company that all reports to you because you hire them, then then you're unfirable. And you're like you're basically a pseudo founder late late co-founder of a company because you built out the company. So, that is like Again, this is not cynical. This is like you did the job. Like that that's that's like good.
+			- ### {{youtube-timestamp 1015}} How hiring changes who has power
+			  collapsed:: true
+				- Transcript
+				  collapsed:: true
+					- [[Person/Shawn-swyx-Wang]]
+						- {{youtube-timestamp 1088}} But like a lot of people don't understand that you can do this at a startup.
+					- [[Person/Jessy-Huang]]
+						- {{youtube-timestamp 1093}} Yeah, exactly. Exactly. I think if this person as long as they're in it for the right reasons, that is just an like way it means to end. Hopefully it's a good end. Yeah.
+					- [[Person/Shawn-swyx-Wang]]
+						- {{youtube-timestamp 1103}} I think what one thing I'm not sure about is whether or not hiring a lot of people is still considered to be a status symbol. As far as I can tell, yes.
+					- [[Person/Jessy-Huang]]
+						- {{youtube-timestamp 1112}} I think it is. I think it's just ingrained in humans. People like no matter how AI is is advanced, people are still very there's a lot of tribalism.
+					- [[Person/Shawn-swyx-Wang]]
+						- {{youtube-timestamp 1121}} I think and then now this is a little bit for founder advice. When you have somebody like that in your company and they start hiring a ton of people, you need to watch them, right? Like if they are not aligned to you, they will create a company and kick you out. They will kick you out.
+					- [[Person/Jessy-Huang]]
+						- {{youtube-timestamp 1135}} Yeah. Yeah. Yeah.
+					- [[Person/Shawn-swyx-Wang]]
+						- {{youtube-timestamp 1136}} They have the power to kick you out.
+					- [[Person/Jessy-Huang]]
+						- {{youtube-timestamp 1138}} I think it goes back to alignment. Yeah, like alignment is not just an AI problem. I mean, AI is very very much so just like humans, right? So it's just yeah, intelligence. Yeah. Yeah.
+					- [[Person/Shawn-swyx-Wang]]
+						- {{youtube-timestamp 1150}} So any other Okay, so I mean I I think I that was mostly what I had to say about the power hierarchy stuff. I don't know if you have other mental frameworks that are in this neighborhood.
+					- [[Person/Jessy-Huang]]
+						- {{youtube-timestamp 1160}} I think ultimately it's best for the company and for if you were trying to hire other people is is to get missionaries, as many missionaries that believe in the vision. Um because once you're successful, you'll end up attracting a lot of mercenaries. And so you you want to make sure that the company set up for success in the beginning with enough missionaries to kind of like hedge against the mercenaries and put power in the missionaries'hands. Yeah. Because one interesting thing that will happen is if you end up like all the mercenaries that get attracted into it, they will they will act like they're missionary and they will have very good backgrounds and resume to back the justification for them to be in a part of this company. But I think talent is very hard to scale. So a lot of the people who end up joining later on, they may have good backgrounds, but they may not actually understand the context of the business. And so there will be certain type of insecurities in some of the people. And once you have insecurity as a person, one thing you gravitate towards is trying to expand your force and like who works under you and all of that stuff. So, I think just just watching out for for for for for that.
+						- {{youtube-timestamp 1228}} Because on one hand, you want like professional managers with fair good background. On the other hand, it's it could cause a lot of cultural clash and problems if you don't balance the powers of like missionary versus mercenary correctly. Yeah.
+					- [[Person/Shawn-swyx-Wang]]
+						- {{youtube-timestamp 1241}} I would say that I feel like I still So, in order to have missionaries as employees, you need a missionary founder. I don't meet a lot of missionary founders.
+					- [[Person/Jessy-Huang]]
+						- {{youtube-timestamp 1251}} Yeah, it's very unfortunate. I think it's especially when something gets really overhyped, right?
+					- [[Person/Shawn-swyx-Wang]]
+						- {{youtube-timestamp 1256}} So, like it's it's like very hard or stressful when there's no missionary founder. Like how can you have missionary employee? Which also happens by the way and then the employees get very burnt out. Um what are your favorite responses to your tweet? Like cuz like, you know, I'm sure you read a lot. I didn't read everything, but I'm just kind of curious if there's anything you want to highlight or any additions to people that they you know you may not have considered.
+					- [[Person/Jessy-Huang]]
+						- {{youtube-timestamp 1280}} Well, it's funny. The the tweets that I'm actually proud of no one reads them. No one engages. And it's like the post that everyone else like engaged with.
+					- [[Person/Shawn-swyx-Wang]]
+						- {{youtube-timestamp 1288}} Yeah, because you're you're like spilling tea, right? Like people want to spill tea. But okay, I can I don't mind going through some of your greatest hits cuz I think you had some like really good ideas here. If you want to do like 12 shots in life or you know, anything like that, up to you.
+			- ### {{youtube-timestamp 1301}} Twelve shots in life
+			  collapsed:: true
+				- Transcript
+				  collapsed:: true
+					- [[Person/Jessy-Huang]]
+						- {{youtube-timestamp 1301}} I guess like 12 shots in life is also a very useful mental model if you want to if you're also like looking for your next thing because for me Yeah, I really like this specific graphic. You have everything you need already. I think this is basically the biggest lesson learned from this the specific graphic. It's like someone traded from one paper clip to a house. This This is like a 20 plus 20 year old story. I think it's it's like this Canadian ball where he did this.
+						- {{youtube-timestamp 1332}} But I think this is very much so representing like humans in their life journey as well. Like ultimately you'll you'll achieve very big things, but but you have you are enough. Like you have everything you need right now like to get to the next stage and the next stage and the next stage. And the other thing about this post is that I never treat things as like oh I'm going to find a job, but rather I always try to make asymmetric bets. Like I'm I make sure that every single leap of faith I take is doing a bet that's worth a shot. Like because like I would never work at any company for the sake of working because it's just it's just a waste of life. I mean like if you could take big bets early and you don't need all 12 of them to be right, you just need one to be big. Then I think you can really do something great. And on the converse like basically the trick of doing this is that you have to make sure every bet you're happy with with the journey, not the result. If you're super happy with the journey itself then regardless then of the of the result you're going to have a like maximize your chance of winning because at the end they say it's all about luck, but constructing that environment for luck is very important.
+						- {{youtube-timestamp 1407}} Hence you want to do things that you really enjoy because if you do more of that then you're more lucky. I think it buys statistics. Yeah, I think I think it's okay to have a lot of like downtime as well like to take breaks in between bets cuz my last bet right like I took for two years and I was super burnt out after two years. I had to take a six months leave, but that's what propelled me to discovering what I'm doing now. And I'm like super confident that it will be like or like I think there's a high chance of a likelihood that this one will be successful too. Yeah, just now rambling ideas.
+					- [[Person/Shawn-swyx-Wang]]
+						- {{youtube-timestamp 1440}} It's good. So so for people who want to learn more, you wrote about like good shots versus bad shots. I I generally tend to agree. I think it's just people have to educate themselves what asymmetric upside looks like, what being forced or desperate looks like. People don't necessarily know until you see them a lot of situations. I've I've personally done a related article called how to create luck where I I sort of develop people's idea of what it means to be lucky. When you see someone's was lucky or not lucky, um you can sort of develop that mental model into having more agency and having more individual specificity about your luck versus general luck. And I think that the part there is like that you mentioned about tiandi ren where it's like you got to be in the right place, right location.
+						- {{youtube-timestamp 1489}} That is the element of strategy that most conceptions of luck are not thinking about. And I I always emphasize strategy in my writing. And if people want to know, they can look at my book uh about that if if they want but like a lot of people, you know, especially engineers and researchers, they have never really been considered about this.
+					- [[Person/Jessy-Huang]]
+						- {{youtube-timestamp 1508}} Yeah, for sure. I think there's there's definitely patterns to luck. Uh there's definitely like what I call a GTO strategy to finding the best highest
+					- [[Person/Shawn-swyx-Wang]]
+						- {{youtube-timestamp 1517}} optimal, yeah.
+					- [[Person/Jessy-Huang]]
+						- {{youtube-timestamp 1519}} Yeah.
+					- [[Person/Shawn-swyx-Wang]]
+						- {{youtube-timestamp 1519}} I think I think that sometimes when you use these kind of terminology, it can be a few feel a little bit alienating because obviously it is not a perfect information game. I mean well, poker is not a perfect information information game. But like it's like unbounded uncertainty, right? Like poker has bounded certainty uncertainty and real life is unbounded uncertainty. And you literally don't even know the range or like you're being fed active misinformation. So like yeah, it's it's a bit hard to tell. Like it's hard to good heart poker. I guess you can like fake or bluff or whatever, but
+					- [[Person/Jessy-Huang]]
+						- {{youtube-timestamp 1549}} You definitely can. You definitely I think there's experiment where you use AI and like basically you construct the best GTO strategy and you win like not every single time, but definitely over a time horizon. I think it's the same like you don't have to win every bet every shot, but you're creating the best chance of success over a time horizon. And even if don't end up being successful successful at the end as long as you again enjoy the journey, that's like the really the only thing to me that matters.
+					- [[Person/Shawn-swyx-Wang]]
+						- {{youtube-timestamp 1577}} I the way my version of it is that you have a single player game where even if you were single player and you only benefited you like you you still you still a win, but then there's you know, the the option for multiplayer games as well.
+					- [[Person/Jessy-Huang]]
+						- {{youtube-timestamp 1589}} Yeah.
+					- [[Person/Shawn-swyx-Wang]]
+						- {{youtube-timestamp 1590}} Okay, so there's a lot of that. I guess like it's a it's a good time to sort of wrap up and learn more about you. What is this bet you're making and you know, how can people find you? Where should where should people learn more about you?
+			- ### {{youtube-timestamp 1601}} Jessy’s three curves of AI
+			  collapsed:: true
+				- Transcript
+				  collapsed:: true
+					- [[Person/Jessy-Huang]]
+						- {{youtube-timestamp 1601}} Yeah, so feel free to like check out my Twitter goodhartproof. You're also welcome to DM me if you have any like career choice questions cuz I think that kind of like went through a lot of this myself and also help my friends as well. But these days I am working on I can talk about broad sort of like mental model for the for the problem space, but I think and like where we're at there, but basically I think there are three curves of AI. One is the god curve, two is the prod curve, like production curve, and three is like the plot curve, like winning an entire vertical, not just building
+					- [[Person/Shawn-swyx-Wang]]
+						- {{youtube-timestamp 1637}} The third the third one is what? The plot curve?
+					- [[Person/Jessy-Huang]]
+						- {{youtube-timestamp 1640}} I haven't thought about a good name for it. Plot, like plotting, like
+					- [[Person/Shawn-swyx-Wang]]
+						- {{youtube-timestamp 1644}} Plot, plot, plot. I see I see I see I see I see I see.
+					- [[Person/Jessy-Huang]]
+						- {{youtube-timestamp 1646}} Yes, yes,
+					- [[Person/Shawn-swyx-Wang]]
+						- {{youtube-timestamp 1647}} I see god, prod, plot. They got it, got it, got it.
+					- [[Person/Jessy-Huang]]
+						- {{youtube-timestamp 1649}} Yes, yes, exactly. So
+					- [[Person/Shawn-swyx-Wang]]
+						- {{youtube-timestamp 1651}} It's kind of nice. You know, but it only makes sense when you write it down.
+					- [[Person/Jessy-Huang]]
+						- {{youtube-timestamp 1654}} Yeah, yeah, yeah, exactly. I want to write it down a bit more.
+					- [[Person/Shawn-swyx-Wang]]
+						- {{youtube-timestamp 1657}} There's a there's a you know, voice recognition startup called Plaud, like p a l u a u d, but I was thinking
+					- [[Person/Jessy-Huang]]
+						- {{youtube-timestamp 1663}} That one. Yeah, yeah, yeah, I think I know the founders there.
+					- [[Person/Shawn-swyx-Wang]]
+						- {{youtube-timestamp 1666}} Yeah, I so I call it Agent Labs, right? I call it if you want to be domain specific and you're not you're basically building harnesses for models, but you're not training the models. But you know, Harvey do does well in law, open evidence does well in medicine, you know, like these kinds of like very classic big Sierra does well in support. Like these these are all like very classic examples. Obviously cognition with coding. Yeah, you you can do that. It's not plotting. Like these guys are also like decacorn like rocket ship companies. They're just not labs. Like labs is very different.
+					- [[Person/Jessy-Huang]]
+						- {{youtube-timestamp 1696}} I think the in terms of PMF, like long like if you put it in a long horizon axis where PMF will happen probably the most in the plot curve. Because So what do they even mean red? So god curve is like AI is really good at hitting jackpots where you try a thousand times, you only have to win once and you can make headlines and you are creating God. Prod is like AI is doing Jenga, right? Like wood bricks. Like if if you if you have compounding errors and you degrade, then you constantly have to come back as a human to stare the agents. Um but AI is not very good at that right now. Like there's so many false positives, false negatives, intent drift, state drift.
+						- {{youtube-timestamp 1734}} That's caused by like using a lot of AI. Like a lot having a lot of AI and over long horizon period of time. So I think prod curve is gap between God curve and prod curve is why it feels like there's AGI but yet there's no AGI. And then the long-term value comes from if you're able to like yeah, take over entire industry. Because I think in the long horizon, the com-like models will be commoditized, right? They will just be part of infrastructure. So like in order to actually make a lot of money, like be very positive revenue, I think the third curve matters. But I think there is a bottleneck that's stopping uh the third curve to to to to happen and that's because the second curve still hasn't happened yet or there's still a big gap.
+						- {{youtube-timestamp 1777}} So going back what we're doing, you're basically doing the Yeah, and I think some of the inspiration is from Jeff and Type-Safe.
+					- [[Person/Shawn-swyx-Wang]]
+						- {{youtube-timestamp 1783}} Yeah, so we did the the first Type-Safe podcast and yeah, literally prod not God. So now you've added the third one which is prod.
+					- [[Person/Jessy-Huang]]
+						- {{youtube-timestamp 1789}} Yes. Yes, yes, yes. So I think there will be a lot of these I see Jeff and frontier models and also world models generally as like hor- horizontal models. They like introduce new intelligence and new output modalities, but if you can apply it to a certain vertical and capture that entire vertical with multi-intelligence embedded, that's I think that will be the biggest long-term like profitability. But yeah, I I'm also I'm working on the the prod curve. Like basically we're doing a lot of formal verification to to to verify software correctness and use that as like also a very good reward signal for improving AI performance is basically where I'm at. Yeah.
+					- [[Person/Shawn-swyx-Wang]]
+						- {{youtube-timestamp 1828}} Awesome. Well, I think you have a lot of expertise in Silicon Valley that will at least help you make asymmetric upside bets. So
+					- [[Person/Jessy-Huang]]
+						- {{youtube-timestamp 1836}} there's really trends and patterns you can tell after after being big day trade. Yeah.
+					- [[Person/Shawn-swyx-Wang]]
+						- {{youtube-timestamp 1842}} Yeah, and I totally, you know, your finance training like I also try to introduce my audience to like the mental models they can take from finance because yeah, I mean they you know, they they should care about the finances and
+					- [[Person/Jessy-Huang]]
+						- {{youtube-timestamp 1852}} But it's it's two curves intersecting, right? It's both tech and finance because you need tech as leverage but also capital to fund it also as leverage and to sustain the tech.
+					- [[Person/Shawn-swyx-Wang]]
+						- {{youtube-timestamp 1863}} Cool. Thank you so much for taking the time. Thanks for sharing. I hope you spill more tea. I just you know, have a lot of things I cannot say sometimes because I personally know the company or if I say it then people know exactly where I got it from.
+					- [[Person/Jessy-Huang]]
+						- {{youtube-timestamp 1875}} name names.
+					- [[Person/Shawn-swyx-Wang]]
+						- {{youtube-timestamp 1876}} Yeah.
+					- [[Person/Jessy-Huang]]
+						- {{youtube-timestamp 1877}} And you know, like I think it's not not to accuse of anyone. I think it's just only it's just a reward a type of reward hacking. So
+					- [[Person/Shawn-swyx-Wang]]
+						- {{youtube-timestamp 1884}} Yeah, yeah, no, but I want to direct people, humans, money, all this towards things that are real and that will last. And so if we can minimize the reward hacking a little bit, hopefully they will look for real rewards and they do exist. They they they are real companies that are rocket ships that look like reward hacks but they're not. They're just very very good. Um there's that. Yeah. I also throw in one more which is also like another not super reward hack which is I call it the double fund raise. This is very very common but where you around will be done will be done but then there'll be a second tranche for friends and family that will be sort of like 50% cheaper and then you announce the round separately so that it looks like the company is doubling valuation in 6 months. Again, pretty common, but at the same time, those are real valuations, and I think that it's just about access, and people are basically just maximizing their access, and in the grand scheme of things, doesn't really matter as much as the stuff that you mentioned, which is like actual fraud like pretty much, like I would consider the the like consider two week revenue into like 52 week revenue, that is fraud. But I you know, different people will disagree.
+			- ### {{youtube-timestamp 1908}} The double fundraise
+			  collapsed:: true
+				- Transcript
+				  collapsed:: true
+					- [[Person/Jessy-Huang]]
+						- {{youtube-timestamp 1952}} Yeah, I think you know, it's all accounting and storytelling. But yeah, I think it's it's it's good that people can understand the nuance of these numbers and don't get Yeah, conflated.
+					- [[Person/Shawn-swyx-Wang]]
+						- {{youtube-timestamp 1965}} Yeah. Yeah.
+					- [[Person/Jessy-Huang]]
+						- {{youtube-timestamp 1966}} Yeah.
+					- [[Person/Shawn-swyx-Wang]]
+						- {{youtube-timestamp 1966}} Okay, Jessy, thank you so much.
+					- [[Person/Jessy-Huang]]
+						- {{youtube-timestamp 1967}} Thank you so much.

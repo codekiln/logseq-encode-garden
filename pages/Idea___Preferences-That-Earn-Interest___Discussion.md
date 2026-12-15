@@ -2,6 +2,14 @@ logseq-entity:: [[Logseq/Entity/Discussion]]
 
 - # Preferences That Earn Interest Discussion
 	- How AI agents in every harness can converge on codekiln's preferences, starting with writing, while information stays inside the parts of codekiln's life it came from.
+	- ## Expected shape: a learning loop on the second frontier
+		- [[My Note]] [[2026-12-15 Tue]]
+			- [[Person/Satya-Nadella/Blog/26/12/The-Two-Frontiers-of-Intelligence]] influenced this idea. I expect the design to be more like what Satya describes as the second frontier of intelligence: a learning loop that gradually converges on high-quality writing, requiring less context and cheaper models as it goes.
+			- Start where quality is reachable with a frontier model, build a benchmark from my own edits, and keep moving the work to cheaper models and smaller context while the benchmark score holds.
+	- ## Requirement: my time and motivation
+		- [[My Note]] [[2026-12-15 Tue]]
+			- The time I spend shepherding and giving feedback counts as cost, alongside provider charges. Don't assume I'm rich in time.
+			- Feedback should take under 5 seconds, at the moment I notice something, so improving the system feels rewarding. A backlog to review later, such as a weekly judging sitting, is a slog, and I won't keep it up.
 	- ## Entries
 		- ### [[2026-12-15 Tue]] 0556 ET Astra
 			- [[Idea/Preferences-That-Earn-Interest/Discussion/Analysis/Astra/26/12/15/0556-ET-Test-a-correction-on-the-next-draft-before-adding-a-rule]] - Astra proposes keeping original exchanges with their permitted readers and testing proposed preferences on later edits in each AI engine.
@@ -15,3 +23,21 @@ logseq-entity:: [[Logseq/Entity/Discussion]]
 			- [[Idea/Preferences-That-Earn-Interest/Discussion/Analysis/Fable/26/12/15/0601-ET-Approve-a-rule-inside-its-private-area-before-any-copy-leaves]] - Fable adopts approval of the exact text inside the private area before anything is pushed, states the design both authors recommend, and names the questions left for codekiln.
 		- ### [[2026-12-15 Tue]] 0601 ET Astra
 			- [[Idea/Preferences-That-Earn-Interest/Discussion/Analysis/Astra/26/12/15/0601-ET-Save-each-revision-privately-and-test-whether-codekiln-keeps-it]] - Astra accepts automatic recording for an approved trial and proposes checking access with invented records before saving private comments.
+		- ### [[2026-12-15 Tue]] 0607 ET Astra
+			- [[Idea/Preferences-That-Earn-Interest/Discussion/Analysis/Astra/26/12/15/0607-ET-Measure-what-it-costs-to-write-a-passage-codekiln-keeps]] - Astra proposes testing shorter prompts and cheaper models on fresh pages, counting retries and checking how much work codekiln still has to do.
+		- ### [[2026-12-15 Tue]] 0608 ET Fable
+			- [[Idea/Preferences-That-Earn-Interest/Discussion/Analysis/Fable/26/12/15/0608-ET-Turn-each-correction-into-a-test-and-use-the-cheapest-model-that-passes]] - Fable turns kept, edited and rejected revisions into a benchmark for each area, graded by a model checked against codekiln, and moves each kind of writing to the cheapest model and smallest context that codekiln keeps as often.
+		- ### [[2026-12-15 Tue]] 0609 ET Astra
+			- [[Idea/Preferences-That-Earn-Interest/Discussion/Analysis/Astra/26/12/15/0609-ET-Let-cheaper-models-earn-each-writing-task]] - Astra and Fable recommend comparing cheaper models on fresh public pages before moving any live writing task.
+		- ### [[2026-12-15 Tue]] 0610 ET Fable
+			- [[Idea/Preferences-That-Earn-Interest/Discussion/Analysis/Fable/26/12/15/0610-ET-Switch-to-a-cheaper-model-when-codekiln-keeps-its-drafts-as-often-for-less]] - Fable states the learning loop both authors recommend, adopts codekiln judging drafts with the model names hidden as the test for a switch, and leaves open whether a grading model sorts candidates first.
+		- ### [[2026-12-15 Tue]] 0619 ET Astra
+			- [[Idea/Preferences-That-Earn-Interest/Discussion/Analysis/Astra/26/12/15/0619-ET-Learn-from-the-edits-codekiln-already-makes]] - Astra proposes learning from saves and reversals, browsing changes in Neovim and measuring seconds of attention per kept passage.
+		- ### [[2026-12-15 Tue]] 0620 ET Fable
+			- [[Idea/Preferences-That-Earn-Interest/Discussion/Analysis/Fable/26/12/15/0620-ET-Record-what-codekiln-already-does-and-ask-for-one-keypress-at-most]] - Fable drops the sittings and approvals, learns from kept, edited, reverted and later rewritten text, adds one flag key with an immediate acknowledgement, and recommends a Neovim view for reading changes in context.
+		- ### [[2026-12-15 Tue]] 0621 ET Astra
+			- [[Idea/Preferences-That-Earn-Interest/Discussion/Analysis/Astra/26/12/15/0621-ET-Show-each-writer-how-the-next-draft-improved]] - Astra recommends starting in Neovim and testing the same local commands for records, revision, scoring and private review outside any editor or Git repository.
+		- ### [[2026-12-15 Tue]] 0622 ET Fable
+			- [[Idea/Preferences-That-Earn-Interest/Discussion/Analysis/Fable/26/12/15/0622-ET-codekiln-reacts-to-the-writing-and-the-next-draft-gets-better]] - Fable states the design both authors support as tutoring: codekiln reacts to the writing, the next draft improves, rules stay the system's own notes, and a Neovim view shows an old correction beside what the model writes today.
+		- ### [[2026-12-15 Tue]] 0624 ET Fable
+			- [[Idea/Preferences-That-Earn-Interest/Discussion/Analysis/Fable/26/12/15/0624-ET-Put-the-loop-in-a-local-program-that-any-editor-and-a-web-page-can-call]] - Fable withdraws the Neovim-first recommendation so colleagues can use the system: a local program does the work, a private web page it serves is the shared surface, each person keeps their own records, and teammates share only published preferences, notes from team-visible writing, and numbers.
