@@ -1,4 +1,4 @@
-alias:: [[Lossless]], [[Lossless Compression]]
+alias:: [[Lossless]], [[Lossless-Compression]]
 logseq-entity:: [[Logseq/Entity/Term]]
 
 - # Lossless
