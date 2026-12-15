@@ -10,6 +10,8 @@ globs:
 
 This repository is a personal Logseq knowledge graph (not a software project): personal notes, research, and thoughts in Logseq's hierarchical, block-centric structure. Logseq is a privacy-first, open-source platform; each block inherits its parents' tags, and pages use a special flavor of Markdown (LFM). It is not a software project — no `progress.md` files; don't treat it like an app codebase.
 
+First-time setup: `mise run setup` (tools, Git hooks, `rulesync generate`; safe to rerun). Run it in a fresh clone or worktree before other work.
+
 ## Key directories
 - `pages/*.md` — all non-journal pages. Namespaced pages use triple underscores on disk: `[[Project/Tasks]]` ↔ `pages/Project___Tasks.md`. Page file names must be unique across the whole graph. Do not create real subfolders for namespaces.
 - `journals/YYYY_MM_DD.md` — daily journal entries.

@@ -3,6 +3,10 @@
 # which sources its patterns from a private graph + the machine username.
 pre-commit:
   commands:
+    # The garden commits rulesync's output; fail when it is stale or untracked.
+    # See mise-tasks/rulesync/check and [[My/Pref/Dev/Repo/Setup]].
+    rulesync-check:
+      run: mise run rulesync:check
     identity-guard:
       run: mise run secrets:scan {staged_files}
     # Normalize invisible paste-artifact characters (nbsp, narrow nbsp,
