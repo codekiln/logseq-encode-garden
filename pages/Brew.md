@@ -1,4 +1,4 @@
-logseq-entity:: [[Logseq/Entity/Software/Project]]
+logseq-entity:: [[Logseq/Entity/Software/Project]], [[Logseq/Entity/Package/Manager]]
 alias:: [[brew]], [[homebrew]], [[Homebrew]], [[CLI/Tool/Mac/brew]]
 tags:: [[Package/Manager/Meta]]
 

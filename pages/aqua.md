@@ -1,4 +1,4 @@
-logseq-entity:: [[Logseq/Entity/Software/Project]]
+logseq-entity:: [[Logseq/Entity/Software/Project]], [[Logseq/Entity/Package/Manager]]
 created-by:: [[Person/Shunsuke Suzuki]]
 tags:: [[Package/Manager/Meta]]
 
