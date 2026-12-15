@@ -1,7 +1,12 @@
 see-also:: [[My/Pref/Dev/mise/Tasks]], [[My/AI/Rule/Work in ghq repos]]
 
 - # First-time setup of my repositories
-	- Every repository of mine is set up for work with one command, `mise run setup`, whether the checkout is a fresh clone, a new worktree, or an old clone that has drifted.
+	- Every repository of mine is set up for work with one command, `mise run setup`, run once per clone: after `git clone`, or in an old clone that has drifted. A new worktree of a set-up clone needs nothing.
+	- ## What each step is scoped to
+		- `mise install` — per machine. mise keeps each tool version in `~/.local/share/mise`, shared by every checkout.
+		- `lefthook install` — per clone. A worktree's Git hooks path is the clone's shared `.git/hooks`, so every worktree runs the hooks installed once.
+		- `rulesync generate` — per working tree, but only where the output is gitignored. There, the `post-checkout` hook regenerates it on `git worktree add`, so a new worktree gets it from the clone's hooks. Where the output is committed, a worktree checks it out like any file.
+		- `git clone` runs no hook, which is why a clone needs `mise run setup` and a worktree doesn't.
 	- ## `mise run setup`
 		- Safe to run any number of times. It does, in order:
 			- `mise install` — the tools the repository pins in `mise.toml`.
@@ -11,7 +16,7 @@ see-also:: [[My/Pref/Dev/mise/Tasks]], [[My/AI/Rule/Work in ghq repos]]
 		- A [[mise/Task/File]] at `mise-tasks/setup` (or `.mise/tasks/setup`), per [[My/Pref/Dev/mise/Tasks]].
 		- `README.md` and `AGENTS.md` both say: "First-time setup: `mise run setup`".
 	- ## The Git hooks install themselves
-		- `mise.toml` has `[hooks] enter = "lefthook install"`, so the hooks are in place as soon as a shell enters the repository, in a new worktree too.
+		- `mise.toml` has `[hooks] enter = "lefthook install"`, so a clone that skipped `mise run setup` still gets its hooks the first time a shell enters it.
 		- `rulesync generate` is too slow to run on every `cd`, so it stays in `mise run setup`.
 	- ## Generated AI config can't drift
 		- In a repository that commits its [[rulesync]] output, a pre-commit hook runs `mise run rulesync:check`. It fails when the generated files differ from what `.rulesync/` generates, or when generated files sit untracked.
