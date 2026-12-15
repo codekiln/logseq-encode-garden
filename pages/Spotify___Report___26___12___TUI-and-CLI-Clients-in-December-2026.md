@@ -1,0 +1,245 @@
+cgpt-link:: https://chatgpt.com/c/6b21ce37-e214-83ea-884f-f60ffd4304fe
+date-created:: [[2026-12-15 Tue]]
+see-also:: [[Spotify/Q/Is-there-a-secure-Spotify-TUI-that-plays-Lossless]], [[Spotify/Tool/TUI]]
+
+- # Spotify TUI and CLI Clients in December 2026
+	- ## Executive assessment
+		- As of **December 15, 2026**, there is a sharp dividing line between clients that actually deliver Spotify’s Lossless tier and open-source clients that stream through `librespot`.
+		- Spotify Lossless is a Premium feature delivering music at **up to 24-bit/44.1 kHz FLAC**. Spotify documents support in desktop clients version 1.2.67 and later and on compatible Spotify Connect devices.  [^1]
+		- For your priorities—Lossless first, then project trust/activity, Rust, supply-chain/security posture, and credential handling—the ranking is:
+		- 1. **`spotatui` using Spotify Soloist as its playback engine** — best finished TUI solution. The UI is open-source Rust; the audio stream is handled by Spotify’s official Soloist engine and can actually be FLAC Lossless.  [^2]
+		- 2. **Spotify Soloist directly, ideally behind a very small custom Rust TUI** — strongest architecture if you are willing to build the front end. It is Spotify’s official headless CLI player, supports Lossless, and exposes a local WebSocket/CLI control plane.  [^3]
+		- 3. **Official Spotify Linux desktop + MPRIS/`playerctl`** — a particularly small and security-simple controller architecture. The proprietary Spotify process does the decoding; a controller only sends local D-Bus commands. Spotify’s Linux package exposes `org.mpris.MediaPlayer2.spotify`.  [^4]
+		- 4. **`spotify-player`** — my first choice among native, fully open-source Rust Spotify TUIs if you can accept **no Spotify Lossless**. It is mature, active, has an explicit `unsafe_code = "deny"` workspace lint, and is packaged in Arch’s official repository.  [^5]
+		- 5. **`ncspot`** — mature, compact, actively maintained, Rust, with signed releases and improved token-file handling, but it inherits librespot’s lack of end-to-end Lossless support.  [^6]
+		- 6. **`spotuify`** — newer and much less established, but unusually good security hygiene for a young project: `SECURITY.md`, `deny.toml`, a supply-chain/security report, and explicit security documentation. It still streams through librespot and therefore does not solve Lossless.  [^7]
+		- 7. **`fusor-rs/spotify-tui` (`spt`)** — promising new client with excellent credential storage on Linux via Secret Service, checksum-verified releases, and active CI, but early-stage and dependent on librespot for audio.  [^8]
+		- 8. **`tune`** — interesting as a controller because it can drive another Connect device, including an official Spotify target, but it is small and much less independently established. Its own local playback is librespot-based.  [^9]
+		- 9. **`spotifyd`** — useful daemon and still maintained enough to receive issue attention, but its latest verified release is older than the leading TUIs, Lossless is explicitly blocked on librespot, and there is an open credential-permissions issue.  [^10]
+		- 10. **original `Rigellute/spotify-tui` / `spt`** — avoid. By May 2025 contributors were explicitly describing it as abandoned and broken by Spotify API changes; `spotatui` is one active continuation.  [^11]
+		- The key architectural conclusion is that **you should not choose a librespot-native client if Spotify Lossless is a hard requirement**. Instead, use an open-source terminal UI as a *controller* for an official Spotify playback engine.
+	- ## What librespot can and cannot do with Lossless
+		- It is important to separate six different things that are often conflated under “FLAC support.”
+		- **Protocol-enum recognition exists.** In the `librespot-protocol` 0.8.0 metadata enum, Spotify audio-file formats include `FLAC_FLAC = 16` and `FLAC_FLAC_24BIT = 22`. That means the protobuf layer knows those identifiers; it does **not** imply that librespot requests them or can play Spotify’s Lossless service.  [^12]
+		- **Player plumbing knows about FLAC formats.** Current `dev` player code includes `AudioFileFormat::FLAC_FLAC` and `FLAC_FLAC_24BIT` in its stream data-rate handling. Again, this shows recognition, not successful Spotify Lossless negotiation.  [^13]
+		- **A FLAC decoder exists.** Release `v0.8.0` added “initial FLAC decoding support via the symphonia crate” in PR #1589. This is meaningful: once plaintext FLAC bytes reach the decoder, librespot has machinery capable of decoding them. It still does not establish that a Spotify Lossless file can be requested, keyed and decrypted through the complete service path.  [^14]
+		- **Experimental investigation showed that Spotify’s Lossless objects themselves are tractable.** In issue #1583, a librespot contributor reported that observed Lossless files were raw FLAC, were delivered through the same general storage mechanism, and used AES-128-CTR with the same IV used by existing librespot audio decryption. The contributor’s conclusion was that the major unresolved step was obtaining the necessary audio key through the protocol.  [^15] Librespot’s existing decryptor itself uses AES-128-CTR and the documented fixed audio IV.  [^16]
+		- **Key acquisition is the critical gap.** Librespot now prominently warns that Spotify changed its audio DRM/key-delivery mechanism and that accounts created after an apparent cutoff can no longer obtain the audio decryption keys required by librespot; playback fails with `audio key error 0 1`, and no workaround is known.  [^17] This issue is broader than Lossless: it can prevent ordinary librespot playback for affected accounts as well.
+		- **There is no released end-to-end Spotify Lossless support in librespot that I could verify.** In other words:
+		- | Stage | librespot status as of Dec. 15, 2026 |
+		  | --- | --- |
+		  | FLAC protocol enum present | **Yes** |
+		  | Player recognizes FLAC format identifiers | **Yes** |
+		  | FLAC decoder | **Yes**, initial support in `v0.8.0` |
+		  | Can download a Spotify Lossless object experimentally | **Evidence that Spotify serves suitable files exists** |
+		  | Can obtain required Spotify Lossless audio keys in released librespot | **No verified implementation** |
+		  | Can decrypt the Lossless tier end-to-end | **No verified released support** |
+		  | Can output verified Spotify Lossless through normal librespot use | **No** |
+		- There is an additional legal/project-governance constraint. On November 6, 2025, a librespot maintainer locked the Lossless issue after saying Spotify had communicated that the project could not pursue development circumventing Spotify’s technical protections. The maintainer also explicitly treated the idea that Spotify had put Lossless behind a particular newer DRM mechanism as a **possibility**, not an established technical fact.  [^15]
+		- Accordingly, I would **not describe Widevine as the demonstrated blocker**. I found no primary-source evidence establishing Widevine as the Lossless audio mechanism. The primary evidence supports the narrower statement: **audio-key acquisition/delivery is the unresolved barrier**, and Spotify has asked the project not to circumvent its technical protections. The issue also mentions “playplay DRM” speculatively, but that is not enough to assert that it is definitively the Lossless key system.  [^15]
+		- I also could not verify another open-source library that, as of December 15, 2026, offers a released, reproducible path all the way from Spotify Lossless selection through key acquisition, decryption, FLAC decode and actual lossless output. **That is a “not verified,” not proof that no private or experimental implementation exists.**
+	- ## Client-by-client assessment
+		- ### Spotify Soloist
+			- Soloist is the major change to this landscape in 2026. Spotify announced it on **August 13, 2026** as an official headless Spotify client for Linux and Raspberry Pi; macOS and Windows support followed. It is built on the same playback engine as Spotify’s other apps and explicitly supports **Lossless up to 24-bit/44.1 kHz for Premium users**.  [^3]
+			- It is a CLI/daemon rather than a sophisticated TUI. It exposes both `soloist ctl` and an optional local WebSocket API with play, pause, seek, volume, shuffle, repeat, queue access and events.  [^20] That makes it almost ideal as the trusted playback half of a minimal TUI architecture.
+			- Security is mixed but unusually well documented. Soloist requires a Spotify-issued API key on every startup and a Spotify Connect pairing session. The API key should be treated as a secret; Spotify recommends supplying it privately rather than embedding it. The Connect session is stored so subsequent launches do not require a fresh interactive login.  [^21]
+			- The optional WebSocket is the most important caveat: Spotify states that it has **no built-in authentication, authorization, TLS, Origin validation, CSRF protection or network-exposure policy**.  [^22] Bind it to `127.0.0.1`, not `0.0.0.0`. If you do not need the API, leave it disabled.
+			- The binaries expire after **90 days**, forcing periodic replacement.  [^20] Soloist’s playback implementation is proprietary, so I cannot audit its Rust/C++ composition, Cargo dependency graph, unsafe code, or internal supply-chain controls. The public GitHub repository documents the product but is not the playback-engine source. Thus for the security metrics you requested: **language N/V; Cargo.lock N/A/N/V; cargo-audit/deny/vet N/V; internal unsafe N/V; public source-level provenance N/V.**
+		- ### spotatui
+			- `spotatui` is presently the strongest answer to “I want an actual terminal Spotify UI and Lossless.” Release **0.50.0** appeared on December 13, 2026, and the project has been shipping at a high cadence with multiple contributors.  [^24]
+			- It has two Spotify playback architectures. Its native mode uses its librespot fork and is therefore subject to the limitations above. Its **Soloist playback engine** launches Spotify Soloist and uses it behind the same UI. The project explicitly documents `soloist_audio_quality: lossless`, and its playbar can show `FLAC 44.1` when Soloist is actually delivering it.  [^2]
+			- Authentication is correspondingly split. For Soloist, it uses Spotify’s pairing flow plus a Soloist API key. The default configuration stores that API key in `soloist_credentials.yml`; alternatively `SPOTATUI_SOLOIST_API_KEY` can supply it from the environment.  [^2] The documentation also notes a subtle exposure: because Soloist currently receives the key on its command line, another process running as the same Unix user may be able to observe it.  [^2] For your threat model, I would avoid committing it to dotfiles, keep the configuration directory mode restrictive, and use a per-user systemd unit/credential mechanism where feasible.
+			- `spotatui` is written primarily in Rust and is a substantially larger codebase and dependency surface than a deliberately tiny controller. Its project now supports multiple music sources, plugins, desktop builds and optional AI/MCP functionality, which is useful but not minimal.  [^26] Release downloads have SHA-256 checksums; its project also publishes a code-signing policy, while some desktop installers have historically carried platform-signing caveats.  [^24]
+			- I could **not reliably verify the exact `[[package]]` count in `Cargo.lock` for tag `v0.50.0` from the accessible primary-source rendering**, nor an exact first-party `unsafe` count, cargo-vet deployment, or a complete cargo-audit/cargo-deny enforcement chain. Those are therefore N/V rather than assumed absent.
+		- ### [[spotify-player]]
+			- `spotify-player` remains the strongest traditional native Rust TUI in this group. Upstream released **v0.25.2 on November 5, 2026**, with a GitHub-verified signed commit.  [^5] Arch’s official repository also packages `spotify-player`, although the repository version visible during this survey was still 0.25.1, slightly behind upstream.  [^29]
+			- For local audio it embeds librespot, so **it does not provide Spotify Lossless**.  [^30] It can, however, operate other Spotify Connect devices, which means you can use the TUI to direct playback to an official lossless-capable device; in that case `spotify-player` is acting as a controller, not as the Lossless decoder.
+			- Its first-party Rust safety posture is unusually easy to assess: the workspace declares:
+			- `[workspace.lints.rust] unsafe_code = "deny"`
+			- That is strong evidence that workspace crates inheriting the lint cannot introduce ordinary Rust `unsafe` blocks unnoticed. It says **nothing about unsafe code inside transitive crates**, FFI libraries or binaries outside the workspace.  [^31]
+			- Authentication uses Spotify OAuth 2.0 with PKCE and does not require a client secret. Current versions may use the shared ncspot client ID, your own client ID, or both; with streaming enabled there is also a separate librespot authentication/session path. Its documentation warns that custom-client configurations can require multiple approvals and caches Web API tokens separately.  [^30] I would use your own client ID rather than depend on a community-shared quota.
+			- Exact `Cargo.lock` package-stanza count at `v0.25.2`, cargo-audit/deny/vet enforcement, exact transitive unsafe count, and a formal published security policy were **not verified** in this survey. Release signing is verified; first-party unsafe prohibition is verified.  [^5]
+		- ### [[ncspot]]
+			- `ncspot` is still a very credible choice if you do not need Lossless. Release **v1.5.1**, November 8, 2026, has a verified release signature; the maintainer’s signing key is now expired, but GitHub preserves the historical verification, and the release commit itself is also GitHub-signed. The repository shows ongoing dependency maintenance, including Dependabot updates.  [^6]
+			- It is Rust and streams through librespot, therefore **no verified Spotify Lossless**. Its login is OAuth2-only; the primary librespot credentials are cached as `librespot/credentials.json`.  [^34] Newer Web API support uses a separate `rspotify_token.json`, and source code explicitly sets that token file to Unix mode `0600` after writing it.  [^35] I did not verify an equivalent explicit permission hardening path for every cached librespot credential, so I would not generalize the `0600` result to all files.
+			- Maintainer reputation/activity is good for a small volunteer project: one dominant maintainer remains important, but there are ongoing external contributions and automated dependency updates. Exact `Cargo.lock` package count, dependency-level unsafe count, cargo-audit/deny/vet configuration, formal security policy and provenance attestations beyond the signed GitHub release were **not verified**.
+		- ### spotuify
+			- `planetaryescape/spotuify` is one of the more interesting newer projects from a security-engineering perspective. It is a Rust CLI/TUI/daemon architecture and explicitly includes a `SECURITY.md`, `deny.toml`, `THIRD_PARTY_LICENSES.md`, and `security_best_practices_report.md`.  [^7] That is stronger explicit supply-chain hygiene than many larger Spotify terminal clients.
+			- It requires Premium and your own Spotify developer application, and its playback daemon uses librespot, so it **does not solve Lossless**.  [^7] Its adoption and maintainer base are much smaller than ncspot or spotify-player, so I would weight its attractive security posture against its lower bus factor and shorter track record.
+			- `deny.toml` verifies that a cargo-deny policy exists; it does not, by itself, prove every release was gated by `cargo deny`. Exact lockfile count, exact first-party/transitive unsafe totals, signed-release/provenance status and cargo-vet use were **not verified**.
+		- ### fusor-rs/spotify-tui
+			- This is a new `spt` unrelated to the abandoned original project. Version **0.1.1** is explicitly described as “in development.” The terminal presentation is HTML/CSS through Hypercmd/Fusor, with Rust handling the application and librespot integration.  [^8]
+			- Its best security feature is credential storage. On Linux it requires an unlocked **Secret Service** provider such as GNOME Keyring; on macOS it uses Keychain. It does not require the user to create a Spotify developer application or paste a client secret.  [^8] Release installation verifies SHA-256 and the executable version, CI runs formatting, Clippy and tests, and release workflows build the artifacts before publication.  [^8]
+			- Audio is still librespot, therefore **no verified Lossless**. Its youth, 0.1.x status and small contributor/fork numbers make its bus factor materially weaker than ncspot/spotify-player/spotatui.  [^8]
+		- ### spotifyd, tune, and legacy [[spotify-tui]]
+			- `spotifyd` is a daemon rather than a TUI. Version 0.4.x moved from username/password authentication to OAuth and caches credentials under `<cache_path>/oauth/credentials.json`.  [^10] Its issue tracker explicitly labels Lossless support as **blocked by a librespot enhancement**, and separately contains an issue for insecure permission bits on that OAuth credential file.  [^37] I would therefore rank it below ncspot for your security requirements.
+			- `tune` is a small Rust TUI that can both embed librespot and drive other Connect devices. It stores its Web API token as `~/.tune/token.json` and local librespot session state beneath `~/.tune/librespot/`.  [^9] Its interesting use case is **controller mode targeting the official client or Soloist**, where the target—not `tune`—could output Lossless. Its much smaller history and contributor base make it a less conservative choice.
+			- The old `Rigellute/spotify-tui` should be considered legacy. A maintainer/contributor response in May 2025 explicitly said it had been abandoned and had broken after Spotify API changes; the later `spotatui` fork exists specifically as an active continuation.  [^11]
+	- ## Security, dependencies, and authentication
+		- A warning about dependency counts is warranted. The only defensible comparison is to count every `[[package]]` stanza in the **exact release tag’s `Cargo.lock`**. That gives the number of resolved package records in the workspace lockfile; it is **not** the same as the number of direct dependencies, and it is **not** necessarily the number compiled for your chosen Linux target/features because Cargo lockfiles can contain packages for optional features, alternate targets and multiple versions. Direct dependencies should separately be counted from the relevant package manifests, and build/dev dependencies should be identified independently.
+		- I could not reliably extract and reproduce exact stanza counts for all requested exact release tags through the primary-source interface available for this survey, so I am marking those figures **N/V** rather than substituting line counts or estimates. That is preferable to reporting a misleading “dependency count.”
+		- The same caution applies to unsafe-code numbers. A recursive `grep unsafe` is not a meaningful transitive unsafe audit: it catches comments and generated code, misses macro-expanded code and does not inspect crates downloaded separately. Therefore I report only assertions supported directly by project policy/source. `spotify-player`’s workspace-level `unsafe_code = "deny"` is verified; for the other projects an exact first-party and transitive unsafe-code count is **N/V**.  [^31]
+		- Of the newer projects inspected, `spotuify` has the clearest explicitly published security-policy artifacts (`SECURITY.md`, `deny.toml`, third-party licenses and a security-practices report).  [^7] `fusor-rs/spotify-tui` has an especially good credential-storage choice by using Linux Secret Service rather than a plaintext token file.  [^8] `ncspot` explicitly hardens its Web API token file to `0600`.  [^35] `spotify-player` has the strongest verified first-party unsafe-code policy.  [^31] None of those facts should be read as a full supply-chain certification.
+		- Soloist presents the inverse tradeoff: the controller surface can be extremely small and it comes directly from Spotify, but its playback implementation is closed, so you cannot independently count crates, inspect unsafe blocks, run `cargo vet`, or review the key/decryption implementation.  [^20]
+	- ## Getting Lossless by controlling an official Spotify engine
+		- This is not merely a workaround; in December 2026 it is arguably the best architecture.
+		- A controller does **not** need to fetch or decode Spotify audio. It chooses content and sends transport commands to a Spotify playback device. If the target device is Spotify’s official desktop client or Soloist and that target is configured for Lossless, the official target obtains and decodes the FLAC stream.
+		- ### Soloist local API
+			- For a new security-conscious TUI, this is the cleanest path. Soloist exposes a loopback WebSocket API plus `soloist ctl`; the API includes playback state, queue metadata, play/pause/seek/volume/repeat/shuffle and URI playback.  [^22] You can therefore make a small Rust `ratatui` process that contains **no Spotify audio codec, no librespot, no DRM implementation and potentially no Spotify Web API OAuth code at all** for basic queue/transport functionality.
+			- The principal limitation is catalog/library discovery: Soloist’s API is primarily a playback/control surface, not a replacement for the entire Spotify Web API. A polished TUI that searches arbitrary Spotify content or manipulates a library may still need Web API access.
+			- Security-wise, keep Soloist’s WebSocket on Unix loopback. Spotify explicitly warns that the WebSocket itself has no authentication or TLS.  [^22] This architecture also leaves the high-complexity audio/DRM code in one vendor process rather than linking it into your TUI.
+		- ### Official Linux desktop plus MPRIS
+			- The official Linux client exposes the MPRIS D-Bus name `org.mpris.MediaPlayer2.spotify`; both the current Flatpak manifest and Linux control documentation demonstrate that interface.  [^4] A tiny script or Rust TUI can therefore call `PlayPause`, next/previous, seek and obtain now-playing metadata via local D-Bus. This requires **no Spotify developer app, no OAuth token and no Web API quota** for those local commands.
+			- The limitation is semantic richness. MPRIS is a generic media-player protocol, not Spotify’s catalog API: it is excellent for transport, position and metadata but not for building a full Spotify browser/search/library UI. You can pair MPRIS transport with Web API catalog calls if desired.
+			- Spotify’s support documentation says Lossless is available in desktop app 1.2.67 and above.  [^1] Spotify’s general Lossless announcement also explicitly includes desktop.  [^39] The main qualification is Linux support status: Spotify’s own Linux download page says the Linux client is produced by Spotify engineers in spare time and is **not an actively supported platform**.  [^40] Thus Linux Lossless is practically available through the desktop family, but the Linux product itself carries a weaker support commitment than Windows/macOS.
+		- ### Spotify Connect and the Web API
+			- A TUI can also control the official desktop client or Soloist through Spotify’s cloud Player API. Spotify’s Start/Resume Playback endpoint targets Spotify clients and Connect devices and is Premium-only.  [^41] This preserves Lossless because the Web API sends playback commands; it does not send the audio stream to your application.
+			- The drawback is that Spotify’s developer environment became substantially more restrictive in 2025–2026.
+			- On February 6, 2026, Spotify announced tighter Development Mode rules: Premium required for the app owner, a small authorized-user cap and reduced endpoint access.  [^42] The current December 2026 model has been renamed into **Personal** and **Business** tiers. Personal applications are intended for personal/non-commercial projects, the owner needs Premium, and the owner may add only **five other users**; request quotas are shared at the account level across Personal applications.  [^43]
+			- Spotify also introduced **six-month expiration for third-party refresh tokens** on June 18, 2026: new applications were affected immediately and existing applications from July 20, 2026. Refreshing the access token does not restart the six-month clock; the user must reauthorize.  [^44]
+			- Some endpoint restrictions announced earlier in 2026 were later partially reversed when the Personal/Business tier structure launched in December, so older statements such as “endpoint X was removed in February” should not be treated as current without checking the December changelog.  [^45]
+			- For a single-user terminal controller, these restrictions are tolerable. For a distributable open-source TUI that expects every user to share the developer’s application ID, they are increasingly awkward. A BYO-client-ID design is therefore preferable.
+	- ## Arch Linux and Omarchy deployment
+		- On Arch, the most conservative route to Spotify’s proprietary Linux desktop is the official Arch package **`spotify-launcher 0.6.7-3` in Extra**, built and signed by an Arch maintainer. It is itself written in Rust and acts as a client for Spotify’s apt repository.  [^46] ArchWiki explains that it installs Spotify per-user and permits Spotify to update independently of pacman.  [^47]
+		- That update model is a security tradeoff: you gain a small, Arch-maintained bootstrapper with Spotify-origin packages, but the final application lifecycle is not wholly controlled by pacman. The package includes Spotify’s repository key material.  [^48]
+		- I would prefer this to an arbitrary AUR binary repackaging for a security-focused system. Arch explicitly warns that AUR PKGBUILDs are unofficial and not thoroughly vetted, and recommends manually inspecting PKGBUILDs and associated files before building.  [^49]
+		- The Flathub Spotify package provides useful sandboxing and demonstrably exposes MPRIS, but Flathub itself marks it **unverified/community-provided**, even though it repackages Spotify’s official binary.  [^50] That does not make it unsafe; it simply adds another packaging trust layer.
+		- `spotify-player` is already in Arch Extra and signed by an Arch packager, which is a strong distribution advantage if you choose the native librespot route.  [^29] For smaller projects not in official repositories, I would prefer a pinned source build using `cargo install --locked` or a manually reviewed PKGBUILD over a `curl | sh` installer. `fusor-rs/spotify-tui`, for example, does checksum its installer downloads, but its README still presents a pipe-to-shell install path; its `cargo install --locked` path is easier to reason about if you already maintain a Rust toolchain.  [^8]
+	- ## Comparison and recommendation
+		- `N/V` means **not verified from a sufficiently strong primary source during this survey**, not “no.”
+		- 1. **spotatui + Soloist**
+			- Spotify Lossless: **Yes — actual FLAC via official engine**
+			- Playback implementation: Spotify Soloist
+			- Rust?: **TUI yes**; Soloist proprietary
+			- Activity / bus factor: Very active; v0.50.0 Dec. 13, 2026; growing contributor base  [^24]
+			- Security / supply-chain evidence: SHA-256 release checksums; code-signing policy; exact audit/vet/unsafe totals N/V  [^24]
+			- Authentication / credential storage: Soloist Connect pairing + API key; key defaults to `soloist_credentials.yml`, env supported  [^2]
+			- Exact Cargo.lock packages: **N/V**
+			- Main concern: Large feature/dependency surface; API-key handling
+		- 2. **Spotify Soloist + minimal custom TUI**
+			- Spotify Lossless: **Yes — official up to 24/44.1**  [^3]
+			- Playback implementation: Official Spotify engine
+			- Rust?: TUI can be Rust; engine N/V
+			- Activity / bus factor: Spotify-supported new product
+			- Security / supply-chain evidence: Proprietary binary; source/dependency/unsafe audit impossible; local API security documented  [^22]
+			- Authentication / credential storage: Spotify-issued API key + Connect pairing; stored session  [^21]
+			- Exact Cargo.lock packages: N/A / N/V
+			- Main concern: Closed engine; binaries expire after 90 days
+		- 3. **Official Linux desktop + MPRIS**
+			- Spotify Lossless: **Yes, subject to desktop Lossless availability/settings**  [^1]
+			- Playback implementation: Official Spotify desktop
+			- Rust?: Controller can be Rust
+			- Activity / bus factor: Spotify product, but Linux explicitly not actively supported  [^40]
+			- Security / supply-chain evidence: Proprietary; Arch launcher is signed official-repo package  [^46]
+			- Authentication / credential storage: Spotify desktop handles login; MPRIS controller needs no Spotify credential
+			- Exact Cargo.lock packages: N/A
+			- Main concern: Heavy desktop process; MPRIS is transport-oriented, not catalog API
+		- 4. **spotify-player v0.25.2**
+			- Spotify Lossless: **No natively**; can control external lossless target
+			- Playback implementation: librespot
+			- Rust?: **Yes**
+			- Activity / bus factor: Strong; Nov. 5, 2026 release, multiple contributors  [^5]
+			- Security / supply-chain evidence: `unsafe_code = "deny"` first-party workspace; verified release commit; cargo-audit/deny/vet N/V  [^5]
+			- Authentication / credential storage: OAuth2 PKCE; no client secret; Web API token caches + separate librespot session  [^30]
+			- Exact Cargo.lock packages: **N/V**
+			- Main concern: librespot key restrictions; Web API complexity
+		- 5. **ncspot v1.5.1**
+			- Spotify Lossless: **No**
+			- Playback implementation: librespot
+			- Rust?: **Yes**
+			- Activity / bus factor: Strong for a small project; Nov. 8, 2026; Dependabot; signed tag  [^6]
+			- Security / supply-chain evidence: Verified signed release; Web token chmod `0600`; audit/vet/unsafe totals N/V  [^35]
+			- Authentication / credential storage: OAuth2; `credentials.json`; Web token in plain JSON but hardened to `0600`  [^34]
+			- Exact Cargo.lock packages: **N/V**
+			- Main concern: No Lossless; lead-maintainer dependence
+		- 6. **spotuify**
+			- Spotify Lossless: **No**
+			- Playback implementation: librespot daemon
+			- Rust?: **Yes**
+			- Activity / bus factor: Active but young and comparatively small
+			- Security / supply-chain evidence: `SECURITY.md`, `deny.toml`, third-party license and security-practices report verified  [^7]
+			- Authentication / credential storage: BYO Spotify developer app; local credentials/tokens; exact keyring posture N/V
+			- Exact Cargo.lock packages: **N/V**
+			- Main concern: Low maturity/bus factor
+		- 7. **fusor-rs/spotify-tui v0.1.1**
+			- Spotify Lossless: **No**
+			- Playback implementation: librespot
+			- Rust?: Partly: Rust + HTML/CSS UI
+			- Activity / bus factor: New, 0.1.x, small contributor base  [^8]
+			- Security / supply-chain evidence: SHA-256 release verification, CI/Clippy/tests; exact audit/unsafe data N/V  [^8]
+			- Authentication / credential storage: **Linux Secret Service / macOS Keychain**, browser login, no developer app required  [^8]
+			- Exact Cargo.lock packages: **N/V**
+			- Main concern: Immature; no Lossless
+		- 8. **tune**
+			- Spotify Lossless: No locally; **can preserve Lossless when controlling official target**
+			- Playback implementation: librespot locally / Connect controller externally
+			- Rust?: **Yes**
+			- Activity / bus factor: Very small project, 36 commits when checked  [^9]
+			- Security / supply-chain evidence: Formal supply-chain controls N/V
+			- Authentication / credential storage: BYO client ID; `~/.tune/token.json`; librespot state under `~/.tune/librespot/`  [^9]
+			- Exact Cargo.lock packages: **N/V**
+			- Main concern: Bus factor; plaintext token cache; less established
+		- 9. **spotifyd v0.4.2**
+			- Spotify Lossless: **No**; issue explicitly blocked on librespot
+			- Playback implementation: librespot
+			- Rust?: **Yes**
+			- Activity / bus factor: Release cadence weaker; issues active in 2026  [^10]
+			- Security / supply-chain evidence: Signed-release details not fully reverified here; credential-permission bug open
+			- Authentication / credential storage: LAN Connect discovery or OAuth; `<cache_path>/oauth/credentials.json`  [^53]
+			- Exact Cargo.lock packages: **N/V**
+			- Main concern: Credential permission issue; no TUI; no Lossless
+		- 10. **Rigellute/spotify-tui**
+			- Spotify Lossless: No
+			- Playback implementation: Web API/controller-era design
+			- Rust?: Yes
+			- Activity / bus factor: **Abandoned/broken**  [^11]
+			- Security / supply-chain evidence: Obsolete dependency/security posture
+			- Authentication / credential storage: Legacy OAuth setup
+			- Exact Cargo.lock packages: **N/V**
+			- Main concern: Do not deploy
+		- For a security-conscious Omarchy/Arch system where **Lossless is non-negotiable**, my recommendation is **`spotatui` with `playback_engine: soloist`**, with the Soloist WebSocket bound only to loopback, the Soloist API key supplied through a private environment/systemd credential rather than a checked-in YAML file, and the state/config directories restricted to your user. This gives you an open-source Rust TUI while leaving Spotify’s protected audio protocol, key handling and FLAC decode to Spotify’s own Lossless-capable engine.  [^2]
+		- If minimizing your attack/dependency surface matters more than having a ready-made rich TUI, the cleaner architecture is **Soloist plus a very small Rust controller of your own**. For playback state, queue and transport, use the loopback Soloist API rather than Spotify’s cloud Web API; add Web API calls only where you actually need catalog/library functionality. That avoids librespot entirely and minimizes exposure to Spotify’s rapidly changing developer quotas, five-user Personal-tier restriction and six-month refresh-token lifecycle.  [^22]
+		- If you prefer the normal graphical Spotify process to remain the playback engine, **official Spotify Linux + MPRIS/`playerctl`** is even simpler on the controller side and requires no OAuth credential at all for local media controls. On Arch I would install the proprietary client through the signed `spotify-launcher` package in Extra rather than an unreviewed AUR repackaging.  [^46]
+		- I would choose **spotify-player** over ncspot for a non-Lossless native setup because of its activity, rich functionality, Arch packaging and explicit first-party `unsafe_code = "deny"` policy; I would choose **ncspot** if simplicity and a narrower UI are more important. Neither should be selected under the assumption that its FLAC-capable librespot dependency means Spotify Lossless works: **as of December 15, 2026, it does not constitute verified end-to-end Lossless support.**  [^31]
+	- ## Footnotes
+		- [^1]: https://support.spotify.com/us/article/lossless-audio-quality/?utm_source=chatgpt.com
+		- [^2]: https://github.com/LargeModGames/spotatui/blob/main/docs/soloist.md?utm_source=chatgpt.com
+		- [^3]: https://github.com/spotify/soloist?utm_source=chatgpt.com
+		- [^4]: https://github.com/flathub/com.spotify.Client/blob/master/com.spotify.Client.json?utm_source=chatgpt.com
+		- [^5]: https://github.com/aome510/spotify-player/releases?utm_source=chatgpt.com
+		- [^6]: https://github.com/hrkfdn/ncspot/releases?after=v0.1.3&amp;utm_source=chatgpt.com
+		- [^7]: https://github.com/planetaryescape/spotuify
+		- [^8]: https://github.com/fusor-rs/spotify-tui
+		- [^9]: https://github.com/isene/tune?utm_source=chatgpt.com
+		- [^10]: https://gh-proxy.moury.dpdns.org/Spotifyd/spotifyd/blob/master/CHANGELOG.md?utm_source=chatgpt.com
+		- [^11]: https://github.com/Rigellute/spotify-tui/issues/1157?utm_source=chatgpt.com
+		- [^12]: https://docs.rs/librespot-protocol/latest/librespot_protocol/metadata/audio_file/enum.Format.html?utm_source=chatgpt.com
+		- [^13]: https://github.com/librespot-org/librespot/blob/dev/playback/src/player.rs?utm_source=chatgpt.com
+		- [^14]: https://github.com/librespot-org/librespot/releases?utm_source=chatgpt.com
+		- [^15]: https://github.com/librespot-org/librespot/issues/1583?utm_source=chatgpt.com
+		- [^16]: https://github.com/librespot-org/librespot/blob/dev/audio/src/decrypt.rs?utm_source=chatgpt.com
+		- [^17]: https://github.com/librespot-org/librespot?utm_source=chatgpt.com
+		- [^20]: https://developer.spotify.com/personal/documentation/soloist?utm_source=chatgpt.com
+		- [^21]: https://developer.spotify.com/personal/documentation/soloist/concepts/authentication?utm_source=chatgpt.com
+		- [^22]: https://developer.spotify.com/personal/documentation/soloist/reference/websocket-api?utm_source=chatgpt.com
+		- [^24]: https://github.com/LargeModGames/spotatui/releases?utm_source=chatgpt.com
+		- [^26]: https://docs.rs/crate/spotatui/latest?utm_source=chatgpt.com
+		- [^29]: https://archlinux.org/packages/extra/x86_64/spotify-player/?utm_source=chatgpt.com
+		- [^30]: https://docs.rs/crate/spotify_player/latest/source/README.md
+		- [^31]: https://github.com/aome510/spotify-player/blob/master/Cargo.toml?utm_source=chatgpt.com
+		- [^34]: https://github.com/hrkfdn/ncspot/blob/main/doc/users.md?utm_source=chatgpt.com
+		- [^35]: https://github.com/hrkfdn/ncspot/blob/main/src/authentication.rs?utm_source=chatgpt.com
+		- [^37]: https://github.com/Spotifyd/spotifyd/issues?utm_source=chatgpt.com
+		- [^39]: https://newsroom.spotify.com/2025-09-10/lossless-listening-arrives-on-spotify-premium-with-a-richer-more-detailed-listening-experience/?utm_source=chatgpt.com
+		- [^40]: https://www.spotify.com/us/download/linux/?utm_source=chatgpt.com
+		- [^41]: https://developer.spotify.com/business/documentation/web-api/reference/start-a-users-playback?utm_source=chatgpt.com
+		- [^42]: https://developer.spotify.com/blog/2026-02-06-update-on-developer-access-and-platform-security?utm_source=chatgpt.com
+		- [^43]: https://developer.spotify.com/personal/documentation/web-api/concepts/access-tiers?utm_source=chatgpt.com
+		- [^44]: https://developer.spotify.com/blog/2026-06-18-refresh-token-expiration?utm_source=chatgpt.com
+		- [^45]: https://developer.spotify.com/personal/documentation/web-api/references/changes/december-2026?utm_source=chatgpt.com
+		- [^46]: https://archlinux.org/packages/extra/x86_64/spotify-launcher/?utm_source=chatgpt.com
+		- [^47]: https://wiki.archlinux.org/index.php/Spotify?utm_source=chatgpt.com
+		- [^48]: https://archlinux.org/packages/extra/x86_64/spotify-launcher/files/?utm_source=chatgpt.com
+		- [^49]: https://wiki.archlinux.org/title/AUR_submission_guidelines?utm_source=chatgpt.com
+		- [^50]: https://flathub.org/en/apps/com.spotify.Client?utm_source=chatgpt.com
+		- [^53]: https://github.com/Spotifyd/spotifyd/blob/master/docs/src/configuration/auth.md?utm_source=chatgpt.com

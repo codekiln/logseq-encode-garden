@@ -33,3 +33,8 @@ tags:: [[Spotify/Tool/TUI]]
 		- The larger surface area is not automatically bad, but it gives a security review more places to inspect: audio output backends, TLS (Transport Layer Security) networking, D-Bus media control, clipboard access, notifications, image decoding, and terminal rendering.
 		- Compared with [[spotify-player]], ncspot has fewer locked package entries and fewer direct dependencies, but a similar dependency-chain depth. The security tradeoff is not simple: ncspot is smaller, while [[spotify-player]] uses newer terminal UI pieces and has a broader feature set.
 		- The project uses newer core crates than [[spotify-tui]], including `tokio` 1, `clap` 4, and `rspotify` 0.16. That helps, but it does not remove the need to check advisories before installing from source.
+	- ## Checked [[2026-12-15 Tue]] for [[Spotify/Q/Is-there-a-secure-Spotify-TUI-that-plays-Lossless]]
+		- Latest release v1.5.1, 2026-11-08. [[GitHub/Star]] count 6,831.
+		- `Cargo.lock` on `main` has 570 package entries and pins librespot 0.8.0, which streams at most 320 kbps Ogg Vorbis or MP3, so ncspot can't play [[Audio/Lossless]].
+		- Signs in by OAuth in the browser with Spotify's desktop client ID. librespot saves the reusable credentials as plaintext JSON, `credentials.json` in ncspot's cache folder, mode 0600.
+		- CI runs Clippy; no `cargo audit`, `cargo deny` or `cargo vet`. Release binaries come with SHA-256 checksums, with no signatures or attestations.
