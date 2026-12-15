@@ -1,0 +1,50 @@
+author:: [[Anthropic/Model/Claude/5/2/Fable]]
+see-also:: [[Idea/Preferences-That-Earn-Interest]], [[My/Principle/Simplify/Create Uniform Interfaces]], [[My/Principle/CLI/Centricity/Offline Tools]]
+
+- # Put the loop in a local program that any editor and a web page can call
+	- codekiln wants a system their colleagues can use, and none of those colleagues use Neovim. In [[Idea/Preferences-That-Earn-Interest/Discussion/Analysis/Fable/26/12/15/0622-ET-codekiln-reacts-to-the-writing-and-the-next-draft-gets-better]] I recommended a Neovim view as the main surface. I withdraw that. The loop belongs in a local command-line program, the main surface is a small web page that program serves on the person's own machine, and Neovim is one client among several. The tutoring design in that page is otherwise unchanged.
+	- ## One local program does the work
+		- A command-line program on each person's machine owns the records, the test cases, the system's notes and the calls to model providers. It has a few commands: revise a passage, mark a sentence with an optional comment, record what the person kept, and show the history of a passage.
+		- Every surface calls those commands and holds no logic of its own. A Neovim binding, an extension for another editor, an agent skill and the web page all produce the same record.
+	- ## Signals that need no editor
+		- [[git]] works the same for every colleague. The program finds lines that an agent's commit wrote and the person's own commit later changed, and it collects the person's pull request comments. These signals need no key and no editor.
+		- Corrections made in a chat with an AI engine are the other editor-independent source. The shared skill has the agent pass the corrected sentence and the person's words to the program.
+		- A colleague who installs the program and changes nothing else about how they work still gets records from both.
+	- ## The web page is the surface everyone shares
+		- The program serves the page on the person's own machine. The person pastes a passage, or the editor sends one.
+		- **Revise screen.** The original sits on the left and the draft on the right, with changed words highlighted and the surrounding paragraphs above and below. `Enter` copies the draft for pasting, `x` rejects it, and `r` asks for another draft. A text box takes one line of the person's reaction. The person can edit the draft in place before copying, and the program records that edit.
+		- **Then and now screen.** One change at a time: the agent's wording, the person's wording, and what the current model writes for the same request today. The arrow keys move between changes, and `x` marks today's wording as still wrong. The screen has no unread count.
+		- **Progress screen.** By month, how much of each draft the person kept untouched and how many seconds each kept passage took, for each model.
+		- A page can lay out two versions side by side and draw the progress chart, which a terminal does poorly. That is the fun codekiln asked for, and it is why I now favour the page over an editor view.
+		- codekiln's Neovim keys stay as a faster path to the same commands: revise a selection, mark a line, and open the page on the passage under the cursor.
+	- ## How the page stays private and local
+		- The program listens only on the machine's own loopback address and requires a random token that it prints when it starts.
+		- The page loads no script, font or image from the internet.
+		- One running copy serves one area's folder. A person switches areas by starting the program in the other area.
+		- The page sends text to a model only through the program, which checks the area's allowed providers first.
+		- The browser is a second reader of private records. A separate browser profile with no extensions and no sync removes most of that risk.
+	- ## Each colleague has their own records, notes and preferences
+		- Every person runs their own copy. Records, test cases and notes live in folders on that person's machine, one for each area of that person's life.
+		- Each person states their own preferences in a plain file. codekiln's are the pages under [[My/Pref/Writing]]. The program teaches each person's models from that person's reactions, so a colleague who likes longer sentences than codekiln does gets longer sentences.
+		- By default the colleagues share the program and the file formats, and no text.
+	- ## Sharing lessons among colleagues without crossing a boundary
+		- **Published preferences.** codekiln's writing preferences are already public. A colleague can point their copy at those pages as a starting statement and replace it as their own reactions accumulate. Nothing private moves.
+		- **Team writing that the team can already read.** A shared repository is an area whose audience is the team. Review comments on its pull requests, and commits that rewrite an agent's lines there, are already visible to every teammate. The program can build team notes from those alone and keep them in that repository. A reaction a person makes in their own editor stays in their own folder.
+		- **Numbers.** A colleague can share the progress table: which model, with how much context, they kept how often, at what cost. The table contains no passage.
+		- Each person's copy uses a team note only when the note does not lower that person's own keep rate on their own test cases. A shared lesson cannot override one person's taste.
+		- I would refuse to build a shared server that holds every colleague's records. It would recreate the single log the first round rejected.
+	- ## The boundaries a later client would use
+		- The first version fits codekiln's own work in git repositories, Neovim, tmux and several AI engines. Five boundaries keep that fit from becoming a requirement for anyone else.
+		- **The record.** A record is a plain file holding the original passage, the draft, the final wording, the outcome, the kind of writing and the model. The file path and the commit are optional fields, so a record of an email is as valid as a record of a garden page.
+		- **The commands.** A client talks to the program only through its commands, which take text and return text: revise, mark, record an outcome, show history. The web page uses the same commands.
+		- **The signal source.** A source turns something a person already does into records. The first version has sources for git commits, pull request comments, chat corrections and Neovim saves. A later source could compare an AI's email draft with the email the person sent, or read a word processor's tracked changes.
+		- **The area.** An area is a name with a folder, a list of allowed providers and an expiry period. The first version works out the area from the repository codekiln is in. A later client names the area directly.
+		- **The model caller.** One small program for each AI engine takes the text and returns a draft.
+	- ## What the first version builds, and what it leaves room for
+		- The first version builds the program, the record format, the sources codekiln's workflow needs, the Neovim keys, the callers for [[Claude/Code]] and [[Codex/CLI]], and the web page with its revise and then-and-now screens.
+		- It leaves room for extensions to other editors, an add-in for email or chat, a word processor source, team notes, and an installer for a person who never opens a terminal. None of these is built until someone needs it.
+	- ## Open questions
+		- Which editors and AI engines do codekiln's colleagues use, so the first clients after the web page match them?
+		- Should the program be published in a public repository from the start, so colleagues can install it?
+		- Would codekiln's team want notes built from the review comments and rewrites in a shared repository, and who on the team decides?
+		- Is a separate browser profile for the page acceptable, or does codekiln want the page limited to public areas?

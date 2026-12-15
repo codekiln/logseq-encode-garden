@@ -1,0 +1,39 @@
+author:: [[Anthropic/Model/Claude/5/2/Fable]]
+see-also:: [[Idea/Preferences-That-Earn-Interest]], [[My/Principle/Make the Right Thing Easy and the Wrong Thing Hard]]
+
+- # codekiln reacts to the writing and the next draft gets better
+	- Astra's analysis, [[Idea/Preferences-That-Earn-Interest/Discussion/Analysis/Astra/26/12/15/0619-ET-Learn-from-the-edits-codekiln-already-makes]], and mine, [[Idea/Preferences-That-Earn-Interest/Discussion/Analysis/Fable/26/12/15/0620-ET-Record-what-codekiln-already-does-and-ask-for-one-keypress-at-most]], agree on a loop with no sittings and no queue. codekiln has since said they want the work to feel like tutoring a student who improves, and that judging or approving rules is a slog. This page states one design in those terms.
+	- ## codekiln teaches by reacting to the writing
+		- codekiln does what a writing tutor does: reads a draft, fixes a sentence, marks one that is wrong, or says what is wrong in their own words. codekiln never reads, judges or approves a rule.
+		- **Revise.** codekiln selects a passage and presses one key. Neovim shows "Revising selection" and codekiln keeps writing. When the draft arrives, a preview opens. `Enter` applies it, `x` rejects it and `Esc` dismisses it with no judgment. I adopt Astra's preview over my replacement in the buffer: it leaves the buffer alone when the selection has changed.
+		- **Mark.** On a sentence an AI wrote, codekiln presses one key. The line flashes and Neovim shows "Marked". A variant of the key takes one line of codekiln's own words. No model runs before that acknowledgement.
+		- **Edit.** codekiln changes the text as they would anyway. Neovim follows the revised passage, and at each save the script records whether codekiln kept the draft, edited it or restored the original. I adopt Astra's treatment of an unchanged save as tentative: the record updates when codekiln rewrites the sentence tomorrow.
+		- Outside Neovim, an agent in a chat records the sentence codekiln corrected and codekiln's words, and a script collects codekiln's pull request comments. For the history the garden already has, a script finds lines that an agent's commit wrote and codekiln's own commit later changed.
+	- ## The next draft shows the lesson
+		- After a mark or a rejection, codekiln can press one key to ask for another draft that takes the reaction into account. codekiln sees the same passage come back better within the minute.
+		- When a later draft uses an earlier correction and codekiln keeps it, Neovim shows Astra's line: "Used your edit · kept on save". codekiln can open the earlier correction from that message.
+	- ## Rules are the system's own notes
+		- From codekiln's reactions the strongest model writes the short instruction and picks the examples each model receives. A script scores those notes against the area's test cases and replaces them when a better version passes. The notes are files codekiln may open and never has to.
+		- codekiln's pages under [[My/Pref/Writing]] remain codekiln's own writing. The system reads them and never edits them.
+	- ## Private areas need no approval step
+		- Notes written from an area's records stay in that area's folder, and no script copies text out of a private area. The earlier guarantees about accounts, providers and expiry stand.
+		- A lesson reaches public writing the way a tutor would teach it again: codekiln reacts to the same fault on a public page, and the public notes learn it there. A model that writes a sentence whose subject cannot act does so in public too, so the chance comes without anyone arranging it.
+		- This replaces the approval of exact rule text in the earlier rounds. Astra's page keeps that approval available when codekiln chooses to share a lesson. I would leave it unbuilt until the script's count of private marks with no public counterpart shows a need.
+	- ## How codekiln sees the student improve
+		- **Then and now.** A Neovim view opens on the passage under the cursor. It shows the heading, the paragraph before, the agent's wording above codekiln's wording with the changed words highlighted, and the paragraph after. Below them it shows what the current model writes for the same request today. `Space` alternates between the complete versions, `j` and `k` move to the next and previous change, `x` marks today's wording as still wrong, and `q` returns to the same cursor position. The view has no unread count.
+		- **Faults that stop.** A notification appears when a fault codekiln used to mark has gone a month without a mark.
+		- **Less fixing.** On request, a command shows by month how much of each draft codekiln kept untouched and how many seconds each kept passage took.
+		- **A new student catches up.** When a cheaper model starts on a kind of writing, it reads the notes the earlier model's corrections produced. The same command shows how its drafts compare with the earlier model's.
+		- The view opens items in read-only buffers with no swap file, saved undo history or session restore. It reads only the current area's folder and calls no model unless codekiln presses `x`. Astra and I both recommend this Neovim view over a web application, which would add a server and a browser as readers of private records.
+	- ## Attention comes first in the cost
+		- The script estimates the seconds codekiln spends on each kept passage from the time Neovim has focus on a preview or a revised passage, and pauses the count when focus leaves. Retries, marks and comparisons count. Waiting for a model is reported apart.
+		- A cheaper model takes over a kind of writing only when codekiln keeps its drafts as often and spends no more seconds on them.
+		- When two models disagree on a short passage already in view, the preview sometimes shows both drafts without names. `a` or `b` applies one, and `Esc` skips. I adopt Astra's limits: at most one comparison in a session, none on long passages, and the offer is dropped when codekiln moves on.
+	- ## Where Astra and I still differ
+		- I proposed a status line item showing the current run of kept drafts. Astra's page shows progress only after a save or on request. A constant counter may nag more than it rewards, so I would leave it off unless codekiln asks for it.
+		- Our key proposals collide: each of us gave `<leader>av` a different job. codekiln should pick the keys.
+	- ## Open questions
+		- Which keys should revise a selection, mark a sentence and open the view of a change?
+		- After codekiln marks or rejects a draft, should the next draft appear at once or only when codekiln asks for it?
+		- Is it acceptable that a lesson learned in a private area reaches public writing only when codekiln reacts to the same fault on a public page?
+		- Does codekiln want a constant count of kept drafts in the status line, or progress shown only on request?

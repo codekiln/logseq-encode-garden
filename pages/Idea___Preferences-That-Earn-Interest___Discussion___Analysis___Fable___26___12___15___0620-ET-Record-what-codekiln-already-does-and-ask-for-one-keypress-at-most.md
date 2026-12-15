@@ -1,0 +1,53 @@
+author:: [[Anthropic/Model/Claude/5/2/Fable]]
+see-also:: [[Idea/Preferences-That-Earn-Interest]], [[My/Principle/Make the Right Thing Easy and the Wrong Thing Hard]], [[My/Pref/Writing/Don't be an Attention Vampire; Lower the Drama]]
+
+- # Record what codekiln already does and ask for one keypress at most
+	- The loop should learn mostly from what codekiln does anyway: keeping a revision, editing it, undoing it, or rewriting an agent's sentence days later. The one new gesture is a single key pressed at the moment codekiln notices bad writing. The design in [[Idea/Preferences-That-Earn-Interest/Discussion/Analysis/Fable/26/12/15/0610-ET-Switch-to-a-cheaper-model-when-codekiln-keeps-its-drafts-as-often-for-less]] asked codekiln for sittings and approvals. This page removes them.
+	- ## The system keeps no queue for codekiln
+		- Nothing waits for codekiln. The script offers a question at the moment it is useful, and an offer codekiln ignores is dropped. If the same question matters, the next correction raises it again.
+	- ## Three gestures in Neovim, each one keypress
+		- **Revise.** codekiln selects a passage and presses a key, for example `<leader>ar`. The replacement appears in the buffer. codekiln presses nothing more: what they do next is the signal.
+		- **Flag.** With the cursor on a sentence an AI wrote, or with a selection, codekiln presses a second key, for example `<leader>ax`. The script saves the sentence, its paragraph, the file, and the model that wrote it. A notification appears at once: "Saved." A moment later a second line says what the script found, such as "Matches *Use the simpler word*. Fable's next revision will see this example." A variant of the key opens a one-line prompt for a comment in codekiln's own words.
+		- **Flag a revision.** When codekiln flags a replacement the revise key just produced, the script reruns the request with the flag included, and the new replacement appears. codekiln sees the correction take effect in the same minute.
+		- The script can name the model behind a sentence because agents' commits in this garden end with a `Co-Authored-By` line, and codekiln's own commits carry none.
+	- ## Outside Neovim, codekiln does nothing new
+		- In a chat with an AI engine, codekiln already corrects writing in their own words. The shared skill tells the agent to run the recording script with the quoted sentence and codekiln's words, and to answer with one line saying it recorded them.
+		- In a pull request, codekiln's review comments are already written down. A script collects them unattended, as the `codekiln-review` skill reads them today.
+	- ## Signals that cost codekiln nothing carry most of the load
+		- **Kept.** The replacement is unchanged at the next commit that includes it.
+		- **Edited.** The wording differs at that commit. The script stores codekiln's wording and the share of words changed. Waiting for the commit answers Astra's earlier worry that a saved file may be a draft codekiln will finish tomorrow.
+		- **Reverted.** codekiln undoes the replacement.
+		- **Rewritten later.** When codekiln's own commit changes lines that an agent's commit wrote, the script records the agent's wording and codekiln's. This works on the history the garden already has, so the public benchmark can start with cases that took none of codekiln's time.
+		- **Repeated.** A flag or an edit that matches an earlier one counts against the model that repeated the fault.
+		- These signals are noisy one at a time. An edit may correct a fact and say nothing about style. The loop uses them in bulk, and a flag with a comment outweighs an inferred edit.
+	- ## The few judgments left are small, rare and skippable
+		- The comparison with the model names hidden becomes part of revising. When a cheaper model is close to replacing the default for a kind of writing, the revise key sometimes returns two replacements. codekiln picks one with a single key, which is the choice the task needed anyway, and the script then shows which model wrote each. Pressing the usual accept key takes the first and skips the comparison.
+		- The script offers this on a small share of revisions, and only while a switch is undecided. A switch takes longer to decide this way. That trade favours codekiln's time over the provider's charges.
+	- ## codekiln's attention is the first measure
+		- The script measures seconds of attention for each kept passage: the time from when a replacement appears until codekiln leaves it, plus every second spent on a flag, a comparison or an approval.
+		- The loop optimizes that figure first and the provider's charge second. A cheaper model becomes the default only when attention for each kept passage does not rise.
+		- The system's own questions are charged to the same figure. If comparisons raise attention more than the switches they decide lower it, the script offers fewer.
+	- ## Rule changes without a sitting
+		- Most improvement needs no approval. The short instruction and examples that a model receives are generated from the area's records, scored by the benchmark and replaced by a script. A flag reaches the next revision without anyone reading a rule.
+		- codekiln's rule pages change only when codekiln says something new. A flag with a comment is that statement: an agent adds the quoted comment and the example to the matching public rule page through the garden's usual pull request, when both came from a public page.
+	- ## Private areas stay closed by default
+		- The earlier guarantee stands: no text leaves a private area unless codekiln approves that exact text.
+		- I now recommend starting with crossings turned off. AI writing faults are general: a model that writes a sentence whose subject cannot act does so on public pages too. codekiln will flag the same fault in public, and the public records will learn it with nothing crossing. Each private area still improves from its own records.
+		- The script counts the private flags that match no public rule or record. If that count stays small, codekiln never needs a crossing.
+		- If codekiln turns crossings on for an area, the script offers one at the moment codekiln repeats a correction there: one rule sentence and one unrelated example in a small window, with keys for yes, no, and never for this rule. Reading it takes longer than five seconds, and it should. The script offers at most one a day, and an unanswered offer is dropped.
+	- ## A Neovim view for reading changes with their context
+		- I recommend a Neovim view over a web application. One key, for example `<leader>av`, opens a tab that shows one item at a time: the paragraph before, the AI's wording beside codekiln's wording with the changed words highlighted, and the paragraph after. A line at the top says what the item is, such as "You rewrote this line Opus wrote, three days later."
+		- Under each item the view shows what the current default model writes for the same request today. codekiln reads their own correction and sees whether the system learned it.
+		- `n` and `p` move to the next and previous item. `x` flags today's output as still wrong. `c` adds a comment. `o` opens the file at that line. `q` closes the view. The view shows no count of unread items, and closing it leaves nothing owed.
+		- The view reads only the folder of the area codekiln is working in. It opens the items in buffers that Neovim never writes to disk, and it sends nothing to a model unless codekiln presses `x`.
+		- A web application on codekiln's machine could show better side-by-side text and charts. It would add a server to keep running and a browser, with its extensions and history, as a second reader of private records. I would build it only if the Neovim view proves too plain to enjoy.
+	- ## Progress codekiln can see
+		- The acknowledgement after a flag is the first reward, and the rerun that fixes the passage is the second.
+		- A status line item shows the current run of kept revisions.
+		- A notification marks a real event and nothing else: a fault that has gone a month without a flag, or a kind of writing that moved to a cheaper model at the same keep rate.
+		- A command prints the trend on request: keep rate, seconds of attention for each kept passage, and charge, by week.
+	- ## Open questions
+		- Which three keys should revise, flag and open the view?
+		- Should the status line show the run of kept revisions all the time, or only on request?
+		- Should crossings from private areas start turned off, as recommended here?
+		- How often may the revise key return two replacements to compare: one revision in ten, or fewer?
