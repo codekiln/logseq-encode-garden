@@ -1,4 +1,5 @@
 logseq-entity:: [[Logseq/Entity/Question]]
+see-also:: [[LazyVim/Q/What-is-the-difference-between-the-local-leader-and-the-leader-in-LazyVim]]
 
 - # What is the difference between the leader key and the local leader key in [[vim]]?
 	- ## [[AI Answer]]
