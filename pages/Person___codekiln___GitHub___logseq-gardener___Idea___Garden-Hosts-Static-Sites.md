@@ -7,7 +7,8 @@ see-also:: [[Person/codekiln/GitHub/logseq-gardener]], [[Person/codekiln/GitHub/
 		- ### Pages and blocks
 			- The default model for this should be such that a page can either be Logseq flavored Markdown, or it can be a static site. And then in addition to that, a block should be able to indicate with its Markdown a different renderer.
 			- That's the thing I like about Logseq, is that each block can have its own renderer.
-		- ### Private publishing
+		- ### Accounts, gardens and sites
+			- Basically, it would work a little bit like how ChatGPT sites or Claude artifacts works. You have one login, and you can publish a garden there as a site, and you can have multiple gardens as multiple sites. Within one Logseq garden, though, you can have multiple sub-sites. Maybe sites would be a first class entity in this newly redesigned Logseq world, like in addition to `pages/` `artifacts/` [`assets/`?] `whiteboards/` you'd also have `sites/`.
 			- I'm not picturing different logins for each static site. I'm picturing that, like, you could, if you chose to, have something that's based on static files where it's published, but only you can see it, or the people that you share, that kind of thing.
 			- People would basically just pay for the machinery underneath, even if you're self-hosting.
 	- ## [[AI/Response]]
