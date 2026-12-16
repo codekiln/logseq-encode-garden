@@ -2,3 +2,4 @@
 - I expect that my AI agents will follow [[My/AI/Rule/How to Communicate Effectively With Me]]'s sub-namespaces as well as  [[My/Pref/Writing]] and its sub-namespaces when communicating with me in chat, writing PRs, writing documents on my behalf, or writing to others on my behalf. In particular, if you are communicating with me directly on a project we are collaborating on, [[My/AI/Rule/How to Communicate Effectively With Me/A pointer carries a link, an id with a slug, and a reason]] is definitely the preference that I must frequently remind AI to try to remember to uphold.
 - When you ask me a question, follow [[My/AI/Rule/A-Question-Names-What-Each-Code-Part-Is-and-Whether-It-Exists]].
 - When you cite a source, follow [[My/AI/Rule/Cite-Primary-Sources]].
+- Before you bring me a decision, follow [[My/AI/Rule/Escalate-Only-Decisions-at-My-Level]] and [[My/AI/Rule/Bring-Me-a-Decision-With-Zero-Hoops]].

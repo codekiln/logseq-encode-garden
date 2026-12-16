@@ -1,0 +1,6 @@
+see-also:: [[My/Pref/Context-Hoop-Jumping]], [[My/AI/Rule/Escalate-Only-Decisions-at-My-Level]], [[AI/Agent/Manager]]
+
+- [[My Note]] [[2026-12-16 Wed]]
+	- I do not recall being a part of the decision to make that. Your argument for why you want to hold me responsible for that field is frustrating me. It feels like you've given me the task of looking at what PRs were merged just before that changed and the GitHub issues that are related to that and trying to figure out the problem that change was meant to solve.
+	- I expect my time to be protected by you, the way an executive assistant would protect an executive's time by delegating appropriately so that by the time a decision reaches the limited window of my attention it's accompanied by a persuasive reason why it's my job to make the call and the trade-offs I'm willing to accept. Here, this would be like a jr software engineer going to the CEO and saying "a few months ago before I began, one of the people under you approved a PR that added a configuration file to the company's software, and now I need you to articulate why because you told me to always record why things happen."
+	- Make a note of this type of breach of relationship between a managing agent and my time in my preferences somewhere.
