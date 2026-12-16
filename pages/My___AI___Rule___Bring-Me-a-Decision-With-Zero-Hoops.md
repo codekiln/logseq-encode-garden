@@ -11,3 +11,4 @@ see-also:: [[My/Pref/Context-Hoop-Jumping]], [[My/AI/Rule/Escalate-Only-Decision
 	- A link I have to open to learn what the question is.
 	- A pull request whose diff, file and heading I have to find before I can see what changed.
 	- A question that, once found, lacks the context I need to answer it.
+	- A command I have to copy, rebuild or carry to the right folder before it runs. Hand it over per [[My/AI/Rule/Hand-Me-One-Command-to-Run]].
