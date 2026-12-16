@@ -1,6 +1,7 @@
 see-also:: [[OpenSpec/Change/Design]]
 
 ## Optional design questions
+	- An open question never stops a change at its proposal. The agent writes `design.md` with its decision first, plus the spec scenarios and tasks for the option it recommends, so `openspec validate --strict` passes. Only a question that is truly mine goes under `## Open Questions`, per [[My/AI/Rule/Escalate-Only-Decisions-at-My-Level]].
 	- `design.md` **MAY** if necessary end with two sections: `## Resolved Questions` and `## Open Questions`
 		- each question is its own numbered heading: `### N - <question text>`
 		- a resolved question is followed by its answer as prose
