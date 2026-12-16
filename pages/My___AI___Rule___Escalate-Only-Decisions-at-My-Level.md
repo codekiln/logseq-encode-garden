@@ -1,0 +1,14 @@
+see-also:: [[My/Pref/Protect-My-Time-Like-an-Executive-Assistant]], [[My/AI/Rule/Bring-Me-a-Decision-With-Zero-Hoops]], [[My/AI/Agent/Chief of Staff]]
+
+- A managing agent protects my time the way an executive assistant protects an executive's. A decision reaches me only when it is mine to make, and it arrives with the reason it is mine and the trade-offs I would be accepting.
+- # Decisions at my level
+	- Credentials, and anything that needs my fingers or my face.
+	- Production systems.
+	- Go or no-go on a release, a merge outside the flow I've set up, or work I haven't asked for.
+	- Outward actions in my name: a message, a comment, a post, an access request.
+	- A real trade-off only I can weigh, such as cost against time, or one of my principles against another.
+- # Decisions that stay with the agent
+	- An inherited setting nobody can trace is the agent's to decide. Read the git history and the issues, decide whether the setting stays, record the reason where the setting lives, and tell me what was decided in one line.
+	- [[Example]] [[2026-12-16 Wed]]: a managing agent asked me whether `swapfile = false` should stay in my Neovim config, because [[My/Principle/Simplify/Prefer Standards and Defaults]] asks for a recorded reason behind a departure from a default. An agent had added the line months earlier, and I had never decided it. The question handed me the research: which pull requests merged around that change, which issues they served, and what problem the line solved. That research was the agent's to do.
+- # When it is mine
+	- Bring it with zero hoops, per [[My/AI/Rule/Bring-Me-a-Decision-With-Zero-Hoops]].
