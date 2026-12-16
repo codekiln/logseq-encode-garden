@@ -6,7 +6,7 @@ see-also:: [[nvim/Plugin/which-key.nvim]], [[nvim/Plugin/which-key.nvim/Hydra Mo
 		- [[nvim/Plugin/which-key.nvim]] shows a popup of available keybindings as you type a prefix. My dotfiles don't override which-key at all — every group below is stock [[LazyVim]]. This tutorial walks the actual groups in my setup so reading the popup becomes a habit instead of a guess.
 	- ## Before You Start
 		- nvim running my [[LazyVim]] config (chezmoi-managed `~/.config/nvim`).
-		- Leader is `<Space>`; localleader is also `<Space>` — my own override, since LazyVim otherwise leaves it at vim's default of `\`. See [[vim/Q/What is the difference between the leader key and the local leader key?]] for why these are two separate settings.
+		- Leader is `<Space>`; local leader is `\`, LazyVim's default. My dotfiles set the local leader to `<Space>` for a while; I never asked for that, and [codekiln/dotfiles#545 · Converge the Neovim config on LazyVim's defaults, together with lsg's plugin](https://github.com/codekiln/dotfiles/issues/545) returns it to `\` so a file type's keys stay off LazyVim's `<Space>` menus. See [[vim/Q/What is the difference between the leader key and the local leader key?]] for why these are two separate settings.
 		  id:: 6a7b262a-85eb-40e0-af01-b5391058fe3b
 	- ## Learning Goals
 		- Open the leader-key popup and a buffer-scoped popup.
