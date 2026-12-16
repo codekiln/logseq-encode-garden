@@ -12,6 +12,14 @@ tags:: [[CLI/Tool]]
 	- ## Install
 		- [[mise]] installs the latest release on every machine that [[My/Dotfiles]] sets up, through the line `"github:codekiln/logseq-gardener" = "latest"` in the global mise config ([dotfiles#183 Install Logseq Gardener (lsg) globally with mise](https://github.com/codekiln/dotfiles/issues/183)).
 		- A project that uses lsg writes the same line under `[tools]` in its `mise.toml`, and mise runs the globally installed version there. This garden's `mise.toml` does so.
+	- ## Setbacks
+		- ### [[2026-12-15 Tue]] The Neovim setup drifted away from a LazyVim plugin
+			- Expected: `lsg` on its way to a well-architected Neovim plugin that a [[LazyVim]] user adds with a short [[lazy.nvim]] plugin spec and uses with sensible defaults.
+			- Found: `lsg` ships no Neovim plugin. [lsg/How To/Edit a Garden in Neovim](https://codekiln.github.io/logseq-gardener/lsg/How%20To/Edit%20a%20Garden%20in%20Neovim/) has each reader paste Lua into their own config, and `lua/plugins/logseq-gardener.lua` in [[My/Dotfiles]] has grown to 937 lines.
+				- Each parity feature added more Lua to paste, the namespace code lens of [dotfiles#537 — show lsg's namespace code lens and pick its pages with :LsgPages](https://github.com/codekiln/dotfiles/pull/537) included.
+				- The pasted Lua attaches its startup code to nvim-lspconfig's `init`. `lua/plugins/lsp.lua` gives nvim-lspconfig an `init` too, and [[lazy.nvim]] keeps only the last one, so `<leader>jj`, `<leader>yr`, `:LsgJournal` and the other garden keys never load, with no error.
+			- It goes against [[My/Principle/Simplify/Prefer Standards and Defaults]]: customizations should be driven by "must," not by "nice to have."
+			- The way back was already filed: [logseq-gardener#841 — Ship lsg's Neovim setup with LazyVim defaults that install in a few lines](https://github.com/codekiln/logseq-gardener/issues/841), open since [[2026-12-04 Fri]] and not started. The parity work followed [[Person/codekiln/GitHub/logseq-gardener/Project/Neovim Compatibility Loop]] and [logseq-gardener#1004](https://github.com/codekiln/logseq-gardener/issues/1004), and neither names #841.
 	- ## Project proposal
 		- [[Person/codekiln/GitHub/logseq-gardener/Project/Proposal]] — purpose, use cases, technical design, and starting tasks for `lsg`.
 	- ## Ideas
