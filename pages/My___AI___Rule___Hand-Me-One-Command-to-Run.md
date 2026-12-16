@@ -1,13 +1,33 @@
-see-also:: [[Claude/Code/Settings]], [[jq]]
+see-also:: [[My/Pref/Context-Hoop-Jumping]], [[My/AI/Rule/Bring-Me-a-Decision-With-Zero-Hoops]], [[My/AI/Rule/Tell me before you ask 1Password for a secret]], [[Claude/Code/Settings]], [[jq]]
 
-- When a change to a file is mine to make, hand me one command that makes it. A permission or auto mode rule in `~/.claude/settings.json` is the common case, because an agent may not loosen its own settings.
-- The command:
-	- edits the file in place
-	- leaves the file as it is when the change is already there, so running it twice adds no duplicate
-	- prints a check that shows the result
-- Opening a file, finding the right key, pasting a snippet and checking that the JSON still parses is four steps I can get wrong. A command is one step, and its check tells me it worked.
-- [[Example]]
-	- Adding an `autoMode.allow` rule:
+- When you need me to act on a command, cost it in hoops: every keystroke, click and touch I spend from the moment I read your message to the moment the command has run. Pick the hand-off with the fewest.
+- # Fewest hoops first
+	- 1. **My Touch ID or a permission prompt is the yes.** When nothing but my approval is needed, say what the command does, then run it in the foreground. The Touch ID or the harness's permission prompt arrives right under your message, and answering it is my yes. Cost: one touch or one key.
+	- 2. **One key where I'm reading.** When the call is mine to make, ask in the pane I'm already reading, with the recommended answer first so Enter takes it: `AskUserQuestion` in [[Claude Code]], `request_user_input` in [[Codex/CLI]], `ask_user` in [[GitHub/CoPilot/CLI]], `askQuestion` in [[CursorAI/CLI]]. Where a harness has no picker, ask for a one-word reply. Then you run the command; my yes is the go. Cost: one key, or a word and Enter.
+	- 3. **A pane with the command already typed.** When I must run it myself, because it needs my own terminal, a password prompt, or a setting an agent may not loosen, run `mise run tmux:hand-command` from my dotfiles. It opens a pane beside yours in the right folder, prints what the command does, and types the whole command without pressing Enter. Tell me where the pane is. Cost: a click on the pane and Enter.
+	- 4. **Never a command I copy out of a paragraph.** Copying from a tmux pane costs about thirty keys: copy mode, select, yank, find a shell, change to the right folder, paste, and repair the line the pane wrapped. A fenced block costs nearly as much.
+- # Every hand-off carries its context
+	- In the same message, right before the prompt or the question: what the command does, what it reads or changes, and what it costs me, such as one Touch ID.
+	- A permission dialog that arrives with no line before it costs me the scroll back to work out what it's for, or a yes I give blind. [[Example]] [[2026-12-16 Wed]]: a `gh release create` prompt arrived bare, for a repo where publishing a release deploys nothing.
+	- A question I have to follow a reference to read, such as "see q1 in the proposal", costs me a browser, a diff, a file and a heading before I see it. Quote the question in the message.
+- # What I counted
+	- | Hand-off | Hoops from reading to done |
+	  | --- | --- |
+	  | Agent runs it; my Touch ID or permission prompt is the yes | 1 touch or 1 key |
+	  | A picker with the recommended answer first | 1 key, plus a touch if the command asks for one |
+	  | A one-word reply such as `go` | 3 keys |
+	  | A pane with the command typed, folder included | 2 to 3: a click or `ctrl-b o`, then Enter |
+	  | A fenced block in chat | about 25: copy mode, select, yank, a shell, `cd`, paste, Enter |
+	  | A command inside a paragraph that the pane wrapped | about 30, and the folder to guess |
+	  | A reference to follow before I can read the question | 10 or more before I can start deciding |
+	- [[Example]] [[2026-12-16 Wed]]: a worker printed a login command that reads a credential from [[1Password]] inside a paragraph. The pane wrapped it across two lines, it ran only from one worktree, and the worker asked for a "go" sent to it or to its manager. I had to work out where to type, what to type and which folder to be in. Hand-off 1 costs one Touch ID: say which item the command reads and why, then run it.
+- # A change to a file that's mine to make
+	- An agent may not loosen its own settings, such as a permission or auto mode rule in `~/.claude/settings.json`. Make the change one command, and hand it over as hand-off 3.
+	- The command:
+		- edits the file in place
+		- leaves the file as it is when the change is already there, so running it twice adds no duplicate
+		- prints a check that shows the result
+	- [[Example]] adding an `autoMode.allow` rule:
 	  ~~~sh
 	  f=~/.claude/settings.json; r='<rule text>'; jq --arg r "$r" 'if (.autoMode.allow | index($r)) then . else .autoMode.allow += [$r] end' "$f" > "$f.tmp" && mv "$f.tmp" "$f" && jq '.autoMode.allow | length' "$f"
 	  ~~~
