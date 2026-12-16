@@ -1,0 +1,14 @@
+see-also:: [[Person/codekiln/GitHub/logseq-gardener]], [[Person/codekiln/GitHub/logseq-gardener/Idea/Editor-Neutral-Adapters]], [[Person/codekiln/GitHub/logseq-gardener/Idea/Garden-Hosts-Static-Sites-Behind-a-Login]], [[Tauri]], [[Leptos]], [[LazyVim]]
+
+- # Rust Desktop App with Neovim at a Block
+	- ## [[My Notes]] [[2026-12-16 Wed]]
+		- Right now, one of the main goals of the project is that everything you can do in the Logseq desktop app, you can do in [[LazyVim]]. Part of that is a language server, and part of it is a LazyVim plugin.
+		- In time, I want something more sophisticated than LazyVim: a desktop app written in [[Rust]], with frontier-level performance, that may use WebAssembly to host LazyVim and also shows the static site page that lsg generates.
+		- I want to do as much as possible in LazyVim proper, inside a terminal. I also want a desktop app that does everything LazyVim can, in an environment that renders a pretty UI like the static site or the Logseq desktop app. The UI constraints aren't worked out. Step one may be a Rust app that can render a Logseq UI.
+		- One design option: the app mostly looks and feels like Logseq today, and editing a block opens [[Neovim]], perhaps in a split, like Neovim in a split with Logseq on the right, and Logseq is controlled by Neovim. Perhaps "use Vim at a block".
+		- Frameworks to weigh: [[Tauri]], and a Rust framework I think is called [[Leptos]]. There may be others; there are still many design decisions.
+		- I may redesign the project completely in time.
+	- ## [[AI/Response]]
+		- [[Tauri]] builds desktop and mobile apps whose window shows the operating system's own webview, WKWebView on macOS and WebView2 on Windows, with the app's logic in Rust ([Tauri README at tauri-v2.13.1](https://github.com/tauri-apps/tauri/blob/tauri-v2.13.1/README.md)). The HTML that `lsg publish` writes could load in that webview.
+		- [[Leptos]] is the framework's real name. It is a Rust web UI framework that compiles to WebAssembly for the browser, renders on the server, or both, and updates single DOM nodes through fine-grained reactivity ([Leptos README at v0.8.23](https://github.com/leptos-rs/leptos/blob/v0.8.23/README.md); site: [leptos.dev](https://leptos.dev)). Leptos could draw the Logseq UI inside a Tauri window.
+		- Neovim already has a documented way for another program to drive it. `nvim --embed` talks msgpack-RPC over stdin and stdout, and a program that calls `nvim_ui_attach()` receives Neovim's screen as UI events and draws it itself ([Nvim UI protocol](https://neovim.io/doc/user/api-ui-events.html), [`--embed` in starting.txt](https://neovim.io/doc/user/starting.html#--embed); read in the installed Nvim 0.13.0 docs). That is one way a Rust app could put Neovim in a split beside a block, without compiling Neovim to WebAssembly.
