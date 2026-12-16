@@ -6,9 +6,11 @@ see-also:: [[My/Pref/Context-Hoop-Jumping]], [[My/AI/Rule/Escalate-Only-Decision
 	- Lists the options, each with its trade-offs, and your recommendation with its reason.
 	- Quotes the line, the setting or the passage the decision is about, inside the message.
 	- Stays brief and easy to scan, so the decision and the recommendation are visible at a glance.
+	- Fits a picker only when it's a short question with no links and one-line options. Anything longer goes on a page, opened beside you, per [[My/AI/Rule/Hand-Me-One-Command-to-Run]].
 - # Hoops to remove
 	- A vague word that sends me scrolling back up the tmux pane to find what it meant.
 	- A link I have to open to learn what the question is.
+	- A link I can't open, such as one inside a picker question. A decision that needs links goes on a page where `gx` opens them, per [[My/AI/Rule/Hand-Me-One-Command-to-Run]].
 	- A pull request whose diff, file and heading I have to find before I can see what changed.
 	- A question that, once found, lacks the context I need to answer it.
 	- A command I have to copy, rebuild or carry to the right folder before it runs. Hand it over per [[My/AI/Rule/Hand-Me-One-Command-to-Run]].
