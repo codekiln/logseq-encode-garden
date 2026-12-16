@@ -1,5 +1,5 @@
 date-created:: [[2026-11-28 Sat]]
-see-also:: [[Person/codekiln/GitHub/logseq-gardener]], [[Person/codekiln/GitHub/gitpa]], [[Claude/Artifact]], [[ChatGPT/Sites]], [[Logseq/Entity/Ableton/Set]], [[Launchpad/Custom/Available/2-MF-Presets]], [[GitP/A/Log/26/11/28-Sat]]
+see-also:: [[Person/codekiln/GitHub/logseq-gardener]], [[Person/codekiln/GitHub/logseq-gardener/Idea/Garden-Hosts-Static-Sites]], [[Person/codekiln/GitHub/gitpa]], [[Claude/Artifact]], [[ChatGPT/Sites]], [[Logseq/Entity/Ableton/Set]], [[Launchpad/Custom/Available/2-MF-Presets]], [[GitP/A/Log/26/11/28-Sat]]
 
 - # Custom Block and Static Site Rendering
 	- ## [[My Notes]]
