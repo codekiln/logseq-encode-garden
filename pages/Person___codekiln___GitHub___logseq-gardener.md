@@ -33,7 +33,7 @@ tags:: [[CLI/Tool]]
 		- [[Person/codekiln/GitHub/logseq-gardener/Idea/Custom-Block-and-Static-Site-Rendering]] - embedded web apps on garden pages, and renderers for single blocks chosen by page frontmatter.
 		- [[Person/codekiln/GitHub/logseq-gardener/Idea/Rust-Desktop-App-with-Neovim-at-a-Block]] - a Rust desktop app that looks like Logseq and opens Neovim in a split to edit a block, after LazyVim can do everything the Logseq desktop app does.
 		- [[Person/codekiln/GitHub/logseq-gardener/Idea/Editor-Neutral-Adapters]] - reusable pieces so an Emacs user, or any other editor's user, can write an adapter that puts their editor in that split.
-		- [[Person/codekiln/GitHub/logseq-gardener/Idea/Garden-Hosts-Static-Sites-Behind-a-Login]] - a garden that hosts small sites published with sitesync, shown in a block, and later served behind a login.
+		- [[Person/codekiln/GitHub/logseq-gardener/Idea/Garden-Hosts-Static-Sites]] - a page can be Logseq Markdown or a static site, a block can name its own renderer, and the published garden can be private to its owner and the people they share it with.
 	- ## Earlier drafts
 		- [[Person/codekiln/GitHub/logseq-gardener/Project/Goals]]
 		- [[Person/codekiln/GitHub/logseq-gardener/Project/Brief]]

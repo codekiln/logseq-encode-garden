@@ -1,4 +1,4 @@
-see-also:: [[Person/codekiln/GitHub/logseq-gardener]], [[Person/codekiln/GitHub/logseq-gardener/Idea/Editor-Neutral-Adapters]], [[Person/codekiln/GitHub/logseq-gardener/Idea/Garden-Hosts-Static-Sites-Behind-a-Login]], [[Tauri]], [[Leptos]], [[LazyVim]]
+see-also:: [[Person/codekiln/GitHub/logseq-gardener]], [[Person/codekiln/GitHub/logseq-gardener/Idea/Editor-Neutral-Adapters]], [[Person/codekiln/GitHub/logseq-gardener/Idea/Garden-Hosts-Static-Sites]], [[Tauri]], [[Leptos]], [[LazyVim]]
 
 - # Rust Desktop App with Neovim at a Block
 	- ## [[My Notes]] [[2026-12-16 Wed]]
