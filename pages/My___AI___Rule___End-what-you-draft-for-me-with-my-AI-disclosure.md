@@ -8,7 +8,13 @@ see-also:: [[My/AI/Rule/How to Communicate Effectively With Me]], [[My/AI/Rule/W
 	- ticket comments
 	- chat messages to colleagues
 - A reader should know a person didn't write the text, and which tool and model did.
-- # The disclosure line
+- # Attribution that helps me find the conversation
+	- For emails ChatGPT dot drafts or sends for me, put the attribution on its own last line: `From AI ChatGPT dot | <thread title>`.
+	- The part after the separator is what I can type into search. For every harness, name the user-visible thread early when the tool can rename it. Use a short title with the topic and the action. Copy the actual title into the attribution; don't use the model ID, agent role or a generic label in its place.
+	- If the harness can't rename the current conversation, use its actual title if it is available, useful to search and safe to share. Otherwise put a distinct, safe search phrase in the visible conversation and use the same phrase after the separator, labeled `Search:`. Don't claim you renamed a thread or that a search works unless you checked it.
+	- Use only words the recipient is allowed to see. If the title or search phrase would reveal private information, omit it rather than exposing it. Never put private conversation links, account details or internal IDs in the footer.
+	- [[Example]] a Dot email for a chat that can't be renamed: `From AI ChatGPT dot | Search: Christmas drive backup plan`. Put `Christmas drive backup plan` in the chat so there is something to find.
+- # The disclosure line in other harnesses
 	- `from AI(<harness>, <model id>, <session or worker name>)`
 		- The harness, such as `claude-code`, `codex` or `chatgpt`.
 		- The exact model id that wrote the text, such as `claude-opus-5-5`.
@@ -16,7 +22,7 @@ see-also:: [[My/AI/Rule/How to Communicate Effectively With Me]], [[My/AI/Rule/W
 	- [[Example]]s
 		- `from AI(claude-code, claude-opus-5-5, 26-12-07-mon-journal-agent)`
 		- `from AI(claude-code, claude-opus-5-5, dotfiles node-lts worker)`
-	- Put it last, on its own line, in code formatting wherever the medium has it.
+	- Put it last on its own line, in code formatting wherever the medium has it. Use the safe, user-visible thread title in the third slot when available; otherwise use the labeled search phrase. Keep any model ID distinct from the title.
 	- Fill each slot with what wrote the text. When a subagent wrote it, name that subagent or its session.
 	- When the platform adds its own footer, such as the "Generated with Claude Code" line on a pull request, add the disclosure line as well.
 - # Keep work information out of the line
