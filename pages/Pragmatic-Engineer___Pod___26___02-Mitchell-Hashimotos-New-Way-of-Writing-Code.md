@@ -1,0 +1,884 @@
+logseq-entity:: [[Logseq/Entity/Podcast/Episode]], [[Logseq/Entity/YouTube]]
+created-by:: [[Person/Gergely Orosz]]
+date-created:: [[2026/02/25]]
+readwise-link:: https://readwise.io/bookreview/62118329
+snipd-link:: https://share.snipd.com/episode/d7924de8-b7e1-41fc-8f37-6edee96f12f6
+
+- # [Mitchell Hashimoto's New Way of Writing Code](https://newsletter.pragmaticengineer.com/p/mitchell-hashimoto)
+	- [[Person/Gergely Orosz/Podcast]], 2026-02-25, 1 h 58 min. [[Person/Gergely Orosz]] talks with [[Person/Mitchell Hashimoto]] about the history of [[HashiCorp]], from [[Vagrant]] to the IPO and the VMware offer it turned down, working with the big cloud providers, [[Ghostty]], how he uses AI agents, and what AI is doing to open source, Git and hiring.
+	- ## Lessons learned
+		- 1. **Always have an agent doing something.** "If I'm coding, I want an agent planning. If they're coding, I want to be reviewing." He spends 30 minutes before he stops work or leaves the house picking a slow task for an agent, such as deep research during his hour-long drive to the recording ({{youtube-timestamp 4753}}, {{youtube-timestamp 5997}}).
+		- 2. **You interrupt the agent; it doesn't interrupt you.** He turns off agent desktop notifications: "I choose when I interrupt the agent. It doesn't get to interrupt me."
+		- 3. **Learn agents by reproducing your own work.** He redid his manual commits with an agent, which was more than twice as slow, and found the same things thousands of others found: a separate planning step, a test harness the agent can run, and an `AGENTS.md` line for each mistake. If you don't want an agent writing code, start by delegating research ({{youtube-timestamp 6472}}).
+		- 4. **Harness engineering: build tools that would have stopped the mistake.** An agent pursues its goal and breaks anything that no spec or test protects. Each time AI does something bad, he builds tooling it could have called to prevent or correct it. That moves his work from the product to the harness for building the product ({{youtube-timestamp 5506}}).
+		- 5. **Open source moves from default trust to default deny.** AI removed the effort that used to hold back low-quality contributions. Ghostty first required disclosure of AI use, then closed AI-written PRs that had no accepted feature request, and then moved to vouching: a community member vouches for you, and if you behave badly, you and everyone the voucher ever vouched for are blocked. The idea comes from Lobsters and from the Pi project ({{youtube-timestamp 4753}}, {{youtube-timestamp 5316}}).
+		- 6. **Merging is the easy part.** Maintainers don't owe anyone a merge, even of a perfect PR. Years of maintenance follow every merge, and features are hard to remove. He wants many more forks ({{youtube-timestamp 5316}}).
+		- 7. **Git and forges don't fit agent-scale work yet.** Merge queues, disk space and review of many branches break at ten or a hundred times human churn. Git keeps only the branches that worked; he wants a "Gmail moment for version control," where failed experiments are archived and never deleted ({{youtube-timestamp 5506}}).
+		- 8. **Hire for competence with AI tools and for quiet focus.** He would require competence with AI tools and have everyone keep an agent running. The best engineers he hired were private, nine-to-five people with no social media who locked in during working hours ({{youtube-timestamp 5997}}).
+		- 9. **Let budget ownership shape what you sell.** HashiCorp had millions of downloads and no revenue for years. Atlas failed because it spanned security, networking, infrastructure and developer tooling, and no single budget would own it. Selling single products such as [[Vault]], with the contracts and support enterprises want, worked ({{youtube-timestamp 2128}}, {{youtube-timestamp 2308}}).
+		- 10. **Pick a price you won't regret.** Three people at 23 years old, he and Armon Dadgar used regret minimization to set the lowest price that would make selling worth it if their project died. VMware's board rejected the deal, and Hashimoto thinks Terraform would not exist if it had gone through ({{youtube-timestamp 3118}}).
+		- 11. **Cloud partners respond to pressure, each in its own way.** HashiCorp spent about five full-time engineers on the AWS Terraform provider with little help, until it publicly threatened to deprecate the provider. Microsoft asked "how do we both win?" from the start. Google had strong technology but little business follow-through ({{youtube-timestamp 3550}}).
+		- 12. **Plan for ten years.** He tells founders a startup takes about ten years and needs enough hubris to believe you will do it better than anyone, but not so much that you miss change coming ({{youtube-timestamp 6641}}).
+	- ## How Mitchell Hashimoto uses AI (February 2026)
+		- In [[Peterman-Pod/Pod/26/12-How-to-Be-a-Great-Engineer-in-the-AI-Era]], ten months later, he runs dozens of agents under orchestrators. This episode records the earlier stage, when he ran one or two.
+		- ### Tools
+			- [[Claude Code]] and [[Codex/CLI]], which he sometimes runs against each other on a hard task: "I'll just run Claude versus Codex or something like that."
+			- [[Amp]], whose "Oracle" he consults to "think deeply about what the edge cases might be."
+			- Agents in a separate terminal tab, "no more than two." He doesn't run "Gas Town-esque" setups, because he does the cleanup himself and doesn't enjoy it. See [[Gastown]].
+		- ### Workflow
+			- 1. Keep an agent working while he works, though not while he sleeps.
+			- 2. Split the work: he codes while an agent plans, or reviews while an agent codes.
+			- 3. For a hard task he doubts an agent will "crush," run two agents in competition.
+			- 4. Before he leaves or stops for the day, spend 30 minutes choosing a slow task, such as library research ("find all the libraries that have these properties that are licensed in this way") or an edge-case review of his vouching-system design.
+			- 5. Check on agents when he chooses. Desktop notifications stay off.
+		- ### Review and verification
+			- How much he reviews depends on the project. "If it's Ghostty, I'm reviewing everything that's going into it." For a family wedding website that stays up two months, makes no network requests and has no secrets, he checked that it rendered in three browsers and on his phone, and shipped it without reading the code.
+			- Agents need a way to validate their work, so tests matter more, and so does tooling that catches the agent's mistakes.
+		- ### What he won't delegate
+			- Review of Ghostty code.
+			- Hard thinking when he has the time: "If I had another two hours to work, I wouldn't need the agent to do that. I would have done it myself."
+			- Reading drive-by AI-written PRs to Ghostty. He closes them unread: "No idea if the code is good. Don't care. It's just policy."
+		- ### Opinions
+			- He loves agents for research.
+			- He wishes agent tools would stop opening PRs on their own. Claude opens a PR as a draft with no body, edits the body in, then reopens it for review, which gives it away: "one human a year would do that. And now it's happening three times a day."
+			- Slop is fine for a proof of concept you will throw away, and not in a PR to someone else's open source project.
+			- Editors, forges, CI/CD and testing are all open to change, more than at any point in his 20-year career.
+		- ### From his own post
+			- [My AI Adoption Journey](https://mitchellh.com/writing/my-ai-adoption-journey) (2026-02-05, which he says he wrote by hand) lays out six steps: drop the chatbot for an agent; reproduce your own work; run end-of-day agents for research and issue triage that report back without replying to issues; outsource the "slam dunks" one at a time in the background; engineer the harness through `AGENTS.md` and scripts; always have an agent running. At the time he managed a background agent for "10 to 20%" of a working day, using Amp's deep mode, which he describes as GPT-5.2-Codex.
+	- ## Sources
+		- [Episode page and Gergely Orosz's takeaways](https://newsletter.pragmaticengineer.com/p/mitchell-hashimoto)
+		- [YouTube recording](https://www.youtube.com/watch?v=WjckELpzLOU), with chapters
+		- [Snipd episode](https://share.snipd.com/episode/d7924de8-b7e1-41fc-8f37-6edee96f12f6)
+		- [Readwise highlights](https://readwise.io/bookreview/62118329): 72 Snipd snips, taken 2026-07-18 and 2026-07-19. Several snips cover the same passage, and each is kept.
+		- [My AI Adoption Journey](https://mitchellh.com/writing/my-ai-adoption-journey), Hashimoto's post from 2026-02-05
+		- Transcript: each snip's transcript is Snipd's, with speaker labels. The episode page offers a transcript, which did not load without signing in. YouTube refused the auto-captions download with HTTP 429 (Too Many Requests) on 2026-12-17, so this page has no chapter transcripts yet. Snips sit under the chapter that holds them, judged by topic and the order codekiln took them. The timestamps above are chapter start times.
+		- TODO Download the YouTube auto-captions for WjckELpzLOU, add per-snip timestamps and chapter transcripts as on the Peterman Pod page
+	- ## People and companies
+		- People: [[Person/Gergely Orosz]], host; [[Person/Mitchell Hashimoto]], guest; Armon Dadgar, HashiCorp co-founder
+		- Companies and projects: [[HashiCorp]], [[Vagrant]], [[Terraform]], [[Vault]], [[Ghostty]], [[AWS]], [[Microsoft]], [[Google]], VMware, [[Amp]], [[Claude Code]], [[Codex/CLI]], [[GitHub]]
+	- ## Video
+		- {{video https://www.youtube.com/watch?v=WjckELpzLOU}}
+			- ### {{youtube-timestamp 0}} Intro
+			  collapsed:: true
+			- ### {{youtube-timestamp 439}} HashiCorp origins
+				- #### How A Quiet Colleague Forced Mitchell To Learn Infrastructure
+					- Snipd: https://share.snipd.com/snip/c4564201-15e0-45e1-bfd8-521b6a346c9f
+					- Mitchell's boss taught him ops by removing comforts and assigning hands-on challenges, forcing rapid skill growth.
+					- Examples: unplugging his mouse, installing screen, then SSH and package managers, which pulled him into infrastructure work.
+					- [Readwise](https://readwise.io/open/1035330036)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- There was no Engine Yard, so you had to self-host, and Ruby on Rails hosting then was kind of difficult. So he was the guy who got all these projects hosted on dedicated servers, and I didn't know anything about that. And he ran Linux, and he had long black hair, and he didn't use a mouse and all these things that were so weird to me. And I was just intrigued. I just, he sat in the corner. He didn't want to talk to anybody. Um, and I just wanted to know more about what that world was. And luckily, despite appearances, he's very nice. And so, um, yeah, I, I think as soon as i showed a genuine interest started asking a lot of questions he started just giving me challenges like well the first challenge i remember he did Is he unplugged my mouse and it's funny because i i don't think there's an era of time where if you did that it probably would have been some kind of harassment or something but he literally Said unplugged my mouse and said you're never gonna work with mouse again so figure it out. I'm not going to tell you how. Just unplug my mouse, restart the computer. Your problem now. And took the mouse away. Took me about a week and I got really good with the keyboard. Harsh lesson. Harsh lesson. And once I got good with the keyboard, he said, okay, here's he installed screen on my early Tmux. He installed screen in my terminal and said, figure this out. You're going to use this now. There's no questions. You will use this. And he just slowly instilled on it on me. And as we got there, then it became, here's SSH.
+				- #### Mitchell's Early Infrastructure Fail Led To A Componentized Vision
+					- Snipd: https://share.snipd.com/snip/ca665c10-7002-42ed-8b83-4242d512ca59
+					- Mitchell failed building a scheduler-like system at the Seattle Project but documented missing pieces that later became components of HashiCorp.
+					- He kept a notebook listing declarative resource management and private networking ideas, some never built but many later implemented.
+					- [Readwise](https://readwise.io/open/1035330312)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- The job I got was basically to, very vaguely, to create, not the scheduler component, but create the ability to spin up all these nodes and a bunch of other stuff. It's very vague, but it was this infrastructure problem. And I completely failed at it. I tried for a quarter, but from a technical side, I just failed. And I wrote down on his notebook what I thought the pieces were missing that I couldn't solve this problem in a quarter, in a 10-week period. Like, why? Well, we need this, we need this, we need this.
+						- [[Person/Gergely Orosz]]
+							- It's interesting to see how structured Michel was in his approach in defining components that would later become parts of the Hashi stack. And this leads us nicely to our season sponsor, WorkOS. One thing I've learned from studying great engineers, Michel included, is that they're very deliberate about what they choose to build. Great engineers don't just ship fast. They think in systems. They understand leverage. And they're careful about what becomes part of their long-term service area. If you're building SaaS, especially an AI product, authentication and enterprise identity can quietly turn into a long-term investment. SAML edge cases, directory sync, audit logs, and all the things enterprise customers expect. WorkRose provides these building blocks as infrastructure so your team can stay focused on what actually differentiates your product. Great engineers know what not to build. If identity is one of those things for you, visit WorkROS.com. And with this, let's get back to Michelle's notebook with all the components he would end up building at HashiCorp.
+				- #### Vagrant Born From Billable Hour Pressure
+					- Snipd: https://share.snipd.com/snip/58c7fcc9-ded8-4c86-ad4d-6757f3f986b1
+					- Mitchell started Vagrant to solve repeated dev environment setup at a consultancy so he could jump into client projects quickly.
+					- He built Vagrant to double-click a reproducible VM, avoiding hours of unpaid setup time across changing Ruby/Rails stacks.
+					- [Readwise](https://readwise.io/open/1035330396)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- And I still have this notebook at my house here but the problems are really like you know i have no way to declaratively manage the different resources that are out there i have no way to Network these together in a private network um you know i wrote these things down and there's a lot of stuff there that i never ended up building but a subset of that was ultimately what Hosch group would end up building and i shared this with my undergraduate boss, who is Arman, who was my co-founder. Yep. Later became your co-founder.
+						- [[Person/Gergely Orosz]]
+							- Yes.
+						- [[Person/Mitchell Hashimoto]]
+							- He was my boss on the undergrad side. And I shared it with him as kind of an exit interview. Like, this is what it is. And then some period of time passed, not much, weeks passed. And he emailed me out of the blue and was like, do you want to do a startup together that you know you're a teenager and you have no idea what this commitment is you're like 21 or something At this point uh probably not even probably probably 19 or 20 yeah and he emailed me out of the blue just like do you want to do a startup like person you never met or you barely met never met Personally like all this stuff it's so funny and he emailed me that at like 11 30 near college i emailed him back in two minutes and said sure And he remembers thinking, wow, you're started So fast that he's just in. He's ready to go. That was sort of the start of our friendship. And again, there's overlapping pieces here, but I was also at the time working on something called Vagrant. And Vagrant came out of the consultancy, less the research project. It was solving the problem in this consultancy where we had new clients every two months and we had different teams. How do we create reproducible dev environments so I could go help somebody without
+				- #### How Vagrant Started From Consulting Pain
+					- Snipd: https://share.snipd.com/snip/7d39fdcd-e5b4-4926-85bc-24219d23fce0
+					- Mitchell built Vagrant to stop wasting consultancy hours on environment setup.
+					- He needed reproducible dev environments so he could jump into client projects quickly without billable-hour waste.
+					- [Readwise](https://readwise.io/open/1035330418)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- He was my boss on the undergrad side. And I shared it with him as kind of an exit interview. Like, this is what it is. And then some period of time passed, not much, weeks passed. And he emailed me out of the blue and was like, do you want to do a startup together that you know you're a teenager and you have no idea what this commitment is you're like 21 or something At this point uh probably not even probably probably 19 or 20 yeah and he emailed me out of the blue just like do you want to do a startup like person you never met or you barely met never met Personally like all this stuff it's so funny and he emailed me that at like 11 30 near college i emailed him back in two minutes and said sure And he remembers thinking, wow, you're started So fast that he's just in. He's ready to go. That was sort of the start of our friendship. And again, there's overlapping pieces here, but I was also at the time working on something called Vagrant. And Vagrant came out of the consultancy, less the research project. It was solving the problem in this consultancy where we had new clients every two months and we had different teams. How do we create reproducible dev environments so I could go help somebody without lot of billable hours? So this is a development environment that you could spin up quickly, right? Yeah, yeah, yeah. The metaphor I always had was, I didn't use Windows then, but the metaphor I always used was how could I double click and open a dev? Yeah, that was a metaphor I used because... It's a good one. Yeah, the problem we're having was any hour waste in a consultancy that you can't bill is just a waste. And so it was basically like, if somebody else is behind schedule, how can I jump in, help implement a feature and jump out? And we were in that era, just setting up the dev environment for a project might take you half a day.
+						- [[Person/Gergely Orosz]]
+							- And you couldn't bill that for the client, right? The client will
+				- #### Constraints Shaped Vagrant's Creation
+					- Snipd: https://share.snipd.com/snip/d0b17d9b-ce7a-418b-bd68-8ed17992f203
+					- Vagrant was born from consultancy constraints: spinning up reproducible dev environments quickly saved unbillable hours and prevented environment conflicts.
+					- Mitchell built it using free VirtualBox because as a college student he couldn't afford EC2 instances.
+					- [Readwise](https://readwise.io/open/1035330656)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- And we were in that era, just setting up the dev environment for a project might take you half a day.
+						- [[Person/Gergely Orosz]]
+							- And you couldn't bill that for the client, right?
+						- [[Person/Mitchell Hashimoto]]
+							- The client will only pay for the work. Yeah, you couldn't bill that for the client. So it'd be like four hours of work wasted. And it would probably mess up your dev environment for your actual client because you would be a different Ruby version, a different Rails version. And so you would kind of destroy both ends. And so Vagrant came out of that, which was, I just need to go over there. And what ended up becoming Vagrant up, sweet, you know, few minutes, let's help you for the next two hours. And then- And how build it back then was it some kind of virtual machine or yeah as with virtual box virtual oracle well it wasn't the sun then but um virtual box and and that's that's another Cool constraint which is that i was a college student so i had no money so this was expensive back then right uh virtual was expensive. VirtualBox was free and open source. I don't care about the open source side for that. I was never going to read it, but yeah, it was free. That was why I did it. And that's why I did that and not like EC2, which did come out by then. But I didn't do EC2 because I didn't have money to pay for these instances. So yeah, that was the constraints. And I like bringing that up because I think so much of software engineering is understanding constraints and working with these constraints. In your prior podcasts, they were called forces, like static and dynamic forces. It's that. And I think that helps create better software when you have constraints.
+			- ### {{youtube-timestamp 952}} Early cloud computing
+				- #### Betting On Multi‑Cloud Before It Was Popular
+					- Snipd: https://share.snipd.com/snip/c2979e53-ba25-43af-b266-07a2a4f6007e
+					- Mitchell and Armand started HashiCorp betting on multi‑cloud even when AWS dominated and others seemed unlikely.
+					- Their logic: economically huge markets attract competitors, so cloud would inevitably diversify (Azure, Google Cloud).
+					- [Readwise](https://readwise.io/open/1035330921)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- And I never really viewed it as this is going to be big I mean eventually I thought it was going to be big what I viewed it as is this is the better way to do it this feels like the better way to Do it just yeah at a base level like whether this wins or loses in the realm of markets and social like popularity I don't know but this felt good and so, that's what kind of pushed me towards It is. And I say this over and over, I'm really motivated by like, what's the most fun and what like feels right. And that it just felt right to me. I think where I started making the bet, me and Armand both started making some kind of bet, was not just when we started Hoshigorp, but we started Hoshigorp on the basis of like multi-cloud. And I really like to like contextualize that at the time we were starting this, which was like 2001 and 2012, which is that AWS was huge. Azure didn't really exist and Google Cloud didn't really exist. There was Google App Engine, right? It wasn't even Cloud. Correct. I used to use that when it was App Engine. Yeah. Yeah. And so in that context, as we were pitching these cloud agnostic tools, I mean, we got a lot of raised eyebrows being like, this is a waste of time because AWS is the only player in town. And our conviction was at that point, cloud is going to be huge. And anything that's economically huge, other people want a piece of that pie. And so you're not going to just have AWS. It'll be huge, but you're going to have these others pop up and
+				- #### Multi Cloud Bet Was Strategic Not Trend Driven
+					- Snipd: https://share.snipd.com/snip/fe860347-e3fa-4ad5-bd44-5c063f4a7ed9
+					- Mitchell and Armond bet on multi-cloud from day one because big cloud markets invite competitors.
+					- Their reasoning: cloud looked 'right' and any economically huge space would attract Microsoft, Google and others, so cloud-agnostic tooling made sense.
+					- [Readwise](https://readwise.io/open/1035330927)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- And I really like to like contextualize that at the time we were starting this, which was like 2001 and 2012, which is that AWS was huge. Azure didn't really exist and Google Cloud didn't really exist. There was Google App Engine, right? It wasn't even Cloud. Correct. I used to use that when it was App Engine. Yeah. Yeah. And so in that context, as we were pitching these cloud agnostic tools, I mean, we got a lot of raised eyebrows being like, this is a waste of time because AWS is the only player in town. And our conviction was at that point, cloud is going to be huge. And anything that's economically huge, other people want a piece of that pie. And so you're not going to just have AWS. It'll be huge, but you're going to have these others pop up and Microsoft is not going to sleep on it and Google's not going to sleep on it. And who knows who else? And who knows?
+				- #### Early Startups Went Cloud First
+					- Snipd: https://share.snipd.com/snip/dd2d646f-d5d2-4fa4-956d-4032b993fbcb
+					- By 2011–2012 most startups at San Francisco meetups were cloud-first, adopting AWS and abandoning dedicated server roles.
+					- Mitchell recalls not meeting anyone with dedicated servers at social events, signaling a major industry shift.
+					- [Readwise](https://readwise.io/open/1035331730)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- They're all a bunch of tech guys, right? And you'd be like, what are you working on? And there's two things I realized. One is all these companies are cloud-first. They're all just adopting AWS-first. There was no dedicated... So this was like in 2011, 2012 or so.
+						- [[Person/Gergely Orosz]]
+							- They just went and paid for cloud, which was brand new, right? The previous generation just had on-prem, I remember people, server rooms and server admins. They had roles for those. All that jazz.
+						- [[Person/Mitchell Hashimoto]]
+							- That was just gone. Gone. That must have been a massive shift. I literally can't think of one social event I went to where there was somebody that had dedicated servers. The only one is maybe Twitter.
+						- [[Person/Gergely Orosz]]
+							- Yeah, but I think we probably have to emphasize that this was a
+			- ### {{youtube-timestamp 1102}} The 2010s startup scene in SF
+			  collapsed:: true
+			- ### {{youtube-timestamp 1391}} Funding HashiCorp
+				- #### How Mitchell Self Funded HashiCorp's Early Days
+					- Snipd: https://share.snipd.com/snip/700985ab-8487-470a-bdc3-67a3cd19aeab
+					- Mitchell self-funded HashiCorp with $20,000 and paid himself $0 for the first six months.
+					- After six months Armand joined and they decided to raise because there weren't many other options then.
+					- [Readwise](https://readwise.io/open/1035332790)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- Just that so we incorporated um i self-funded um i i transferred twenty thousand dollars for my savings account into this corporate account initial funding um and i worked off of that. I paid myself $0 for the first six months. So the $20,000 was purely towards whatever things the company needed. That was the first six months. And then Armand joined after six months. And we decided to raise.
+				- #### Raise VC If You Need To Build Fast At Scale
+					- Snipd: https://share.snipd.com/snip/c733398a-96ad-4a1c-a27d-73c146457781
+					- Choose VC when you need to hire quickly to build a product suite that otherwise would take a decade to develop.
+					- Mitchell self-funded $20k, then raised because bootstrapping couldn't achieve the hiring and speed required for cloud-era windows.
+					- [Readwise](https://readwise.io/open/1035332893)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- Just that so we incorporated um i self-funded um i i transferred twenty thousand dollars for my savings account into this corporate account initial funding um and i worked off of that. I paid myself $0 for the first six months. So the $20,000 was purely towards whatever things the company needed. That was the first six months. And then Armand joined after six months. And we decided to raise. And the motivation there really is there weren't many other options. There were basically three options as i saw it then which was uh bootstrapping um right just like build something make money and as it becomes affordable continue to grow reinvest and Grow bootstrapping vc on the other side and then in the middle was like what i called patronage which was not not like not not patreon style stuff today. That infrastructure didn't exist. There was no subscriber-donate infrastructure then. Patronage was more like you might be able to convince a company like VMware to pay your salary for you to work on some idea, and the best example is Redis at VMware. And we kind of laid out this plan that we wanted to do, which at inception of the company included Terraform console. No, it included everything but vault. Vault came a little bit later. And we looked at that and said, if we bootstrap this, even if we hit it out of the park, this is going to take us like a decade just to like build the software. And that's in the best case scenario.
+				- #### Why HashiCorp Chose VC To Move Faster
+					- Snipd: https://share.snipd.com/snip/c2c7c6da-a787-4389-aef9-75d5b4f2a08d
+					- Mitchell saw bootstrapping as a decade-long path that would miss the fast-growing cloud window.
+					- To hire many engineers quickly and ship multiple products (like Packer then Terraform) they chose VC funding.
+					- [Readwise](https://readwise.io/open/1035332968)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- That infrastructure didn't exist. There was no subscriber-donate infrastructure then. Patronage was more like you might be able to convince a company like VMware to pay your salary for you to work on some idea, and the best example is Redis at VMware. And we kind of laid out this plan that we wanted to do, which at inception of the company included Terraform console. No, it included everything but vault. Vault came a little bit later. And we looked at that and said, if we bootstrap this, even if we hit it out of the park, this is going to take us like a decade just to like build the software. And that's in the best case scenario. This is just slow and and the problem with slow is that things have a window and and cloud is growing so fast that if we were that slow someone else was gonna do it their own way i mean that Was i guess that was the primary issue is we really just wanted to go fast you need you knew you needed to yeah i need to we need to hire many engineers right away and start building right
+						- [[Person/Gergely Orosz]]
+							- Away And so VC was the route we chose. Can you talk us through the first several products and what they do?
+						- [[Person/Mitchell Hashimoto]]
+							- We know Vagrant, but just for those who are less aware of what became the Hashi stack later, right? Yeah, let me see if I can still get these in order. I'm pretty sure I can. So this Vagrant was predated. The first product that came out of Hoshcore itself was a product called Packer. Kind of understated publicly but kind of underpins a lot of things in the industry to this day that's an image building tool so
+				- #### They Chose VC to Move Faster Than Bootstrapping
+					- Snipd: https://share.snipd.com/snip/e48e564d-b808-4f18-96bd-9a2892eded65
+					- Mitchell cautioned that bootstrapping would take a decade to build their planned product suite, risking losing the market window as cloud grew rapidly.
+					- They needed to hire many engineers quickly, so VC funding was chosen to accelerate development and seize the opportunity.
+					- [Readwise](https://readwise.io/open/1035333007)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- And we looked at that and said, if we bootstrap this, even if we hit it out of the park, this is going to take us like a decade just to like build the software. And that's in the best case scenario. This is just slow and and the problem with slow is that things have a window and and cloud is growing so fast that if we were that slow someone else was gonna do it their own way i mean that Was i guess that was the primary issue is we really just wanted to go fast you need you knew you needed to yeah i need to we need to hire many engineers right away and start building right
+						- [[Person/Gergely Orosz]]
+							- Away And so VC was the route we chose. Can you talk us through the first several products and what they do?
+						- [[Person/Mitchell Hashimoto]]
+							- We know Vagrant, but just for those who are less aware of what became the Hashi stack later, right? Yeah, let me see if I can still get these in order. I'm pretty sure I can. So this Vagrant was predated. The first product that came out of Hoshcore itself was a product called Packer. Kind of understated publicly but kind of underpins a lot of things in the industry to this day that's an image building tool so building amazon images vmware images etc um i'm not even Sure how much like publicly came out but there are whole cloud like multi-billion dollar cloud platforms that all of their official images are like the service images are built with Back everyone was trying to utilize this
+			- ### {{youtube-timestamp 1523}} The "Hashi stack"
+				- #### Vault Aimed To Solve Developer Secrets At Scale
+					- Snipd: https://share.snipd.com/snip/4f14142a-6c16-4e03-86ed-6740eddd1616
+					- Vault was built as secrets management to bring secure, team-level secrets (beyond local env vars) into production.
+					- Mitchell admits Vault didn't fully solve the developer secret problem despite those original ambitions.
+					- [Readwise](https://readwise.io/open/1035333215)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- And then was Vault. Vault is the easiest to describe. It's secrets management as core secrets management encryption grew to do a lot more things but that was it's like like well we have like our on your local developer machine you have you
+						- [[Person/Gergely Orosz]]
+							- Got like your environment variables and doing that at scale at a team level at a company level at a service services need to access all these stuff securely yeah it was much more focused On the production environment secrets.
+						- [[Person/Mitchell Hashimoto]]
+							- I had dreams and visions of really solving the developer secret problem, but Vault really never did that well.
+						- [[Person/Gergely Orosz]]
+							- Michelle just talked about secrets management, which turned out to be a pretty important focus area for him. In general, security is both very valuable, but also pretty hard to do well.
+				- #### Building Vault With Little Security Experience
+					- Snipd: https://share.snipd.com/snip/34c3a112-e514-4ff3-91c0-2e57937b8b5b
+					- HashiCorp built Vault early with almost no professional security engineers on the team.
+					- They were terrified, submitted Vault to multiple audits, and openly acknowledged their limited security background.
+					- [Readwise](https://readwise.io/open/1035339002)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- Secrets? And the secrets were not just, I forgot the words I used to describe this, but secrets were not just like passwords, but it was also like PII. So how do you protect emails and addresses and stuff for your customers? Or credit card numbers.
+						- [[Person/Gergely Orosz]]
+							- Credit card numbers. So Vault was core to all of that and continues to be. That is hard to build, something like that.
+						- [[Person/Mitchell Hashimoto]]
+							- Yeah, we were really scared when we built that actually because we
+				- #### Why Vault's Early Team Was Terrified
+					- Snipd: https://share.snipd.com/snip/98968cf1-00ef-449d-a528-a1b08651709c
+					- Mitchell admits the Vault team lacked seasoned security experts and felt scared building a secrets product.
+					- They paid tens of thousands for two external audits and privately shared betas with security experts for feedback.
+					- [Readwise](https://readwise.io/open/1035339021)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- Secrets? And the secrets were not just, I forgot the words I used to describe this, but secrets were not just like passwords, but it was also like PII. So how do you protect emails and addresses and stuff for your customers? Or credit card numbers.
+						- [[Person/Gergely Orosz]]
+							- Credit card numbers. So Vault was core to all of that and continues to be. That is hard to build, something like that.
+						- [[Person/Mitchell Hashimoto]]
+							- Yeah, we were really scared when we built that actually because we kind of hid the fact we never lied about it but nobody on the team that bill vault had more than one quarter of security Undergraduate security experience there was no professional security engineers from industry there was no professional security academics and uh yeah we built it we got a lot of Audits because of that. Like we were scared. So we did get a couple. For us, it was very expensive as a startup. We paid a couple firms tens of thousands of dollars for Vault 0.1 to audit it.
+				- #### Building Vault With No Security Experts
+					- Snipd: https://share.snipd.com/snip/4cc77d10-de4d-4275-b733-8417c1d13661
+					- HashiCorp built Vault early with little formal security experience and paid tens of thousands for external audits.
+					- They shared private betas with security experts for feedback and later hired professionals to improve the product experience.
+					- [Readwise](https://readwise.io/open/1035339424)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- We paid a couple firms tens of thousands of dollars for Vault 0.1 to audit it. We paid two. We shared the early beta with a lot of people who were security experts in order to review it. Not publicly, just privately. We got a lot of good feedback.
+						- [[Person/Gergely Orosz]]
+							- But yeah, we didn't want that exposed in a sense. Yeah, I understand, but I mean, it kind of validates that you can build good stuff with, I guess, people who might not have the experience, but I guess people were learning, right?
+						- [[Person/Mitchell Hashimoto]]
+							- Yeah, the security stuff ended up, we really quickly hired professionals that helped the product and the security stuff was always pretty But I think what it really showed was what The security industry needed was a shift in user experience more than a shift in what it did. Because what we were doing was not fundamentally different than existing multi-hundred million, billion dollar companies that already existed. But the experience, the way you interface with it was dramatically different. And that was, I think, a good example of that. Yeah.
+						- [[Person/Gergely Orosz]]
+							- And after Vault came? Nomad. Nomad. Yeah.
+						- [[Person/Mitchell Hashimoto]]
+							- Nomad, which was our scheduler, which was a couple years late to the market. You say scheduler. Was it not an orchestrator? I always described it as scheduling. What did it do? Simple thing. You have a pool of compute. It finally solved that problem that I had in undergraduate you have a pool of compute you have an app that has a certain set of requirements and it needs to find the place to run it yeah
+			- ### {{youtube-timestamp 2128}} An early failure in commercialization
+				- #### Open Source First Over Early Business
+					- Snipd: https://share.snipd.com/snip/6d8f42ea-305a-40e9-8bde-f71d8f1b74f5
+					- Mitchell prioritized shipping technology as open source even when the business was uncertain.
+					- He expected the community to carry good ideas forward, treating the company as secondary to product distribution.
+					- [Readwise](https://readwise.io/open/1035339522)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- It. Build it in five years and figure it out.
+						- [[Person/Gergely Orosz]]
+							- That was literally it.
+						- [[Person/Mitchell Hashimoto]]
+							- Yeah, that was literally it. And, you know, it was all open source. And I always had this mentality, which was like, if the company fails, it doesn't matter. Because if there're good ideas, the open source community will just continue. And so I don't think I would ever tell that to my investors at that time. But I had this idea, which is like the technology was the most important thing to get out into the world. The business, I really sure hope we could figure it out, but it's not the most important thing.
+						- [[Person/Gergely Orosz]]
+							- And for those engineers who are thinking of becoming founders or, you know, might be founders, how did this work with your investors?
+				- #### How HashiCorp Turned Open Source Traction Into A Business
+					- Snipd: https://share.snipd.com/snip/c1113370-25c0-4c47-90ab-1f058cb69a0f
+					- Mitchell frames fundraising stages: seed to build product, A shows hints of product–market fit via open source signals, B proves product–market fit but not repeatable revenue.
+					- HashiCorp had millions of downloads and zero revenue, then iteratively raised to solve the business model.
+					- [Readwise](https://readwise.io/open/1035339607)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Gergely Orosz]]
+							- Or they just believe that eventually you guys will figure it out. Or they sell some kind of traction with like open source. It's traction. And I don't think what we did was atypical for Silicon Valley.
+						- [[Person/Mitchell Hashimoto]]
+							- So the really broad hand wavy way I like to describe it is, you know, your seed is about building the product. You don't even know if there's product market fit. You're just guests. Not you're, you're making educated guests, but you're building something, getting the A. You've sort of proven hints of product market fit, but you definitely don't have it yet. You've proven hints. And then when you get the B, you've proven product market fit, and now you haven't really proven repeatable revenue. You now have hints of revenue, but you know the product is useful. You know people like the product and want to use the product and maybe want to pay for the product but you don't know exactly how to get everybody to pay for the product and then cd and so On it's just continuing to build the repeatable revenue machine and so with that framework in mind we were on the right track it was basically like to build the product um we had clear Product market fit by the a in terms of the open source, right? We had millions of downloads, a lot of stars on GitHub, all sorts of signals that showed that this was resonating. We had zero revenue. And so, you know, it was raise money and slowly, slowly get closer and closer to solving the business problem. And I think we were just a year or two late or like later than the average startup. But the general keyframes were the same, just on the slightly wrong timeline, I guess.
+						- [[Person/Gergely Orosz]]
+							- And then when you decided to do a business, this was you already had the hashi stack and then you built managed offerings, I remember.
+				- #### Why Selling Open Source Software Fails Without Clear Budget Owners
+					- Snipd: https://share.snipd.com/snip/9afb2f86-19df-4d75-a836-e1ca465e15ee
+					- Companies will pay for software but will fight over which budget owns it.
+					- HashiCorp's Atlas failed because different orgs (security, networking, infrastructure, dev tooling) each refused responsibility, blocking purchase.
+					- [Readwise](https://readwise.io/open/1035339669)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- But the general keyframes were the same, just on the slightly wrong timeline, I guess.
+						- [[Person/Gergely Orosz]]
+							- And then when you decided to do a business, this was you already had the hashi stack and then you built managed offerings, I remember. Yeah, our first foray into commercialization was a total failure.
+						- [[Person/Mitchell Hashimoto]]
+							- It was this idea. Oh, really? We had this product that some people you had you would have to have been a diehard like HashiCorp product fan to know this but we had this first product that was called Atlas and the idea Was commercially shipping the vision of running all the products and so that you know there's a couple death knells there um one of them was that you had to run all the products and so if You were just like a vault user you had a really impossible time buying or buying into our commercial product and the second was just that it was just a huge problem to like attach on to Regardless of the option required you're trying to solve the problem that multiple different buying organizations in a company were fighting over. So like even the people who had adopted all our tools, we ran into the problem of who pays for it. It wasn't as simple as engineering paying for it. Correct. I think one of the lessons that I would have, you know, I would have for engineers that become founders that don't have a business background. One of the tough lessons I had to learn is that companies want to pay for software, but they will fight over whose budget owns that budgets are important yes so the budget has to exist and If it looks like a networking problem they're gonna say oh networking should pay for that so they so i have more budget to buy my other toys that i want
+				- #### Who Pays for Platform Software Determines Success
+					- Snipd: https://share.snipd.com/snip/d78af5aa-bd29-4ae9-afae-e2a81095075c
+					- Companies will fight over which budget owns a platform product, blocking purchases even when teams adopt the tools.
+					- Hashimoto: a product that spans security, networking, infra, and dev tooling became unsellable because no single budget claimed it.
+					- [Readwise](https://readwise.io/open/1035339714)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- Correct. I think one of the lessons that I would have, you know, I would have for engineers that become founders that don't have a business background. One of the tough lessons I had to learn is that companies want to pay for software, but they will fight over whose budget owns that budgets are important yes so the budget has to exist and If it looks like a networking problem they're gonna say oh networking should pay for that so they so i have more budget to buy my other toys that i want or i can hire more people or yeah it Could get broken down into like vendor budgets it could already be earmarked for external purchase but yeah so we have this product that was like, does security pay for it? Does networking pay for it? Does infrastructure pay for it? Like, does dev tooling pay for it? Like, where does this go? And it's just that Spider-Man meme where everyone's pointing at each other. Ultimately, you don't sell anything. And so that was a failure for that reason. So I don't remember the total time we chased this down, but we had a board meeting for sure on a Friday. And board meetings were usually on Fridays. And we had this board meeting. We're based in the city of San Francisco. Board meetings were an hour south in real Silicon Valley. And it didn't go well. There was no yelling. There was nobody saying, you guys are messing up. There was nothing like that. It was just the way I describe it is when your parents aren't happy with you, but they don't have to say that they're not happy with you. But you know they're not happy with you. We had this board meeting. We drove home.
+			- ### {{youtube-timestamp 2308}} The open-core pivot
+				- #### Atlas Flop Forced The Open Core Pivot
+					- Snipd: https://share.snipd.com/snip/42d15f34-ea19-432e-a070-c7d36c7cc43a
+					- HashiCorp's first commercial attempt, Atlas, failed because it required customers to run and buy across all products and hit multiple internal budget owners.
+					- The board meeting and a weekend whiteboard led them to pivot to per-product open core selling Vault first to a clear buyer with an obvious budget.
+					- [Readwise](https://readwise.io/open/1035339897)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- Total failure. It was this idea. Oh, really? We had this product that some people you had you would have to have been a diehard like HashiCorp product fan to know this but we had this first product that was called Atlas and the idea Was commercially shipping the vision of running all the products and so that you know there's a couple death knells there um one of them was that you had to run all the products and so if You were just like a vault user you had a really impossible time buying or buying into our commercial product and the second was just that it was just a huge problem to like attach on to Regardless of the option required you're trying to solve the problem that multiple different buying organizations in a company were fighting over. So like even the people who had adopted all our tools, we ran into the problem of who pays for it. It wasn't as simple as engineering paying for it. Correct. I think one of the lessons that I would have, you know, I would have for engineers that become founders that don't have a business background. One of the tough lessons I had to learn is that companies want to pay for software, but they will fight over whose budget owns that budgets are important yes so the budget has to exist and If it looks like a networking problem they're gonna say oh networking should pay for that so they so i have more budget to buy my other toys that i want or i can hire more people or yeah it Could get broken down into like vendor budgets it could already be earmarked for external purchase but yeah so we have this product that was like, does security pay for it? Does networking pay for it? Does infrastructure pay for it? Like, does dev tooling pay for it? Like, where does this go? And it's just that Spider-Man meme where everyone's pointing at each other. Ultimately, you don't sell anything. And so that was a failure for that reason. So I don't remember the total time we chased this down, but we had a board meeting for sure on a Friday. And board meetings were usually on Fridays. And we had this board meeting. We're based in the city of San Francisco. Board meetings were an hour south in real Silicon Valley. And it didn't go well. There was no yelling. There was nobody saying, you guys are messing up. There was nothing like that. It was just the way I describe it is when your parents aren't happy with you, but they don't have to say that they're not happy with you. But you know they're not happy with you. We had this board meeting. We drove home. Armand and I, complete drive home was silent. It's Friday night, so usually what we do is we go straight to... Armand lived in the city and I lived in L.A. Already, but we'd go straight back to Armand's place and just have a glass of wine, debrief, talk through things. And we didn't talk in this car right home. Armand drove straight to the office. I didn't question that. We went into the office, sat at a table not much larger than this. The only difference was there would be a whiteboard here. I think one of us at that point said, well, that didn't go well. We both knew it. We didn't feel good. Sequence of events here is now very fuzzy, but at a certain point, we decided, let's play this experiment, where if there was no sunk cost, if we were starting from scratch, what would We do differently today? We whiteboarded all this stuff. What we whiteboarded out was per product, enterprise products, and doing Vault first, and all this stuff. We wrote it out. Spent some amount of time there. It's still Friday. It might be Saturday in terms of the time of day, but it's still friday i think it was armand who looked at the board and goes why don't we just do that like why not like and and and i was like Yeah why not so we decided over the course of that weekend to just throw it all away just throw everything we were doing before way we had two paying customers we're like just breach contract. I don't know, like figure it out, like get out of it. We're done. And we convened an all hands meeting on Monday, probably only about 20, 30 people in the company that time, but we convened an all hands meeting over zoom. Um, and we might not have used zoom then, but whatever video chat. And we said, okay, we're switching directions. We are now enterprise as our customer, open core per product. We would have this open source and we would have a forked version internally that had closed source features. It was a fork, but yeah. Open core business model. Armand and I thought people would quit. Like we thought we would lose, like we'd have exact number. We thought it would shatter some level of confidence and like, wow, these guys have no idea what they're doing. We didn't have any idea what we were doing. And, you know, OpenCore, even then, had a bit of an icky taste in people's mouth.
+				- #### Customer Questions Revealed The Right Product Focus
+					- Snipd: https://share.snipd.com/snip/cbb9162a-03c0-4599-b7a3-7291b1a27f5b
+					- HashiCorp shifted after listening to customers who repeatedly asked about secrets replication, which pointed to a concrete enterprise need.
+					- They built a focused Vault enterprise feature first: cluster replication within a single region to solve that at-scale problem.
+					- [Readwise](https://readwise.io/open/1035340317)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- And what was different of this approach? Yeah, I mean, part of it just comes down to like the classic startup, like listen to your customer. And we should have listened from the beginning because our potential customers were screaming at us to do what we ended up doing, which is we would give these pitches about adopt all The products and buy this pie in the sky thing. And there were so many meetings where someone would be like, okay, I'll think about that. But how do you replicate your secrets involved? You know, they would just like ask these questions where if you, if I was just listening, I was so blinded. A lot of us were blinded, but I was so blinded. If I was just listening, I'd be like, wait, a lot of people are asking about secrets replication. And that's an at-scale problem. Maybe we could close source that, right? Like, that's what we ended up doing. That was our first feature with secrets replication, not even across data centers.
+				- #### Enterprise Buyers Value Contracts Over Licenses
+					- Snipd: https://share.snipd.com/snip/bfea1987-eeb4-4d8a-b7dc-92f8d4862a54
+					- Enterprise buyers don't care about open source; they want commercial agreements, support and legal protections.
+					- That reality drove HashiCorp to close-source enterprise features and build docs, audits and POCs to win procurement and budgets.
+					- [Readwise](https://readwise.io/open/1035342628)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- Get asked on the open source side all the time, but these buyers, like corporate buyers do not care at all about open source. They don't care at all. Like they need a commercial agreement. And so the closed source nature of it, like, some people needed, like, legal protections around, like, code escrow in terms of downtime and stuff like that. That was about the extent of it. Otherwise, they were like, you know, we need support. We need proof of concept to prove it works. We need some white papers in terms of, like, customers scale, blah, blah, blah. And yeah, that's what we had to build up after that and get going.
+			- ### {{youtube-timestamp 2888}} Taking HashiCorp public
+				- #### Traveling Every Eight Days Shaped My Work Rhythm
+					- Snipd: https://share.snipd.com/snip/a479ec4e-cd56-4bf1-9924-07e2a4d3124f
+					- Mitchell Hashimoto traveled obsessively after Terraform launch, often being in a new place at least every eight days for nine years.
+					- During that time he coded on the road, built scripts to cope with patchy Wi‑Fi, and iterated a travel coding system.
+					- [Readwise](https://readwise.io/open/1035343016)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- Many yeah yeah, and no one was a clear winner. It was a warring market, but like that first year, 2014, when we came out to Airform, I, you know, at that time, one of my marketing strategies was I was at every conference. I went, I traveled an obscene amount. I was speaking wherever I could, but even if I couldn't speak, I was going to talk to people. And there was actually a little anecdote here was when the COVID lockdowns happened in March 2020. My wife and I had nothing to do. And we didn't have kids yet. And we opened up our calendars. And we realized that it was a we had been dating since 2012. And the first time in almost 10 years of our relationship that I will have been in the same place longer than eight days. No. For almost 10 years, nine years, for nine years straight, I had been somewhere different at least every eight days. That's how much you traveled. That's how much I traveled, yeah. And I know there's consultants that travel a lot more and stuff, but I was traveling a lot. I was coding a lot. I was doing all these things. You must have coded that while you traveled as well. All the time, yeah. I had a whole system.
+				- #### How Mitchell Gets Productive While Traveling
+					- Snipd: https://share.snipd.com/snip/77665b29-cd07-45ca-b2c1-4786e028c43d
+					- Plan work ahead by pre-selecting issues and breaking them into 10–15 minute tasks.
+					- On planes Mitchell commits locally to small bug fixes only, avoiding heavy design or multi-hour flow work.
+					- [Readwise](https://readwise.io/open/1035343146)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- And I know there's consultants that travel a lot more and stuff, but I was traveling a lot. I was coding a lot. I was doing all these things. You must have coded that while you traveled as well. All the time, yeah. I had a whole system. When I started traveling, in- Wi-Fi didn't exist. Yeah, exactly. Even now it's kind of patchy. Yeah, so I wrote these scripts that I ended up iterating on, but mostly used, where I downloaded all the GitHub issues. And I categorized them. And I would just break it down into tasks that none took more than 10 to 15 minutes and I just created this list and and when I was on the plane I would just one by one bust them out there's no Internet so just commit them locally yeah and then I would get back and and some people used to notice this because I would land and you would get this push and people would get these email Notifications were like 30 issues were closed all at once. Wow. But I found the key was pre-planning what issues you were going to work on. I did that online on the ground. Yeah. And then breaking them down into 15 minute chunks because I found it was really hard to get into like multi-hour, even when I was traveling to like Japan or something, it's really hard To get into like multi-hour flow on an airplane. So I was like, I'm only going to work on the stuff that isn't like heavy design work. None of that. It's just like bug fixes, right? Like just cleaning stuff up. And so that was my process.
+				- #### Traveling Promoted Terraform By Chunked Offline Work
+					- Snipd: https://share.snipd.com/snip/4b663d51-53a3-4120-a76b-00c10c524615
+					- Mitchell traveled obsessively to conferences to promote Terraform and often worked on planes by pre-categorizing small 10–15 minute GitHub tasks to fix offline.
+					- That travel routine produced bursts of hundreds of issue fixes landed immediately after flights.
+					- [Readwise](https://readwise.io/open/1035343153)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- You must have coded that while you traveled as well. All the time, yeah. I had a whole system. When I started traveling, in- Wi-Fi didn't exist. Yeah, exactly. Even now it's kind of patchy. Yeah, so I wrote these scripts that I ended up iterating on, but mostly used, where I downloaded all the GitHub issues. And I categorized them. And I would just break it down into tasks that none took more than 10 to 15 minutes and I just created this list and and when I was on the plane I would just one by one bust them out there's no Internet so just commit them locally yeah and then I would get back and and some people used to notice this because I would land and you would get this push and people would get these email Notifications were like 30 issues were closed all at once. Wow. But I found the key was pre-planning what issues you were going to work on. I did that online on the ground. Yeah. And then breaking them down into 15 minute chunks because I found it was really hard to get into like multi-hour, even when I was traveling to like Japan or something, it's really hard To get into like multi-hour flow on an airplane. So I was like, I'm only going to work on the stuff that isn't like heavy design work. None of that. It's just like bug fixes, right? Like just cleaning stuff up. And so that was my process.
+				- #### Work In 15 Minute Chunks While Traveling
+					- Snipd: https://share.snipd.com/snip/5ede38f1-6a36-48e6-b2c6-7c15e2aac0c3
+					- Break tasks into 10–15 minute chunks and pre-plan them on the ground before a flight.
+					- Mitchell Hashimoto committed locally offline on planes, then pushed many small fixes after landing to stay productive.
+					- [Readwise](https://readwise.io/open/1035343275)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Gergely Orosz]]
+							- In 2021, HashiCorp went public. What is it like to go public, both in terms of preparing for it? How did it feel? What changed after?
+						- [[Person/Mitchell Hashimoto]]
+							- On the prep side, I don't have the full answer because I also stepped down from the executive team about maybe six months before we went public so i was part of some of the planning and obviously I was very aware that we were planning to go public and but um like for example i wasn't part of the road show or any of that but yeah you know from my seat the parts that i was part of the parts That i had visibility onto I mean it's it it takes over a year to do it so there's a lot of prep and and there's some funny things that you do like you do you start running like a public company At least two quarters before you're public um I don't remember what the drop dead date is but there's a date where you could just like cancel going public and it's pretty close like it's Like very, to when you actually like have that day. So you, you kind of run like a public company and to the point where you do mock earnings calls, like you actually with a conference room table, your investors are the public investors That aren't in the room. They go somewhere else and they talk over the speaker phone and ask you the types of questions. Your CFO or vp of finance gives the full report of the quarter they try to frame the types of questions again you run it and you try to figure out like whether it's running well enough i guess And that's sort of what the prep feels like and there's
+				- #### Preparing To Run A Public Company Before IPO
+					- Snipd: https://share.snipd.com/snip/c26c26d2-ee1d-43c3-8249-d24adef49d89
+					- HashiCorp rehearsed public-company life for over a year, running mock earnings calls and treating investors as if public already.
+					- The process included secrecy rules and removing past public comments to avoid appearing to influence the market.
+					- [Readwise](https://readwise.io/open/1035343320)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- So you, you kind of run like a public company and to the point where you do mock earnings calls, like you actually with a conference room table, your investors are the public investors That aren't in the room. They go somewhere else and they talk over the speaker phone and ask you the types of questions. Your CFO or vp of finance gives the full report of the quarter they try to frame the types of questions again you run it and you try to figure out like whether it's running well enough i guess And that's sort of what the prep feels like and there's an obscene amount of secrecy because um from regulation standpoint, you can't talk about any of this. And so, I mean, you can look back at even the dumb stuff like hacker news comments. Like, I just want radio. It's the clearest signal that a company is going to go public because I want radio silent on every topic because everything became questionable. I remember there was just a point because there was a hacker news comment i gave like eight months before we went public and our general counsel like in the middle of the night was like
+						- [[Person/Gergely Orosz]]
+							- You have to delete that after he talked to me i was like i could see how that might affect things but like i didn't realize the matter and i ended up deleting it and is this because you're Not supposed to give public
+			- ### {{youtube-timestamp 3118}} The almost-VMware acquisition
+				- #### 1min Snip (untitled by Snipd)
+					- Snipd: https://share.snipd.com/snip/a38d5ad4-5f06-401c-b90a-7480cf6ed7f9
+					- [Readwise](https://readwise.io/open/1035344345)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- Letter of intent the loi was it was one page um you know it was it's basically like a non like semi-binding promise that we're pursuing buying you uh no number on there it's just like kind Of still no number yeah well verbally yeah they're not writing anything down they're not putting anything in email none of that it's just verbal and so at that point verbally we had gotten A drop of 20 million dollars which doesn't sound that much.
+						- [[Person/Gergely Orosz]]
+							- Well, yeah, but we're...
+						- [[Person/Mitchell Hashimoto]]
+							- I'm 23 years old. Oh, yeah, the three of you 23 years old. I'm 23 years old. Me and Armand together own 70% of the company. Okay, yeah. Yeah, it sounds interesting, to say the least. What I tell people is you start, you start thinking about the things you will buy is you start, that's the, that's the, it's a dangerous path. That's the, that's what happens. And we had advice from people who said it's like phenomenally too low, like wildly too low.
+				- #### Turning Down VMware's Dream Killing Offer
+					- Snipd: https://share.snipd.com/snip/b2625daa-40b7-4be5-b52e-0a0beb238921
+					- Mitchell describes getting a verbal LOI from VMware with a ~$20M verbal offer and later a verbal rise to ~$40–50M while still 23 and majority owners.
+					- He and Armand felt cold feet because the money would kill their product dreams and make the deal meaningless to VMware.
+					- [Readwise](https://readwise.io/open/1035344422)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- Oh, yeah, the three of you 23 years old. I'm 23 years old. Me and Armand together own 70% of the company. Okay, yeah. Yeah, it sounds interesting, to say the least. What I tell people is you start, you start thinking about the things you will buy is you start, that's the, that's the, it's a dangerous path. That's the, that's what happens. And we had advice from people who said it's like phenomenally too low, like wildly too low. So go ask much higher. And we asked, I don't remember anymore but we asked for maybe like 40 or 50 or something and they just said yes they said okay and then you know it's like way too low and uh and that was verbal Too so there was nothing binding about that yes it was just it was and it wasn't like yes it was more like okay we'll work on that you know but very positive yeah a bit like in this indirect It's an indirect business sense in the indirectirect, yes. And it turned into come meet the CEO of VMware. You know, like clearly they're interested because we're like climbing still. Armand and I, we kind of started getting cold feet because it's, it's the way we described it is it's a dream killing amount of money. It's like you would take the money, but you're too small to be important to the company like VMware.
+						- [[Person/Gergely Orosz]]
+							- So they're going to just... Because even though it's like so much money... Personally, it's so much money. But you know that at a VMware level, I guess you see the revenue there, all that.
+						- [[Person/Mitchell Hashimoto]]
+							- You realize that for them, it's not a big deal. It's meaningless to them. Yeah, it's meaningless. That's crazy. That messes with your mind, you know? Yeah, yeah. So it becomes this thing where it's like, personally, your life could change.
+				- #### How We Chose a Deal Number With Regret Minimization
+					- Snipd: https://share.snipd.com/snip/61c7e91f-1399-40d5-bcab-f73a0680ac72
+					- Mitchell and Armand used a regret minimization framework to pick the minimum price that would make selling worth it if their project died.
+					- They independently picked similar targets, settled on $100M, felt wrong but stuck to it and asked.
+					- [Readwise](https://readwise.io/open/1035344568)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- Yeah yeah yeah he's very mature and armand very maturely came up with the uh i forgot where it comes from but the the risk minimization not risk um the um regret minimization framework He was like what personally on your own go think and i'll do the same and let's come up with a number that if we walked in the next day and they said, we're killing everything. You're going to go work on ESX for the next four years. Cause we had, we were going to have a walk up no matter what you're going to work next four years that we would be like, cool, this was worth it. Like what's the minimum, no regret or minimum regret. We came back and I don't remember what exactly our numbers were, but they were pretty close. And we ended up at a hundred and we, so we're like, it felt so wrong, like how could we possibly ask for 100? But we're like, we
+				- #### Early VMware Buyout Nearly Killed Terraform's Future
+					- Snipd: https://share.snipd.com/snip/6c227af7-d949-49df-b0ea-75430d009758
+					- VMware approached the tiny three-person HashiCorp early and offered a low bid; Mitchell and Armond used a regret-minimization number to negotiate and the board vote later failed.
+					- They nearly sold at ~$20M verbally, later asked for $100M, and the VMware board ultimately voted no, which preserved HashiCorp's future path.
+					- [Readwise](https://readwise.io/open/1035344664)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- Lot of accounts afterwards that it was very close. It came down to like one vote on the VMware board, was what I heard. About two years in the company, we were only three employees, including me and Armand. So we had one employee, I guess. It was two founders and employees, three of us. We got approached by VMware. You know, I didn't know what this would be like. And it is not what it isn't, is they don't show up and say, we would like to buy you. No? No. That would be too obvious. The way it happens is you get an email from some low-level business development person that wants to just talk vaguely. And the vague talk is they're not interested in buying you. One of the jobs of business beading people at large companies is just to have an understanding of the ecosystem. So it's really just like, let have an understanding they might have had an executive tell him or her to go talk to this company there might already be an executive kind of poking around But yeah so it kind of starts out that way it turns into would you like to come by our offices and meet in person um oh our VP of engineering swung by let's talk to him nice to meet you. Then I think this is our actual timeline. And then I think there was a dinner where there was three VMware executives at the dinner. At that point, we thought they might be interested, but it was still so...
+						- [[Person/Gergely Orosz]]
+							- Wow, so much dancing.
+						- [[Person/Mitchell Hashimoto]]
+							- Oh, this is months before there was even an offer. It was still so social. Like we drank, we talked about our hobbies and interests and very not about, I mean, very basic about like tech. It's really more of a vibe. So you'd go to dinner and then it started to get more serious. We spent more time in Palo Alto, the VMware offices where we started talking about partnerships, about how, VMware help our products more? And it starts about partnerships, and then it turns into hypothetical, if you had the resources of VMware, what would you do? We're like six meetings in at this point. There's no offer of anything. And then at a certain point, honestly, we were getting tired of it because nothing was happening. It sounds're a startup and you're going to all these meetings oh and i don't even live in the bay area so i was flying up all the time it was a waste of time and um and to a lot of founders that Is the warning i give them is m&a becomes a waste of time so i have another i'm an immersion acquisition acquisition becomes a waste of time so i'll tell you another anecdote after this But um ultimately we kind of politely had the like okay let's like shit or get off the pot kind of conversation and they uh put an loi in front of us which is a letter of intent letter of intent The loi was it was one page um you know it was it's basically like a non like semi-binding promise that we're pursuing buying you uh no number on there it's just like kind of still no number Yeah well verbally yeah they're not writing anything down they're not putting anything in email none of that it's just verbal and so at that point verbally we had gotten a drop of 20 million
+						- [[Person/Gergely Orosz]]
+							- Dollars which doesn't sound that much. Well, yeah, but we're...
+						- [[Person/Mitchell Hashimoto]]
+							- I'm 23 years old. Oh, yeah, the three of you 23 years old. I'm 23 years old. Me and Armand together own 70% of the company. Okay, yeah. Yeah, it sounds interesting, to say the least. What I tell people is you start, you start thinking about the things you will buy is you start, that's the, that's the, it's a dangerous path. That's the, that's what happens. And we had advice from people who said it's like phenomenally too low, like wildly too low. So go ask much higher. And we asked, I don't remember anymore but we asked for maybe like 40 or 50 or something and they just said yes they said okay and then you know it's like way too low and uh and that was verbal Too so there was nothing binding about that yes it was just it was and it wasn't like yes it was more like okay we'll work on that you know but very positive yeah a bit like in this indirect It's an indirect business sense in the indirectirect, yes. And it turned into come meet the CEO of VMware. You know, like clearly they're interested because we're like climbing still. Armand and I, we kind of started getting cold feet because it's, it's the way we described it is it's a dream killing amount of money. It's like you would take the money, but you're too small to be important to the company like VMware.
+						- [[Person/Gergely Orosz]]
+							- So they're going to just... Because even though it's like so much money... Personally, it's so much money. But you know that at a VMware level, I guess you see the revenue there, all that.
+						- [[Person/Mitchell Hashimoto]]
+							- You realize that for them, it's not a big deal. It's meaningless to them. Yeah, it's meaningless. That's crazy. That messes with your mind, you know? Yeah, yeah. So it becomes this thing where it's like, personally, your life could change. But this thing that we both were truly passionate about, like the thing i wanted to work on more than anything else would end in a sense because you know i would probably get thrown into Like working on esx or something you know and you would get a manager of a vm where you're not even the ceo the executives make it sound like they're going to do all this stuff with your products But like that's just one executive in a cog of corporate machinery so we started getting cold fee being like if they're interested maybe we're on to something if we're on to something Do we want to sell out early and sell out in a way where our dream dies that's why I was like a dream killer Armand very maturely and he's two years younger than me so he's 21 at this time no He sounds like the older one yeah yeah yeah yeah he's very mature and armand very maturely came up with the uh i forgot where it comes from but the the risk minimization not risk um the um Regret minimization framework he was like what personally on your own go think and i'll do the same and let's come up with a number that if we walked in the next day and they said, we're Killing everything. You're going to go work on ESX for the next four years. Cause we had, we were going to have a walk up no matter what you're going to work next four years that we would be like, cool, this was worth it. Like what's the minimum, no regret or minimum regret. We came back and I don't remember what exactly our numbers were, but they were pretty close. And we ended up at a hundred and we, so we're like, it felt so wrong, like how could we possibly ask for 100? But we're like, we said this is what we're going to do, and we stuck to it. So we went back, we asked for 100, and it wasn't a no. And it wasn't a yes. This one had a lot more hesitance. It was a lot more like, we'll get back to you, right? Like, I don't know. But it wasn't a no. And basically, they came back to us and said, this requires board approval. So we're convening a board meeting next week. Like, unplanned. That's not when they're board meeting. We're convening the VMware board. We're going to vote on this. And then we heard that the vote didn't pass.
+			- ### {{youtube-timestamp 3550}} Mitchell’s take on AWS, GCP and Azure
+				- #### Working With AWS Felt Like Walking On Eggshells
+					- Snipd: https://share.snipd.com/snip/860ad2e7-7d11-4c8a-8ba2-5c9fc2f042f8
+					- AWS felt arrogant and slow to collaborate; HashiCorp had to pressure AWS to support the Terraform AWS provider after years of little help.
+					- Mitchell describes a two-year fear that AWS could simply launch competing managed services at any time.
+					- [Readwise](https://readwise.io/open/1035345071)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- Is while I was at HashiCorp, I always had to be very careful about what I said about any of the cloud providers because we're partners with all of them. We're partners. And I didn't want to insult anyone. And so I was just very professional about all their relationships. And then like... We like all of them. Yeah. Or just say nothing. Or just say nothing. Give them nothing nice to say. Don't say anything at all. And then I left and I was still... I kept that up because it was too close. I was still flying too close to the sun, they say and they didn't have time to ask for i was like yeah like my opinion doesn't really matter and um yeah so my to answer your question um my broad
+						- [[Person/Gergely Orosz]]
+							- View of all them was that aws was really arrogant annoyingly arrogant was how i describe it and then when you say arrogant like can you help us understand like how you work with them or
+						- [[Person/Mitchell Hashimoto]]
+							- What part of them or like is it just general yeah i'll start disclaiming this though that you know we worked with so many people there that there were individuals and all of them were awesome And nice and kind so i'm not trying to make like individual judgments here it was just more of like how all of it came together and how it felt as a whole. So by arrogant, I mean, it always felt like they were doing us a favor at every turn in terms of partnerships, in terms of just getting a meeting with them. It always felt like you should be thankful that we're spending time talking to you. And not just that, but also like there was always this subtle vibe of like, we will just spin up a product and kill your company. You know, it felt that no one ever said that. Well, it kind of got to a point where it was sort of like, if we don't come to terms, we're going to build this service. It did kind of come to that.
+						- [[Person/Gergely Orosz]]
+							- But, you know, we did see that later on with Elastic and.
+						- [[Person/Mitchell Hashimoto]]
+							- Oh, that had already happened. Oh, it happened already. Yeah, just not with us, but with other companies. With OpenSearch. Yeah, and they always publicly spun it as like, oh, it's so great and builds the ecosystem larger and we're doing it by the letter of the license. You know, all has truth elements to it, but it's still not a nice thing.
+						- [[Person/Gergely Orosz]]
+							- No, I think like, I don't think people paying attention to open source appreciated what Amazon did with Elasticse. It really hurt Elasticse's business, and it showed how open source can be weaponized against a company that spends their blood, sweat, and tears. And I guess HashiCorp, you had the same thing, right? Because you were publishing permissive. Well, I mean, open source needs to be permissive. It was an MBL license.
+						- [[Person/Mitchell Hashimoto]]
+							- So Amazon could have spun up anything they wanted. There was a two-year period where, I think for the entire two years, the entire leadership team was terrified that at any moment there would be like a vault service or something would Pop up. And so yeah, that's sort of my characterization of AWS. It really took like, for example, teeth ringing to get them to help with the AWS Terraform provider. We had, I don't remember the exact number, but we had something like five full-time engineers employed working on only the AWS provider for Terraform, which, you know, maths out full Benefits and everything to like a million dollars a year.
+				- #### AWS Reluctance Forced Terraform's Public Ultimatum
+					- Snipd: https://share.snipd.com/snip/56aedc8d-57f5-4312-b7c2-3e1f81ed416a
+					- HashiCorp spent ≈5 full-time engineers (≈$1M/yr) on the AWS Terraform provider with little AWS help.
+					- They threatened to deprecate the provider publicly, which finally pushed AWS to provide support.
+					- [Readwise](https://readwise.io/open/1035345114)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- It really took like, for example, teeth ringing to get them to help with the AWS Terraform provider. We had, I don't remember the exact number, but we had something like five full-time engineers employed working on only the AWS provider for Terraform, which, you know, maths out full Benefits and everything to like a million dollars a year. And all of that was pure open source pure integration with a commercial entity and they were not helping us at all and and they were the last of any of the cloud providers that provide any Sort of help there and it it came down to some drama where we went to a meeting and basically said that we're going to publicly say that the aws provider is deprecated and we're done like The community could pick it up or whatever but we're not we're gonna yeah because you didn't get any help from them yeah
+				- #### How AWS Treated HashiCorp Integrations
+					- Snipd: https://share.snipd.com/snip/61a4cc62-412f-4df4-81de-d5e82a0e7052
+					- HashiCorp felt AWS treated them like a favor and withheld help, even as HashiCorp funded a large team to maintain the AWS Terraform provider.
+					- Publicly threatening to deprecate the provider forced AWS to act and start helping quickly.
+					- [Readwise](https://readwise.io/open/1035345293)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- Could have spun up anything they wanted. There was a two-year period where, I think for the entire two years, the entire leadership team was terrified that at any moment there would be like a vault service or something would Pop up. And so yeah, that's sort of my characterization of AWS. It really took like, for example, teeth ringing to get them to help with the AWS Terraform provider. We had, I don't remember the exact number, but we had something like five full-time engineers employed working on only the AWS provider for Terraform, which, you know, maths out full Benefits and everything to like a million dollars a year. And all of that was pure open source pure integration with a commercial entity and they were not helping us at all and and they were the last of any of the cloud providers that provide any Sort of help there and it it came down to some drama where we went to a meeting and basically said that we're going to publicly say that the aws provider is deprecated and we're done like The community could pick it up or whatever but we're not we're gonna yeah because you didn't get any help from them yeah and it's taking up too much work and there's too many bugs and you're Shipping honestly aws are shipping features too fast and like it's just like not worth it and that freaked them out and finally they started helping you know they might recount their Side of things differently but that's pretty much it felt like no movement for years and we said that and movement started happening really fast so
+				- #### Cloud Providers Respond Only When Pressured
+					- Snipd: https://share.snipd.com/snip/be717475-a551-483d-bc1d-b05da77ab805
+					- HashiCorp moved to deprecate the AWS Terraform provider after years of no help, which forced AWS to finally assist.
+					- Microsoft behaved differently: technically hairy but businesswise cooperative, asking "how do we both win?" in meetings.
+					- [Readwise](https://readwise.io/open/1035451327)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- We had, I don't remember the exact number, but we had something like five full-time engineers employed working on only the AWS provider for Terraform, which, you know, maths out full Benefits and everything to like a million dollars a year. And all of that was pure open source pure integration with a commercial entity and they were not helping us at all and and they were the last of any of the cloud providers that provide any Sort of help there and it it came down to some drama where we went to a meeting and basically said that we're going to publicly say that the aws provider is deprecated and we're done like The community could pick it up or whatever but we're not we're gonna yeah because you didn't get any help from them yeah and it's taking up too much work and there's too many bugs and you're Shipping honestly aws are shipping features too fast and like it's just like not worth it and that freaked them out and finally they started helping you know they might recount their Side of things differently but that's pretty much it felt like no movement for years and we said that and movement started happening really fast so yeah there was that um microsoft i Would i have the most positive view on microsoft they had a really hairy technical product is how i describe it it was very difficult to use azure azure and a lot of nouns like like principles And i didn't i still to this day and i've integrated with the service don't fully understand the i am hierarchy of azure um i just kind of bolted it and got it working with a team and and that Was that but the technically kind of but from the business side, super competent professionals and
+				- #### How Cloud Vendors Responded To HashiCorp's Pressure
+					- Snipd: https://share.snipd.com/snip/77a4ddf7-ac0a-480d-9201-37ad57a8a289
+					- HashiCorp publicly threatened to deprecate the AWS Terraform provider, which forced AWS to start helping after years of inaction.
+					- Microsoft proactively collaborated, always asking “how do we both win?” and were the first to support Terraform consistently.
+					- [Readwise](https://readwise.io/open/1035451641)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- And all of that was pure open source pure integration with a commercial entity and they were not helping us at all and and they were the last of any of the cloud providers that provide any Sort of help there and it it came down to some drama where we went to a meeting and basically said that we're going to publicly say that the aws provider is deprecated and we're done like The community could pick it up or whatever but we're not we're gonna yeah because you didn't get any help from them yeah and it's taking up too much work and there's too many bugs and you're Shipping honestly aws are shipping features too fast and like it's just like not worth it and that freaked them out and finally they started helping you know they might recount their Side of things differently but that's pretty much it felt like no movement for years and we said that and movement started happening really fast so yeah there was that um microsoft i Would i have the most positive view on microsoft they had a really hairy technical product is how i describe it it was very difficult to use azure azure and a lot of nouns like like principles And i didn't i still to this day and i've integrated with the service don't fully understand the i am hierarchy of azure um i just kind of bolted it and got it working with a team and and that Was that but the technically kind of but from the business side, super competent professionals and team players was like how I describe it. They, we, we went into every meeting with them and a lot of our meetings, the first question was, how do we both win?
+				- #### How Cloud Providers Differed In Supporting Terraform
+					- Snipd: https://share.snipd.com/snip/a450f8ec-a4a5-478f-99cf-da15ca0a7f5b
+					- Microsoft worked as a cooperative partner, asking “how do we both win?” and consistently supported Terraform.
+					- AWS was slow and unhelpful until HashiCorp threatened deprecation; Google had great tech but lacked business partnership focus.
+					- [Readwise](https://readwise.io/open/1035451648)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- Because you didn't get any help from them yeah and it's taking up too much work and there's too many bugs and you're shipping honestly aws are shipping features too fast and like it's Just like not worth it and that freaked them out and finally they started helping you know they might recount their side of things differently but that's pretty much it felt like no movement For years and we said that and movement started happening really fast so yeah there was that um microsoft i would i have the most positive view on microsoft they had a really hairy technical Product is how i describe it it was very difficult to use azure azure and a lot of nouns like like principles and i didn't i still to this day and i've integrated with the service don't fully Understand the i am hierarchy of azure um i just kind of bolted it and got it working with a team and and that was that but the technically kind of but from the business side, super competent Professionals and team players was like how I describe it. They, we, we went into every meeting with them and a lot of our meetings, the first question was, how do we both win? That was like the first question. And yeah, very pleasant. Awesome. They were the first people to jump on board supporting Terraform. Sure. That's some kind of bias, but they were consistent throughout the years. So positive on Microsoft. And Google Cloud, you know, my, yeah, Google Cloud
+				- #### Cloud Providers Have Distinct Partnership Cultures
+					- Snipd: https://share.snipd.com/snip/b1a263e0-6c9a-463c-bc3e-be3d13ec1713
+					- Microsoft was collaborative and business-focused, often asking 'how do we both win', and was first to support Terraform, while Google built excellent technical integrations but lacked commercial follow-through.
+					- These differing partner styles shaped how HashiCorp worked with each cloud.
+					- [Readwise](https://readwise.io/open/1035451795)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- Technically kind of but from the business side, super competent professionals and team players was like how I describe it. They, we, we went into every meeting with them and a lot of our meetings, the first question was, how do we both win? That was like the first question. And yeah, very pleasant. Awesome. They were the first people to jump on board supporting Terraform. Sure. That's some kind of bias, but they were consistent throughout the years. So positive on Microsoft. And Google Cloud, you know, my, yeah, Google Cloud in general, it was always like the best technology, the most incredible technology and architectural thinking. And I swear none of them, it felt like none of them cared or thought about the business at all. It was like every partnership meeting, we'd spend hours talking about the coolest edge cases and scalability and how this is going to work. And like, I think the best public example that you could just see in history was they were the only company that when they partnered with us to write the provider, they spent a lot of time Building this very good, I think they called it magic something, they fully automated the whole thing. So when they shipped the new Google Cloud thing, it had a Terraform provider resource right away, and not just like, it didn't feel automated. It felt very ergonomic, and like, it was good. It was really good. And so they had that, but whenever we would get into, do we do co-sale? How do we like attribute your sales engineer's quota to selling like infrastructure that's spun up by Terraform?
+			- ### {{youtube-timestamp 3962}} AI’s impact on open source
+				- #### AI Agents Flood Open Source With Noisy PRs
+					- Snipd: https://share.snipd.com/snip/9d93695a-aaa8-4e64-8be4-c4d11fd3f1db
+					- AI contributions massively increase noisy, low-signal PRs that overwhelm maintainers because agents can generate plausible but incorrect code quickly.
+					- Mitchell saw a step-change when agents began opening PRs autonomously, often with empty bodies or near-instant edits.
+					- [Readwise](https://readwise.io/open/1035451965)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- Say more broadly, the issue facing open source today is, I mean, there's multiple. But the one that I feel is most prevalent across industries right now is AI contributions. And specifically, the signal-to ratio being incredibly low. In other words, just being super noisy with low-quality contributions.
+			- ### {{youtube-timestamp 4020}} Ghostty
+				- #### Terminals Are Browsers For Text
+					- Snipd: https://share.snipd.com/snip/e6938db9-bd72-4a29-aff9-81429d3d2977
+					- Terminals act like an application platform and, at scale, resemble a browser but for text with similar rendering complexities.
+					- Mitchell explains Ghosty splits UI, IO, and a renderer thread that maps character grids to fonts on a VSync clock.
+					- [Readwise](https://readwise.io/open/1035455146)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- Like, the best description is it's like a browser, but for text content. And so all of the complexities that a browser has, a terminal has similar ones, a smaller scale, but similar ones. And if you try to extend what a terminal's capable of, then it gets, you know, you start bringing in more and more problems. Like, as soon as you brought images into a terminal, you've introduced like a whole new ecosystem of problems. But the tongue-in answer I like to give to Ghosi's complexity is that it's 30% of terminal and 70% of font renderer. And, yeah, that's what it feels like. It's really like a problem of, you know, that terminal screen you see, whether it's GPU or CPU rendered, that terminal screen you see is like, you're drawing on a canvas. So you are building a renderer for text in there. Everything kind of bubbles from there. So from a rough architecture standpoint of Ghosty, I like breaking it down in terms of threads because Ghosty is multi-threaded. Most terminals are not. But i'm not saying that as a positive point just a good way to describe the architecture we have a central ui thread which just draws the windows and stuff that's pretty standard for desktop Software and then we have an io thread which runs the actual shell that you're seeing so any bytes that we send or it sends back to us, it's processed by the IO thread. And then we have a renderer thread, which is actually drawing it. So it's, the best way to think of it is, it's on a VSync clock through 30, 60, 120 frames per second. It's just sampling what the terminal state is and then drawing it. And the renderer itself uses a font subsystem on the same thread.
+				- #### Terminals Are Browsers For Text With Hard Font Work
+					- Snipd: https://share.snipd.com/snip/5405c639-99e7-47bb-b4ca-01299def5543
+					- Terminals are application platforms resembling browsers for text, where the hard part is rendering and maintaining terminal state and fonts.
+					- Mitchell explains Ghostty is 30% terminal logic and 70% font/renderer engineering, with threads for UI, IO and rendering.
+					- [Readwise](https://readwise.io/open/1035456587)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- So you are building a renderer for text in there. Everything kind of bubbles from there. So from a rough architecture standpoint of Ghosty, I like breaking it down in terms of threads because Ghosty is multi-threaded. Most terminals are not. But i'm not saying that as a positive point just a good way to describe the architecture we have a central ui thread which just draws the windows and stuff that's pretty standard for desktop Software and then we have an io thread which runs the actual shell that you're seeing so any bytes that we send or it sends back to us, it's processed by the IO thread. And then we have a renderer thread, which is actually drawing it. So it's, the best way to think of it is, it's on a VSync clock through 30, 60, 120 frames per second. It's just sampling what the terminal state is and then drawing it. And the renderer itself uses a font subsystem on the same thread. But we have to take the fact that this grid has this character, these sets of characters, and map them into fonts and do that all on our own. A lot of people think, oh, doesn't the operating system solve that for you? But they don't unless you're much higher level. Like, you know, you can't just draw easily, you know, monospace text in that way. You have to really put pieces together.
+			- ### {{youtube-timestamp 4753}} How Mitchell uses AI
+				- #### Always Have An Agent Working In The Background
+					- Snipd: https://share.snipd.com/snip/db27f8df-cb83-417f-9be0-5636e14b6de3
+					- Always keep an agent running to do useful background work, but disable notifications so the agent doesn't interrupt your flow.
+					- Mitchell keeps a dedicated agent tab for research or coding tasks and chooses when to check results, not the agent.
+					- [Readwise](https://readwise.io/open/1035457564)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- Tried a bit of everything. I would say my standard workflow. What I try to do is I try, I endeavor to always have an agent doing something at all times. Maybe not when I sleep. I don't go that far. A lot of people do go that far. I don't go that far. But while I'm working, I basically say I want an agent. If I'm coding, I want an agent planning. If they're coding, I want to be reviewing. But there should always be an agent doing something. So you have a separate tab? Yeah, separate tab.
+				- #### Always Have An Agent Working While You Work
+					- Snipd: https://share.snipd.com/snip/f3630ebb-702a-44a3-a597-f39c7ee799e2
+					- Mitchell keeps an agent running during his work so it handles planning, research, or coding while he reviews and cleans up output.
+					- He runs separate tabs, sometimes two agents in competition, and only skips review for throwaway sites.
+					- [Readwise](https://readwise.io/open/1035458275)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- So you have a separate tab? Yeah, separate tab. And sometimes it's multiple i don't there's a lot of work that i do around cleaning up what agents do and i don't run like gas town-esque like things and so i'm the the mayor so to speak and So i don't want to run too many i don't find it that fun to clean their stuff up but periodically i'll i'll'll run two in competition with each other because it's a harder task and I don't Have a high confidence that they're going to just crush it. I'll just run Claude versus Codex or something like that, or I'll have one coding, I'll have one doing some sort of research task. I absolutely love them for research. That's awesome.
+						- [[Person/Gergely Orosz]]
+							- And then I'll be doing something else, but no more than two I would say. The code that they generate, do you always review it or have you kind of got a bit more loose and some people swear on having a closing the loop, having validation for it, or are you like Still like, I want to see the exact code and I'll review if it's correct and what I expected.
+						- [[Person/Mitchell Hashimoto]]
+							- Matters what I'm working on. And if it's ghosty, I'm reviewing everything that's going into it. If it's like I set up a personal wedding website from one of my family members, I don't care at all what the code looks like. Did it render right in the three browsers that I tried? Yes. Did it render right on my phone? Yes. Don't care what the code looks like. Doesn't make any network requests? No. Has no secrets access? I don't care. Like, ship it. It's only going to be online for two months, so ship it.
+				- #### Match Review Effort To Contributor Effort
+					- Snipd: https://share.snipd.com/snip/3caecb59-d8e0-43f7-ba24-0317f0fce6c2
+					- Mitchell reviews AI-generated or low-effort code less thoroughly and may close it quickly.
+					- He expects disclosure so maintainers can calibrate effort: high-effort contributors get thorough reviews, low-effort submissions get quick rejections.
+					- [Readwise](https://readwise.io/open/1035459263)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- Matters what I'm working on. And if it's ghosty, I'm reviewing everything that's going into it. If it's like I set up a personal wedding website from one of my family members, I don't care at all what the code looks like. Did it render right in the three browsers that I tried? Yes. Did it render right on my phone? Yes. Don't care what the code looks like. Doesn't make any network requests? No. Has no secrets access? I don't care. Like, ship it. It's only going to be online for two months, so ship it.
+						- [[Person/Gergely Orosz]]
+							- Yeah, and then how did the AI policy at Ghostly change? I remember that in maybe a year ago or so, you asked for disclosures if someone is using it, and just very recently you kind of crammed, cracked down and said like, alright, no more. Yeah, we're going to change again. Well, I'm not going to change, I'm going to iterate.
+						- [[Person/Mitchell Hashimoto]]
+							- So yeah, a year ago, started asking for disclosure, people you know the the very fair question there is what does it matter how the code is produced and the reason to me it always mattered Was because it dictates how much effort i go into fixing it because if if you produce the code with AI and you did it really quickly, then I'm not going to spend hours fixing up your code. You spend your time fixing it.
+						- [[Person/Gergely Orosz]]
+							- Yeah, because you know that person didn't put so much time and not much human time. You're kind of trying to mirror it, right? It's effort for effort. If you put in hours, I'm going to put in hours back and I'm going to help you.
+						- [[Person/Mitchell Hashimoto]]
+							- But if you put in a few minutes and never read anything and threw it over the wall, then I should be able to read it in a few minutes, say no, thank you and close it. It's fair. And I need to better understand what that is. And, you know, it's not about bad code because open source has always gotten bad code contributions. But the difference before is usually those bad code contributions came from people that were genuinely trying their best and put in a lot of effort just to get to that bad code point. And so I, I, people behave differently. I would always try to reciprocate by being like, this is someone very junior, or this is someone just new to the project. And I would try to educate them and be like, okay, we should do this better and give these careful reviews.
+				- #### AI Pull Requests Flooded Ghostly With Low Effort PRs
+					- Snipd: https://share.snipd.com/snip/e914998d-91eb-4d13-8e23-670e0ef3b671
+					- Mitchell saw a surge of low-effort AI-generated PRs that overwhelmed maintainers and made disclosure ineffective.
+					- He noticed agent behaviors (draft PRs with empty bodies then instant edits) as a tell that signaled pure AI contributions.
+					- [Readwise](https://readwise.io/open/1035459479)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- I would always try to reciprocate by being like, this is someone very junior, or this is someone just new to the project. And I would try to educate them and be like, okay, we should do this better and give these careful reviews. But if it's bad code that there was low effort, I'm not going to give a careful review. So again, like I wanted to know these things and the disclosure worked decently well. The issue wasn't the disclosure. The issue was that the quantity of low quality AI PRs that we were getting reached a point where it was too high.
+						- [[Person/Gergely Orosz]]
+							- Do you know why that might have happened? More people instructed agents to contribute a PR to fix an issue. Do you have theories or actually seen evidence of why this happened?
+						- [[Person/Mitchell Hashimoto]]
+							- I have theories and I've seen some evidence. But yeah, I mean, I think obviously there's the rise of just AI usage in general. But the real trend, a step change that I saw at a certain point, and I don't know when it happened because I don't use agents in this way, but at a certain point, they started opening PRs. You know, before it was like you generate code and maybe they commit and stuff, but you would still like push it to a branch and open the pull request. There was a dead giveaway at AI because at least to this day, to the point we're recording this, the way Claude opens a PR is it opens a draft with no body. And then it edits a body later and then reopens it for review. Which is not how a human would do it. Oh, like one human a year would do that. And now it's happening three times a day.
+				- #### Block Drive By AI Pull Requests With Vouching
+					- Snipd: https://share.snipd.com/snip/dcdcb121-434d-47fe-8507-5507902aad83
+					- Close drive-by AI PRs unless tied to an accepted issue and require vouching to preserve maintainer attention.
+					- Ghostty now rejects AI-written PRs without linked issues and plans a vouching system where contributors need an existing community member to invite them.
+					- [Readwise](https://readwise.io/open/1035459685)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- The issue wasn't the disclosure. The issue was that the quantity of low quality AI PRs that we were getting reached a point where it was too high.
+						- [[Person/Gergely Orosz]]
+							- Do you know why that might have happened? More people instructed agents to contribute a PR to fix an issue. Do you have theories or actually seen evidence of why this happened?
+						- [[Person/Mitchell Hashimoto]]
+							- I have theories and I've seen some evidence. But yeah, I mean, I think obviously there's the rise of just AI usage in general. But the real trend, a step change that I saw at a certain point, and I don't know when it happened because I don't use agents in this way, but at a certain point, they started opening PRs. You know, before it was like you generate code and maybe they commit and stuff, but you would still like push it to a branch and open the pull request. There was a dead giveaway at AI because at least to this day, to the point we're recording this, the way Claude opens a PR is it opens a draft with no body. And then it edits a body later and then reopens it for review. Which is not how a human would do it. Oh, like one human a year would do that. And now it's happening three times a day. And so even if they're not disclosing ai or they're hiding it it's like oh and it happened to the speed that's unrealistic it opened the body came in less than a minute later and it opened Less than a minute later like yeah pure ai i i just tweeted about this a couple days ago which is just like i i wish that these agentic tools would put a pause on opening prs for a second um Because I think that's the point where it's really causing a lot of friction.
+						- [[Person/Gergely Orosz]]
+							- How did you change the policy? Are you considering closing down PRs? You mentioned that recently, that the thought crossed your mind.
+						- [[Person/Mitchell Hashimoto]]
+							- I would say I was crashing out in that moment, but kind of. So we shipped this policy update where PRs written by AI are no longer allowed anymore unless they're associated with an accepted feature request. So you can't just drive by and be like, I did this thing that I've never talked to you about. Here you go. And we get about two or three of those a day. And so we just close those. I don't even, I literally don't even read the content. I could see it's AI. I could see there's no fixes issue number. I just close it. No idea if the code is good. Don't care. It's just policy.
+				- #### Make Contributors Earn Trust Through Vouches
+					- Snipd: https://share.snipd.com/snip/e6b228fb-98d5-4ba5-b50e-5fec39ede34f
+					- Use a community vouch system to scale trust: require an existing member to invite new contributors and revoke invites if abuse occurs.
+					- Ghostty's planned model chains invites and bans the inviter's invite-tree on repeated abuse to enforce reputation accountability.
+					- [Readwise](https://readwise.io/open/1035459708)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- So you're no longer able to open a PR at all, AI or not, don't care anymore, which is I think the people who criticize where it came from doesn't matter. It doesn't matter anymore. Now all that matters is that another community member has vouched for you. And if they vouched for you, you're added to a list where forever or indefinitely, you could open a PR. If you behave badly, then you, the person who invited you, and the entire tree of people they ever invited, are blocked forever from the repo.
+				- #### Vouching System Stops Random AI PRs
+					- Snipd: https://share.snipd.com/snip/634e848a-e6ca-47bc-b30e-fda97684a1fe
+					- Mitchell Hashimoto banned AI-written PRs unless tied to an accepted feature request and now closes drive-by PRs without reading them.
+					- They’re switching to a vouching system where a trusted member must sponsor contributors, and sponsors risk losing access if invitees misbehave.
+					- [Readwise](https://readwise.io/open/1035460762)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- Don't have time for that. That's pretty much where we landed on currently. And we're recording this in the middle of another transition, which I already have the PR open, where we're going to switch to an explicit vouching system for the community. So you're no longer able to open a PR at all, AI or not, don't care anymore, which is I think the people who criticize where it came from doesn't matter. It doesn't matter anymore. Now all that matters is that another community member has vouched for you. And if they vouched for you, you're added to a list where forever or indefinitely, you could open a PR. If you behave badly, then you, the person who invited you, and the entire tree of people they ever invited, are blocked forever from the repo. This reminds you a little bit of the social lobsters. Lobsters, yes. That's what it's based off of. So the idea is that you're putting your own reputation on the line by vouching for somebody else. I'm a reasonable person. If this happens, then I or one of our maintainers of community made a mistake. If you just like hop in the discord or email and, and seem like a reasonable apologetic person, like I'm not going to spend a lot of time. Like there's not going to be like a, I don't know, a mock like court type session. I'm just going to be like, okay, I'll give you no chance. So yeah, we're, we're sort of moving to that system. I think one thing that's a little bit different is, and I should say that this is, one, inspired by lobsters, but specifically in the AI space, it's inspired by this project called Pi. They do this. Well, they do, they- Quality is built on Pi.
+			- ### {{youtube-timestamp 5316}} Open source + AI
+				- #### AI Makes Low-Quality PRs Trivial and Breaks Reputation Systems
+					- Snipd: https://share.snipd.com/snip/752cc314-3de8-4e09-ba0f-837387b68db1
+					- AI lets people generate plausible-looking but incorrect PRs, removing the effort barrier that used to filter contributions.
+					- Mitchell points to vouching/denouncing and reputation trees as defenses projects are adopting to stop abuse.
+					- [Readwise](https://readwise.io/open/1035621760)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- So if there's a bad actor, you could actually ban them. Not just like you can't even attempt to contribute again. And that's just a, yeah. We had one yesterday where someone opened PR. We closed it because it violated, it had no associated issue. And it was AI. And then they just reopened it. Like not the same one. They resubmitted a new branch and reopened it like less than 10 minutes later. I was like, oh my gosh. So stuff like that is just, it's the problem is it's just wasting time.
+						- [[Person/Gergely Orosz]]
+							- It feels like most of open source will have to change because of AI, right? Like it's, you probably know more maintainers, but I hear this, your story is not the only one, you know, like the project closed down PRs. GitHub is, I think, just shipping a feature that projects can automatically close or reject PRs.
+						- [[Person/Mitchell Hashimoto]]
+							- Yeah, I think open source will have to change in a lot of ways. I mean, I think, I forget who wrote this, but, you know, one of the logical extremes is if agents are so good, you don't need open source anymore because you can just build it, right? Theoretically, yes. That's the extreme. I don't want to describe that extreme, but that's one of the extremes. The issue is there used to just be this natural back pressure in terms of effort required to submit a change, and that was enough. And now that has been eliminated by AI. I like the wording that Pi uses, which is that AI makes it trivial to plausible looking but incorrect and low quality contributions. And that's the fundamental issue. Open source to a certain extent has always been a system of reputation. Like you earn some trust and you get more access. That's how it's supposed to work.
+				- #### Merging Is Easy; Maintenance Is The Real Cost
+					- Snipd: https://share.snipd.com/snip/21ba4d12-676d-4b45-ac9e-5ed275f98e0f
+					- Mitchell warns that hitting the merge button is the easiest part of open source contribution.
+					- The real commitment is years of maintenance: roadmap alignment, bug fixes, and customer needs that follow a merge.
+					- [Readwise](https://readwise.io/open/1035621896)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- Or the default allow PRs has been taken advantage of. And so I think, like this vouching system that we're proposing for my project, I think it's very true to what open source is, which is that open source has always been a system of trust. Before we've had a default trust, and now it's just a default deny, and you must get trust by somebody.
+						- [[Person/Gergely Orosz]]
+							- Do you think we might see a lot more forking happening, though?
+						- [[Person/Mitchell Hashimoto]]
+							- I hope so. I hope so.
+						- [[Person/Gergely Orosz]]
+							- Because until now, forking used to be a fork-off a little bit because it was a lot of effort. It wasn't to keep up. It never seemed viable to fork a proper project, right?
+						- [[Person/Mitchell Hashimoto]]
+							- Yeah. Okay, I am separate from AI and everything. I have always been a huge proponent, or I guess in the past few years, I've been a huge public proponent of there should be a lot more forks. Like a lot more forks. Because open source, I think, one of the reasons maintainers have been taken advantage of to some extent is that contributors have some sort of entitlement, whether it's toxic entitlement Or not, but there's some sort of entitlement, which is I've made a valuable change, and it's clean, and it works great, so you should accept it. You really don't have to. Like, you absolutely don't have to. And then I've seen this time and time again where you have a high-quality PR, like perfect PR, but you say no. And there's anger in the community. But the thing is, I've said this since 10 years ago in the HodgeCorp days, hitting the merge button is the easiest step. Getting to and hitting the merge button is the easiest step. Like, undergraduates should be able to do that.
+				- #### 1min Snip (untitled by Snipd)
+					- Snipd: https://share.snipd.com/snip/72e81189-b564-409a-9ecb-1adc708196cb
+					- [Readwise](https://readwise.io/open/1035621897)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- Like a lot more forks. Because open source, I think, one of the reasons maintainers have been taken advantage of to some extent is that contributors have some sort of entitlement, whether it's toxic entitlement Or not, but there's some sort of entitlement, which is I've made a valuable change, and it's clean, and it works great, so you should accept it. You really don't have to. Like, you absolutely don't have to. And then I've seen this time and time again where you have a high-quality PR, like perfect PR, but you say no. And there's anger in the community. But the thing is, I've said this since 10 years ago in the HodgeCorp days, hitting the merge button is the easiest step. Getting to and hitting the merge button is the easiest step. Like, undergraduates should be able to do that. After that, it's the years of maintaining whatever you just merged within the context of your roadmap, the bugs, customer needs, all that stuff. Like, that's the hard part. Like, you're signing up to keeping this forever. It's very hard to remove features, so, or anything, remove anything.
+				- #### Forking Is The Core Open Source Privilege
+					- Snipd: https://share.snipd.com/snip/d5ba20bb-d88b-4ad8-b4ce-84c22056d9d3
+					- Mitchell argues for more forks as a corrective when maintainers decline contributions and to avoid entitlement around PRs.
+					- Forking lets contributors maintain their vision long-term instead of forcing merges that burden maintainers with upkeep.
+					- [Readwise](https://readwise.io/open/1035621903)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- Yeah. Okay, I am separate from AI and everything. I have always been a huge proponent, or I guess in the past few years, I've been a huge public proponent of there should be a lot more forks. Like a lot more forks. Because open source, I think, one of the reasons maintainers have been taken advantage of to some extent is that contributors have some sort of entitlement, whether it's toxic entitlement Or not, but there's some sort of entitlement, which is I've made a valuable change, and it's clean, and it works great, so you should accept it. You really don't have to. Like, you absolutely don't have to. And then I've seen this time and time again where you have a high-quality PR, like perfect PR, but you say no. And there's anger in the community. But the thing is, I've said this since 10 years ago in the HodgeCorp days, hitting the merge button is the easiest step. Getting to and hitting the merge button is the easiest step. Like, undergraduates should be able to do that. After that, it's the years of maintaining whatever you just merged within the context of your roadmap, the bugs, customer needs, all that stuff. Like, that's the hard part. Like, you're signing up to keeping this forever. It's very hard to remove features, so, or anything, remove anything. So, the core privilege you get with open source, like OSI open source, is forking. And you should take, that's the right you got.
+			- ### {{youtube-timestamp 5506}} The problem of Git and monorepos
+				- #### Git Needs Gmail‑Style Preservation and Better Tooling
+					- Snipd: https://share.snipd.com/snip/688ebca9-09c2-4f8b-821d-76ee6757b57b
+					- Mitchell argues Git struggles at monorepo scale: cloning, churn, deep merge queues and lost experimental branches make cohesiveness hard.
+					- He likens version control to the Gmail moment: keep branches and build tools to find relevant context in huge repos.
+					- [Readwise](https://readwise.io/open/1035621993)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- But then if you sort of 10x that, like, conservatively, I think 10x that, and then if you buy into hype cycles and you 100 or 1000x that, I think it gets completely untenable in terms of How are you ever getting any semblance of cohesiveness onto the main branch quickly. And so, yeah, I think there's a confluence of problems there, which is the merge queue problem, the disk space problem, the, like, branching review type problem. Oh, I also treated the other, another time where, like, Git has this, you branch and you push up your branches, but the branches are only the positive. Like, when you close a PR and you don't accept it, like you pretty much are the branch. GitHub, you could reaccess closed PRs, but a lot of people don't even get to the PR stage. They experiment. They're like, oh, this isn't the right way. And they never push the branch. And that's like relatively important information, relatively important. It's not as important as the positive, but like I think there should be a lot more branches and get a lot more information that we just never throw away like we're at to me we're sort of at The like gmail moment for email for version control where like you used to really have to like curate delete all this email and then gmail came out gave a gig away for free to everybody Never had to think about their tagline or something was like, never delete an email. I remember seeing that in some set of marketing. It was like, archive it, right? Never delete it. And that's where I feel like we should be at with code, which is like just huge repos, a lot of context.
+				- #### AI Agents Break Assumptions Built Into Git Workflows
+					- Snipd: https://share.snipd.com/snip/3160d664-f596-4858-a9e1-f60e24529460
+					- AI agents create far more churn than humans, breaking merge queues, performance, and access workflows.
+					- Mitchell says current Git/GitHub in their present form do not work with agentic infrastructure and need new tooling.
+					- [Readwise](https://readwise.io/open/1035622076)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- I do advise a company that's currently stealth but working in this space. And the real examples is driven by the highly adjunct companies. The companies that are like going really all in and drinking the Kool-Aid. And they're struggling in terms of the amount of churn that these agents is causing is so much greater than humans. And it's not an AI review problem or anything. It's really just like a release problem, like managing the merge queues, humans getting access to the right set of data in the repository and things like that.
+						- [[Person/Gergely Orosz]]
+							- So are other problems performance problems, mainly with Git, or just like even the workflow of...
+						- [[Person/Mitchell Hashimoto]]
+							- Yeah, all of it. Performance for sure, but workflow, yeah. I mean, like every time you pull, you can't push because every time you pull, there's another chain. Like every time you push, it's rejected.
+						- [[Person/Gergely Orosz]]
+							- Oh, yeah, there's a lot of parallel work happening as well. Do you think Git will be around with the JGC in a few years? Who knows, but what's interesting is this is the first time in like 12 to 15 years that anyone is even asking that question without laughing.
+						- [[Person/Mitchell Hashimoto]]
+							- We're not laughing. Right. Like if five years ago you said, well, Git be around in five years, you'd be like, yeah, of course it'll be around. Like, that's crazy to think, right? But now people could ask that question. And of course, some people laugh, but like there are people that critically think
+				- #### Agent Scale Exposes Git's Architectural Limits
+					- Snipd: https://share.snipd.com/snip/2093656b-4ad5-450b-9386-32498c70de7e
+					- Git and GitHub in their current forms don't scale to agentic workflows because large-scale churn, clone costs, and merge queue depth overwhelm existing processes.
+					- Mitchell notes firms now question whether Git will last as agent traffic explodes and suggests newer version-control paradigms may be needed.
+					- [Readwise](https://readwise.io/open/1035622253)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- Forges in their current form, do not work with agentic infrastructure today. And it's nascent today. So, yeah, change will happen. And I'm not exactly sure, and that's not something I'm trying to change myself, but I'm on the receiving end in terms of an agent user and a maintainer where I'm like, this isn't working.
+						- [[Person/Gergely Orosz]]
+							- What other engineering practices that have been relatively stable for like 10, 20, or even more years you think have to change or are
+				- #### Testing And Tooling Must Change For Agentic Workflows
+					- Snipd: https://share.snipd.com/snip/e4e755d5-adb6-4803-82bd-53d4bfa29ea2
+					- Mitchell says many long-standing practices (editors, CI/CD, testing) are reshaping because of AI agents.
+					- Tests must validate agent goals, not just happy/edge cases, or agents will break things pursuing their own objectives.
+					- [Readwise](https://readwise.io/open/1035622326)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- Amp has a saying which is is it's kind of click baity but it's so true as everything is changing and this is this is the first time really where it feels like is the first time in my you know Short relatively short to other people but still a 20-year professional career that so much is on the table for change at one time and i'm an optimist so it's really exciting to me um it's A lot of fun but it's we've never seen so much editor mobility editors used to be one of those things that once someone picks an editor it's very hard to get them off that editor they're Like stuck the level of editor mobility in the past few years between like VS Code and Cursor and just jumping around is unreal. So there's a bunch of mobility there in terms of, I mean, Cursor itself is a great example of a company that reached an insane valuation that you could never have gotten pre-AI on an editor Product. So editor forges, CICD for sure. And I think that testing in general, because to make an agent better, it needs to be able to validate its work. And so tests go from, even the best test case scenarios don't have like, I mean, the best, I guess, have full coverage, but that's a very extreme. The very good test case scenarios, just test like one of the edge cases and one of the happy cases and, you know, bad case. And they just kind of go through and if it passes, it's probably good paired with a human who's thought about the problem.
+				- #### Testing and Harness Engineering For Agentic AI
+					- Snipd: https://share.snipd.com/snip/0df782e4-0aac-4ff5-b7ff-8cc6abe044f7
+					- Mitchell says testing must expand because agents are goal‑oriented and will break things without specs or checks.
+					- He calls building tooling to catch or correct AI mistakes "harness engineering" and is focusing on it this year.
+					- [Readwise](https://readwise.io/open/1035622366)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- So editor forges, CICD for sure. And I think that testing in general, because to make an agent better, it needs to be able to validate its work. And so tests go from, even the best test case scenarios don't have like, I mean, the best, I guess, have full coverage, but that's a very extreme. The very good test case scenarios, just test like one of the edge cases and one of the happy cases and, you know, bad case. And they just kind of go through and if it passes, it's probably good paired with a human who's thought about the problem. But AI is more goal oriented in terms of I want this feature to work this way that if it doesn't see a spec somewhere or a test somewhere that other things should work in a different way, It'll just break it on its path to its own goal and so uh i've heard this called a lot of things i mean the one i like the most is like kind of like harness engineering which is like harness Engineering yeah it's like and i've been one of my like goals for this calendar year has been to spend more time doing that which is that anytime you see AI do a bad thing, try to build tooling That it could have called out to, to have prevented that bad thing or course corrected that bad thing. And so it's sort of like moving from the product to working on the harness for the product or product development.
+			- ### {{youtube-timestamp 5997}} Mitchell’s hiring practices
+				- #### Top Engineers Often Have Quiet, Boring Backgrounds
+					- Snipd: https://share.snipd.com/snip/6a756aae-1963-483d-812c-2a8861cee34c
+					- Mitchell says his best hires were private, nine-to-five engineers who don't code at night but focus during work hours.
+					- These engineers have strong skills and family lives, showing output beats online visibility.
+					- [Readwise](https://readwise.io/open/1035622555)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- Can you talk about that? Like who were the best engineers you hired and like how? Yeah, that's a better way to frame it. Yeah, I stand by this. The best engineers I can remember from my time at Hashipur, but also just in every job that I've had, are notoriously private. Not because they want to be private, because they just don't care to be public, I guess would be the better way to put it. I don't want to carefully describe anyone without giving them away, but they don't have social media profiles. Are nine to five engineers. They go back and they don't code at night. They just spend time with their family. But because they don't do anything else during their working time, they're like locked in and they're really good. And it's not about putting the hours.
+				- #### AI Agents Will Change How We Hire Engineers
+					- Snipd: https://share.snipd.com/snip/2d84049f-356f-4006-af77-0572c02e0a75
+					- Mitchell: best engineers context-switch the least; uninterrupted focus matters.
+					- Gergely asks if AI agents that do thinking/work will change hiring and assessment of developers who prompt vs. write code.
+					- [Readwise](https://readwise.io/open/1035630402)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Gergely Orosz]]
+							- Having used AI, AI agents, do you think this might change? Because, you know, like these agents can go on and think or do work for you.
+				- #### Hire For AI Tool Competency And Use Agents Constantly
+					- Snipd: https://share.snipd.com/snip/2de45563-9e9f-47cf-ac84-19224d62f0e5
+					- Mitchell Hashimoto would require competency with AI tools while recognizing they aren't for everything.
+					- He recommends everyone run an agent continuously to do background work and to sloppily prototype proofs of concept quickly.
+					- [Readwise](https://readwise.io/open/1035631954)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Gergely Orosz]]
+							- Like, how would you hire in this new world where using AI is kind of a given? Most devs will prompt and fewer and fewer write, even though best devs clearly know how to write code as well. I would definitely require competency with AI tools.
+						- [[Person/Mitchell Hashimoto]]
+							- You don't need to use them for everything. That's not important to me, but it's an important tool to understand the edges of. It's like any other tool where sometimes it's useful and sometimes not useful but if you ignore it completely you're gonna do something suboptimal in a time and i mean the best example To me is proof of concepts like constantly in real product organizations you have an idea and you need to like demo it out to figure out if it works i would much rather someone just throw Slop at a wall that you're never going to ship and spend a day doing that, maybe less than a day doing that, rather than spend a week doing it organically as a human. Because you're going to throw it away anyway, and you might throw it away because it's a bad idea, but I'd rather prove it out. And so just slop it up. And so this is why it's so nuanced. I'm so like i'm so get so worked up about sloppy prs to open source but it's because there's a time and place for them and that's not the time and place for them but there is and so i would hire In that way and i think the other thing that i don't know if it's the right thing to do but i would strive that that goal that i have I would strive for everyone to have an agent running at all Time. Again, like it doesn't need to be coding, but to be doing something extra for you, I would strive for that because I do a driving. That's my biggest one on the drive here.
+				- #### Hire Engineers Who Use AI Agents Regularly
+					- Snipd: https://share.snipd.com/snip/dfb5eddc-4dfe-49bb-a9f4-374d079bfa2c
+					- Mitchell says require competency with AI tools because they speed up proof-of-concept work and reduce wasted dev time.
+					- He recommends everyone run an agent constantly to do background research and prep tasks like library discovery.
+					- [Readwise](https://readwise.io/open/1035632883)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Gergely Orosz]]
+							- Having used AI, AI agents, do you think this might change? Because, you know, like these agents can go on and think or do work for you. Like, how would you hire in this new world where using AI is kind of a given? Most devs will prompt and fewer and fewer write, even though best devs clearly know how to write code as well. I would definitely require competency with AI tools.
+						- [[Person/Mitchell Hashimoto]]
+							- You don't need to use them for everything. That's not important to me, but it's an important tool to understand the edges of. It's like any other tool where sometimes it's useful and sometimes not useful but if you ignore it completely you're gonna do something suboptimal in a time and i mean the best example To me is proof of concepts like constantly in real product organizations you have an idea and you need to like demo it out to figure out if it works i would much rather someone just throw Slop at a wall that you're never going to ship and spend a day doing that, maybe less than a day doing that, rather than spend a week doing it organically as a human. Because you're going to throw it away anyway, and you might throw it away because it's a bad idea, but I'd rather prove it out. And so just slop it up. And so this is why it's so nuanced. I'm so like i'm so get so worked up about sloppy prs to open source but it's because there's a time and place for them and that's not the time and place for them but there is and so i would hire In that way and i think the other thing that i don't know if it's the right thing to do but i would strive that that goal that i have I would strive for everyone to have an agent running at all Time. Again, like it doesn't need to be coding, but to be doing something extra for you, I would strive for that because I do a driving. That's my biggest one on the drive here. I had some deep research going and it's like I will always spend 30 minutes on the boundaries when I wake up and before I stop working, before I leave the house, I spend 30 minutes, stop Working. What can my agent be doing next? That's, that's slow. What's a slow thing my agent could do for the next time? And I know I was gonna drive here for an hour. It finished far faster than an hour, but you know, it was just like, oh, I need to do some library research.
+				- #### Always Run An Agent To Do The Low Value Work
+					- Snipd: https://share.snipd.com/snip/8267fe7a-915c-4ee5-a177-3648065f62e6
+					- Use AI agents as background helpers to do tedious research and quick proofs of concept so humans focus on high-value thinking.
+					- Hashimoto runs agents to fetch libraries, build ecosystem graphs, and surface edge cases before he starts coding.
+					- [Readwise](https://readwise.io/open/1035632884)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- Because you're going to throw it away anyway, and you might throw it away because it's a bad idea, but I'd rather prove it out. And so just slop it up. And so this is why it's so nuanced. I'm so like i'm so get so worked up about sloppy prs to open source but it's because there's a time and place for them and that's not the time and place for them but there is and so i would hire In that way and i think the other thing that i don't know if it's the right thing to do but i would strive that that goal that i have I would strive for everyone to have an agent running at all Time. Again, like it doesn't need to be coding, but to be doing something extra for you, I would strive for that because I do a driving. That's my biggest one on the drive here. I had some deep research going and it's like I will always spend 30 minutes on the boundaries when I wake up and before I stop working, before I leave the house, I spend 30 minutes, stop Working. What can my agent be doing next? That's, that's slow. What's a slow thing my agent could do for the next time? And I know I was gonna drive here for an hour. It finished far faster than an hour, but you know, it was just like, oh, I need to do some library research. Okay. Find all the libraries that have these properties that are licensed in this way. And I was looking up some like HTTP3 stuff, quick stuff. And so build that ecosystem graph for me. Right before I left, I was working on something to do with this vouching system. And I didn't quite understand the edge cases of what I was doing. And I will think about that manually. But why not just start an agent to like, look at this repo.
+				- #### Always Have An Agent Running To Do Slow Work
+					- Snipd: https://share.snipd.com/snip/1915503f-f017-413b-a118-083468fcd21c
+					- Mitchell Hashimoto prefers everyone to run an agent continuously to do background tasks and research when they don't have time.
+					- He uses agents for library research, repo edge-case analysis, and to run long slow tasks during drives.
+					- [Readwise](https://readwise.io/open/1035633006)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- That goal that i have I would strive for everyone to have an agent running at all time. Again, like it doesn't need to be coding, but to be doing something extra for you, I would strive for that because I do a driving. That's my biggest one on the drive here. I had some deep research going and it's like I will always spend 30 minutes on the boundaries when I wake up and before I stop working, before I leave the house, I spend 30 minutes, stop Working. What can my agent be doing next? That's, that's slow. What's a slow thing my agent could do for the next time? And I know I was gonna drive here for an hour. It finished far faster than an hour, but you know, it was just like, oh, I need to do some library research. Okay. Find all the libraries that have these properties that are licensed in this way. And I was looking up some like HTTP3 stuff, quick stuff. And so build that ecosystem graph for me. Right before I left, I was working on something to do with this vouching system. And I didn't quite understand the edge cases of what I was doing. And I will think about that manually. But why not just start an agent to like, look at this repo. And I use AMP to like consult the Oracle, like think deeply about what the edge cases might be. What am I missing? If I had another two hours to work, I wouldn't need the agent to do that. I would have done it myself, but I don't. So why not have it do it? So it's just part of my goal to always have one going. And I unfortunately don't have one going because they finished it all right now.
+				- #### Always Run An Agent But Let It Be Quiet
+					- Snipd: https://share.snipd.com/snip/e0b11e91-4ce3-439b-9be3-034c4da6a8dd
+					- Mitchell keeps an always-running agent to do background research or explore edge cases when he lacks time.
+					- He disables desktop notifications and only interrupts the agent when he chooses, so it never breaks his thinking.
+					- [Readwise](https://readwise.io/open/1035633007)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- So why not have it do it? So it's just part of my goal to always have one going. And I unfortunately don't have one going because they finished it all right now. Interesting.
+						- [[Person/Gergely Orosz]]
+							- And so this agent running there is kind of, did I feel correctly that it's now so natural that it doesn't get in the way of your own thinking? Like you do your own thinking and you do your work, but every now and then you glance and you ping it or you start it or it's now. So it's not distracting, right? Because I think that's. Yes, I actually turn off all the agent tools do this and I turn off the desktop notifications.
+						- [[Person/Mitchell Hashimoto]]
+							- Yeah, I think the desktop notifications are, for the most part, a mistake. So, yeah, I turn those off.
+				- #### Always Keep An Agent Running For Low Value Work
+					- Snipd: https://share.snipd.com/snip/b4cffa4e-7acd-44ea-99aa-60bda4ebbe11
+					- Mitchell tries to keep an agent running to handle slow, non-thinking tasks so he can use scarce focused time for deep work.
+					- He asks the agent to do library research, build ecosystem graphs, and surface edge cases before he returns to the code.
+					- [Readwise](https://readwise.io/open/1035633019)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- And I know I was gonna drive here for an hour. It finished far faster than an hour, but you know, it was just like, oh, I need to do some library research. Okay. Find all the libraries that have these properties that are licensed in this way. And I was looking up some like HTTP3 stuff, quick stuff. And so build that ecosystem graph for me. Right before I left, I was working on something to do with this vouching system. And I didn't quite understand the edge cases of what I was doing. And I will think about that manually. But why not just start an agent to like, look at this repo. And I use AMP to like consult the Oracle, like think deeply about what the edge cases might be. What am I missing? If I had another two hours to work, I wouldn't need the agent to do that. I would have done it myself, but I don't. So why not have it do it? So it's just part of my goal to always have one going. And I unfortunately don't have one going because they finished it all right now. Interesting.
+						- [[Person/Gergely Orosz]]
+							- And so this agent running there is kind of, did I feel correctly that it's now so natural that it doesn't get in the way of your own thinking? Like you do your own thinking and you do your work, but every now and then you glance and you ping it or you start it or it's now. So it's not distracting, right? Because I think that's. Yes, I actually turn off all the agent tools do this and I turn off the desktop notifications.
+						- [[Person/Mitchell Hashimoto]]
+							- Yeah, I think the desktop notifications are, for the most part, a mistake. So, yeah, I turn those off. I choose when I interrupt the agent. It doesn't get to interrupt me. So, for sure. And then there's another aspect where I think my engineering has changed where I try to identify
+			- ### {{youtube-timestamp 6472}} Mitchell’s AI adoption journey
+				- #### Start By Reproducing Your Work With An Agent
+					- Snipd: https://share.snipd.com/snip/2ca0f89d-5ebf-43de-a73f-a139478e3cdd
+					- Mitchell recommends forcing yourself to reproduce your existing work with an agent to learn prompting and catch gaps.
+					- He began by duplicating manual tasks and then moved to reproducing research if you won't let agents write code.
+					- [Readwise](https://readwise.io/open/1035633340)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- But I was forcing myself to figure out how to prompt the agent to produce the same quality result. I was working much slower because I was doubling the work and it was more than double because they're slow and we're going back and forth and I already had the work done and all this stuff. But I was forcing myself to do it. And you find stuff that I couldn't figure out. It just wasn't there yet. But then I found other stuff where it's like, oh, I naturally got to the same point that thousands of other people got to which like oh if I do a separate planning step it does so much better And everyone got there and then I figured out oh if I have a better test harness for it to execute it does a lot better and then you know I I think everyone starts with like no agents.md or Clod.md or anything same thing I realized oh if it makes a mistake and I add that just to agents.md it never makes that mistake again like oh and like these these are just like incremental Things that i recognize when i see people that are new or i've watched a couple live streams like lurked on live streams, where like kind of anti-AI people, like try AI. And it's one of those things where I'm like, they're just swinging the hammer way off, right? Like it's because you haven't, it's the thing is like, it's as if someone tried to like adopt Git and they used it for an hour and decided they weren't more productive with it. Like it takes much longer than an hour to get proficient with Git, but you put in the effort and then you reap the rewards later. And it's sort of the same thing to me with AI tools. What would your first advice be for someone who's not there yet? My first advice would be reproducing your work with an agent.
+				- #### Reproduce Your Work With An Agent First
+					- Snipd: https://share.snipd.com/snip/3b013bf2-cbcb-4fd4-bab6-178aec1e61d5
+					- Start by reproducing work with an agent to learn how to prompt and avoid thinking less by default.
+					- Mitchell forced himself to replicate tasks and tests manually then via agents until they matched quality.
+					- [Readwise](https://readwise.io/open/1035633339)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- But I was forcing myself to figure out how to prompt the agent to produce the same quality result. I was working much slower because I was doubling the work and it was more than double because they're slow and we're going back and forth and I already had the work done and all this stuff. But I was forcing myself to do it. And you find stuff that I couldn't figure out. It just wasn't there yet. But then I found other stuff where it's like, oh, I naturally got to the same point that thousands of other people got to which like oh if I do a separate planning step it does so much better And everyone got there and then I figured out oh if I have a better test harness for it to execute it does a lot better and then you know I I think everyone starts with like no agents.md or Clod.md or anything same thing I realized oh if it makes a mistake and I add that just to agents.md it never makes that mistake again like oh and like these these are just like incremental Things that i recognize when i see people that are new or i've watched a couple live streams like lurked on live streams, where like kind of anti-AI people, like try AI. And it's one of those things where I'm like, they're just swinging the hammer way off, right? Like it's because you haven't, it's the thing is like, it's as if someone tried to like adopt Git and they used it for an hour and decided they weren't more productive with it. Like it takes much longer than an hour to get proficient with Git, but you put in the effort and then you reap the rewards later. And it's sort of the same thing to me with AI tools. What would your first advice be for someone who's not there yet? My first advice would be reproducing your work with an agent. And if you really, really don't want an agent to code, reproduce the research part of your work with an agent.
+				- #### Learn AI By Reproducing Your Own Work First
+					- Snipd: https://share.snipd.com/snip/a3e05f79-4776-47eb-ba25-6f55456e3a95
+					- If you resist agents, start by reproducing your own work with one to learn strengths and failure modes without ceding creative control.
+					- Mitchell's recommendation: first reproduce research or prototyping steps with an agent before delegating higher-value thinking.
+					- [Readwise](https://readwise.io/open/1035633647)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- My first advice would be reproducing your work with an agent. And if you really, really don't want an agent to code, reproduce the research part of your work with an agent. There's a lot of people where it's like, I don't want it to write code for me for whatever reasons. But yeah, just kind of delegate some of the other research part. There's so many places it could be helpful.
+			- ### {{youtube-timestamp 6641}} Advice to future founders
+				- #### Plan For A Ten Year Startup Horizon
+					- Snipd: https://share.snipd.com/snip/d2123465-8794-4dcf-89ab-0ecd1e05e951
+					- Treat startup timelines as a decade-long commitment and require enough hubris to persist while staying open to change.
+					- Mitchell advises founders to imagine working on their idea for ten years to test long-term resolve and avoid early burnout.
+					- [Readwise](https://readwise.io/open/1035633873)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- How is it received? Well, I usually ask something more specific uh because yeah if someone's like what could i do to be successful one i also always disclaim that you're consulting someone with survivorship Bias so you need to take that into account um but i'm willing to share my experience as a survivor but just understand that there's survivorship bias but usually i ask for like what's What's something more specific like what are you trying to do? And so we usually get to like, should I open source my project or not? Or should I be remote or not? Or should I do enterprise? And I don't know. But the most general advice I usually give people is startups are much longer than you think. You're going to probably work on it for, I say, imagine 10 years. A lot of people say five years, but I say, imagine 10 years. Like, is this really something you want to work on for 10 years? And is it something that like, you need to have a certain amount of hubris in order to say, I'm going to work on this for 10 years. And I truly believe I'm going to do it better than anyone else. There's nothing behind that. No substance behind that other than hubris. So you need to have a certain amount of ego and hubris in your head to make that, but not too much where you'll be blind to change coming in.
+			- ### {{youtube-timestamp 6800}} What’s changing for software engineers
+			  collapsed:: true
+			- ### {{youtube-timestamp 6903}} Closing
+				- #### Mitchell Hashimoto's Recharge Routine And Recent Read
+					- Snipd: https://share.snipd.com/snip/d54259d5-2f90-48bd-8477-495be1bf1b1f
+					- Mitchell recharges with quiet solo time: family, beach walks, closing his laptop and hobbies rather than social outings.
+					- He mainly reads fiction; his most recent read was an older, easy-to-read novel about the life of Addie.
+					- [Readwise](https://readwise.io/open/1035634534)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Mitchell Hashimoto]]
+							- Things, like just taking breaks and being with my family and things like that. But I mean, I think the biggest thing is, you know, I am introverted. So just quiet solo time refills the most energy for me. I live pretty close to the beach and just if I'm in a bad mentality, things aren't working and feeling unproductive or something's going on, like just closing my laptop and taking a walk Outside, stuff like that helps a lot. I have a lot of hobbies and stuff, but I think just as a general recharge, it's that more than anything. I know there's a lot of people that's like going out with friends or something like that. Then I like that, but that's not the full recharge for me. And what's a book that would you recommend and why? So I pretty much only read fiction outside of news. Great. Great?
+				- #### Always Have An Agent Doing Slow Work
+					- Snipd: https://share.snipd.com/snip/b5746b57-5ef6-4ffb-af6c-e4f6d8446187
+					- Mitchell Hashimoto's rule: always have an agent doing something useful while you focus on hard problems.
+					- He plans agents before leaving, turns off notifications, and only interrupts the agent when he's ready.
+					- [Readwise](https://readwise.io/open/1035634809)
+					- Transcript
+					  collapsed:: true
+						- [[Person/Gergely Orosz]]
+							- One thing that really stuck with me from this conversation is Michel's own rule for himself. Always have an agent that does something. Not necessarily coding, just doing something. For example, while he was driving to this podcast recording, he had deep research running. Before he leaves the house, he asks himself, what's a slow task that my agent could do while I'm gone? An important part to all of this, he turns off all notifications. The agent does not get to interrupt him. He interrupts the agent when he's ready.

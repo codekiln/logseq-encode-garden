@@ -5,6 +5,20 @@ logseq-entity:: [[Logseq/Entity/Person]]
 	- After HashiCorp, returned to independent open source work and created [[Ghostty]], a terminal emulator written in [[Zig]], publicly released in December 2024
 	- In July 2026 co-founded [[Superlogical]], whose first product is the terminal multiplexer [[Superlogical/Rex]]
 	- Known for deep systems programming work and prolific open source output
+	- ## How he uses AI
+		- ### February 2026: one or two agents
+			- In [My AI Adoption Journey](https://mitchellh.com/writing/my-ai-adoption-journey) (2026-02-05) and on [[Pragmatic-Engineer/Pod/26/02-Mitchell-Hashimotos-New-Way-of-Writing-Code]], he describes working in six steps: drop the chatbot for an agent, reproduce his own work with one, run end-of-day agents for research and triage, outsource "slam dunks" one at a time, engineer the harness through `AGENTS.md` and scripts, and always keep an agent running.
+			- Tools: [[Claude Code]], [[Codex/CLI]] (sometimes Claude against Codex on a hard task), and [[Amp]], whose deep mode he describes as GPT-5.2-Codex and whose Oracle he uses to look for edge cases. No more than two agents at once, in a separate tab, with desktop notifications off: "I choose when I interrupt the agent."
+			- Before he leaves or stops work, he spends 30 minutes picking a slow task, often deep research, for an agent to run while he is away.
+			- He reviews everything that goes into [[Ghostty]]. Ghostty moved from AI disclosure to closing AI-written PRs without an accepted feature request, then to a vouching system modeled on Lobsters and the Pi project.
+		- ### December 2026: a software factory
+			- On [[Peterman-Pod/Pod/26/12-How-to-Be-a-Great-Engineer-in-the-AI-Era]] he runs "dozens" of agents. Per big task, a Fable orchestrator writes a plan of up to a hundred or more human-reviewable tasks, numbered T1 to T100, and dispatches them to Claude agents in worktrees on Mac, Windows, Linux and FreeBSD machines through [[Superlogical/Rex]]. He reviews an inbox of results; accepting a task starts an adversarial review by another agent before the branch is created.
+			- His prompts live in Apple Notes. His bug-report prompt tells the agent not to trust the reporter and to reproduce the bug from first principles.
+			- How much he reads depends on the specification and the verification: he has almost never read Rex's Swift bindings to libghostty, and he reviews every libghostty change, finding a problem in almost every AI-written one.
+			- He calls today's models "very senior" engineers without empathy for users, and defines AI psychosis as a loss of judgment calibration.
+	- ## Appearances
+		- [[Pragmatic-Engineer/Pod/26/02-Mitchell-Hashimotos-New-Way-of-Writing-Code]], with [[Person/Gergely Orosz]]
+		- [[Peterman-Pod/Pod/26/12-How-to-Be-a-Great-Engineer-in-the-AI-Era]], with [[Person/Ryan-Peterman]]
 	- ## Links
 		- [GitHub: mitchellh](https://github.com/mitchellh)
 		- [Blog: mitchellh.com](https://mitchellh.com/)
