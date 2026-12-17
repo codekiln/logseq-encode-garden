@@ -14,5 +14,17 @@ date-created:: [[2026]]
 		- `neomd --headless` runs the screener as a daemon with no interface, watching the screener list files for changes via [[Syncthing]]. Meant for a NAS or homeserver, so the TUI on a laptop or phone opens onto mail that has already been sorted.
 	- ## Away from the desk
 		- Usable from a phone over SSH against that daemon. The project documents an Android setup through Termux; on [[iOS]] a terminal such as [[Blink Shell]] fills the same role.
-	- ## Vetting
-		- [[ChatGPT/Deep-Research/Report/26/12/Choosing-a-Terminal-Email-Setup-for-LazyVim-and-Neovim]] compares neomd with Himalaya, aerc and NeoMutt for Markdown email written in [[LazyVim]], including a security review of neomd.
+	- ## Storage
+		- Connects to IMAP and SMTP directly with no sync daemon and no local mailbox copy. Local state is limited to screener lists, history, a tracking-pixel scan cache and draft backups in `~/.cache/neomd/drafts/`.
+	- ## Proton Mail
+		- Works through Proton Mail Bridge, which serves IMAP on `127.0.0.1:1143` and SMTP on `127.0.0.1:1025`; the project's [Proton Mail Bridge guide](https://github.com/ssp-data/neomd/blob/main/docs/content/docs/configuration/proton-bridge.md) gives the account and folder settings.
+		- Bridge uses a self-signed certificate. With `tls_cert_file` set to the exported Bridge certificate, neomd verifies it. Without it, a certificate failure on a loopback address is retried once with verification turned off (`InsecureLocalhostConfig` in `internal/mailtls/config.go`).
+	- ## Security
+		- Passwords can live in the OS keyring (`password = "keyring"`, macOS Keychain included); config files are expected at mode `0600`.
+		- IMAP port 993 uses TLS, 143 uses STARTTLS, and other ports default to TLS unless `starttls = true`.
+		- The terminal reader makes no HTTP requests, so tracking pixels do not fire, and known trackers are flagged. Opening the full HTML in a browser blocks scripts, frames and objects but loads remote images.
+		- Links handed to the browser are limited to `http`, `https` and `mailto`; risky attachment extensions do not auto-open.
+		- The README calls the project experimental. `SECURITY.md` says its review was run by [[Claude/Code]]. The release workflow pins GitHub Actions by tag, not commit SHA, and release binaries carry no signatures or attestations.
+		- [[nvim]] swap, undo and backup files can keep a copy of a compose file (`neomd-*.md`) after neomd deletes it; setting `noswapfile`, `noundofile`, `nobackup` and `nowritebackup` on those buffers closes that.
+	- ## Alternatives
+		- [[ChatGPT/Deep-Research/Report/26/12/Choosing-a-Terminal-Email-Setup-for-LazyVim-and-Neovim]] compares neomd with [[Himalaya]], [[aerc]], [[NeoMutt]], [[nvim/Plugin/notmuch.nvim]] and [[mblaze]] for Markdown email written in [[LazyVim]].
