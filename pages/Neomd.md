@@ -14,3 +14,5 @@ date-created:: [[2026]]
 		- `neomd --headless` runs the screener as a daemon with no interface, watching the screener list files for changes via [[Syncthing]]. Meant for a NAS or homeserver, so the TUI on a laptop or phone opens onto mail that has already been sorted.
 	- ## Away from the desk
 		- Usable from a phone over SSH against that daemon. The project documents an Android setup through Termux; on [[iOS]] a terminal such as [[Blink Shell]] fills the same role.
+	- ## Vetting
+		- [[ChatGPT/Deep-Research/Report/26/12/Choosing-a-Terminal-Email-Setup-for-LazyVim-and-Neovim]] compares neomd with Himalaya, aerc and NeoMutt for Markdown email written in [[LazyVim]], including a security review of neomd.
