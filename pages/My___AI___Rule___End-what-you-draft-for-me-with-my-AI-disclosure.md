@@ -7,24 +7,15 @@ see-also:: [[My/AI/Rule/How to Communicate Effectively With Me]], [[My/AI/Rule/W
 	- review comments
 	- ticket comments
 	- chat messages to colleagues
-- A reader should know a person didn't write the text, and which tool and model did.
-- # Attribution that helps me find the conversation
-	- For emails ChatGPT dot drafts or sends for me, put the attribution on its own last line: `From AI ChatGPT dot | <thread title>`.
-	- The part after the separator is what I can type into search. For every harness, name the user-visible thread early when the tool can rename it. Use a short title with the topic and the action. Copy the actual title into the attribution; don't use the model ID, agent role or a generic label in its place.
-	- If the harness can't rename the current conversation, use its actual title if it is available, useful to search and safe to share. Otherwise put a distinct, safe search phrase in the visible conversation and use the same phrase after the separator, labeled `Search:`. Don't claim you renamed a thread or that a search works unless you checked it.
-	- Use only words the recipient is allowed to see. If the title or search phrase would reveal private information, omit it rather than exposing it. Never put private conversation links, account details or internal IDs in the footer.
-	- [[Example]] a Dot email for a chat that can't be renamed: `From AI ChatGPT dot | Search: Christmas drive backup plan`. Put `Christmas drive backup plan` in the chat so there is something to find.
-- # The disclosure line in other harnesses
-	- `from AI(<harness>, <model id>, <session or worker name>)`
-		- The harness, such as `claude-code`, `codex` or `chatgpt`.
-		- The exact model id that wrote the text, such as `claude-opus-5-5`.
-		- The name of the session or worker that wrote the text.
-	- [[Example]]s
-		- `from AI(claude-code, claude-opus-5-5, 26-12-07-mon-journal-agent)`
-		- `from AI(claude-code, claude-opus-5-5, dotfiles node-lts worker)`
-	- Put it last on its own line, in code formatting wherever the medium has it. Use the safe, user-visible thread title in the third slot when available; otherwise use the labeled search phrase. Keep any model ID distinct from the title.
-	- Fill each slot with what wrote the text. When a subagent wrote it, name that subagent or its session.
-	- When the platform adds its own footer, such as the "Generated with Claude Code" line on a pull request, add the disclosure line as well.
-- # Keep work information out of the line
-	- The session or worker name travels with the message to everyone who reads it, so it holds only what can leave the place the work happened. A ticket id, a colleague's name, a learner's detail or a client stays out.
-	- When a session's own name would carry any of that, name its role instead, such as `journal managing agent` or `dotfiles worker`.
+- A reader should know that AI wrote the text, what wrote it, and how to find the conversation when that can be shared.
+- # One disclosure format across harnesses
+	- Put `-- AI(...)` on its own last line. Use two hyphens, a space, and the same function-call form in every harness. Use named fields so the line stays readable when some fields are missing.
+	- `harness`: the tool or surface that produced the text, such as `"ChatGPT dot"`, `"Claude Code"`, or `"Codex"`.
+	- `model` and `effort`: include the actual model ID and reasoning effort when the harness makes them available. Omit each field when unknown. Don't guess, and don't write `"model not exposed"` or `"effort not available"`.
+	- `thread`: the actual user-visible thread title. Name the thread early when the harness can do that. Use the topic and action so the title is worth searching for. A label such as `"email drafting"` doesn't identify a conversation.
+	- `search`: use this instead of `thread` when the title is missing or unhelpful. Put the same distinct phrase in the visible conversation so there is something to search for. Don't claim you renamed the thread or tested search unless you did.
+	- [[Example]] `-- AI(harness="ChatGPT dot", thread="Searchable AI attribution")`
+	- [[Example]] when the thread cannot be named: `-- AI(harness="ChatGPT dot", search="Searchable AI attribution")`
+	- Use code formatting where the medium supports it. Keep this line even if the platform adds its own attribution.
+- # Share only what the recipient can see
+	- Use a thread title or search phrase that's safe for the audience. If neither is safe to share, omit the field. Keep private conversation links, internal IDs, and sensitive work or personal details out of the footer.
