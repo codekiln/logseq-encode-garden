@@ -207,6 +207,41 @@ see-also:: [[Spotify/Q/Is-there-a-secure-Spotify-TUI-that-plays-Lossless]], [[Sp
 		- If you prefer the normal graphical Spotify process to remain the playback engine, **official Spotify Linux + MPRIS/`playerctl`** is even simpler on the controller side and requires no OAuth credential at all for local media controls. On Arch I would install the proprietary client through the signed `spotify-launcher` package in Extra rather than an unreviewed AUR repackaging.  [^46]
 		- If a ready-made TUI matters more than a small dependency surface, **[[spotatui]] with `playback_engine: soloist`** also plays Lossless; run it with the Soloist WebSocket bound only to loopback, the Soloist API key supplied through a private environment/systemd credential rather than a checked-in YAML file, and the state/config directories restricted to your user. This gives you an open-source Rust TUI while leaving Spotify’s protected audio protocol, key handling and FLAC decode to Spotify’s own Lossless-capable engine.  [^2]
 		- I would choose **spotify-player** over ncspot for a non-Lossless native setup because of its activity, rich functionality, Arch packaging and explicit first-party `unsafe_code = "deny"` policy; I would choose **ncspot** if simplicity and a narrower UI are more important. Neither should be selected under the assumption that its FLAC-capable librespot dependency means Spotify Lossless works: **as of December 15, 2026, it does not constitute verified end-to-end Lossless support.**  [^31]
+	- ## Fable's analysis: Soloist or desktop + MPRIS for a Neovim workflow
+		- **Recommendation:** start with the official desktop app controlled over MPRIS, from a small Neovim plugin that is separate from logseq-gardener (`lsg`). It reaches first listen in minutes, adds no secret and no open port, and its one real unknown, whether the Linux client offers Lossless on this account, is settled by a five-minute test. Keep [[Spotify/Soloist]] as the fallback behind the same Lua interface.
+		- ### How each fits a Neovim-side integration
+			- Both are driven the same way from Lua: `vim.system()` runs a short command to play, and a long-running job streams events. Neither needs a Lua WebSocket or D-Bus library.
+			- **Play a URI from a garden page**
+				- Soloist: `soloist ctl play <uri>` takes a track, album, playlist or episode URI, and `add-to-queue` takes track URIs only. The WebSocket `play` command takes the same `uri` field.
+				- Desktop: the MPRIS method `OpenUri` on `org.mpris.MediaPlayer2.spotify` takes a `spotify:` URI. `playerctl open <uri>` calls it, and so does `busctl --user call`, which systemd already provides, so `playerctl` is optional. MPRIS has no add-to-queue.
+			- **Log what is playing**
+				- Soloist: `soloist ctl trace` prints one event per line. `track_changed` carries the track URI, name, creators, parent album and duration, and `context_changed` carries the album or playlist URI. `soloist ctl now --json` gives a snapshot.
+				- Desktop: the app emits the D-Bus `PropertiesChanged` signal when the track changes, which `playerctl --follow metadata` or `busctl --user monitor` streams. Metadata has title, artist, album, length, `mpris:trackid` and `xesam:url`. It has no album or playlist URI, so a log entry links the album by name.
+				- Both are event-driven; neither needs polling. Soloist's events are richer.
+			- **Query the garden:** neither option helps here, and `lsg` has no query command today; its subcommands are `lookup`, `lsp`, `publish` and `version`. None of the garden's 20 `Music/Recording` pages carries a Spotify URI yet. The first version is a `spotify-uri::` property on a recording page and a command that plays the URI of the page under the cursor.
+		- ### Security exposure
+			- Both engines are closed Spotify binaries, so the difference is in the control channel and the secrets.
+			- Soloist: `soloist ctl` connects over the WebSocket, so using `ctl` at all means starting Soloist with `--ws`. Spotify documents that socket as having no authentication, TLS, Origin validation or CSRF protection. Bound to `127.0.0.1`, any local process can reach it, and a web page in a browser on the same machine can try to. What such a client gets is playback control and the listening state, not the account.
+			- Soloist also needs a developer API key. Since v1.4.0, `soloist setup-api-key` reads it from stdin and stores it in the data directory, which keeps it off the command line, but it is still one more secret on disk. Its binary comes from Spotify's CDN with no published checksum or signature, not from a signed pacman package.
+			- Desktop: the session D-Bus is reachable by processes running as the same user and not by web pages. It needs no API key, no developer account and no listening port. The package is signed, either `spotify` in Omarchy's repository or `spotify-launcher` in Arch Extra.
+		- ### Dependencies, time to first listen, Lossless
+			- Desktop: one `pacman` package, a sign-in, and the Lossless switch in settings. The cost is a GUI window that must stay open, which can sit on its own Hyprland workspace, and a Linux client that Spotify says it does not actively support.
+			- Soloist: a developer dashboard key, a manual download, a pairing step through another Spotify app, a place to keep the key, and a new binary every 90 days. It runs headless.
+			- Lossless: Spotify documents it for Soloist on Linux. For the Linux desktop client it rests on Spotify's general desktop statement (1.2.67 and later) and community reports; Omarchy's package is 1.3.12.2781, but the option has not been seen on this machine.
+		- ### A plugin system for lsg, or a separate plugin
+			- `lsg` has a plugin system for the published site only: manifests and a build plugin protocol. Its Neovim side is about 1,400 lines of Lua in nine modules, with no extension point and no `User` events.
+			- A separate small plugin is the better first step. It needs two things from `lsg`: the garden root and `lsg lookup` to find today's journal file, and the CLI already gives both. Designing a plugin API for one consumer fixes its shape before the second consumer shows what it should be.
+			- Give the plugin one player module with `play(uri)`, `now()` and `on_track_change(callback)`. MPRIS is the first backend; Soloist can replace it without touching the commands or the logging.
+			- Start logging as a command that inserts a line for the current track at the cursor. Writing to the journal file on every track change competes with an open buffer of the same file.
+		- ### Not verified
+			- Nothing has been played yet: `spotify`, `spotify-launcher` and `playerctl` are not installed, and Soloist 2.0.0.37 is installed but not yet paired.
+			- That `OpenUri` starts playback in client 1.3.12, for album and playlist URIs as well as tracks. It is long-standing behaviour of the Linux client, not a tested fact here.
+			- That the Lossless option appears in the Linux client for this account.
+			- Whether Chrome's local network permission blocks a web page from reaching Soloist's loopback WebSocket.
+		- ### First step
+			- Install Omarchy's `spotify` package with `sudo pacman -S spotify`, sign in, and look for Lossless under Settings, Media quality.
+			- Then run `busctl --user call org.mpris.MediaPlayer2.spotify /org/mpris/MediaPlayer2 org.mpris.MediaPlayer2.Player OpenUri s <album URI>` and read back `busctl --user get-property org.mpris.MediaPlayer2.spotify /org/mpris/MediaPlayer2 org.mpris.MediaPlayer2.Player Metadata`.
+			- If Lossless is offered and both calls work, write the Lua player module against MPRIS. If Lossless is missing, switch the backend to Soloist, bind its WebSocket to `127.0.0.1`, and accept the key and the 90-day renewal.
 	- ## Footnotes
 		- [^1]: https://support.spotify.com/us/article/lossless-audio-quality/?utm_source=chatgpt.com
 		- [^2]: https://github.com/LargeModGames/spotatui/blob/main/docs/soloist.md?utm_source=chatgpt.com
