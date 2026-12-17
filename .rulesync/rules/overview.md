@@ -32,6 +32,10 @@ First-time setup: `mise run setup` (tools, Git hooks, `rulesync generate`; safe 
 ## Git workflow in this repo
 - Every agent change, a one-line journal entry included, follows `pages/My___AI___Rule___Dev___Workflow___Knowledge-Garden-Change-End-to-End.md`: a worktree under `.worktrees/`, a pull request the agent merges, worktree cleanup, a fast-forwarded `main`, and a `tend-dotfiles` finish. Edits codekiln makes themselves go straight to `main`.
 
+## Writing and corrections
+- Before drafting or sending as codekiln, open `pages/My___Pref___Writing.md` and `pages/My___AI___Rule___End-what-you-draft-for-me-with-my-AI-disclosure.md`. The attribution should give codekiln something to search for: the actual safe thread title, or a labeled search phrase posted in the visible conversation when the title is unavailable or unhelpful.
+- When codekiln corrects a standing preference, use `pages/My___AI___Rule___Suggest-Fixes-That-Reach-Every-Agent.md` to record the lesson in the shared source and check it on a safe example. Don't treat a generated file or one harness's memory as the shared source.
+
 ## Skills index (task → skill; bodies load on demand)
 - LFM details (footnotes, naming rationale, file↔link table, logical-vs-disk) → **logseq-lfm**
 - Convert pasted/standard Markdown to LFM → **logseq-convert-md-to-lfm**
