@@ -1,0 +1,17 @@
+logseq-entity:: [[Logseq/Entity/Software/Project]]
+- # [Himalaya](https://pimalaya.org)
+	- [pimalaya/himalaya](https://github.com/pimalaya/himalaya) — [[GitHub/Star]]s: 7870 as of [[2026-12-17 Thu]]. Apache-2.0 licensed.
+	- Command-line email client from the Pimalaya project, funded by NLnet through NGI Zero.
+	- Written in [[Rust]].
+	- ## v3
+		- v3.0.0, released 2026-11-26, makes Himalaya a low-level CLI: plain text for people, `--json` with a published schema (`himalaya json-schema`) for frontends.
+		- v3 renamed JSON keys to camelCase, replaced `-o json` with `--json` and `--folder` with `--mailbox`, dropped `--max-width`, and removed the `template` commands. Composing moved to the separate pimalaya/mml tool, which builds MIME but does not convert Markdown to HTML.
+		- Only v3 is supported upstream.
+	- ## Storage and security
+		- Talks to IMAP, SMTP, the Gmail API, JMAP and Microsoft Graph directly; a local Maildir or mbox store is optional.
+		- Secrets come from a command, such as a macOS Keychain lookup or an OAuth token broker, rather than sitting in the config file. TLS goes through Rustls by default.
+		- The v3 release tag is GPG-signed. Release binaries carry no signatures or build attestations.
+	- ## Neovim frontends
+		- [[vim/Plugin/himalaya-vim9]] targets the v1 CLI and breaks on v3.
+		- [[nvim/Plugin/himalaya.nvim]] is a Lua frontend written before v3.
+	- Compared with [[Neomd]], [[aerc]] and [[NeoMutt]] in [[ChatGPT/Deep-Research/Report/26/12/Choosing-a-Terminal-Email-Setup-for-LazyVim-and-Neovim]]
