@@ -7,12 +7,13 @@ snipd-link:: https://share.snipd.com/episode/996ce6fb-b676-4581-89b3-dabf7571491
 - # [697. Whose Game Are You Playing?](https://freakonomics.com/podcast/whose-game-are-you-playing/)
 	- [[Freakonomics-Radio/Pod]], 2026-11-27. [[Person/Stephen-J-Dubner]] talks with the philosopher [[Person/C-Thi-Nguyen]] about his book *The Score: How to Stop Playing Somebody Else's Game* (2026). It is part three of the show's series *We Are All Gamers Now*.
 	- ## Notes
-		- Nguyen defines a game as taking on unnecessary obstacles on purpose, so the struggle to overcome them becomes the point. Two people can garden the same way while one is feeding a family and the other is playing a game ((7ccc44d5-cd73-4f7a-a793-7f0e9d51fb12)).
+		- Nguyen starts with Bernard Suits's account: in a game, people freely accept obstacles they could otherwise skip so that trying to overcome them becomes part of the activity. Two people can garden the same way while one is feeding a family and the other is playing a game ((7ccc44d5-cd73-4f7a-a793-7f0e9d51fb12)).
 		- A game's score is one the players chose and can change. An institution's metric is fixed and travels across contexts, so it evaluates life from someone else's distant point of view ((a6236b02-406e-4ecd-a777-53638e7e727e)). When a person adopts that metric as their own value, Nguyen calls it *value capture* ((94f72ad4-bccd-42ba-91e9-228f9002c74f)).
 		- A metric records something true and forgets everything that is hard to count: a like keeps the reaction and drops its depth ((648cabc4-bac7-4cf5-88e1-fef2e66d18e6)).
 		- He applies the same argument to AI art: researchers who scored art by viewing hours measured how hard it is to stop watching ((0d41b5dc-37cb-4ae0-8566-2b660145d141)).
 		- The book has two endings, one sad and one happy, so the reader picks which to live in ((913c1575-6351-4e78-80f8-6ff591fdca08)).
 		- [[Design/Q/How-can-a-team-find-its-own-design-principles-for-AI-built-software]] applies these ideas to the design rules a team hands its AI coding tools.
+		- Nguyen's own account of [games as an art of agency](https://academic.oup.com/book/32137) looks at the temporary goals and abilities a game lets players take on. See [[Thinking of Real Life as a Game]] for the contrast with [[Peterman-Pod/Pod/26/12-How-to-Be-a-Great-Engineer-in-the-AI-Era]].
 	- ## Snips
 		- ### What a game is
 			- [06:26 — Social Design Shapes What We Value](https://share.snipd.com/snip/6216163c-de06-4f28-a967-b738d68464f7)
