@@ -1,4 +1,4 @@
-logseq-entity:: [[Logseq/Entity/Question]]
+logseq-entity:: [[Logseq/Entity/Question]], [[Logseq/Entity/Card]]
 
 - # Is there a screenshot tool for [[Omarchy]]?
 	- Asked [[2026-12-14 Mon]] in [[Omarchy/Log/26/12/14-Mon]]. Read from Omarchy's keybindings, menu and scripts on [[Omarchy/v/4/6/1]].
@@ -8,6 +8,23 @@ logseq-entity:: [[Logseq/Entity/Question]]
 			- [[Key/Print-Screen]], or [[Key/Super]] + [[Key/Control]] + [[Key/Alt]] + [[Key/C]] — screenshot. The second works on keyboards without a Print Screen key.
 			- [[Key/Super]] + [[Key/Control]] + [[Key/Print-Screen]] — extract text (OCR) from a region.
 			- [[Key/Alt]] + [[Key/Print-Screen]] — start a screen recording, or stop the one running.
+			- [[Key/Super]] + [[Key/Shift]] + [[Key/Control]] + [[Key/Alt]] + [[Key/C]] — start a screen recording with no audio, or stop the one running.
 			- [[Key/Super]] + [[Key/Control]] + [[Key/C]] — the Capture menu.
 		- **The Capture menu** — Omarchy menu → Trigger → Capture: Screenshot, Screenrecord (with no audio, desktop audio, microphone, or webcam), Text (OCR), QR Code, and Color (a color picker that copies the value).
 		- **From a terminal** — `omarchy screenshot`, or `omarchy-capture-screenshot [smart|region|windows|fullscreen|scroll] [copy|save]`. Setting `OMARCHY_SCREENSHOT_DIR` changes where shots are saved.
+	- [[Keyshort]] [[Omarchy]] [[Omarchy/Keyshort]]
+		- **Take a screenshot** [[Card]]
+			- Shortcut: `Super+Ctrl+Alt+C` ([[Key/Super]], [[Key/Control]], [[Key/Alt]], [[Key/C]])
+			- Description: Starts `omasnap`. Drag for a region, click a window, or click empty space for the whole monitor. The shot is saved and copied to the clipboard.
+		- **Open the Capture menu** [[Card]]
+			- Shortcut: `Super+Ctrl+C` ([[Key/Super]], [[Key/Control]], [[Key/C]])
+			- Description: Screenshot, Screenrecord, Text (OCR), QR Code and Color, in one menu. It is the way to reach OCR and the color picker, whose own keys need Print Screen.
+		- **Start or stop a screen recording** [[Card]]
+			- Shortcut: `Super+Shift+Ctrl+Alt+C` ([[Key/Super]], [[Key/Shift]], [[Key/Control]], [[Key/Alt]], [[Key/C]])
+			- Description: Records with no audio. The same keys stop a recording that is running. For audio or the webcam, start from the Capture menu instead.
+		- **While choosing a screenshot region, take the highlighted window or the whole monitor** [[Card]]
+			- Shortcut: `Enter` takes the highlighted window, `Ctrl+Enter` the whole monitor ([[Key/Enter]], [[Key/Control]])
+			- Description: Selection needs no mouse. These keys work only while the region picker is on screen.
+		- **While choosing a screenshot region, move between windows** [[Card]]
+			- Shortcut: `Tab` next, `Ctrl+Tab` previous, or the arrow keys for the window in that direction ([[Key/Control]], [[Key/Arrow]])
+			- Description: Moves the highlight; `Enter` then takes the highlighted window.
