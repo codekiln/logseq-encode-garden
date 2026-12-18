@@ -32,7 +32,7 @@ see-also:: [[My/AI/Rule/Bring-Me-a-Decision-With-Zero-Hoops]], [[Architecture/De
 		- Once codekiln answers, on the page or in a word in chat, the agent may copy codekiln's chat reply under `## My Decision` with the time, in their words only, then acts on it and sets `status:: decided`.
 		- Once the decision has played out, the agent or codekiln fills `## Outcome`.
 	- ## Improving codekiln's decisions
-		- Decided pages with an Outcome are the record a later review reads to find patterns in codekiln's decisions, such as calls they would make differently now.
+		- Decided pages with an Outcome are the record a later review reads to find patterns in codekiln's decisions, such as calls they would make differently now. [codekiln/dotfiles#678 Review codekiln's decided Human Decision pages for patterns](https://github.com/codekiln/dotfiles/issues/678) tracks that review.
 	- ## Relationship to other entities
 		- [[Logseq/Entity/Question]]: a Question page records something codekiln wants to understand; a Human Decision page records something they must choose. A Human Decision may link Question pages as evidence.
 		- [[Architecture/Decision/Record]]: an ADR records an architectural decision for a codebase's future readers, in the codebase. A Human Decision page is codekiln's personal call, laid out so they can make it. A Human Decision that sets a codebase's architecture may lead to an ADR in that repository, which links back to it.
