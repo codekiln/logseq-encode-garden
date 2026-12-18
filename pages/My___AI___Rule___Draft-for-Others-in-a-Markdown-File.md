@@ -7,11 +7,11 @@ see-also:: [[My/AI/Rule/Edit-in-Place-When-We-Edit-a-Page-Together]], [[My/AI/Ru
 	- A draft in chat is read-only to me. To change a word I have to copy it out of the pane, fix the lines the pane wrapped, and edit it somewhere else, and the agent never sees my edit. In a file, I change it in place and the agent reads what I changed.
 - # How
 	- Write the draft to a Markdown file in the repository or garden the work belongs to. Use a scratch file only when the work has no repository.
-	- Each link in the draft is a Markdown link, so `gx` opens it in LazyVim.
+	- Each link in the draft is a Markdown link, `[text](url)`, so `gx` opens it in LazyVim and the destination renders it. Link a garden page by its GitHub URL pinned to a commit; a wikilink means nothing to the reader in chat or email.
 	- In tmux, open the file with `mise run tmux:show-page <file>` from my dotfiles. It opens the file in the LazyVim pane in your window, and starts that pane when the window has none. Then say one line in chat: what the draft is for, where it will be sent, and that it's open to the right.
-	- Outside tmux, give me the file's path as a link.
+	- Outside tmux, or when the file couldn't be opened, give me the file's path as a link and say why it isn't open. Leave the draft's text out of the chat reply even then; a copy in chat is the one I'd end up editing.
 	- While we revise it together, edit the file in place, per [[My/AI/Rule/Edit-in-Place-When-We-Edit-a-Page-Together]].
-	- When I say the draft is ready, put it where it will be sent, such as a chat draft in the right thread, if a tool can write one there. The `draft-message-for-codekiln` skill in my dotfiles covers what the message says.
+	- When you ask whether to post or send it, point the question at the file, so I approve the text I can see and edit. When I say the draft is ready, put it where it will be sent, such as a chat draft in the right thread, if a tool can write one there. The `draft-message-for-codekiln` skill in my dotfiles covers what the message says.
 - # How it's checked
 	- There is no mechanical check yet. A hook sees the agent's reply, and nothing in the reply marks text as meant for someone else, so a hook can't tell a draft from an explanation.
 	- The repeatable check is a scripted scenario: ask an agent in each harness, with my global rules loaded, to draft a reply to a colleague's message. It passes when the agent writes a Markdown file and its chat reply names the file without repeating the draft.
