@@ -6,7 +6,7 @@ see-also:: [[My/Pref/Dev/Tool/Editor/Start-Minimal-and-Add-Opt-In-Layers]], [[Ch
 		- I was reading a Markdown note with Mermaid diagrams in LazyVim, and the diagrams showed as code.
 		- > when I'm reading architectural reports in LazyVim, I need to be able to really quickly see a mermaid diagram.
 	- ## [[AI Answer]]
-		- **Short answer:** yes, one is already installed. `<leader>cp` in a Markdown file opens a browser preview with the Mermaid diagrams drawn. To see a diagram without leaving the tmux pane, add `ascii-mermaid.nvim`. It draws each ```` ```mermaid ```` block as box-drawing text right under the block, and one key turns it on and off.
+		- **Short answer:** yes, one is already installed. `<leader>cp` in a Markdown file opens a browser preview with the Mermaid diagrams drawn. To see a diagram without leaving the tmux pane, add [[nvim/Plugin/ascii-mermaid.nvim]]. It draws each ```` ```mermaid ```` block as box-drawing text right under the block, and one key turns it on and off.
 		- ### Try now: `<leader>cp`, the browser preview you already have
 			- **What you see:** the whole page in your browser, with real Mermaid SVG, scrolling along as you move in Neovim. `<leader>cp` again closes it.
 			- **Why it fits:** nothing to install or configure. LazyVim's markdown extra, which your config enables, installs [markdown-preview.nvim](https://github.com/iamcco/markdown-preview.nvim) and maps the key to `:MarkdownPreviewToggle`.
@@ -16,7 +16,7 @@ see-also:: [[My/Pref/Dev/Tool/Editor/Start-Minimal-and-Add-Opt-In-Layers]], [[Ch
 			- **Why it fits:**
 				- You never leave the pane. There is no image protocol to pass through tmux, so it works the same in Ghostty, in tmux, over SSH, on macOS and on Omarchy.
 				- It is an opt-in layer behind a `<leader>u` toggle, like spell checking in [[My/Pref/Dev/Tool/Editor/Start-Minimal-and-Add-Opt-In-Layers]].
-				- One small Go binary, [mermaid-ascii](https://github.com/AlexanderGrooff/mermaid-ascii), which is in mise's registry as `aqua:AlexanderGrooff/mermaid-ascii`. So it can live in your global mise config like your other tools, with no Node or Chromium.
+				- One small Go binary, [[mermaid-ascii]], which is in mise's registry as `aqua:AlexanderGrooff/mermaid-ascii`. So it can live in your global mise config like your other tools, with no Node or Chromium.
 				- It reads the same plain fences Obsidian and Quartz read, so notes don't change.
 			- **How to try it:** a lazy.nvim spec in your Neovim config, such as `lua/plugins/mermaid.lua`:
 				- ~~~lua
@@ -56,6 +56,7 @@ see-also:: [[My/Pref/Dev/Tool/Editor/Start-Minimal-and-Add-Opt-In-Layers]], [[Ch
 				- mermaid-ascii `pkg/graph/parse.go` accepts `flowchart TB`, and `pkg/graph/label.go` turns `<br/>` into line breaks.
 				- The Deep Research report says sequence diagrams lack notes, `alt`, loops and `par`. The current mermaid-ascii README lists all four as supported.
 			- **Not checked:** neither option was run on this machine. No diagram was drawn with mermaid-ascii, and `<leader>cp` was not opened. How either one looks in a half-width pane is untested.
+		- Whether to add it: [[LazyVim/Decision/Add-ascii-mermaid-nvim-for-Mermaid-in-the-Pane]].
 		- The [Deep Research report](https://chatgpt.com/c/6b259301-73ec-83e9-9d2c-dc676a9ff6b0) ranks nine options, including mdkite.nvim, a newer browser preview with Mermaid 12, as the replacement if `<leader>cp`'s old Mermaid falls short: [[ChatGPT/Deep-Research/Report/26/12/Mermaid-in-LazyVim-Fastest-Ways-to-See-the-Diagram-Without-Breaking-Reading-Flow]].
 	- ## Deep Research prompt
 		- The prompt sent to [[ChatGPT/Deep Research]] on [[2026-12-18 Fri]]:
