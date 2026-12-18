@@ -1,4 +1,4 @@
-logseq-entity:: [[Logseq/Entity/Question]]
+logseq-entity:: [[Logseq/Entity/Question]], [[Logseq/Entity/Card]]
 see-also:: [[tmux/Pane/Q/What's the easiest way to bind a key that copies a pane's CWD to the clipboard or displays it?]]
 
 - # How can I copy the working directory of a [[Claude/Code]] session?
@@ -20,6 +20,12 @@ see-also:: [[tmux/Pane/Q/What's the easiest way to bind a key that copies a pane
 			- 3. **For the shell directory**, type `!pwd` in Claude. The `!` prefix runs a command "directly without going through Claude" and adds its output to the conversation ([interactive mode](https://code.claude.com/docs/en/interactive-mode.md#shell-mode-with-prefix)). The docs don't say it shares the Bash tool's directory, and it is untested here; asking Claude "what's your pwd?" gets the same answer from its Bash tool. Neither copies to the clipboard.
 			- 4. **Always on screen**, a `statusLine` command in `~/.claude/settings.json` that prints `.workspace.current_dir` from the JSON Claude passes it on stdin ([status line docs](https://code.claude.com/docs/en/statusline.md)). `~/.claude/settings.json` on this machine has no `statusLine` today. It shows the path but doesn't copy it.
 			- Claude Code has no `/cwd` or `/pwd` command and no key binding that shows or copies the directory. `/status` shows "version, model, account, and connectivity" ([commands](https://code.claude.com/docs/en/commands.md)), and the [keybindings page](https://code.claude.com/docs/en/keybindings.md) lists no such action.
+		- ### Is there a default in either tool?
+			- [[My Note]] [[2026-12-18 Fri]]
+				- > So this is okay, but that also means that there's not a sensible default that I'm memorizing and using. I don't quite remember this. I almost remember this, but does that mean that there's no easy way in tmux to get the current directory, or in Claude Code to get the current directory?
+			- No. Neither tool ships a key for it, so `C-b y` is your own binding, and it is the shortest way there.
+			- **tmux:** a stock tmux 3.8a server (`tmux -f /dev/null -L <name>`, so no config is read) has 308 key bindings, and `tmux list-keys` shows none that prints or copies a directory. The man page lists the directory only as the format variable `pane_current_path`. The nearest built-in is typing `C-b :` then `display -p '#{pane_current_path}'`, which shows it but doesn't copy it.
+			- **Claude Code:** the banner prints the start directory when the session opens, and no command or key copies it, as above.
 		- ### Why Ctrl+Z and `fg` go badly in tmux-AI-LazyVim panes
 			- The docs say `Ctrl+Z` "Suspends the process to your shell; run `fg` to resume" ([interactive mode](https://code.claude.com/docs/en/interactive-mode.md#general-controls)). That needs an interactive shell above Claude, and panes that `mise run tmux:ai-lazyvim` starts don't have one.
 			- `mise run tmux:ai-lazyvim` starts Claude as `zsh -lc '"$@"; exec "$SHELL" -l' ai-lazyvim claude …` ([executable_ai-lazyvim:178 in codekiln/dotfiles](https://github.com/codekiln/dotfiles/blob/aeacb0e11be4/chezmoi/dot_config/mise/tasks/tmux/executable_ai-lazyvim#L178)). A shell run with `-c` has no job control, and the tmux server that started it is in another session, so the kernel throws away the stop signal Claude sends itself.
@@ -29,3 +35,7 @@ see-also:: [[tmux/Pane/Q/What's the easiest way to bind a key that copies a pane
 				- Started from an interactive `zsh`, the same `Ctrl+Z` stopped Claude (state `T`) and gave back the zsh prompt, as the docs describe.
 			- So in these panes, skip `Ctrl+Z`. If you press it by mistake, run `kill -CONT <claude pid>` from another pane, or close the pane and `claude --resume`.
 			- Suspend has also had its own bugs, all closed now: [anthropics/claude-code#16895 Ctrl+Z suspend functionality broken in v2.1.0+](https://github.com/anthropics/claude-code/issues/16895), [anthropics/claude-code#12483 Terminal state corruption after Ctrl+Z suspension](https://github.com/anthropics/claude-code/issues/12483), and [anthropics/claude-code#88249 TUI does not restore raw mode after SIGCONT](https://github.com/anthropics/claude-code/issues/88249).
+	- [[Keyshort]] [[tmux]] [[tmux/Keyshort]] [[tmux/Keyshort/Pane]]
+		- **Copy the pane's directory to the clipboard** [[Keyshort/User]] [[Card]]
+			- Shortcut: `C-b y` ([[Key/Control]], [[Key/B]], then [[Key/Y]])
+			- Description: copies the active pane's directory and shows `copied <path>`; for a Claude pane that is the directory Claude started in. It is codekiln's own binding, not a tmux default: `chezmoi/dot_config/tmux/tmux.conf:96` in codekiln/dotfiles, added in [codekiln/dotfiles#117](https://github.com/codekiln/dotfiles/pull/117), so it works only where that config is loaded.
