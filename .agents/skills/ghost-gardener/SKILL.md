@@ -51,7 +51,7 @@ A request naming a page that does not exist yet: check with `grep -r "Namespace/
 
 ## Requests that need a branch
 
-A request may ask for a worker, a worktree and a pull request. Carry it through [[My/AI/Rule/Dev/Workflow/Knowledge-Garden-Change-End-to-End]]: merge the pull request, clean up the worktree, fast-forward `main`, and finish with `tend-dotfiles` or hand that finish to the managing agent.
+A request may ask for a worker, a worktree and a pull request. Carry it through [[My/AI/Rule/Dev/Workflow/Knowledge-Garden-Change-End-to-End]]: merge the pull request, clean up the worktree, and fast-forward `main`. A change to the garden alone needs no `tend-dotfiles` finish.
 
 - **In this garden**, the worktree goes under `.worktrees`, following [[My/Pref/Dev/Tool/git/Worktree]].
 - **In another repository** — dotfiles, herdr, rulesync, anything else — resolve it with `ghq list --full-path --exact <host/owner/repo>` and verify the checkout per [[My/AI/Rule/Work in ghq repos]] before writing anything. Ask before cloning a repository that is not already local.

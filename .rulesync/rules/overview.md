@@ -30,7 +30,7 @@ First-time setup: `mise run setup` (tools, Git hooks, `rulesync generate`; safe 
 - Absence of a `.md` file ≠ absence of a page: a `[[Namespace/Page]]` referenced anywhere exists logically. `grep` before concluding a page is missing; linking is complete without creating a file.
 
 ## Git workflow in this repo
-- Every agent change, a one-line journal entry included, follows `pages/My___AI___Rule___Dev___Workflow___Knowledge-Garden-Change-End-to-End.md`: a worktree under `.worktrees/`, a pull request the agent merges, worktree cleanup, a fast-forwarded `main`, and a `tend-dotfiles` finish. Edits codekiln makes themselves go straight to `main`.
+- Every agent change, a one-line journal entry included, follows `pages/My___AI___Rule___Dev___Workflow___Knowledge-Garden-Change-End-to-End.md`: a worktree under `.worktrees/`, a pull request the agent merges, worktree cleanup and a fast-forwarded `main`. A change to this garden alone needs no `tend-dotfiles` finish. Edits codekiln makes themselves go straight to `main`.
 
 ## Writing and corrections
 - Before drafting or sending as codekiln, open `pages/My___Pref___Writing.md` and `pages/My___AI___Rule___End-what-you-draft-for-me-with-my-AI-disclosure.md`. The attribution should give codekiln something to search for: the actual safe thread title, or a labeled search phrase posted in the visible conversation when the title is unavailable or unhelpful.
