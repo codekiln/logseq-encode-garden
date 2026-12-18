@@ -22,6 +22,7 @@ see-also:: [[My/AI/Rule/Bring-Me-a-Decision-With-Zero-Hoops]], [[Architecture/De
 		- An H1 with the question, then these H2 blocks in order, each with child bullets:
 			- `## Why it's mine`: who is asking, and why the call is codekiln's rather than the agent's.
 			- `## Situation`, `## Complication`, `## Question` and `## Recommendation`: the SCQA. Situation is what is true now, Complication is what changed or what is in the way, Question is the call to make, and Recommendation is what the agent recommends, with its reason. It is the agent's recommendation, not the decision; codekiln decides under `## My Decision`.
+				- When a measurement exists, `## Situation` opens with it: the number, its time window and its sample size, such as "the median build over the last 30 days took 4.2 minutes across 118 runs".
 			- `## Options`: each option with its trade-offs, recommended first, each ending with the one word codekiln can reply to choose it.
 			- `## Evidence`: the links, quoted lines and settings the call rests on. A URL is a Markdown link that `gx` opens; a garden page is a wikilink.
 			- `## My Decision`: two child bullets codekiln fills, one starting `**Choice:**` and one `**Reason:**`: the option they picked and why. The agent never writes its own words here.
