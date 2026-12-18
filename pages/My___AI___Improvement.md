@@ -3,6 +3,7 @@ see-also:: [[Logseq/Entity/AI/Improvement]], [[My/AI/Rule]]
 - Each page under this namespace records one change I asked an agent to make to how my agents work. This page is the weekly review: one heading per week, newest first, and one line per improvement. The agent that adds a page adds its line here. [[Logseq/Entity/AI/Improvement]] says how a page is named and shaped.
 - Improvements that affect only my work are logged in my private work garden instead.
 - ## Week of [[2026-12-14 Mon]] (2026-W51)
+	- [[My/AI/Improvement/26/12/18-Ask-for-My-Go-Where-the-Action-Runs]]: managers send me to the pane that runs a production action instead of relaying my go, and agents check a question is still open before a picker.
 	- [[My/AI/Improvement/26/12/18-Log-Each-Agent-Improvement]]: every agent logs each improvement I ask for, here or in my work garden, and a weekly check lists the ones it missed.
 	- [[My/AI/Improvement/26/12/18-Rumdl-Config-Skips-Logseq-Pages]]: each Logseq garden's own `.rumdl.toml` skips its pages, so agents no longer carry a rule about it.
 	- [[My/AI/Improvement/26/12/18-One-Managing-Agent-per-Tmux-Session]]: one managing agent per day's priority, each holding its own tmux session with LazyVim beside it.

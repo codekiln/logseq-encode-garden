@@ -12,3 +12,4 @@ see-also:: [[My/Pref/Protect-My-Time-Like-an-Executive-Assistant]], [[My/AI/Rule
 	- [[Example]] [[2026-12-16 Wed]]: a managing agent asked me whether `swapfile = false` should stay in my Neovim config, because [[My/Principle/Simplify/Prefer Standards and Defaults]] asks for a recorded reason behind a departure from a default. An agent had added the line months earlier, and I had never decided it. The question handed me the research: which pull requests merged around that change, which issues they served, and what problem the line solved. That research was the agent's to do.
 - # When it is mine
 	- Bring it with zero hoops, per [[My/AI/Rule/Bring-Me-a-Decision-With-Zero-Hoops]].
+	- My go on a production action comes from me in the pane of the agent that runs it, per [[My/AI/Rule/Ask-for-My-Go-Where-the-Action-Runs]].
