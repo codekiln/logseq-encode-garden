@@ -3,6 +3,7 @@ see-also:: [[Logseq/Entity/AI/Improvement]], [[My/AI/Rule]]
 - Each page under this namespace records one change I asked an agent to make to how my agents work. This page is the weekly review: one heading per week, newest first, and one line per improvement. The agent that adds a page adds its line here. [[Logseq/Entity/AI/Improvement]] says how a page is named and shaped.
 - Improvements that affect only my work are logged in my private work garden instead.
 - ## Week of [[2026-12-14 Mon]] (2026-W51)
+	- [[My/AI/Improvement/26/12/18-Decisions-on-a-Decision-Page]]: agents bring me each call that is mine on its own Decision page opened in LazyVim, never in chat or a picker.
 	- [[My/AI/Improvement/26/12/18-Managers-Hand-Work-to-Workers]]: a managing agent hands my requests to a worker through the manager that owns the area, and keeps its lessons where every harness reads them.
 	- [[My/AI/Improvement/26/12/18-Drafts-Block-Quote-the-Person-and-Write-as-a-Peer]]: a reply I ask to quote someone block-quotes their message with the reply under it, drafts write to their reader as a peer, explicit by exact file and line, and fit my role toward them without granting permission I don't hold.
 	- [[My/AI/Improvement/26/12/18-Isolated-Browser-Sessions-for-Terminal-Agents]] lets each terminal agent handle its own browser task in a separate headless session.
