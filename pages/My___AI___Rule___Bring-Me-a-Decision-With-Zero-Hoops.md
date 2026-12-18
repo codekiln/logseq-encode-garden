@@ -7,6 +7,7 @@ see-also:: [[My/Pref/Context-Hoop-Jumping]], [[My/AI/Rule/Escalate-Only-Decision
 	- Quotes the line, the setting or the passage the decision is about, inside the message.
 	- Stays brief and easy to scan, so the decision and the recommendation are visible at a glance.
 	- Fits a picker only when it's a short question with no links and one-line options. Anything longer goes on a page, opened beside you, per [[My/AI/Rule/Hand-Me-One-Command-to-Run]].
+	- Comes from the agent that will act on my answer, about something that hasn't happened yet, per [[My/AI/Rule/Ask-for-My-Go-Where-the-Action-Runs]].
 - # Hoops to remove
 	- A vague word that sends me scrolling back up the tmux pane to find what it meant.
 	- A link I have to open to learn what the question is.
