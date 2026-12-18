@@ -10,15 +10,15 @@ see-also:: [[My/AI/Improvement]], [[My/AI/Rule/Suggest-Fixes-That-Reach-Every-Ag
 	- ## Naming
 		- `My/AI/Improvement/<YY>/<MM>/<DD>-<Title>`, dated the day the change merged, following [[Logseq/Best Practice/Utilize Date Namespacing Under Entity Name]] and [[My/Principle/Referential-Transparency]]. The title names what now works differently, as in [[My/AI/Improvement/26/12/18-Rumdl-Config-Skips-Logseq-Pages]].
 	- ## Frontmatter
-		- `logseq-entity:: [[Logseq/Entity/AI/Improvement]]`
-		- `date::` the journal page of the day the change merged, as `[[2026-12-18 Fri]]`.
-		- `week::` the ISO week of that day, as `2026-W51`, the value `date +%G-W%V` prints.
+		- Mark an instance with `logseq-entity:: [[Logseq/Entity/AI/Improvement]]`.
+		- Its `date::` is the journal page of the day the change merged, as `[[2026-12-18 Fri]]`.
+		- Its `week::` is the ISO week of that day, as `2026-W51`, the value `date +%G-W%V` prints.
 	- ## Page shape
 		- Four H2 blocks, each with child bullets:
-			- `## What changed`: what an agent now does differently, in one or two sentences.
-			- `## Why`: codekiln's words where they exist, with the time they said them, and a sentence of context.
-			- `## Where it lives`: each pull request, commit, rule, skill or page that carries the change, as a link with its id and title and a reason.
-			- `## How it is checked`: the test, hook, CI job or scripted agent run that shows it holds, or a sentence saying there is no mechanical check yet.
+			- A `## What changed` block: what an agent now does differently, in one or two sentences.
+			- A `## Why` block: codekiln's words where they exist, with the time they said them, and a sentence of context.
+			- A `## Where it lives` block: each pull request, commit, rule, skill or page that carries the change, as a link with its id and title and a reason.
+			- A `## How it is checked` block: the test, hook, CI job or scripted agent run that shows it holds, or a sentence saying there is no mechanical check yet.
 		- Each new page also gets a line under its week on [[My/AI/Improvement]].
 	- ## Who writes it
 		- The agent that made the change, following the `log-agent-improvement` skill from codekiln's dotfiles, which every harness on every computer loads.
