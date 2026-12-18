@@ -6,9 +6,10 @@ see-also:: [[My/AI/Rule/Bring-Me-a-Decision-With-Zero-Hoops]], [[Architecture/De
 	- ## What counts as an instance
 		- A call that is codekiln's to make, per [[My/AI/Rule/Escalate-Only-Decisions-at-My-Level]], such as installing a browser extension, a go on production, or an outward action in their name.
 		- Not an instance: a call the agent makes itself, a knowledge question, which goes on a [[Logseq/Entity/Question]] page, or a decision made without codekiln.
+		- Not an instance: a page that only explains what to click on a prompt nobody needs to answer differently. That is a Question, such as [[mise/Shim/Q/Why-does-macOS-ask-whether-mise-may-control-Codex-Computer-Use]].
 	- ## Naming
 		- `<Topic>/Decision/<Title>`, under the tool or area the call is about, as Question pages sit under `<Topic>/Q/`. The title names the choice in Title Case words joined by hyphens, with no `?`, per [[My/Pref/Logseq/Namespaces/Should-be/Slugified]] and [[My/Principle/Referential-Transparency]].
-		- [[Example]] [[Playwright/Extension/Decision/Install-in-Chrome-Default-Profile]], stored as `pages/Playwright___Extension___Decision___Install-in-Chrome-Default-Profile.md`, and [[mise/Shim/Decision/Answer-the-Codex-Computer-Use-Automation-Prompt]].
+		- [[Example]] [[Playwright/Extension/Decision/Install-in-Chrome-Default-Profile]], stored as `pages/Playwright___Extension___Decision___Install-in-Chrome-Default-Profile.md`.
 		- Every segment of the path is free of spaces, so a topic page whose name has a space, such as one under `ChatGPT/Computer Use/`, can't hold Decision pages; the garden's page-name hook refuses them. File the decision under the nearest topic without a space, or under a slugified topic page.
 		- The topic page is the entity page for the technical thing, so the decision links to what it is about. When the thing has no page yet, create one per its entity definition, such as [[Logseq/Entity/Software/Project]], before the decision page.
 	- ## Frontmatter
@@ -19,7 +20,7 @@ see-also:: [[My/AI/Rule/Bring-Me-a-Decision-With-Zero-Hoops]], [[Architecture/De
 	- ## Page shape
 		- An H1 with the question, then these H2 blocks in order, each with child bullets:
 			- `## Why it's mine`: who is asking, and why the call is codekiln's rather than the agent's.
-			- `## Situation`, `## Complication`, `## Question` and `## Answer`: the SCQA. Situation is what is true now, Complication is what changed or what is in the way, Question is the call to make, and Answer is the agent's recommendation with its reason.
+			- `## Situation`, `## Complication`, `## Question` and `## Recommendation`: the SCQA. Situation is what is true now, Complication is what changed or what is in the way, Question is the call to make, and Recommendation is what the agent recommends, with its reason. It is the agent's recommendation, not the decision; codekiln decides under `## My Decision`.
 			- `## Options`: each option with its trade-offs, recommended first, each ending with the one word codekiln can reply to choose it.
 			- `## Evidence`: the links, quoted lines and settings the call rests on. A URL is a Markdown link that `gx` opens; a garden page is a wikilink.
 			- `## My Decision`: one empty child bullet. codekiln writes the decision here; the agent never fills it.

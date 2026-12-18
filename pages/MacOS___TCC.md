@@ -1,5 +1,5 @@
 logseq-entity:: [[Logseq/Entity/Software/Feature]]
-see-also:: [[Claude/Desktop/Code/Q/Why does claude ask for access to control Codex Computer Use?]], [[ChatGPT/Computer Use]]
+see-also:: [[mise/Shim/Q/Why-does-macOS-ask-whether-mise-may-control-Codex-Computer-Use]], [[Claude/Desktop/Code/Q/Why does claude ask for access to control Codex Computer Use?]], [[ChatGPT/Computer Use]]
 
 - # TCC: Transparency, Consent, and Control
 	- The macOS privacy system behind the "wants access to…" prompts and the lists under System Settings → Privacy & Security.

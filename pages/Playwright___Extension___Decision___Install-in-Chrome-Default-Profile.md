@@ -15,7 +15,7 @@ date:: [[2026-12-18 Fri]]
 		- The extension asks for `debugger` and `<all_urls>`. A connected agent can click, type, read and run scripts in its tabs on any site, signed in as me, and read browser-wide data such as cookies.
 	- ## Question
 		- Install it, and if so, should agents connect with or without my approval each time?
-	- ## Answer
+	- ## Recommendation
 		- Install it, and leave the extension token unset. Each `attach` then opens the extension's connect page, where I approve the connection and pick which tabs the agent gets.
 		- My prime directive is switching between agents without friction, and today an all-Codex fleet has no signed-in route at all. Approving each connection keeps me the gate on my sign-ins for the cost of one click per session.
 	- ## Options

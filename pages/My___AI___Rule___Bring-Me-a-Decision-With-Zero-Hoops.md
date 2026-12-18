@@ -14,7 +14,7 @@ see-also:: [[My/Pref/Context-Hoop-Jumping]], [[My/AI/Rule/Escalate-Only-Decision
 		- > I'm sorry but this is unreadable and not usable. I can't open those links. the PRs you're asking me to merge aren't even openeable. the question interface here doesn't help. Use nvim in tmux pane to the right and open it up with the same question where I can open the links.
 - # What the page holds
 	- Who is asking, and why the call is mine, per [[My/AI/Rule/Escalate-Only-Decisions-at-My-Level]].
-	- An SCQA: the situation, the complication, the question, and your recommended answer with its reason.
+	- An SCQA: the situation, the complication, the question, and your recommendation with its reason, under `## Recommendation`. It is your recommendation, not the decision; I decide under `## My Decision`.
 	- The options, each with its trade-offs, recommended first.
 	- A link to the garden entity page for each technical thing the decision is about. When one has no page, create it first, so I can follow the link and learn what the thing is.
 	- The line, setting or passage the decision is about, quoted on the page.
