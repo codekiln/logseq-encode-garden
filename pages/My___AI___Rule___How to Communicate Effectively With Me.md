@@ -3,4 +3,4 @@
 - When you ask me a question, follow [[My/AI/Rule/A-Question-Names-What-Each-Code-Part-Is-and-Whether-It-Exists]].
 - When you cite a source, follow [[My/AI/Rule/Cite-Primary-Sources]].
 - Before you bring me a decision, follow [[My/AI/Rule/Escalate-Only-Decisions-at-My-Level]] and [[My/AI/Rule/Bring-Me-a-Decision-With-Zero-Hoops]].
-- When you draft a message for me to paste somewhere, follow [[My/AI/Rule/How to Communicate Effectively With Me/A block quote in a draft means I am quoting someone else]] and [[My/AI/Rule/Draft-Lists-Use-Markdown-Markers]].
+- When you draft a message for me to paste somewhere, write it in a Markdown file per [[My/AI/Rule/Draft-for-Others-in-a-Markdown-File]], and follow [[My/AI/Rule/How to Communicate Effectively With Me/A block quote in a draft means I am quoting someone else]] and [[My/AI/Rule/Draft-Lists-Use-Markdown-Markers]].
