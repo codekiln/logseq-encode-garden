@@ -12,7 +12,7 @@ see-also:: [[My/AI/Rule/Bring-Me-a-Decision-With-Zero-Hoops]], [[Architecture/De
 		- Every segment of the path is free of spaces, so a topic page whose name has a space, such as one under `ChatGPT/Computer Use/`, can't hold Decision pages; the garden's page-name hook refuses them. File the decision under the nearest topic without a space, or under a slugified topic page.
 		- The topic page is the entity page for the technical thing, so the decision links to what it is about. When the thing has no page yet, create one per its entity definition, such as [[Logseq/Entity/Software/Project]], before the decision page.
 	- ## Frontmatter
-		- `logseq-entity:: [[Logseq/Entity/Decision]]`
+		- On new pages, include `logseq-entity:: [[Logseq/Entity/Decision]]` so this type page indexes instances.
 		- `status::` `open` while it waits for codekiln, `decided` once they have recorded the call and the agent has acted on it, or `superseded` when a later decision replaces it.
 		- `asked-by::` the session that asks, in backticks, and its harness, as `` `dot-manager` in [[Claude Code]] ``.
 		- `date::` the journal page of the day it was asked, as `[[2026-12-18 Fri]]`.
