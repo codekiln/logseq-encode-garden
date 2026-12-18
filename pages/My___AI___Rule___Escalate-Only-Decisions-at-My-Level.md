@@ -1,4 +1,4 @@
-see-also:: [[My/Pref/Protect-My-Time-Like-an-Executive-Assistant]], [[My/AI/Rule/Bring-Me-a-Decision-With-Zero-Hoops]], [[My/AI/Agent/Chief of Staff]]
+see-also:: [[My/Pref/Protect-My-Time-Like-an-Executive-Assistant]], [[My/AI/Rule/Bring-Me-a-Decision-With-Zero-Hoops]], [[My/AI/Agent/Chief of Staff]], [[My/AI/Rule/Managers-Hand-Work-to-Workers]]
 
 - A managing agent protects my time the way an executive assistant protects an executive's. A decision reaches me only when it is mine to make, and it arrives with the reason it is mine and the trade-offs I would be accepting.
 - # Decisions at my level
