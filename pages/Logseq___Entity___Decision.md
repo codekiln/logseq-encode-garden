@@ -8,7 +8,8 @@ see-also:: [[My/AI/Rule/Bring-Me-a-Decision-With-Zero-Hoops]], [[Architecture/De
 		- Not an instance: a call the agent makes itself, a knowledge question, which goes on a [[Logseq/Entity/Question]] page, or a decision made without codekiln.
 	- ## Naming
 		- `<Topic>/Decision/<Title>`, under the tool or area the call is about, as Question pages sit under `<Topic>/Q/`. The title names the choice in Title Case words joined by hyphens, with no `?`, per [[My/Pref/Logseq/Namespaces/Should-be/Slugified]] and [[My/Principle/Referential-Transparency]].
-		- [[Example]] `Playwright/MCP/Bridge/Decision/Install-the-Extension-in-Chrome`, stored as `pages/Playwright___MCP___Bridge___Decision___Install-the-Extension-in-Chrome.md`.
+		- [[Example]] [[Playwright/Extension/Decision/Install-in-Chrome-Default-Profile]], stored as `pages/Playwright___Extension___Decision___Install-in-Chrome-Default-Profile.md`, and [[mise/Shim/Decision/Answer-the-Codex-Computer-Use-Automation-Prompt]].
+		- Every segment of the path is free of spaces, so a topic page whose name has a space, such as one under `ChatGPT/Computer Use/`, can't hold Decision pages; the garden's page-name hook refuses them. File the decision under the nearest topic without a space, or under a slugified topic page.
 		- The topic page is the entity page for the technical thing, so the decision links to what it is about. When the thing has no page yet, create one per its entity definition, such as [[Logseq/Entity/Software/Project]], before the decision page.
 	- ## Frontmatter
 		- `logseq-entity:: [[Logseq/Entity/Decision]]`
