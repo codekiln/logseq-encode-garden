@@ -7,6 +7,7 @@ see-also:: [[tmux/Q/How can I open a link that Claude Code prints from tmux copy
 	- [[My Note]] [[2026-12-15 Tue]]
 		- Given my preference for having AI windows on the left and then LazyVim on the right, could I make a system level URL protocol, kind of like the logseq:// or obsidian:// which makes use of this convention so that AIs could make hyperlinks where if I followed the system link for that, like I think in my dotfiles, if I use copy mode in tmux and I put the cursor over a link and I press capital O, then I end up opening the link in the system viewer. Well, can I teach my AI agents so that they end up making links so that if I open them that way, it actually opens in the exact LazyVim that's on the right side of the pane? That way I'd have my own kind of homebrewed agentic integrated development environment.
 	- ## Related
+		- [[AI/Coding/Idea/26/12/Let-Agent-Links-Change-What-I-See-in-tmux-and-LazyVim]] — the broader idea this is one case of: one link scheme for AI-driven terminal actions that change focus, run a handler, or lead to a page.
 		- [[AI/Coding/Idea/26/12/Follow-a-Markdown-Link-to-a-tmux-Pane-and-a-Neovim-Heading]] — builds on this idea: a link followed from LazyVim focuses a tmux pane, and a buffer and heading in that pane's Neovim.
 		- [[tmux/Q/How can I open a link that Claude Code prints from tmux copy mode with the keyboard?]] — `O` in copy mode opens the link under the cursor with the system handler.
 		- [[logseq-url]] — the `logseq://` scheme for linking to a page in a graph.
