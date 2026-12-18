@@ -1,0 +1,32 @@
+logseq-entity:: [[Logseq/Entity/Question]]
+see-also:: [[LazyVim/Keyshort/Explorer]], [[LazyVim/Tutorial/Search for a Phrase Across Files/Q/Are cd and pwd built-in vim commands that do something different than the shell version of cd and pwd?]]
+
+- # In [[LazyVim]], how do I quickly change [[Neovim]]'s directory to the [[My/Repo/GitHub/codekiln/logseq-encode-garden]] so the explorer shows it?
+	- [[My Note]] [[2026-12-18 Fri]]
+		- > I find it to be a little bit annoying that NeoVim is currently started in a directory other than logseq encode garden, since the primary purpose of the gardens tmux session is to make it really easy for me to add things to the logseq encode garden and also browse the encode garden. So if I open up the Snacks Explorer, I'm actually in Meyer Knowledge, not in the logseq encode garden. But maybe you can help me figure out how to really quickly change my current directory in lazyvim/neovim to be logseq encode garden so that I can like browse the files there instead.
+	- ## [[AI Answer]]
+		- **Short answer:** the explorer followed the open file, not Neovim's directory. `<leader>e` opens it at the open file's git repo, and that file was in a work repo. `<leader>E` opens it at Neovim's directory instead. To change that directory fast, press `<leader>fp`, type `encode`, then `<C-e>`: Neovim moves to the garden and the explorer opens there. No key jumps straight to the garden today.
+		- ### Why the explorer showed another repo
+			- `<leader>e` runs `Snacks.explorer({ cwd = LazyVim.root() })`. `LazyVim.root()` looks at the **current buffer**, trying in order: the folder its language server reports, the nearest folder above the file that holds `.git` or `lua`, and last, Neovim's directory.
+			- The current buffer was a work log in a work repo, so the `.git` check found that repo before Neovim's directory was ever consulted.
+			- `<leader>E` runs `Snacks.explorer()` with no root, so it opens at Neovim's directory (`:pwd`).
+			- So after you change directory, `<leader>e` still shows the work repo while a file from it is the current buffer. Use `<leader>E`, or switch to a garden file first.
+			- `:LazyRoot` lists what each check found for the current buffer, when you want to see why.
+		- ### Ways to change Neovim's directory
+			- **`<leader>fp`, then `<C-e>`** — the Projects picker lists the git repos of files you opened recently (`v:oldfiles`), which include the Encode Garden. In it:
+				- `<C-e>` runs `:tcd` to the project, then opens the explorer there. The fastest for browsing.
+				- `<C-f>` runs `:tcd`, then the file picker; `<C-g>` runs `:tcd`, then grep; `<C-w>` only runs `:tcd`.
+				- `<Enter>` changes directory and **restores a saved session** for that folder if one exists, reopening that session's buffers; otherwise it opens the file picker. Prefer `<C-e>` when you only want to look around.
+				- It also scans `~/dev` and `~/projects`, its defaults, which you don't use; your repos live under `~/ghq`, so only recently opened ones appear.
+			- **`:cd ~/ghq/github.com/codekiln/logseq-encode-garden`** — changes it for the whole Neovim. `:cd -` goes back to the previous directory.
+			- **`:tcd <path>`** changes it for the current tab only; **`:lcd <path>`** for the current window only. Each overrides `:cd` inside its scope.
+			- **`:cd %:h`** moves to the folder of the current file. For a garden page that's `…/logseq-encode-garden/pages`, not the garden's top, and it doesn't help while a work-repo file is open.
+			- **Zoxide**: zoxide is installed, and snacks.nvim has a `zoxide` picker, but neither LazyVim nor your config maps a key to it. `:lua Snacks.picker.zoxide()` opens it; its `<Enter>` also restores a session, like Projects.
+		- ### A one-key jump
+			- None exists. Your config in [[My/Repo/GitHub/codekiln/dotfiles]] (`chezmoi/dot_config/nvim/`) maps no key to the Encode Garden, to zoxide, or to `:cd`. A two-line keymap in `lua/config/keymaps.lua` calling `vim.cmd.tcd(...)` and `Snacks.explorer()` would add one.
+		- **Sources**, read on 2026-12-18 in the installed plugins and the running Neovim 0.13.0:
+			- LazyVim 16.0.3 `lua/lazyvim/plugins/extras/editor/snacks_explorer.lua` lines 7–22: `<leader>fe`/`<leader>e` call `Snacks.explorer({ cwd = LazyVim.root() })`, `<leader>fE`/`<leader>E` call `Snacks.explorer()`.
+			- LazyVim `lua/lazyvim/config/options.lua` line 33: `vim.g.root_spec = { "lsp", { ".git", "lua" }, "cwd" }`. `lua/lazyvim/util/root.lua` lines 178–190: `M.get` detects the root from the current buffer and caches it per buffer; line 163 clears that cache on `DirChanged` and `BufEnter`; line 156 defines `:LazyRoot`.
+			- LazyVim `lua/lazyvim/plugins/extras/editor/snacks_picker.lua` line 73 maps `<leader>fp` to `Snacks.picker.projects()`. In the running Neovim, `maparg('<leader>fp')` reads "Projects" and `<leader>E` reads "Explorer Snacks (cwd)".
+			- snacks.nvim (commit c3c86b1f, 2026-12-11) `lua/snacks/picker/config/sources.lua` lines 888–910: the `projects` source, with `dev = { "~/dev", "~/projects" }`, `confirm = "load_session"`, and the `<c-e>`, `<c-f>`, `<c-g>`, `<c-w>` keys that run `tcd` first. `lua/snacks/picker/source/recent.lua` lines 98–103 add the git root of each recent file. `lua/snacks/picker/actions.lua` line 662, `load_session`, and line 282, `tcd`.
+			- Neovim `:help :cd`, `:help :cd-`, `:help :tcd`, `:help :lcd`, and `:help filename-modifiers` for `%:h`.
