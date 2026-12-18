@@ -1,0 +1,3 @@
+- # [[2026-12-18 Fri]] Omarchy log
+	- How do I go back or copy the URL in a web app? [[Omarchy/Q/How-do-I-go-back-or-copy-the-URL-in-a-web-app]]
+	- How do I set up 1Password as my passkey provider? [[Omarchy/Q/How-do-I-set-up-1Password-as-my-passkey-provider]]
