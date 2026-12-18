@@ -1,6 +1,6 @@
 logseq-entity:: [[Logseq/Entity/Decision]]
 status:: open
-asked-by:: `ghi-640-browser-sign-in`, [[Claude/Code]]
+asked-by:: `ghi-640-browser-sign-in` in [[Claude Code]]
 date:: [[2026-12-18 Fri]]
 
 - # Should I install the Playwright Extension in Chrome's `Default` profile, so Codex and Copilot workers can reach my signed-in sites?
@@ -19,14 +19,14 @@ date:: [[2026-12-18 Fri]]
 		- Install it, and leave the extension token unset. Each `attach` then opens the extension's connect page, where I approve the connection and pick which tabs the agent gets.
 		- My prime directive is switching between agents without friction, and today an all-Codex fleet has no signed-in route at all. Approving each connection keeps me the gate on my sign-ins for the cost of one click per session.
 	- ## Options
-		- `install`: install it, approve each connection. **Recommended.**
+		- Install it and approve each connection. **Recommended.** Reply `install`.
 			- Codex and Copilot workers get a signed-in route while [openai/codex#57641](https://github.com/openai/codex/issues/57641) stays open.
 			- Each session waits for my click on the connect page, and I see which tabs it gets. A worker started while I'm away waits.
 			- One more extension with `debugger` and `<all_urls>` lives in the profile that holds my sign-ins, so its updates from Microsoft are trusted with that access.
-		- `token`: install it and give agents the `PLAYWRIGHT_MCP_EXTENSION_TOKEN`, so they connect without asking.
+		- Install it and give agents the `PLAYWRIGHT_MCP_EXTENSION_TOKEN`, so they connect without asking. Reply `token`.
 			- No waiting on me. Each connection starts in a new blank tab, which it can point at any site, signed in as me.
 			- Any local program that has the token can drive my browser without my knowing at the time. Rotating the token on the Manage clients page cuts them all off.
-		- `skip`: don't install it.
+		- Don't install it. Reply `skip`.
 			- Nothing new can drive my browser.
 			- A Codex or Copilot worker that needs a signed-in page hands that step to a Claude session, as [the terminal-browser skill](https://github.com/codekiln/dotfiles/blob/main/chezmoi/dot_aiglobal/dot_rulesync/skills/terminal-browser/SKILL.md) says today. A fleet running only Codex stops at sign-in pages.
 	- ## Evidence
