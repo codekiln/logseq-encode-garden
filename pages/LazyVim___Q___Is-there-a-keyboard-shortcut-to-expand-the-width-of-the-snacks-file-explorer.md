@@ -2,6 +2,10 @@ logseq-entity:: [[Logseq/Entity/Question]]
 see-also:: [[LazyVim/Q/How do I see more of a long filename in the snacks.nvim Explorer sidebar (<leader>e)?]]
 
 - # In [[LazyVim]], is there a keyboard shortcut to expand the width of the [[nvim/Plugin/snacks.nvim/Explorer]]?
+	- ## [[My Answer]]
+		-  AI answer is right.
+		- > `<A-m>`: the snacks picker's `toggle_maximize`
+			- this is the most practical way to quickly see more of the filename.
 	- ## [[AI Answer]]
 		- **Short answer:** yes, three ways. The explorer is an ordinary split, so Neovim's window-width keys work on it, and snacks keeps its layout in step with the new width.
 			- `<C-Right>` / `<C-Left>`: LazyVim's own keymap, "Increase Window Width" / "Decrease Window Width", 2 columns per press (`vertical resize ±2`). Press it with the cursor in the explorer.
