@@ -6,6 +6,8 @@ see-also:: [[Logseq/Entity/AI/Improvement]], [[My/AI/Rule]]
 	- [[My/AI/Improvement/26/12/18-Ask-for-My-Go-Where-the-Action-Runs]]: managers send me to the pane that runs a production action instead of relaying my go, and agents check a question is still open before a picker.
 	- [[My/AI/Improvement/26/12/18-Log-Each-Agent-Improvement]]: every agent logs each improvement I ask for, here or in my work garden, and a weekly check lists the ones it missed.
 	- [[My/AI/Improvement/26/12/18-Rumdl-Config-Skips-Logseq-Pages]]: each Logseq garden's own `.rumdl.toml` skips its pages, so agents no longer carry a rule about it.
-	- [[My/AI/Improvement/26/12/18-One-Managing-Agent-per-Tmux-Session]]: one managing agent per day's priority, each holding its own tmux session with LazyVim beside it.
+	- [[My/AI/Improvement/26/12/18-One-Managing-Agent-per-Tmux-Session]]: one managing agent per day's priority, in window 0 of its own tmux session with LazyVim beside it, in any harness.
+	- [[My/AI/Improvement/26/12/18-Marksman-Off-in-Agent-Neovims]]: agent Neovims start without Marksman, and the one I read restarts it once, quietly, after a crash.
+	- [[My/AI/Improvement/26/12/18-Show-Page-Reuses-the-Window-Neovim]]: `tmux:show-page` opens pages in the window's Neovim on macOS and fails on a second one.
 - ## All improvements
 	- {{query (page-property logseq-entity [[Logseq/Entity/AI/Improvement]])}}
