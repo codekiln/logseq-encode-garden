@@ -7,6 +7,9 @@ logseq-entity:: [[Logseq/Entity/Question]]
 		- ### Why the browser and not Omarchy
 			- Linux has no system-wide passkey provider setting like the ones macOS and Windows have, so Omarchy has nothing to configure. A website asks the browser for a passkey through [[WebAuthn]], and the 1Password extension answers in place of Chrome's own passkey manager.
 			- So 1Password passkeys work in Chrome, not in apps outside the browser.
+		- ### Omarchy web apps are Chrome too
+			- An Omarchy web app, such as a ChatGPT window, is a Chrome window without a toolbar: `omarchy-launch-webapp` starts the default browser with `--app=<url>`. On [[2026-12-18 Fri]], `hyprctl clients` showed the ChatGPT windows as class `chrome-chatgpt.com__-Default`, in the same Chrome process and Default profile as the regular browser windows.
+			- So the 1Password extension and its passkey switches apply in web apps too. The window just has no toolbar, so change the switches from a regular Chrome window.
 		- ### Saving a passkey
 			- When a site offers to create a passkey, 1Password shows a prompt to save it in your vault.
 		- ### Signing in with one
