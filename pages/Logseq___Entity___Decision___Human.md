@@ -1,0 +1,38 @@
+logseq-entity:: [[Logseq/Entity/Definition]]
+see-also:: [[My/AI/Rule/Bring-Me-a-Decision-With-Zero-Hoops]], [[Architecture/Decision/Record]]
+
+- # Human Decision
+	- In this garden, **Human Decision** pages model one call that only [[Person/codekiln]] can make, brought by the agent that will act on it, with everything they need to make it, a place where they record what they decided and why, and later what came of it.
+	- The agent's part is the `## Recommendation`. The decision is codekiln's, under `## My Decision`. A page where the agent has already decided, or where the call has already been made, is not a Human Decision.
+	- ## What counts as an instance
+		- A call that is codekiln's to make, per [[My/AI/Rule/Escalate-Only-Decisions-at-My-Level]], such as installing a browser extension, a go on production, or an outward action in their name.
+		- Not an instance: a call the agent makes itself, a call already made, a knowledge question, which goes on a [[Logseq/Entity/Question]] page, or a decision made without codekiln.
+		- Not an instance: a page that only explains what to click on a prompt nobody needs to answer differently. That is a Question, such as [[mise/Shim/Q/Why-does-macOS-ask-whether-mise-may-control-Codex-Computer-Use]].
+	- ## Naming
+		- `<Topic>/Decision/<Title>`, under the tool or area the call is about, as Question pages sit under `<Topic>/Q/`. The title names the choice in Title Case words joined by hyphens, with no `?`, per [[My/Pref/Logseq/Namespaces/Should-be/Slugified]] and [[My/Principle/Referential-Transparency]].
+		- [[Example]] [[Playwright/Extension/Decision/Install-in-Chrome-Default-Profile]], stored as `pages/Playwright___Extension___Decision___Install-in-Chrome-Default-Profile.md`.
+		- Every segment of the path is free of spaces, so a topic page whose name has a space, such as one under `ChatGPT/Computer Use/`, can't hold Decision pages; the garden's page-name hook refuses them. File the decision under the nearest topic without a space, or under a slugified topic page.
+		- The topic page is the entity page for the technical thing, so the decision links to what it is about. When the thing has no page yet, create one per its entity definition, such as [[Logseq/Entity/Software/Project]], before the decision page.
+	- ## Frontmatter
+		- On new pages, include `logseq-entity:: [[Logseq/Entity/Decision/Human]]` so this type page indexes instances.
+		- `status::` `open` while it waits for codekiln, `decided` once they have recorded the call and the agent has acted on it, or `superseded` when a later decision replaces it.
+		- `asked-by::` the session that asks, in backticks, and its harness, as `` `dot-manager` in [[Claude Code]] ``.
+		- `date::` the journal page of the day it was asked, as `[[2026-12-18 Fri]]`.
+	- ## Page shape
+		- An H1 with the question, then these H2 blocks in order, each with child bullets:
+			- `## Why it's mine`: who is asking, and why the call is codekiln's rather than the agent's.
+			- `## Situation`, `## Complication`, `## Question` and `## Recommendation`: the SCQA. Situation is what is true now, Complication is what changed or what is in the way, Question is the call to make, and Recommendation is what the agent recommends, with its reason. It is the agent's recommendation, not the decision; codekiln decides under `## My Decision`.
+			- `## Options`: each option with its trade-offs, recommended first, each ending with the one word codekiln can reply to choose it.
+			- `## Evidence`: the links, quoted lines and settings the call rests on. A URL is a Markdown link that `gx` opens; a garden page is a wikilink.
+			- `## My Decision`: two child bullets codekiln fills, one starting `**Choice:**` and one `**Reason:**`: the option they picked and why. The agent never writes its own words here.
+			- `## Outcome`: one empty child bullet, filled after the decision has played out: what happened, and whether codekiln would decide the same way again.
+	- ## Creating and closing an instance
+		- The agent that will act on the answer creates the page, opens it in the LazyVim pane of its tmux window with `mise run tmux:show-page <file>` from codekiln's dotfiles, and says one line in chat naming the page and the one-word replies, per [[My/AI/Rule/Bring-Me-a-Decision-With-Zero-Hoops]].
+		- It links the page from the work log or journal it came up on.
+		- Once codekiln answers, on the page or in a word in chat, the agent may copy codekiln's chat reply under `## My Decision` with the time, in their words only, then acts on it and sets `status:: decided`.
+		- Once the decision has played out, the agent or codekiln fills `## Outcome`.
+	- ## Improving codekiln's decisions
+		- Decided pages with an Outcome are the record a later review reads to find patterns in codekiln's decisions, such as calls they would make differently now.
+	- ## Relationship to other entities
+		- [[Logseq/Entity/Question]]: a Question page records something codekiln wants to understand; a Human Decision page records something they must choose. A Human Decision may link Question pages as evidence.
+		- [[Architecture/Decision/Record]]: an ADR records an architectural decision for a codebase's future readers, in the codebase. A Human Decision page is codekiln's personal call, laid out so they can make it. A Human Decision that sets a codebase's architecture may lead to an ADR in that repository, which links back to it.

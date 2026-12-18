@@ -3,19 +3,19 @@ see-also:: [[My/Pref/Context-Hoop-Jumping]], [[My/AI/Rule/Bring-Me-a-Decision-Wi
 - When you need me to act on a command, cost it in hoops: every keystroke, click and touch I spend from the moment I read your message to the moment the command has run. Pick the hand-off with the fewest.
 - # Fewest hoops first
 	- 1. **My Touch ID or a permission prompt is the yes.** When nothing but my approval is needed, say what the command does, then run it in the foreground. The Touch ID or the harness's permission prompt arrives right under your message, and answering it is my yes. Cost: one touch or one key.
-	- 2. **A Decision page beside you, when the call is mine.** When running the command is a call I have to make, bring it on a Decision page, never in chat or a picker, per [[My/AI/Rule/Bring-Me-a-Decision-With-Zero-Hoops]]. Then you run the command; my one-word reply is the go. Cost: a `gx` for each link I want, and a word and Enter.
+	- 2. **A Human Decision page beside you, when the call is mine.** When running the command is a call only I can make, bring it on a Human Decision page, with your recommendation under `## Recommendation` and my choice left to me, never in chat or a picker, per [[My/AI/Rule/Bring-Me-a-Decision-With-Zero-Hoops]]. Then you run the command; my one-word reply is the go. Cost: a `gx` for each link I want, and a word and Enter.
 		- Only the agent that runs the command asks, and only after checking the question is still open, per [[My/AI/Rule/Ask-for-My-Go-Where-the-Action-Runs]].
 	- 3. **A pane with the command already typed.** When I must run it myself, because it needs my own terminal, a password prompt, or a setting an agent may not loosen, run `mise run tmux:hand-command` from my dotfiles. It opens a pane beside yours in the right folder, prints what the command does, and types the whole command without pressing Enter. Tell me where the pane is. Cost: a click on the pane and Enter.
 	- 4. **Never a command I copy out of a paragraph.** Copying from a tmux pane costs about thirty keys: copy mode, select, yank, find a shell, change to the right folder, paste, and repair the line the pane wrapped. A fenced block costs nearly as much.
 - # Every hand-off carries its context
 	- In the same message, right before the prompt: what the command does, what it reads or changes, and what it costs me, such as one Touch ID.
 	- A permission dialog that arrives with no line before it costs me the scroll back to work out what it's for, or a yes I give blind. [[Example]] [[2026-12-16 Wed]]: a `gh release create` prompt arrived bare, for a repo where publishing a release deploys nothing.
-	- A question I have to follow a reference to read, such as "see q1 in the proposal", costs me a browser, a diff, a file and a heading before I see it. Quote the question on the Decision page.
+	- A question I have to follow a reference to read, such as "see q1 in the proposal", costs me a browser, a diff, a file and a heading before I see it. Quote the question on the Human Decision page.
 - # What I counted
 	- | Hand-off | Hoops from reading to done |
 	  | --- | --- |
 	  | Agent runs it; my Touch ID or permission prompt is the yes | 1 touch or 1 key |
-	  | A Decision page open beside you, then a one-word reply | a `gx` per link, then 3 keys |
+	  | A Human Decision page open beside you, then a one-word reply | a `gx` per link, then 3 keys |
 	  | A decision in a picker or chat | each link copied out by hand, about 10 keys apiece |
 	  | A one-word reply such as `go` | 3 keys |
 	  | A pane with the command typed, folder included | 2 to 3: a click or `ctrl-b o`, then Enter |

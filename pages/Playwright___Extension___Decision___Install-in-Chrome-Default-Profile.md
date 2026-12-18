@@ -1,4 +1,4 @@
-logseq-entity:: [[Logseq/Entity/Decision]]
+logseq-entity:: [[Logseq/Entity/Decision/Human]]
 status:: open
 asked-by:: `ghi-640-browser-sign-in` in [[Claude Code]]
 date:: [[2026-12-18 Fri]]
