@@ -1,0 +1,9 @@
+- # A site-first game design garden
+	- I want a place where I can make one little game thing at a time. A note can explain what I was trying; the next thing on the page should be something I can play. Plain Markdown is good for writing the note, not for making the door open or the camera turn.
+	- Try [Astro content collections](https://docs.astro.build/en/guides/content-collections/) instead of committing to Obsidian or Logseq as the interface. Keep the notes in Markdown for editing, but treat them as data: validate the title, stable ID, and optional maturity; give a note a way to point to a reusable playable component. The website is the garden, not just a copy of it.
+	- Start this as something I can use on my own. If a sketch interests a collaborator, I can send that sketch without asking them to learn a garden workflow.
+- ## What SiteSync might move
+	- First test the simplest boundary: build Astro and see if SiteSync can move the static output, including the script and assets for the playable component.
+	- Separate idea: sync normalized content records by stable ID instead of syncing one Markdown file per entry. Astro could read from Markdown during the prototype and a database export later. That might reduce file-count pressure if the target can serve or rebuild from records; it does not make hosting limits disappear. The code that runs the components is still code, and two-way editing would need a clear source of truth and conflict rules.
+	- Don't start with two databases or live editing. Make one note with a tiny interaction, build it, edit the note and rebuild it, then check whether the interaction survives the SiteSync handoff.
+	- See also [[Idea/Accumulata]] for the distinction between a note's maturity and its age.
