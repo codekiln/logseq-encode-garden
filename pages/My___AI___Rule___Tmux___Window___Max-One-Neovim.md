@@ -11,6 +11,20 @@ see-also:: [[My/Pref/Dev/AI/Workflow/tmux-AI-LazyVim]], [[My/Pref/Dev/Tool/tmux/
 		- Open the file there with `nvim --server <socket> --remote <file>`, which keeps any unsaved buffer open.
 	- The global mise tasks `tmux:show-page` and `tmux:ai-lazyvim` in my dotfiles do this lookup, so an agent that uses them gets it for free.
 	- When the window has more than one Neovim, use the one that had focus last, and close none of them.
-	- After renaming or deleting a file that the window's Neovim has open, wipe that buffer there with `:bwipeout`, unless it has unsaved changes. A buffer left on a missing file shows up as a duplicate in my buffer list.
+	- After renaming a file that the window's Neovim has open, rename its buffer there too, so I have one buffer under the new name, not one for each name. The window and the cursor stay where they were.
+		- Only when the buffer has no unsaved changes:
+			- ~~~lua
+			  local old, new = _A[1], _A[2]
+			  local b = vim.fn.bufnr(old)
+			  if b > 0 and not vim.bo[b].modified then
+			    vim.api.nvim_buf_set_name(b, new)
+			    vim.api.nvim_buf_call(b, function() vim.cmd("silent! edit!") end)
+			    -- Renaming leaves an unlisted buffer on the old name; remove it.
+			    local left = vim.fn.bufnr(old)
+			    if left > 0 and left ~= b then vim.api.nvim_buf_delete(left, { force = true }) end
+			  end
+			  ~~~
+		- Send it through `nvim --server <socket> --remote-expr`, as the first argument of `luaeval()` with `[old, new]` as the second, which the chunk reads as `_A`.
+	- After deleting a file that the window's Neovim has open, wipe its buffer with `:bwipeout`, unless it has unsaved changes.
 - # The exception
 	- A second Neovim is fine when I ask for one, such as two files side by side in separate instances.
