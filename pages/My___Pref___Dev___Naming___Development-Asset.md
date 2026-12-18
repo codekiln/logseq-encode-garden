@@ -1,0 +1,36 @@
+see-also:: [[My/Principle/Referential-Transparency]], [[My/Pref/Dev/Naming/Development-Asset/Discussion]]
+
+- One naming standard covers every development asset that I or my agents create for a piece of work: the AI session name in [[Claude Code]] or [[Codex/CLI]], the [[tmux/session]] and [[tmux/Window]] names, the git branch, the [[git/worktree]] directory, and the Logseq page about the work when there is one.
+- # The shape
+	- `<id>-<slug>`: an id that names the work item, then a short kebab-case slug that says what the work is about.
+		- Work with no tracked item takes the slug alone, such as `tend-dotfiles`.
+	- The syntax of the id says which system stores it.
+		- | Id | Stored in | Example |
+		  | --- | --- | --- |
+		  | `ghi-<number>` | a [[GitHub/Issue]] | `ghi-580-one-neovim-per-window` |
+		  | `ghpr-<number>` | a [[GitHub/PR]] | `ghpr-581-reuse-the-window-neovim` |
+		  | `<KEY>-<number>` | a [[JIRA]] issue | `PROJ-1234-rank-the-sprint-board` |
+	- A key in capitals followed by a number, such as `PROJ-1234`, is always a Jira id. A GitHub issue is never `GI-580` or `GH-580`, because that reads as a Jira project named GI or GH.
+	- The container scopes the number: the repository for a branch or a worktree, the tmux session for a window.
+- # Characters
+	- Lowercase ASCII letters, digits and hyphens. A Jira key keeps its capitals, because Jira writes it that way and the capitals mark it as Jira.
+	- With those characters alone, one name works unchanged as:
+		- a git branch, which cannot hold a space, `~`, `^`, `:`, `?`, `*`, `[`, `\` or `..`;
+		- a worktree directory, where a `/` would make a subfolder;
+		- a tmux target, where `:` and `.` split `session:window.pane`, as [[tmux/Q/Why does a session name containing a dot break every bare -t target?]] shows;
+		- a Logseq page name and its published URL, per [[My/Principle/Referential-Transparency]] and [[My/Pref/Logseq/Namespaces/Should-be/Slugified]];
+		- an AI session name, which the tmux window shows.
+	- No `/` type prefix such as `docs/` or `fix/`. When the kind of change matters, it goes in the slug: `docs-keyshort-binding-notation`.
+- # One name across the assets of one piece of work
+	- The window, the AI session, the branch and the worktree carry the same name, so finding any one of them finds the rest.
+	- [[Example]] GitHub issue 580 in the dotfiles:
+		- tmux session `dotfiles`, window `ghi-580-one-neovim-per-window`
+		- `claude --name ghi-580-one-neovim-per-window`
+		- branch `ghi-580-one-neovim-per-window`, worktree `worktrees/ghi-580-one-neovim-per-window`
+	- The pull request opened from that branch is `ghpr-581` when a link or a reply names it. Work that starts from a pull request, such as answering its review, takes the `ghpr-` name.
+- # Where this is heading
+	- A name is a URI centered on a human reader: said aloud, typed from a phone, or written into the garden and published, it points at the same thing.
+	- A garden of my AI chats would name each chat page the same way as the session that held it.
+- # Related
+	- [[My/AI/Rule/How to Communicate Effectively With Me/A pointer carries a link, an id with a slug, and a reason]] asks for an id with a slug in every reference. This page makes the id with a slug the name itself.
+	- [[My/Principle/Dispel Ambiguity]], [[My/Pref/Dev/Tool/git/Worktree]], [[My/AI/Rule/Tmux/Window/Name-After-the-Work-Item]]

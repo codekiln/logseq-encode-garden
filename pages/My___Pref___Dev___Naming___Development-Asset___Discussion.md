@@ -1,0 +1,34 @@
+see-also:: [[My/Principle/Referential-Transparency]], [[My/AI/Rule/How to Communicate Effectively With Me/A pointer carries a link, an id with a slug, and a reason]]
+
+- # Why one standard
+	- Every asset of one piece of work shows up in a different tool: the tmux window picker, `git branch`, the `.worktrees/` folder in yazi, the Claude session list, the garden. When their names differ, I translate between them in my head, and from a phone I usually can't.
+	- [[My/Principle/Referential-Transparency]] asks a page name to read the same in Logseq, on disk, in the URL and out loud. This standard asks the same of every name a piece of work gets, which is why its characters are the ones every one of those tools accepts.
+	- [[My/Principle/Dispel Ambiguity]]: the id's syntax tells me where to look it up before I open anything. `ghi-` is a GitHub issue, `ghpr-` a GitHub pull request, and capitals plus a number a Jira issue.
+- # Where `GI-` came from
+	- I first stated this preference by voice. Transcription tends to write a spoken single letter as a capital, so "g i" became `GI-`, and agents copied that form.
+	- Three instructions in my dotfiles still teach it, and every worker started from them names its window that way, such as the window `GI-580 one-neovim-per-window` on [[2026-12-18 Fri]]:
+		- the global skill [tmux-ai-lazyvim/SKILL.md](https://github.com/codekiln/dotfiles/blob/main/chezmoi/dot_aiglobal/dot_rulesync/skills/tmux-ai-lazyvim/SKILL.md), step 1: `GI-511 tmux-ai-lazyvim` for a GitHub issue;
+		- the `--name` help of [executable_ai-lazyvim](https://github.com/codekiln/dotfiles/blob/main/chezmoi/dot_config/mise/tasks/tmux/executable_ai-lazyvim): `GI-42-fix-login`;
+		- the repo skill [resolve-dotfiles-issue-with-worker/SKILL.md](https://github.com/codekiln/dotfiles/blob/main/.rulesync/skills/resolve-dotfiles-issue-with-worker/SKILL.md), which names the window `GI-<issue-number> <short phase slug>` and the branch "from the GitHub owner, issue number, phase, and short slug".
+- # What it takes for every agent to converge
+	- ## 1. One source of truth
+		- [[My/Pref/Dev/Naming/Development-Asset]] holds the standard. [[My/AI/Rule/Tmux/Window/Name-After-the-Work-Item]] sits with the rules every agent reads at the start of a session and links to it.
+		- One clause in the global rule my dotfiles deploy to every harness, `chezmoi/dot_aiglobal/dot_rulesync/rules/overview.md`, links to it for agents that don't read the garden. Cost: one line in every session.
+	- ## 2. Stop teaching the wrong form
+		- Rewrite the three dotfiles instructions above to `ghi-<number>-<slug>`, and name branches and worktrees the same way.
+		- Bring the examples on [[My/Pref/Dev/Tool/git/Worktree]] and [[My/AI/Rule/Dev/Workflow/Git Worktree PR]] in line.
+		- Cost: none after the change. Instructions that teach the right form cost no more than ones that teach the wrong one.
+	- ## 3. Let the tools make the name
+		- A single mise task that checks a name against the standard, which the other tasks call.
+		- `tmux:ai-lazyvim` builds the window name from `--ghi 580` or `--ghpr 581` or `--jira PROJ-1234` and a `--slug`, uses it as the Claude session name, and refuses a `--name` that fails the check.
+		- A task that makes the branch, the worktree and the window from one name, so the correspondence is not left to each agent.
+	- ## 4. Check it mechanically
+		- A git hook in the garden and the dotfiles that refuses to push a branch whose name fails the check.
+		- A stop hook, like the one that flags bare issue references, that flags `GI-<number>` or `GH-<number>` when it names a GitHub item.
+		- The tasks' own refusal, which catches an agent before it makes the window.
+		- What stays unchecked: an agent that calls `tmux new-window` or `git switch -c` directly. The rule page and the global clause are the only defense there.
+	- The check, as one pattern: `^((ghi|ghpr)-[0-9]+|[A-Z][A-Z0-9]+-[0-9]+)(-[a-z0-9]+)*$` for a name with an id, `^[a-z0-9]+(-[a-z0-9]+)*$` for a slug alone.
+- # Open questions
+	- A Jira window as `PROJ-1234 ticket-slug-here`, with a space, or as `PROJ-1234-ticket-slug-here`, the same as its branch? The standard picks the hyphen, so the window name and the branch match character for character.
+	- Garden pages about GitHub issues use another shape, such as [[rulesync/GitHub/Issue/25/10/Custom Claude Code Command Yaml Frontmatter i413]]. Should they move to this standard?
+	- A tmux session that spans repositories doesn't scope an issue number. Should such a window carry the repository too, such as `dotfiles-ghi-580-one-neovim-per-window`?
