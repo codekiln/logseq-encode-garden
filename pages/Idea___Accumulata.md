@@ -1,0 +1,7 @@
+- # Accumulata
+	- A name to keep for a project I haven't figured out yet. [Latin accumulō](https://cld.bbaw.de/lemma/lat/accumulo) is to heap up. Read as a neuter plural, *accumulāta* suggests the things that have piled up, rather than the act of accumulating.
+	- My gardens are where I put questions. Maybe *accumulata* is what collects before I've tended it. It's not useless, but saving a question and working through it are two different things. There are early Cursor notes I might still want as a record of that time, but not as advice I'd follow now.
+- ## How tended is it? When was it written?
+	- [[Person/Maggie Appleton/Garden]] uses [seedling, budding, and evergreen](https://maggieappleton.com/garden-history) for different stages of tending. She also shows when a note was planted and last tended. I want that in Logseq: an old page can be evergreen, and a new one can already be out of date.
+	- One possible Logseq experiment: a page property for maturity, an optional era name for the period of my life or work it came from, and dates for when it was planted and last substantively revised. Leave older pages unlabeled unless there's evidence. File modification time can help find candidates, but a checkout or a formatting pass can change it without changing what I think.
+	- Try it on a small patch of old Cursor notes. Link to a replacement where one exists; mark the ones that are worth keeping as history. Maturity isn't a reason to delete anything, and age isn't a verdict on whether it's still useful.
