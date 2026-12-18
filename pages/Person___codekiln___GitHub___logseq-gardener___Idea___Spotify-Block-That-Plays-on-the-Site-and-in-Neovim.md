@@ -1,0 +1,29 @@
+see-also:: [[Person/codekiln/GitHub/logseq-gardener]], [[Person/codekiln/GitHub/logseq-gardener/Idea/Custom-Block-and-Static-Site-Rendering]], [[Person/codekiln/GitHub/logseq-gardener/Idea/Rust-Desktop-App-with-Neovim-at-a-Block]], [[Spotify/Soloist]], [[Spotify/Report/26/12/TUI-and-CLI-Clients-in-December-2026]]
+
+- # Spotify Block That Plays on the Site and in Neovim
+	- ## [[My Notes]] [[2026-12-17 Thu]]
+		- I spend more and more time in [[LazyVim]] with lsg. In this garden I log the music I listen to and the musical entities around it.
+		- Logseq lets people write plugins in TypeScript, and one of them logs what you're listening to on Spotify.
+		- I'd like to query the garden for what I want to hear, play it from Neovim, and log what I'm listening to.
+		- I'm picturing something like `{{spotify ...}}` with parameters. The published site would render it so it can be played, and LazyVim could play it directly. It would set a precedent for a new kind of block, similar to Logseq's YouTube video support, but working in my own static site generator and with parity in LazyVim.
+		- Eventually I want Neovim running as WebAssembly in my own web UI, playing rich interfaces like this one.
+		- I've thought about a plugin system for lsg's Neovim plugin. That is a plugin within a plugin, which only makes sense because lsg's goal is to replace a whole desktop app. Several Neovim plugins that work together are another way to do it.
+		- I want to keep security exposure and dependencies small, and I want to listen sooner rather than later.
+	- ## [[AI/Response]]
+		- ### Two layers
+			- The `{{spotify ...}}` macro is lsg's job: lsg parses the block and draws it, on the published site and in Neovim. [[Person/codekiln/GitHub/logseq-gardener/Idea/Custom-Block-and-Static-Site-Rendering]] describes the block-level hook this needs, which lsg doesn't have yet.
+			- A player sits underneath and makes the sound when someone plays the block in Neovim. A small Lua module with `play(uri)`, `now()` and `on_track_change(callback)` lets the player change without touching the macro.
+			- For *Hi Scores* the macro could read `{{spotify spotify:album:7khd4wP2FmUO6uPVSQ9r8y}}`. In Logseq desktop the same block would be `{{renderer :spotify, spotify:album:7khd4wP2FmUO6uPVSQ9r8y}}`, which a Logseq plugin fills through `onMacroRendererSlotted`.
+		- ### Where the sound comes from
+			- On the published site, Spotify's embed player in an `<iframe>` streams to the visitor's browser. Soloist plays no part there.
+			- In LazyVim, [[Spotify/Soloist]] plays the URI through `soloist ctl play <uri>`. On [[2026-12-17 Thu]] Soloist played [[Audio/Lossless]] on [[Omarchy]], and `soloist ctl now --json` and `soloist ctl trace` returned the track, album and artist links a log entry needs.
+			- In Neovim running as WebAssembly in a browser, the page can't run `soloist ctl` or reach D-Bus. Its only way to a local Soloist is Soloist's WebSocket, which Spotify documents as having no authentication. That path needs something in front of the WebSocket, such as a small local proxy that checks a token.
+			- The WebAssembly plan favours Soloist over the Spotify desktop app controlled through MPRIS (Media Player Remote Interfacing Specification) over D-Bus. Fable's analysis in [[Spotify/Report/26/12/TUI-and-CLI-Clients-in-December-2026]] preferred MPRIS when Neovim in a terminal is the only player, because MPRIS opens no port and needs no key.
+		- ### Logging and querying
+			- A recording page could carry a `spotify-uri::` property. One Neovim command plays the URI of the page under the cursor, and another inserts the current track at the cursor. Writing to the journal on every track change would compete with an open buffer of the same journal.
+			- None of the garden's `Music/Recording` pages carries a Spotify URI yet.
+		- ### A plugin system for lsg
+			- lsg's Neovim side has no extension point, and it isn't yet a plugin people install; [[Person/codekiln/GitHub/logseq-gardener]] records that its Lua lives in each reader's own config.
+			- A separate small Neovim plugin for Spotify can start now and find the journal file with `lsg lookup`. When a second rich block needs the same hook, the two plugins together show what lsg's block hook should look like.
+		- ### A first step
+			- Add `spotify-uri::` to one recording page. Write a Neovim command that runs `soloist ctl play` on that URI, and another that inserts the output of `soloist ctl now --json` as a log line.

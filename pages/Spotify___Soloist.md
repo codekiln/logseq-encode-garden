@@ -1,6 +1,6 @@
 logseq-entity:: [[Logseq/Entity/Software/Project]]
 created-by:: [[Spotify]]
-see-also:: [[Spotify/Q/Is-there-a-secure-Spotify-TUI-that-plays-Lossless]]
+see-also:: [[Spotify/Q/Is-there-a-secure-Spotify-TUI-that-plays-Lossless]], [[Person/codekiln/GitHub/logseq-gardener/Idea/Spotify-Block-That-Plays-on-the-Site-and-in-Neovim]]
 
 - # [Spotify Soloist](https://developer.spotify.com/blog/2026-08-13-introducing-spotify-soloist)
 	- [spotify/soloist](https://github.com/spotify/soloist) — [[GitHub/Star]] count 135 as of [[2026-12-15 Tue]]. The repository holds only a README; the player is a closed binary downloaded from Spotify's CDN.

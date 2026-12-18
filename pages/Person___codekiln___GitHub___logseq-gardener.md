@@ -34,6 +34,7 @@ tags:: [[CLI/Tool]]
 		- [[Person/codekiln/GitHub/logseq-gardener/Idea/Rust-Desktop-App-with-Neovim-at-a-Block]] - a Rust desktop app that looks like Logseq and opens Neovim in a split to edit a block, after LazyVim can do everything the Logseq desktop app does.
 		- [[Person/codekiln/GitHub/logseq-gardener/Idea/Editor-Neutral-Adapters]] - reusable pieces so an Emacs user, or any other editor's user, can write an adapter that puts their editor in that split.
 		- [[Person/codekiln/GitHub/logseq-gardener/Idea/Garden-Hosts-Static-Sites]] - one account holds many gardens, each published as a site; a garden can hold several sub-sites in a `sites/` folder beside `pages/`, `journals/`, `assets/` and `whiteboards/`; a page can be Logseq Markdown or a static site, and a block can name its own renderer.
+		- [[Person/codekiln/GitHub/logseq-gardener/Idea/Spotify-Block-That-Plays-on-the-Site-and-in-Neovim]] - a `{{spotify ...}}` block that plays in Spotify's embed on the published site and through Soloist in LazyVim, and later in Neovim running as WebAssembly.
 	- ## Earlier drafts
 		- [[Person/codekiln/GitHub/logseq-gardener/Project/Goals]]
 		- [[Person/codekiln/GitHub/logseq-gardener/Project/Brief]]
