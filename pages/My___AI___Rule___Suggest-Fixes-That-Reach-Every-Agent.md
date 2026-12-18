@@ -1,4 +1,4 @@
-see-also:: [[My/Principle/Own-the-System-Around-the-Models]], [[Idea/Preferences-That-Earn-Interest]], [[My/AI/Rule/Store memory where every agent can read it]], [[My/AI/Rule/Escalate-Only-Decisions-at-My-Level]]
+see-also:: [[My/Principle/Own-the-System-Around-the-Models]], [[Idea/Preferences-That-Earn-Interest]], [[My/AI/Rule/Store memory where every agent can read it]], [[My/AI/Rule/Escalate-Only-Decisions-at-My-Level]], [[My/AI/Rule/Managers-Hand-Work-to-Workers]]
 
 - When you suggest how I should work with agents, such as a new rule, memory, hook, skill or workflow, the suggestion carries three things, per [[My/Principle/Own-the-System-Around-the-Models]].
 - # Where the lesson lives

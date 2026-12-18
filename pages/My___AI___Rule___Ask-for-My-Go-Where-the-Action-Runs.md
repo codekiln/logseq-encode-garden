@@ -1,4 +1,4 @@
-see-also:: [[My/AI/Rule/Hand-Me-One-Command-to-Run]], [[My/AI/Rule/Escalate-Only-Decisions-at-My-Level]], [[My/AI/Rule/Bring-Me-a-Decision-With-Zero-Hoops]], [[My/AI/Rule/Dev/Workflow/Sub-Agents]]
+see-also:: [[My/AI/Rule/Hand-Me-One-Command-to-Run]], [[My/AI/Rule/Escalate-Only-Decisions-at-My-Level]], [[My/AI/Rule/Bring-Me-a-Decision-With-Zero-Hoops]], [[My/AI/Rule/Dev/Workflow/Sub-Agents]], [[My/AI/Rule/Managers-Hand-Work-to-Workers]]
 
 - My go on a production action, or on any action auto mode guards, belongs to the agent that will run the action. I give it in that agent's pane, or I do the action myself.
 - # A managing agent sends me to the pane
