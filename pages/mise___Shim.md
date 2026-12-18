@@ -3,7 +3,7 @@ alias:: [[mise/Shim/Explanation]]
 
 - # What Is a **Shim** in [[mise]]? [Shims | mise-en-place](https://mise.jdx.dev/dev-tools/shims.html)
 	- ## Overview
-		- A *shim* is a tiny executable that masquerades as the tool you want to run (e.g. `node`, `prettier`). Each shim is a **symlink to the `mise` binary** that intercepts your shell call, figures out which version of the tool should run, loads the declared [[mise/Environment]] changes, and then delegates execution. See [Shims in the mise docs](https://mise.jdx.dev/dev-tools/shims.html).
+		- A *shim* is a link named after the tool you want to run (e.g. `node`, `prettier`). It is not a program of its own: each shim is a **symlink to the `mise` binary**, so running it runs mise, which intercepts your shell call, figures out which version of the tool should run, loads the declared [[mise/Environment]] changes, and then delegates execution. See [Shims in the mise docs](https://mise.jdx.dev/dev-tools/shims.html).
 	- ## Context
 		- [[mise/activate]] rewrites [[Shell/PATH]] on every prompt; this is great for interactive shells but unavailable to non-interactive environments like CI, IDEs, or scripts. Shims offer a **static directory of stand-ins** that works even when the shell cannot evaluate `mise activate`. See [Shims vs PATH activation](https://mise.jdx.dev/dev-tools/shims.html#shims-vs-path).
 		- By default, shims live in `~/.local/share/mise/shims`. Adding this directory to `PATH` (or using `mise activate --shims`) makes every installed tool appear globally available. See [mise activate --shims](https://mise.jdx.dev/cli/activate.html#shims).
@@ -16,7 +16,7 @@ alias:: [[mise/Shim/Explanation]]
 		- **Resolution flow**
 			- 1. You run `node`.
 			- 2. Shell finds `~/.local/share/mise/shims/node`.
-			- 3. Shim runs `mise`, which selects the correct `node` version for the current directory and executes it.
+			- 3. The shim is a link to `mise`, so mise starts, selects the correct `node` version for the current directory and executes it.
 			- 4. Subsequent child processes inherit the full PATH so they *don't* trigger mise again.
 		- **Symlink anatomy**
 			- ~~~sh

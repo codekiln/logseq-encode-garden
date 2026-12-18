@@ -1,5 +1,5 @@
 date-created:: [[2026-12-18 Fri]]
-see-also:: [[AI/Coding/Idea/26/12/Open-Agent-Links-in-the-LazyVim-Pane]], [[AI/Coding/Idea/26/12/Follow-a-Markdown-Link-to-a-tmux-Pane-and-a-Neovim-Heading]], [[Logseq/Entity/Decision]], [[My/Pref/Dev/AI/Workflow/tmux-AI-LazyVim]]
+see-also:: [[AI/Coding/Idea/26/12/Open-Agent-Links-in-the-LazyVim-Pane]], [[AI/Coding/Idea/26/12/Follow-a-Markdown-Link-to-a-tmux-Pane-and-a-Neovim-Heading]], [[Logseq/Entity/Decision/Human]], [[My/Pref/Dev/AI/Workflow/tmux-AI-LazyVim]]
 
 - # Let agent links change what I see in tmux and LazyVim
 	- One link scheme for AI-driven terminal actions, instead of one scheme per tool. An agent writes a link; when I follow it, a handler acts on it. The link can do one of three things:
@@ -8,7 +8,7 @@ see-also:: [[AI/Coding/Idea/26/12/Open-Agent-Links-in-the-LazyVim-Pane]], [[AI/C
 		- **Lead to a page.** Open a page where I take the action myself.
 	- ## The decision flow
 		- I ask a managing agent for something, and it hands the work to a worker in another tmux window, with the agent on the left and LazyVim on the right.
-		- The worker needs a call from me, so it writes a [[Logseq/Entity/Decision]] page in the garden and opens it in its own LazyVim.
+		- The worker needs a call from me, so it writes a [[Logseq/Entity/Decision/Human]] page in the garden and opens it in its own LazyVim.
 		- The manager, in the window I'm reading, tells me about it with a link.
 		- I go into copy mode, move up to the link and press `O`. tmux switches to the worker's session and window, and its LazyVim shows the Decision page.
 	- ## Garden links open in Neovim inside tmux
