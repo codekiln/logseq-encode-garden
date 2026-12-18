@@ -7,7 +7,7 @@ week:: 2026-W51
 	- One more manager holds the `gardens` session and answers my questions as question pages in this garden. A journal manager above them logs what they do.
 - ## Why
 	- [[Person/codekiln]] at 08:15 ET: "every priority should have a managing agent in Claude Opus 5.5. The managing agent should be on the left in the tmux window, and neovim should be on the right in the tmux window. Pretty much that's going to be the pattern throughout the day. There should never be more than one neovim instance per tmux window. If I ask any of the managers to create a worker, I expect them to create a new window in their tmux session following the same pattern."
-	- At 09:40 ET: "Can you make sure that we have this kind of invariant where Every tmux session has a managing agent that's general purpose. Then that managing agent can create tmux windows for tasks and clean them up later."
+	- This morning: "Can you make sure that we have this kind of invariant where Every tmux session has a managing agent that's general purpose. Then that managing agent can create tmux windows for tasks and clean them up later."
 - ## Where it lives
 	- The `tmux-ai-lazyvim` skill and the global mise task `tmux:ai-lazyvim` in my dotfiles start a Claude session with LazyVim beside it.
 	- [[My/AI/Rule/Tmux/Window/Max-One-Neovim]] keeps one Neovim per window, and `mise run tmux:show-page` reuses the window's Neovim.
