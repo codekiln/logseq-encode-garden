@@ -11,5 +11,6 @@ see-also:: [[My/Pref/Dev/AI/Workflow/tmux-AI-LazyVim]], [[My/Pref/Dev/Tool/tmux/
 		- Open the file there with `nvim --server <socket> --remote <file>`, which keeps any unsaved buffer open.
 	- The global mise tasks `tmux:show-page` and `tmux:ai-lazyvim` in my dotfiles do this lookup, so an agent that uses them gets it for free.
 	- When the window has more than one Neovim, use the one that had focus last, and close none of them.
+	- After renaming or deleting a file that the window's Neovim has open, wipe that buffer there with `:bwipeout`, unless it has unsaved changes. A buffer left on a missing file shows up as a duplicate in my buffer list.
 - # The exception
 	- A second Neovim is fine when I ask for one, such as two files side by side in separate instances.
