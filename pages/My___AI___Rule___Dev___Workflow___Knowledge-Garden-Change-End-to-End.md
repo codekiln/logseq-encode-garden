@@ -15,7 +15,8 @@ see-also:: [[My/AI/Rule/Dev/Workflow/Git Worktree PR]], [[My/Pref/Dev/Tool/git/W
 	- 7. Remove the worktree with `git worktree remove`, delete its local branch with `git branch -D`, then fast-forward the registered checkout's `main` to `origin/main`. When that checkout holds my uncommitted or staged work, leave it untouched and tell me what kept it from moving.
 		- `gh pr merge --delete-branch` cannot delete a local branch that a worktree still has checked out, and a squash merge leaves the branch unmerged in git's eyes, so `git branch -d` refuses it. The branch stays behind unless it is deleted with `-D` after the worktree is gone.
 		- Before ending the session, list `git worktree list` and the local branches of each repo touched. Remove every worktree and branch whose pull request has merged or closed; leave one whose pull request is still open.
-	- 8. Finish with the `tend-dotfiles` skill from the dotfiles. It updates and applies the machine and records the run in dotfiles-history.
+	- 8. When the change touches my dotfiles, finish with the `tend-dotfiles` skill from the dotfiles. It updates and applies the machine and records the run in dotfiles-history.
+		- A change to a garden alone ends at step 7. Its pages are on my machine once the registered checkout's `main` is fast-forwarded, so a tend run would add only a line to dotfiles-history.
 - # The tend-dotfiles finish
 	- Never ask me to run `chezmoi apply`, `mise run update` or any other command to bring a merged change onto the machine. Asking me means the flow stopped early.
 	- When a managing agent runs several workers, a worker stops after step 7 and reports that it handed the finish to the managing agent. The managing agent runs one `tend-dotfiles` after every worker has merged.
