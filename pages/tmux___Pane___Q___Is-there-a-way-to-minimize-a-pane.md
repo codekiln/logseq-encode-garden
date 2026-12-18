@@ -3,7 +3,8 @@ see-also:: [[tmux/Keyshort/Pane/Zoom Pane]], [[tmux/Q/What does it mean to zoom 
 
 - # Is there a way to minimize a [[tmux/Pane]]?
 	- Asked 2026-12-10. In my words:
-		- "Is there a way to minimize a pane in tmux? I find that the built-in shell for NeoVim, I haven't yet memorized a lot of the keyboard shortcuts on navigating to and from it and pasting to and from it. So I tend to just gravitate towards using tmux here."
+		- "Is there a way to minimize a pane in tmux?"
+		- note: the original context here was minimizing a shell pane in tmux next to a [[Neovim]] pane.
 	- ## [[AI Answer]]
 		- Written by Claude Opus 5.5 (`claude-opus-5-5`) in [[Claude Code]], 2026-12-10, against tmux 3.8 and the dotfiles' `chezmoi/dot_config/tmux/tmux.conf` at [`13c6358`](https://github.com/codekiln/dotfiles/blob/13c6358c51b01a4d98275b6faeaed0fc909548fd/chezmoi/dot_config/tmux/tmux.conf).
 		- **Short answer:** tmux has no minimize. Zoom does the same job from the other side: in the [[nvim]] pane, press `<prefix> z`, and the nvim pane fills the window while the shell pane keeps running out of sight. Press `<prefix> z` again to bring the split back. It's a stock key, and your config leaves it alone, so there is nothing to change.
