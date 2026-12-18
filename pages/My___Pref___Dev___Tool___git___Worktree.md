@@ -5,10 +5,10 @@
 			- *why one shared location*: keeping every tool's worktrees under the same `<proj-root>/.worktrees/` path, rather than letting each tool pick its own default (e.g. `.claude/worktrees/`), preserves my ability to switch between tools without hunting for scattered worktree directories
 		- name each worktree after its branch, replacing `/` with `-` and dropping the branch-type prefix
 			- [[Example/Good]]
-				- *note*: branch names here are not binding, they should follow repo conventions. the important thing is that there is a correspondence between worktrees and branches for short-lived tasks.
-				- branch `codekiln/130-add-auth` -> `<proj-root>/.worktrees/codekiln-130-add-auth`
+				- *note*: a repo's own branch convention wins where it has one. Otherwise branches and worktrees follow [[My/Pref/Dev/Naming/Development-Asset]]. The important thing is that there is a correspondence between worktrees and branches for short-lived tasks.
+				- branch `ghi-130-add-auth` -> `<proj-root>/.worktrees/ghi-130-add-auth`
 				- branch `AB-1234-add-auth` -> `<proj-root>/.worktrees/AB-1234-add-auth`
-				- branch `docs/add-directory-grounding` -> `<proj-root>/.worktrees/docs-add-directory-grounding`
+				- branch `docs-add-directory-grounding` -> `<proj-root>/.worktrees/docs-add-directory-grounding`
 		- in [[Claude Desktop]], whose Worktree location setting stores worktrees inside the project but isn't configurable to `.worktrees/`, use its fixed `<proj-root>/.claude/worktrees/` directory instead — the one accepted exception to the shared-location principle above, since the path is dictated by the tool; still [[gitignore]]d
 		- remove a worktree after its branch lands with `git worktree remove <proj-root>/.worktrees/<name>` and no `--force`; add `--force` only after git refuses the plain removal
 			- *why*: a clean worktree needs no `--force`, and git's refusal is the check that untracked or modified files are about to be lost. Agents may force-remove only under `<proj-root>/.worktrees/` or `<proj-root>/.claude/worktrees/`; Claude Code denies `--force` anywhere else.
