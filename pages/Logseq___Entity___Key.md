@@ -28,5 +28,5 @@ logseq-entity:: [[Logseq/Entity/Definition]]
 		- One sentence directly under H1: what the key is and its primary use.
 		- `## Larger Context` — optional; historical origin, OS-specific mapping, terminal emulator notes. Omit when not needed.
 	- ## Relationship to other types
-		- [[Logseq/Entity/Keyshort]] pages reference Key instances inline to express key combinations (e.g. `[[Key/Meta]] 1`).
+		- [[Logseq/Entity/Keyshort]] pages link Key instances in parentheses after a binding, as its Binding notation section describes.
 		- A Key page is not itself a shortcut; it models the key component only.

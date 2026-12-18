@@ -22,6 +22,10 @@ logseq-entity:: [[Logseq/Entity/Definition]]
 		- The page carries [[Keyshort]] and enough scope links for the relevant `{{cards}}` queries to find it, either on the review prompt or on a parent block.
 		- A review prompt is marked with [[Card]]. Its child blocks hold the binding and the explanation, so review shows the action before revealing the keys.
 		- Alternative bindings for one action appear as sibling answer blocks beneath the same prompt.
+	- ## Binding notation
+		- Write the binding in backticks, in the notation the tool itself uses: `<A-m>` in Neovim, `Super+F` in Hyprland, `M-1` in tmux.
+		- After the binding, link each key it presses to its [[Logseq/Entity/Key]] page in parentheses, so every Key page's backlinks list the shortcuts that use it: `<A-m>` ([[Key/Meta]], [[Key/M]]), `Super+F` ([[Key/Super]], [[Key/F]]).
+		- Link a key only when its Key page exists. A missing key stays as plain text until its Key page is written.
 	- ## Relationship to other types
 		- A Keyshort is composed from one or more [[Logseq/Entity/Key]] instances.
 		- A Keyshort page may also be a [[Logseq/Entity/Card]] when it participates in Logseq review.
