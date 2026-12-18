@@ -3,6 +3,7 @@ see-also:: [[Logseq/Entity/AI/Improvement]], [[My/AI/Rule]]
 - Each page under this namespace records one change I asked an agent to make to how my agents work. This page is the weekly review: one heading per week, newest first, and one line per improvement. The agent that adds a page adds its line here. [[Logseq/Entity/AI/Improvement]] says how a page is named and shaped.
 - Improvements that affect only my work are logged in my private work garden instead.
 - ## Week of [[2026-12-14 Mon]] (2026-W51)
+	- [[My/AI/Improvement/26/12/18-Switch-a-Worker-Between-Harnesses]] records how an agent keeps the file and transcript available when changing harnesses.
 	- [[My/AI/Improvement/26/12/18-Draft-for-Others-in-a-Markdown-File]]: agents draft what I'll send to others in a Markdown file opened in LazyVim, and leave the text out of chat.
 	- [[My/AI/Improvement/26/12/18-Ask-for-My-Go-Where-the-Action-Runs]]: managers send me to the pane that runs a production action instead of relaying my go, and agents check a question is still open before a picker.
 	- [[My/AI/Improvement/26/12/18-Log-Each-Agent-Improvement]]: every agent logs each improvement I ask for, here or in my work garden, and a weekly check lists the ones it missed.
