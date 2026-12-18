@@ -1,6 +1,6 @@
 logseq-entity:: [[Logseq/Entity/Decision]]
 status:: open
-asked-by:: macOS, researched by `ghi-664-codex-no-automation-prompt`, [[Claude/Code]]
+asked-by:: `ghi-664-codex-no-automation-prompt` in [[Claude Code]]
 date:: [[2026-12-18 Fri]]
 
 - # When macOS asks whether "mise" may control "Codex Computer Use", should I click Allow or Don't Allow?
@@ -19,10 +19,10 @@ date:: [[2026-12-18 Fri]]
 		- Don't Allow. Codex keeps working, and the ChatGPT desktop app's own Computer Use is untouched, because macOS attributes it to `com.openai.codex`. The only thing blocked is the turn-end call from a Codex started through the shim.
 		- The fix keeps the prompt from appearing at all: `tmux:ai-lazyvim` starts the binary that `mise which codex` names instead of the shim. In `ghi-664-codex-no-automation-prompt`'s test at 14:36, Codex started from `installs/codex/0.178.0/bin/codex`, its turn ended, the request was attributed to `com.openai.sky.CUAService`, and no prompt appeared. A Codex an agent runs by hand through the shim, such as `codex exec`, isn't covered yet; it gets a follow-up issue.
 	- ## Options
-		- `deny`: click Don't Allow. **Recommended.**
+		- Click Don't Allow. **Recommended.** Reply `deny`.
 			- Nothing that runs through a mise shim can control Computer Use.
 			- The prompt may return once after each mise upgrade until the fix covers every way Codex starts.
-		- `allow`: click Allow.
+		- Click Allow. Reply `allow`.
 			- The turn-end call from a shim-started Codex goes through.
 			- Every tool run through a mise shim can send Apple Events to the helper that controls my screen, until the next mise upgrade drops the grant and asks again.
 	- ## Evidence
