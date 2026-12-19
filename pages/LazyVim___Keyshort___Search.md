@@ -64,6 +64,7 @@
 				- search keymaps
 				- ===s===earch ===k===eymaps
 		- Description: Picker over every active mapping with its description. The way to answer "what is this key bound to" without leaving the editor.
+		- Opens [[nvim/Plugin/snacks.nvim/UI/Keymaps-Picker]].
 		- [[My Notes]]
 			- wow, this is powerful, wish I new this earlier.
 			- TODO make a tutorial on how to use this. I see it opens up [[nvim/Plugin/snacks.nvim]] with `Keymaps` at the top.
