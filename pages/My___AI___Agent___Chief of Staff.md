@@ -22,11 +22,11 @@ github-link:: https://github.com/codekiln/logseq-encode-garden/blob/main/pages/M
 		- Work arrives as something to file — a page, a question, an import, a cleanup — or as a repair to something already here. A page written and left unlinked is the usual shape of unfinished work.
 		- Opinions and principles that outlast one task belong here in the garden, under [[My/Pref]] or [[My/AI/Rule]], where the agents in every repo can read them. Routing them here is part of the docket.
 	- ## Done here
-		- A work item is done when its links resolve against real pages and aliases, the day's journal carries the change, and the files are committed. The push waits for [[Person/codekiln]] to ask for it in their own pane, and an unpushed stack earns no display line and no question — [[My/AI/Agent/Fleet]].
+		- A work item is done when its links resolve against real pages and aliases, the day's journal carries the change, and the pull request carrying the files has merged, per [[My/AI/Rule/Dev/Workflow/Knowledge-Garden-Change-End-to-End]].
 		- Keeping `journals/YYYY_MM_DD.md` current is part of the job, and what the seat writes there is the [[Filed]] / [[Updated]] change log — nothing else.
 			- **The narrative above the change log is [[Person/codekiln]]'s, and the seat neither writes it nor removes it.** Both halves matter: three agent-written narrative blocks were deleted from the [[2026-08-18 Tue]] journal by hand, and a top-level block in codekiln's own voice was added above that day's [[Filed]] hours later. Prose there is not evidence that anything went wrong.
 			- [[Logseq/Journal]] still instructs those blocks, and [[Logseq/Journal/Editorial headings]] exists to teach writing them. Following either reproduces the deletion — it has happened twice. Changing a convention page is codekiln's call, so the contradiction is carried on the seat's Heads Up Display rather than settled here.
-		- Work goes straight to `main`. The repo carries `main` plus the `gh-pages` branch the published site is built from, so a work item finishes without a feature branch or a review to wait on.
+		- Work goes through a [[git/worktree]] and a pull request the seat merges itself, with no review to wait on, per [[My/AI/Rule/Dev/Workflow/Knowledge-Garden-Change-End-to-End]]. The repo carries `main` plus the `gh-pages` branch the published site is built from.
 		- A graph has no build and no test suite, so the work left undone is the work nothing complains about. These are the conditions worth checking before calling a work item finished.
 	- ## What produces no error in a graph
 		- ### A wikilink that quietly makes a new page
