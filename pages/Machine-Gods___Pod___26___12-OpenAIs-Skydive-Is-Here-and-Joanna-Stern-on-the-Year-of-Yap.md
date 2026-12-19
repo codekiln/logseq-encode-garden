@@ -1,0 +1,53 @@
+logseq-entity:: [[Logseq/Entity/Podcast/Episode]]
+created-by:: [[Person/Kevin Roose]], [[Person/Casey Newton]]
+date-created:: [[2026/12/18]]
+snipd-link:: https://share.snipd.com/episode/447d4aa1-1c3c-46c1-991b-aa2de454e203
+- # [OpenAI’s Skydive Is Here + Joanna Stern on the Year of Yap](https://share.snipd.com/episode/447d4aa1-1c3c-46c1-991b-aa2de454e203)
+	- Podcast: [[Machine Gods/Pod]]
+	- Hosts: [[Person/Kevin Roose]], [[Person/Casey Newton]]
+	- Guest: Joanna Stern
+	- [Video: Is 2027 the year of yap?](https://www.youtube.com/watch?v=PWby9B3AV7c)
+	- ## [Super Screen: a programmable family dashboard](https://www.youtube.com/watch?v=PWby9B3AV7c&t=3037s)
+		- Roose made Newton a tabletop dashboard from a compatible Android digital photo frame he remembers paying about $80 for. The frame was essentially a generic Android tablet with photo-frame software installed; he doesn't name its brand or model in the segment.
+		- He personalized it with weather, calendar, Techmeme headlines, lists, a rotating photo gallery, a hot-tub reminder, and a countdown to Newton’s wedding. Roose says a coding agent helped him get the initial display working and then change the theme by prompt once it was online.
+		- Roose talks about releasing generic software without the recipient’s personal data. That is an intention expressed during the episode, not evidence of a published release.
+		- [Vibe Coding Turns Photo Frames Into Programmable Screens](https://share.snipd.com/snip/6c2acae9-3e86-4262-a054-c7f4ba73d466)
+		- [Customize A Smart Display With One Prompt](https://share.snipd.com/snip/0098df41-1de1-4e4e-bbcc-9f67c93ce8d2)
+		- [An $80 Photo Frame Became A Family Dashboard](https://share.snipd.com/snip/8b33c9eb-2399-46f4-bce9-d890723174ab)
+		- [Build A Family Organizer Without Coding](https://share.snipd.com/snip/df727df2-d0e2-41e4-a543-4593bb81db49)
+	- ## Other Readwise / Snipd highlights
+		- [Casey Newton Vibe-Coded A Game For Kevin Roose](https://share.snipd.com/snip/62a87e2a-7038-4000-9f70-800521be1dad)
+		- [Passive Listening Creates Secondhand Surveillance](https://share.snipd.com/snip/8ba24591-621d-4c61-ba9d-64d41711a809)
+		- [Secondhand Surveillance Changes Our Device Choices](https://share.snipd.com/snip/6f06c4a9-099b-45ef-ae7c-61f1e1d13860)
+		- [The Always-On Bee Becomes A Roving Panopticon](https://share.snipd.com/snip/fe3a665c-753b-4f6f-88d2-fb6dbd5e2d97)
+		- [Always Listening Makes Forgetting Privacy Devices Easy](https://share.snipd.com/snip/b9a67f19-5787-488b-bd2c-097bb7494b7e)
+		- [Amazon Bee Analyzed Joanna Stern’s Marriage](https://share.snipd.com/snip/96544d19-14c1-4ecd-9af0-7f917b0c8ae6)
+		- [Amazon Bee Analyzed Joanna Stern's Marriage](https://share.snipd.com/snip/ee14891d-4d4a-4ea2-ae5d-2587ae2d3b75)
+		- [The Bee App Analyzed Joanna Stern’s Marriage](https://share.snipd.com/snip/9914c278-3247-471d-a34b-887e3d85da03)
+		- [Amazon’s Bee Analyzes Your Marriage](https://share.snipd.com/snip/02c8448e-5aa6-4357-9530-cdde1b1e8601)
+		- [The Soundproof Gaming Mask Has a Strap](https://share.snipd.com/snip/b490b005-f315-4c99-8ee3-3726b81767ac)
+		- [The Office Dome For Whispering To AI](https://share.snipd.com/snip/07997731-e63d-4320-9a7d-4900fcde126c)
+		- [Whispering Works Better Than Lip Reading](https://share.snipd.com/snip/d343550f-0250-4107-b95e-1de0c9966b3a)
+		- [Public Spaces Are Becoming Rooms Full of AI Voices](https://share.snipd.com/snip/a1caf871-bbc2-43ca-9600-fe3b0916f018)
+		- [Whispering May Make Voice Computing Socially Acceptable](https://share.snipd.com/snip/265a5e47-c15c-474f-ba0e-5f3a0e1bbd8f)
+		- [The Year Of Yap Needs Better Social Norms](https://share.snipd.com/snip/9bc230ef-a9e9-4320-bdcf-56e51521b328)
+		- [Voice AI Faces a Quiet Adoption Barrier](https://share.snipd.com/snip/076e1ec0-f57f-410d-a303-661afe80b56f)
+		- [Better Dictation Could Rehabilitate Siri](https://share.snipd.com/snip/c761b460-7569-45d0-8450-8865f7ed8516)
+		- [Voice Computing Works Best When It Fits The Situation](https://share.snipd.com/snip/dfaa931e-8be5-4f18-a3a5-d82f4f70c107)
+		- [Voice Control Works Best When Hands Are Busy](https://share.snipd.com/snip/9a3aa9e5-313a-484b-ba8f-2d43063c0b24)
+		- [AI Should Not Use Computers Like Humans](https://share.snipd.com/snip/f1f933de-bbdb-47d5-ac1c-cd6e8647edd9)
+		- [Skydive Turns Multitasking Into Family Computer Fights](https://share.snipd.com/snip/00868b68-eb7b-4379-84df-ff065078ad6f)
+		- [Skydive Cannot Work In The Background](https://share.snipd.com/snip/8d690f33-81be-4739-a2d0-a00e1aa91f03)
+		- [Dictation Makes Skydive Exciting But Not Inevitable](https://share.snipd.com/snip/987ac079-8e36-44bf-a016-afd8ea38e92e)
+		- [Voice Commands Could Unlock Computing For Millions](https://share.snipd.com/snip/5547db8c-841b-48b5-b8c5-1b8ea5ce7111)
+		- [Voice Computing Faces A Comfort Problem](https://share.snipd.com/snip/b3fcb20e-9b4c-4bdc-bb7b-92c81cbc4613)
+		- [Isolate Sensitive Data From Screen-Watching Agents](https://share.snipd.com/snip/2688bb85-99b6-4173-a545-20143106b7fe)
+		- [Skydive Turns Privacy Warnings Into A Real Dilemma](https://share.snipd.com/snip/5596b5d3-1b6c-44d1-9ae2-7acf5ce86747)
+		- [Skydive Passes A Settlers Of Catan Test](https://share.snipd.com/snip/80db3605-f659-4a02-ab5b-a38895abf498)
+		- [Skydive Finds Hidden Settings In Confusing Apps](https://share.snipd.com/snip/1346b8b6-b53a-4759-a889-049e53814a1d)
+		- [Voice Agents Could Make Computers More Accessible](https://share.snipd.com/snip/6863a4f7-decf-4bd4-a27b-0e9dae083dda)
+		- [Skydive Trades Privacy For Speed](https://share.snipd.com/snip/0e213193-d952-4d28-8dbc-256a21908494)
+		- [Skydive Previews The Always-On Voice Agent](https://share.snipd.com/snip/287c62c7-cd72-46ce-bcc4-d6acf5385182)
+		- [Skydive Previews The Always-Ready Voice Agent](https://share.snipd.com/snip/7f40315c-2035-4db9-b0a8-7c9b7d6fb4a3)
+		- [Skydive Makes Voice Control Feel Instant](https://share.snipd.com/snip/9f9407ca-8e13-4568-a00d-6fa4848f9fb7)
+		- [The Nvidia Chip Heist Meets A Revenge Plot](https://share.snipd.com/snip/984fb451-3216-40ce-989f-d1e78ff5706f)
