@@ -12,7 +12,7 @@ see-also:: [[ChatGPT/Deep-Research]], [[ChatGPT/Deep-Research/How-To/Run-a-Repor
 		- [[Example]] [[Spotify/Report/26/12/TUI-and-CLI-Clients-in-December-2026]], stored as `pages/Spotify___Report___26___12___TUI-and-CLI-Clients-in-December-2026.md`.
 		- Reports filed before this page existed also sit under `ChatGPT/Deep-Research/Report/YY/MM/`. They stay where they are.
 	- ## Frontmatter
-		- `logseq-entity:: [[Logseq/Entity/ChatGPT/Deep-Research/Report]]`
+		- On new pages, include `logseq-entity:: [[Logseq/Entity/ChatGPT/Deep-Research/Report]]` so this type page indexes instances.
 		- `cgpt-link::` the ChatGPT conversation that ran the research, such as `https://chatgpt.com/c/<id>`.
 		- `date-created::` the journal page of the day the report finished.
 		- `see-also::` the question or idea page that asked for the report, then the topic pages it is mostly about.
@@ -26,7 +26,7 @@ see-also:: [[ChatGPT/Deep-Research]], [[ChatGPT/Deep-Research/How-To/Run-a-Repor
 	- ## Creating an instance
 		- [[ChatGPT/Deep-Research/How-To/Run-a-Report-and-File-It]] runs the research in ChatGPT, waits for it, exports it and files the page.
 	- ## Finding instances
-		- `rg -l 'logseq-entity:: .*ChatGPT/Deep-Research/Report' pages/`
+		- Search with `rg -l 'logseq-entity:: .*ChatGPT/Deep-Research/Report' pages/`.
 		- Older reports carry `tags:: [[ChatGPT/Deep-Research]]` or `cgpt-link::` instead.
 	- ## Relationship to other entities
 		- [[Logseq/Entity/Question]]: a question page often asks for the report. The question page answers in a few sentences and links the report; the report holds the evidence.
