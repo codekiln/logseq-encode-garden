@@ -1,0 +1,65 @@
+date:: [[2026-12-19 Sat]]
+agent:: `ai-process-manager`, a Claude Code session on Opus 5.5 (`claude-opus-5-5`), tmux `ai-process-improvement:0`
+see-also:: [[AI/App/Idea/Threadgarden]], [[tmux/session/Decision/One-Session-per-PARA-Area]], [[My/AI/Continual-Learning-Policy/Decision/Garden-Is-the-System-of-Record-for-Agent-Standards]]
+
+- # tmux sessions as garden entities
+	- Blocks without an attribution are the agent's. codekiln's start with [[codekiln]]; any other session that writes here names itself. To reply, write under the block you're answering and press `<leader>ar` in LazyVim, which saves the page and tells the agent where you wrote.
+- [[codekiln]] On the PARA Decision's Answer: "This is directionally correct. I like it."
+  collapsed:: true
+	- "I do want to keep my work settings in version control in general. I want each computer to be able to have its own configuration. The most obvious place I've thought to do that is either in logseq-garden or in dotfiles-history."
+	- "On my work computer, I would kind of like my work-specific dotfiles to be public. And my most public spot at work is my knowledge garden. That's not actually public to the world, but it is public to my department. So I've thought about having that knowledge garden also contain some dotfiles that layer on top of my base dotfiles. In general, I try to follow a principle of keeping things as public as they can be."
+	- "I'm thinking that I'll probably end up having an entity type in logseq for a tmux session. It would be like an entity definition for a tmux session template. This would be a little bit like the entity definition I have for an Ableton set template."
+	- "Sometimes that grouping is an area in the Tiago Forte para sense where it's something that's durable in my life. Like, for example, dotfiles is an area. But other times I like to use tmux sessions for projects that are, you know, going to take me a little bit of time, maybe 3 weeks, maybe in 2 months."
+	- "The most important principle is not that we're following para. The most important thing is that when I open the tree view, the most important items are at the top, and it's a representation of what I'm working on. … My tmux tree view is a picture of my mind."
+	- "At the end of every day, I think it might even be a good idea to take a snapshot of my tmux tree, put it in my journal."
+	- "Each item at the tmux session would have a knowledge garden entry that describes it. And ideally, the tmux session would let me find that garden entity. … not all gardens are suitable for all tmux projects. … I do want an invariant that my tmux session name tells me exactly where to look and a garden to see a description of that session name that agents and I share."
+- The idea you recorded yesterday is [[AI/App/Idea/Threadgarden]]. This page is its first trial.
+- A tmux session entity type, defined once in this garden, with each session's page in whichever garden fits its privacy.
+	- The type would be `Logseq/Entity/tmux/Session`. A bill-paying project's page stays in logseq-garden; dotfiles' page lives here.
+	- Sessions are then declared by their garden pages, so the session file proposed in [dotfiles#604](https://github.com/codekiln/dotfiles/issues/604) is dropped. The dotfiles task only reads the pages. dot-manager has paused #604 until this design is settled.
+- Session name → garden and page, without putting the garden in the name.
+	- Each session page carries a property such as `tmux-session:: dotfiles`. A resolver searches every garden cloned on the machine for it, and a tmux key opens the page in LazyVim.
+	- A garden name in the session name would make names long and show a private garden's name on screen. A check keeps names unique per machine.
+- Most important on top: tmux can't sort by importance.
+	- tmux 3.8a's `choose-tree -O` sorts only by `index` (creation order), `name`, `activity` or `z`.
+	- Option: a priority prefix in the name, such as `1-dotfiles`. Works today. Every pane target and reference breaks when the priority changes.
+	- Option: a `priority::` property on the session page, and a picker of our own that sorts by it. Names stay stable; the picker is ours to build and keep working.
+	- I lean toward the property. This trade-off is yours: it's how you see your own work.
+- Daily snapshot of the tree in your journal.
+	- `tmux list-windows -a -F` turns into an outline: sessions as parents, windows as children, each window with its branch and pull request.
+	- Start with one `mise` task that you or a manager runs at the end of the day, and add a schedule only after it has been run by hand about fifteen times.
+- Areas and projects both get sessions. A project of a few weeks to a few months gets one, and when it ends the session closes and its page stays as the record.
+- Machine-specific config and a work layer in the work garden is a separate design. A session page landing in the garden its privacy allows is the first case of that layering.
+- Next step, waiting on your `go`: a worker writes one design page here for the entity type, the resolver, the priority property and picker, and the snapshot task, and rewrites the PARA Decision page to match. The only question left to you there is priority in the name versus on the page.
+- [[codekiln]] "There's a bit too much in this chat. It's getting a little bit annoying for me to use copy mode, go up, try to quote something, then reply. … can you help us prototype that for this session in the garden? Basically, I want to use LazyVim as my way of communicating with you."
+	- Done: this page. Each point above is its own block, so you can answer one point by writing a child block under it. `<leader>ar` saves and tells me the line. My answers arrive as children of your block, and chat gets one line.
+		- `<leader>ar` exists only in the LazyVim beside me, set over its RPC socket for this trial. If the trial works, it moves into the dotfiles config.
+		- The page stays uncommitted in your checkout while we use it, like your own edits.
+- [[codekiln]]
+-
+	- all of a sudden I realize that I don't have any good way of doing [[STT]] in [[LazyVim]]! Can you have a worker investigate the possibilities here? Maybe use chrome to use chatgpt deep research. 
+		- Done and installed. `<leader>v` records, runs `superwhisper transcribe` and inserts the text after the cursor; it works in normal mode ([dotfiles#757](https://github.com/codekiln/dotfiles/pull/757)). Answer: [[LazyVim/Q/How-do-I-dictate-into-LazyVim]], merged in [logseq-encode-garden#823](https://github.com/codekiln/logseq-encode-garden/pull/823).
+			- Omarchy's Alt+Space and Right Alt dictation types into Neovim as keystrokes. In insert mode that works; in normal mode the words run as commands. Use `<leader>v` there. A LazyVim started before the install doesn't have the key yet, including the one this page is open in.
+	- DONE ensure standard process for [[ChatGPT/Deep-Research]]
+		- Done in [logseq-encode-garden#814 · make ChatGPT Deep Research a garden system](https://github.com/codekiln/logseq-encode-garden/pull/814).
+			- The phrase: "ChatGPT Deep Research: <question>", in chat or a journal block. Linking [[ChatGPT/Deep-Research]] beside a question also works. Say "ChatGPT": "deep research" alone also matches Anthropic's own deep-research skill.
+			- It wasn't a system before. Only the import was written down, in a skill. Now [[Logseq/Entity/ChatGPT/Deep-Research/Report]] is the entity type, and its `entity-tasks::` names [[ChatGPT/Deep-Research/mise/Task/footnotes]], the same way [[Logseq/Entity/Proxy/Page]] packages its tasks. [[ChatGPT/Deep-Research/How-To/Run-a-Report-and-File-It]] covers the whole run, from the prompt in Chrome to the filed page.
+			- The skill is now `chatgpt-deep-research` and only points at those pages, which is the "few skills pointing at garden pages" shape you described. Answers to your three questions: [[My/Entity/System/Q/Is-ChatGPT-Deep-Research-Part-of-a-System]].
+			- One thing to know: the hyphen rename to `ChatGPT/Deep-Research` rewrote `tags::` on about 20 report pages. They point at the same page under its new name, the way a rename in Logseq would. Say so if you'd rather the worker had left them.
+		- By the way I've now had claude do this a dozen times, of initiating in chatgpt.com a chat-based deep research, waiting for it to come back, then importing it, parsing the pdf for citations (or using the web ui, whatever it takes to get valid logseq footnotes; I think there's an actual skill). 
+			- also by the way, this is a perfect example of why I want all my agent instructions to be in logseq as much as possible; I want to use logseq-gardener and obsidian affordances inside of lazyvim so I can quickly link to, look up, reference things in a standard way. of course, i could open the skill file, but ideally I'd have this kind of thing in the garden. Anyway, [[My/Entity/System]] has affordances for enabling me to package [[mise File Tasks]] along with entities of a particular type.
+				- the relevant concept here is [[Person/Martin Heidegger]]'s "readiness at hand"
+				- DONE create [[Logseq/Entity/Concept]] for Readiness at hand
+					- Done: [[Readiness-at-Hand]], merged in [logseq-encode-garden#812 · Readiness-at-Hand concept](https://github.com/codekiln/logseq-encode-garden/pull/812). The page on where the tmux standard lives now links it.
+					- I just use [[lsg]]'s "move block up" to move that there. I searched for it first in lazyvim's search for key command window, `<leader>sk`
+						- DONE [[Logseq/Entity/Question]] does that [[LazyVim]] `<leader>sk` window have a name? create a [[Logseq/Entity/UI]] for it or similar entity page.
+							- It's the snacks.nvim Keymaps picker, opened by `Snacks.picker.keymaps()`. Answer: [[LazyVim/Q/Does-the-window-that-leader-sk-opens-have-a-name]]; UI page: [[nvim/Plugin/snacks.nvim/UI/Keymaps-Picker]]. Merged in [logseq-encode-garden#813](https://github.com/codekiln/logseq-encode-garden/pull/813).
+				- I wish [[lsg]] had a quick way to create a todo, something sort of like the `/TODO` autocomplete command.  I'm so lazy. of course, i can type TODO.
+					- lsg already has both: type `/todo` for completion, or press `\t` (`:Lsg task`) to cycle TODO, DOING and DONE. The missing part is finding them: `<leader>sk` doesn't show `\t` when you search "todo". Filed as [logseq-gardener#1223 · make starting a task as quick as Logseq's /TODO](https://github.com/codekiln/logseq-gardener/issues/1223), queued by gardener-manager.
+		- is it obviously part of a system? what's the smallest thing I could say to recommend this standard system? also, how can we get it added as a system? I'm not using the word skill here because while [[AI/Agent/Skill]] might be an obvious approach, it's quite possible that we don't end up adding more skills ... instead, we could have a limited number of skills that point to knowledge garden pages for their reference data. 
+- [[codekiln]] If a worker is working on a TODO, I'd prefer it had the status DOING, ideally with the timestamp markers, if lsg supports them yet.
+	- The Deep Research TODO is now DOING. The other TODOs with workers are already DONE.
+	- lsg supports the timestamps. When a garden tracks time, `:Lsg task` writes `CLOCK: [<now>]` into the block's `:LOGBOOK:` drawer as a task goes from TODO to DOING, the same as Logseq ([logseq-gardener task_markers.rs](https://github.com/codekiln/logseq-gardener/blob/main/crates/logseq-gardener-sdk/src/index/task_markers.rs)).
+	- This garden doesn't track time: `logseq/config.edn` ends with `:feature/enable-timetracking? false`, set on 2025-02-24 in [5982e623103 · Disable timetracking feature in Logseq configuration](https://github.com/codekiln/logseq-encode-garden/commit/5982e623103) with no reason given. Turning it back on would also make Logseq itself add a clock to every task you start.
+		- Your call, since you turned it off. Reply `track` to turn it on in a pull request, or `skip` to keep it off. With `skip`, agents still mark DOING, without the clock.
+	- I'll have a worker add the thread conventions to [[AI/App/Idea/Threadgarden]]: attribute the agent once, mark a TODO DOING when a worker takes it, and write the clock when the garden tracks time.
