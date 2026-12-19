@@ -9,7 +9,7 @@ logseq-entity:: [[Logseq/Entity/Question]]
 			- **[ImmichFrame](https://immichframe.dev)**, GPL-3.0, release v1.0.40.0 on 2026-11-16.
 				- A Docker server sits beside Immich. It shows the photos in any browser, an [Android app](https://github.com/immichFrame/ImmichFrame_Android) (GPL-3.0, v52 on 2026-11-13, on Google Play or as an APK), and apps for iOS and Apple TV ([apps docs](https://immichframe.dev/docs/getting-started/apps)).
 				- Its config takes `.ics` calendar URLs (`Webcalendars`), an OpenWeatherMap key with a location for weather, and a clock ([configuration docs](https://immichframe.dev/docs/getting-started/configuration)).
-				- The apps docs cover installing it on Frameo frames, "typically ~$40 USD". Their old Android WebView cannot show split view, HEIC, video or the configurable layout unless the WebView is updated, which the docs call risky.
+				- The apps docs cover installing it on [[Frameo]] frames, "typically ~$40 USD". Their old Android [[Android/WebView]] cannot show split view, HEIC, video or the configurable layout unless the WebView is updated, which the docs call risky.
 				- The Android app takes `next`, `previous`, `pause`, `dim` and brightness commands over HTTP on port 53287.
 			- **[Immich Kiosk](https://docs.immichkiosk.app)**, AGPL-3.0, release v0.48.1 on 2026-11-30.
 				- An Immich slideshow served to a browser, with a clock, weather and a Home Assistant integration. Tapping the left side of the screen goes back, the right side goes forward, and the top center pauses and opens the menu ([navigation docs](https://docs.immichkiosk.app/misc/navigation/)).
@@ -20,9 +20,10 @@ logseq-entity:: [[Logseq/Entity/Question]]
 			- **[MagicMirror²](https://docs.magicmirror.builders/)**, MIT, release v2.38.0 on 2026-10-01.
 				- A modular dashboard whose default modules include calendar, clock and weather. It runs as an Electron app, made for a Raspberry Pi.
 				- A server-only mode lets a tablet's browser show it once the server's `address` is `0.0.0.0` and the tablet's IP is in `ipWhitelist` ([installation docs](https://docs.magicmirror.builders/getting-started/installation.html)). Its docs don't cover touch.
-			- **[wesbos/photo-frame-dashboard](https://github.com/wesbos/photo-frame-dashboard)**, MIT, last push 2026-11-16.
+			- **[[Person/Wes-Bos/GitHub/photo-frame-dashboard]]**, MIT, last push 2026-11-16.
 				- Notes and scripts for unlocking and rooting locked-down Android photo frames, such as the BIUFRAME 10.1", the Skylight Calendar 15", the PF1007L boards and several Frameo frames, then replacing the vendor app.
 				- It includes the family dashboard from the video, a Vite web app, and `dashboard/kiosk/`, a small full-screen WebView app that shows it.
+				- [[Superscreen]] builds on it.
 		- ### Software for a Raspberry Pi frame
 			- **[PictureFrame](https://github.com/helgeerbe/picframe)**, MIT, release 2026.04.22. A photo viewer built on pi3d with a live clock, metadata overlays, touchscreen support and Home Assistant control over MQTT. Tested on the Pi 3B+ and 4.
 			- **[FullPageOS](https://github.com/guysoft/FullPageOS)**, GPL-3.0, last push 2026-12-08. A Raspberry Pi image that boots into a full-screen browser, for showing Immich Kiosk, ImmichFrame, MagicMirror² or a Home Assistant dashboard.

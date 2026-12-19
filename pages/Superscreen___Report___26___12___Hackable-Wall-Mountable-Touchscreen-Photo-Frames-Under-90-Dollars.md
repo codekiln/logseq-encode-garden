@@ -1,0 +1,123 @@
+logseq-entity:: [[Logseq/Entity/ChatGPT/Deep-Research/Report]]
+cgpt-link:: https://chatgpt.com/c/6b26f606-9f80-83e9-be22-ff0702086c31
+date-created:: [[2026-12-19 Sat]]
+see-also:: [[Superscreen/Q/Which-wall-mountable-color-touchscreen-Frameo-frames-under-90-dollars-can-run-Superscreen-or-FrameOS]], [[Superscreen]]
+
+- # Hackable Wall-Mountable Touchscreen Photo Frames Under $90
+	- ## Bottom line
+		- As of **December 19, 2026**, I could not verify a single photo frame that simultaneously satisfies all of your hard constraints: **photo-frame form factor, color touchscreen, wall-mountable, strictly under $90, Android 7+, ARM, known path to ADB/custom Home/disabled vendor app, and delivery by December 22**. The limiting factor is not hackability; it is the combination of **SKU/firmware certainty plus a three-day delivery promise**. Retailers expose price and stock publicly, but Amazon delivery dates are address/session dependent, while the eBay estimates visible to search crawlers were for other ZIP codes or older snapshots. I therefore treat “arrives by Dec 22” as **unverified unless a retailer actually shows that date for the delivery address at checkout**. [^1] [^2]
+		- The strongest purchase candidates are the **YunQiDeer YQ156001 15.6"**, **AiMOR/PF1506 15.6"**, and **Runxion 10.1" ASIN B0FSZ86HTM**, in that order for technical evidence. They have materially different purchasing risks. The YunQiDeer has the cleanest documented [[Frameo]]-to-custom-Home path but only spotty current secondhand/open-box availability. The PF1506 has an exact Amazon-US SKU tied to a tested unit and a current used offer under $90, but its boot behavior makes replacing Home more awkward. The Runxion is cheap and readily available, but **the same Amazon ASIN has shipped both an Android 8.1 RK3326 board that qualifies and an Android 6.0.1 RK3126 board that does not**, making it a hardware lottery for FrameOS. [^1] [^3] [^4] [^5]
+		- Ranking
+			- **1**. YunQiDeer YQ156001 15.6"
+				- Price evidence on Dec. 19: eBay category feeds showed current/open-box examples around **$57–$65**, plus shipping; exact listing availability is volatile
+				- FrameOS/custom-dashboard evidence: **Strong:** exact model, [[Android]] 10/[[Allwinner/SoC/A133]], [[Android/Root]] [[Android/ADB]], Frameo disabled, replacement Home demonstrated
+				- Main blocker to a strict “buy now” recommendation: No Dec. 22 delivery estimate verified for the destination; current listing may not carry the tested firmware
+			- **2**. PF1506 / AiMOR 15.6", Amazon ASIN B0GJ2XCZV2
+				- Price evidence on Dec. 19: **$89.44 Used–Very Good**, Amazon Resale/FBA; new $94.98
+				- FrameOS/custom-dashboard evidence: **Strong but caveated:** exact Amazon SKU and firmware tested; Android 10; ADB and kiosk/browser startup demonstrated
+				- Main blocker to a strict “buy now” recommendation: Used-only under $90; replacement-Home boot-animation problem; Dec. 22 delivery unverified
+			- **3**. Runxion 10.1", Amazon ASIN B0FSZ86HTM
+				- Price evidence on Dec. 19: Recent public tracker showed **$39.99** in stock
+				- FrameOS/custom-dashboard evidence: **Strong for one board revision:** [[Rockchip/SoC/RK3326]]/Android 8.1 unit supports ADB/root/Home HQ
+				- Main blocker to a strict “buy now” recommendation: Same exact ASIN also ships Android 6.0.1 [[Rockchip/SoC/RK3126]], which fails your Android 7+ requirement; Dec. 22 delivery unverified
+		- The Wes Bos device index explicitly warns that frames sold under the **same listing/name can contain different boards**, and tells users to identify the board/firmware before following a guide. That warning is unusually important here: retailer model names are much less useful than the Android fingerprint, board platform, and firmware string. [^6] [^1]
+	- ## Best-supported candidates
+		- ### YunQiDeer YQ156001 — strongest technical fit
+			- The **YunQiDeer YQ156001** is a 15.6-inch Frameo photo frame with a **1920×1080 IPS touchscreen**. Wes Bos's device index records two tested units with firmware `ceres_mcx_V01_24071114`, an **Allwinner A133** (`sun50iw10p1`, platform `ceres`), **Android 10**, 1 GB low-RAM configuration, and stock [[Android/WebView]] 74. ADB is exposed through **Frameo Settings → About → Beta Program → ADB access**; with the USB data cable attached, toggling that setting off and on produces the authorization prompt. The tested units required **USB-A-to-USB-C**, not USB-C-to-USB-C. `adb shell` was already root because `ro.secure=0`, and the firmware also shipped a setuid `su`. [^1]
+			- Most importantly for your use case, the report goes beyond merely obtaining a shell. A tested unit was made to **boot Home HQ with Frameo disabled**, after an init-file workaround for the vendor boot animation; a newer WebView 155 was also installed on one unit. That is direct evidence of the exact behavior FrameOS or a comparable launcher/kiosk needs: sideloading, changing Home, and preventing Frameo from reclaiming the UI. [^1]
+			- The [[SoC]] is ARM Cortex-A53-class through the A133 family; the device index does not record a precise `ro.product.cpu.abilist` for this specific YQ156001, so I would not assert `armeabi-v7a` versus `arm64-v8a` without checking the unit. This is an important distinction: the silicon is 64-bit capable, but other A133 photo-frame firmware in the index uses 32-bit Android userspace. [^1]
+			- Wall mounting is supported on YQ156001 retail listings, and eBay's current wall-mountable-photo-frame feed showed YunQiDeer 15.6-inch examples around **$65**, while another current category result showed an open-box YQ156001 at **$57 plus shipping**. Those feeds are live marketplace aggregations, however, not guarantees that a particular listing contains firmware `ceres_mcx_V01_24071114`. [^7]
+			- **Retail / evidence links:**
+				- [eBay wall-mountable frames feed](https://www.ebay.com/b/Digital-Photo-Frames-with-Wall-Mountable/150044/bn_344928)
+				- [Example exact-YQ156001 listing record](https://www.ebay.com/itm/406775328385)
+				- [Wes Bos device index](https://github.com/wesbos/photo-frame-dashboard/blob/main/docs/devices.md)
+				- [YQ156001 guide](https://github.com/wesbos/photo-frame-dashboard/blob/main/docs/yunqideer-yq156001.md)
+			- The older exact-YQ156001 eBay listing I could open was **$70 open-box**, with model/MPN `YQ156001`, but its delivery estimate was an October snapshot to another ZIP code, not a current estimate; it therefore cannot be used to prove Dec. 22 arrival. [^8]
+			- **Evidence grade: A for hackability; C for current purchase/delivery certainty.**
+		- ### AiMOR PF1506 — best exact Amazon-SKU evidence
+			- The **PF1506** is a 15.6-inch **1920×1080 touchscreen** photo frame. Its user manual specifies an **Allwinner A133 quad-core ARM Cortex-A53 at 1.6 GHz**, 1 GB RAM and 32 GB storage on the manual's configuration, and a dedicated **wall-mount hole**. [^9]
+			- More valuable than the manual is GitHub issue #104, which ties an actually tested PF1506 directly to **Amazon US ASIN B0GJ2XCZV2**. That unit reported firmware `YHK.F-null-A133-1506-D2048-PF1506-V45-OS-KXW.0.20250813`, **Android 10 / SDK 29**, platform `ceres`, product `QUAD-CORE A133 c3`, approximately 2 GB RAM, and **ABI `armeabi-v7a,armeabi`**. This is unusually good exact-SKU evidence for the photo-frame market. [^3]
+			- ADB is not visible as ordinary developer options. The tested route uses the factory test app: an empty `license.properties` file on SD/USB plus five taps in the top-left opens the test interface, where the ADB switch changes USB from MTP to working ADB. Two units were confirmed by this route, although another PF1506 failed to enumerate, so there is still firmware/unit variation. The normal shell is UID 2000, but `su 0` yields root without a prompt; SELinux was permissive. Persistent Wi-Fi ADB was also demonstrated. [^1] [^3]
+			- For dashboard use, the results are mixed but useful. The repository's Home HQ APK installed, but the stock WebView 74 failed to render all of the hosted demo correctly. Firefox 158 ARMv7 rendered both the demo and a Home Assistant dashboard, and automatic startup was subsequently demonstrated. The major caveat is that making a new app the normal Home can leave the **vendor boot animation permanently over the UI until AiMOR's NavigationActivity runs**; one unit was locked out while experimenting with this. That means PF1506 is definitely repurposable, but a stock “install FrameOS → select as Home → disable AiMOR” sequence is less straightforward than on the YunQiDeer. [^3] [^1]
+			- On **December 19**, public Amazon price tracking showed new stock at **$94.98**, which fails your strict price cap. But Amazon Resale showed **Used – Very Good at $89.44, fulfilled by Amazon**, which is strictly below $90. The same source showed Used – Like New at $91.29. [^5]
+			- **Retail / evidence links:**
+				- [Amazon exact ASIN](https://www.amazon.com/dp/B0GJ2XCZV2)
+				- [GitHub exact-unit report](https://github.com/wesbos/photo-frame-dashboard/issues/104)
+				- [Device index](https://github.com/wesbos/photo-frame-dashboard/blob/main/docs/devices.md)
+			- I could not verify a public arrival date of December 22 for the $89.44 Amazon Resale unit. Amazon's delivery promise is destination/session dependent, so this candidate passes the price criterion only **conditionally on checkout showing Dec. 22 or earlier for the delivery address**. [^5]
+			- **Evidence grade: A for exact SKU/firmware hackability; B for current price; D for verified delivery.**
+		- ### Runxion 10.1" ASIN B0FSZ86HTM — cheap but a board lottery
+			- The current Runxion listing is a **10.1-inch, 1280×800 IPS touchscreen Frameo photo frame**, advertised for tabletop or wall mounting. Recent public Amazon tracking showed it in stock at **$39.99**. [^10]
+			- The problem is unusually well documented: **the exact same Amazon listing has shipped two incompatible internal platforms**. A qualifying unit had firmware `SSA_Frame_20250928`, **Rockchip RK3326, Android 8.1**, NAND storage and WebView 61. Frameo's ADB Access switch exposes USB ADB; toggling it with the cable attached produces the authorization dialog. It requires USB-A-to-USB-C. The firmware ships `su` and supports `adb root`; the Wes Bos report upgraded WebView and ran **Home HQ as HOME**. [^1]
+			- But another owner buying the **same Runxion ASIN B0FSZ86HTM** received an SSA ZN-DP1002 with **Rockchip RK3126, Android 6.0.1, 32-bit `armeabi-v7a`**, firmware `SSA-ZN-DP1002-V1.0.1202509261611`. That unit is very hackable—ADB is exposed through Frameo, `su` gives root, and it was made to boot directly into the dashboard kiosk—but Android 6.0.1 fails your FrameOS Android 7.0+ requirement. The report also found a hidden root process named `iotv` maintaining a cloud-server connection, which is an additional reason to isolate or reflash/remove vendor components before trusting it on a home network. [^4]
+			- SoC/[[Android/ABI]] therefore cannot be specified from the retail listing itself:
+				- SSA RK3326, firmware `SSA_Frame_20250928` — Android 8.1
+					- SoC / ABI: Rockchip RK3326; ABI not recorded in the index row
+					- FrameOS status: **Meets Android floor; custom Home confirmed**
+				- SSA ZN-DP1002, firmware `SSA-ZN-DP1002…` — Android 6.0.1
+					- SoC / ABI: RK3126, `armeabi-v7a`
+					- FrameOS status: **Fails FrameOS Android 7+**, despite excellent ADB/root access
+			- **Retail / evidence links:**
+				- [Amazon exact ASIN](https://www.amazon.com/dp/B0FSZ86HTM)
+				- [RK3126 report](https://github.com/wesbos/photo-frame-dashboard/blob/main/docs/runxion-zn-dp1002-rk3126.md)
+				- [RK3326 report](https://github.com/wesbos/photo-frame-dashboard/blob/main/docs/runxion-zn-dp1002-rk3326.md)
+				- [Device index](https://github.com/wesbos/photo-frame-dashboard/blob/main/docs/devices.md)
+			- Unless the seller can expose the About screen or firmware before shipment, I would not buy this specifically for FrameOS. It is a good **custom-web-dashboard** gamble, because even the Android-6 variant can run Wes Bos's kiosk after modification, but it is not a reliable FrameOS purchase. [^4] [^1]
+			- **Evidence grade: A for documented hacking; F for guaranteeing the required Android version from the retail SKU.**
+	- ## Shipping and purchase status
+		- For the requested destination, none of the public pages I could verify gave a current, destination-specific **“arrives by Tuesday, December 22, 2026”** promise for the exact qualifying SKU/offer. That means the strict shopping result is **zero fully verified products**, even though several frames are technically suitable and under $90. Amazon's visible price trackers explicitly tell buyers to check shipping on Amazon, and marketplace delivery estimates depend on the destination and current seller/fulfillment path. [^5]
+		- YunQiDeer YQ156001
+			- Under $90 now?: **Yes**, current eBay marketplace feed has sub-$90 examples
+			- Dec. 22 delivery verified?: **No**
+			- Strict disposition: Conditional candidate
+		- PF1506 / B0GJ2XCZV2
+			- Under $90 now?: **Yes only used:** $89.44 Amazon Resale
+			- Dec. 22 delivery verified?: **No**
+			- Strict disposition: Conditional candidate
+		- Runxion / B0FSZ86HTM
+			- Under $90 now?: **Yes:** recent tracker $39.99
+			- Dec. 22 delivery verified?: **No**
+			- Strict disposition: Conditional candidate; additionally fails SKU-level Android certainty
+		- A checkout page showing **Dec. 22 or earlier** would resolve only the shipping question. It would not resolve firmware identity. For YunQiDeer, verify `YQ156001` and ideally `ceres_mcx_V01_24071114`; for PF1506, verify the PF1506 model and preferably the `...A133...PF1506...20250813` family; for Runxion, verify **RK3326 / Android 8.1** before committing to FrameOS. [^1] [^3]
+	- ## [[Person/Kevin Roose]]'s [[Superscreen]]
+		- The **exact commercial frame model Kevin Roose used has not been publicly identified in the sources I could verify**. Kevin's own Machine Gods transcript says only that it was a **digital photo frame**, “one of these compatible frames,” cost **about $80**, and was essentially generic Android hardware with photo-frame software installed. He says he plugged it into his computer, replaced the factory software, and used the resulting screen as his Superscreen; he does not name a manufacturer, ASIN or model. [^2]
+		- The `machinegods/superscreen` repository also stops short of naming his unit. Its README says the UI is designed around a **1920×1080 landscape touchscreen** and recommends hacked Frameo-style frames; its hardware notes say **“A 15.6-inch frame is a great kitchen size,”** instruct users to start from Wes Bos's device index, obtain ADB, install the kiosk as Home, and disable `net.frameo.frame`. The notes additionally say that **one Android 10 frame** encountered during development had **WebView 74**. [^11] [^6]
+		- Those clues make a **15.6-inch, 1080p Android-10 Frameo/AiMOR-class frame** a plausible reconstruction, and they overlap strikingly with the YunQiDeer YQ156001 and PF1506 class: both are 15.6-inch 1080p A133/Android-10 devices, and both have WebView 74 documented in Wes Bos's index. That is an inference, not proof. Nothing in Kevin's repository ties his physical unit to either SKU. [^1]
+		- There is a newer **Anna Bella PF1508** in the Wes Bos index, but it is a poor match for the Android-10/WebView-74 clue: the tested PF1508 has an **Allwinner A333, Android 15 and WebView 124**. Consequently, merely seeing a 15.6-inch Anna Bella frame in current retail listings is not evidence that it is Kevin's device. [^1]
+		- I found **no Reddit or forum post that credibly identifies Kevin's exact model by SKU as of December 19**. The public chatter I could verify mostly repeats that it is an approximately **$80 digital frame** and points people toward Wes Bos's repository; one listener write-up explicitly says they are “pretty sure” the Wes Bos repo is what Roose referred to, without identifying a frame. Kevin's own social post likewise says only “a cheap digital photo frame.”
+		- So the evidence hierarchy is:
+			- It is a digital photo frame running generic Android-derived firmware
+				- Status: **Verified by Kevin**
+			- Cost was approximately $80
+				- Status: **Verified by Kevin as an estimate**
+			- His software/hacking approach derives from Wes Bos's photo-frame-dashboard work
+				- Status: **Verified by Superscreen repo**
+			- 1920×1080 landscape is the intended display
+				- Status: **Verified by repo**
+			- 15.6" is the likely size
+				- Status: **Strong inference from repo wording, not explicitly stated as his exact unit**
+			- Android 10 / WebView 74 describes his exact physical frame
+				- Status: **Plausible but unverified inference**
+			- YunQiDeer YQ156001, PF1506, Anna Bella, or any other named SKU is definitely Kevin's model
+				- Status: **Not established**
+		- [Superscreen repository](https://github.com/machinegods/superscreen)
+		- [Superscreen hardware notes](https://github.com/machinegods/superscreen/blob/main/docs/hardware.md)
+		- [Machine Gods transcript](https://machinegods.fm/transcripts/17/)
+		- [Wes Bos device index](https://github.com/wesbos/photo-frame-dashboard/blob/main/docs/devices.md)
+	- ## Near misses and disqualified devices
+		- Several devices in the Wes Bos index are attractive technically but fail one of your purchasing constraints. **AMABOO GBZK-Y1000 15.6"** and **YENOCK ZN-DP1501 15.6"** both use RK3326/Android 8.1, expose Frameo ADB and ship `su`; the YENOCK report even records kiosk use. I could not find a current U.S. retail listing for either exact tested SKU. **Akimart ZN-DP013 15.6"** is similarly Android 8.1/RK3326 with ADB and `su`, but the recorded purchase source is Amazon India. [^1]
+		- The **Frameo “Digital Photo Frame 159K” 15.6"** has RK3326/Android 8.1 and a confirmed owner report, but USB ADB did not work; the successful route patched the boot ramdisk to enable TCP ADB. The indexed retailers are Amazon UK/Canada rather than a verified U.S. listing. [^1]
+		- The **VESWWE DP101** is particularly illustrative of SKU ambiguity: a tested Allwinner A133 variant has Android 10, 32-bit userspace, 2 GB RAM and Frameo ADB, but the **same Amazon ASIN** has also shipped an Allwinner A33/Android 6.0.1 variant. I did not find a current U.S. exact-offer path that eliminates that ambiguity. [^1]
+		- The **PF1508 / Anna Bella 15.6"** is technically excellent—Android 15, ARM Allwinner A333, persistent USB ADB through its factory test screen, and kiosk compatibility—but current eBay/Amazon-style prices I found were about **$94.99**, over your strict $90 limit. [^1]
+		- Finally, the many generic **TEMASH, BIGASUO, onn., Uhale and unbranded Frameo** frames currently advertised under $90 are not safe recommendations merely because they visually resemble known boards. Without an exact tested SKU, firmware fingerprint, or owner report tying that retail listing to an Android 7+ board with usable ADB, treating them as FrameOS-compatible would be speculation—the exact failure mode the Wes Bos device index warns about. [^6] [^1]
+- [^1]: https://github.com/wesbos/photo-frame-dashboard/blob/main/docs/devices.md
+- [^2]: https://machinegods.fm/transcripts/17/
+- [^3]: https://github.com/wesbos/photo-frame-dashboard/issues/104
+- [^4]: https://github.com/wesbos/photo-frame-dashboard/blob/main/docs/runxion-zn-dp1002-rk3126.md
+- [^5]: https://trackpin.co/p/B0GJ2XCZV2
+- [^6]: https://github.com/machinegods/superscreen/blob/main/docs/hardware.md
+- [^7]: https://www.ebay.com/b/Digital-Photo-Frames-with-Wall-Mountable/150044/bn_344928
+- [^8]: https://www.ebay.com/itm/406775328385
+- [^9]: https://manuals.plus/m/110853ad13e063f9eef57f476890cf1f73957e4c8d7a0ddc88a705dd7e5e6296
+- [^10]: https://trackpin.co/p/B0FSZ86HTM
+- [^11]: https://github.com/machinegods/superscreen
