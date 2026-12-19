@@ -58,15 +58,37 @@ see-also:: [[My/Principle/Own-the-System-Around-the-Models]], [[Idea/Preferences
 			- The results table shows each harness and model's rate of unnecessary questions beside its pass rate, and the routing above uses both.
 		- Today's baseline: the garden holds four Decision pages, all filed on [[2026-12-18 Fri]], all still `status:: open`.
 	- ## Pruning
-		- The global startup instructions, `overview.md` in the dotfiles, are 2,119 words that every session in every harness reads. Each paragraph there has to earn its place.
-		- The test: run a rule's eval cases with the rule removed. `merge-into-open-nvim-buffer` already runs each agent with the design and without it. When every harness and model in use passes without the rule, the rule has stopped earning its keep. The Hatchery essay predicts this: written guidance helped weaker models and did nothing measurable for the strongest.
-		- What an agent then does, most likely first:
-			- Move the paragraph out of the startup instructions. Its garden page stays, with codekiln's words and the date.
-			- Delete prose that a mechanical check now enforces.
+		- The global startup instructions, `overview.md` in the dotfiles, deploy as `~/.claude/CLAUDE.md` and `~/.agents/AGENTS.md`, 2,170 words each on [[2026-12-18 Fri]], that every session in every harness reads. Each paragraph there has to earn its place.
+		- codekiln, [[2026-12-18 Fri]], on letting an agent prune by itself: "as long as the part they are deleting is related to the tests we are evaling! if we don't have an eval to catch a regression, then we need to be more careful."
+		- The test: run the eval cases that cover a paragraph's behaviour with the paragraph removed. `merge-into-open-nvim-buffer` already runs each agent with its rule and without it. The Hatchery essay predicts what such runs show: written guidance helped weaker models and did nothing measurable for the strongest.
+		- An agent may remove a paragraph by itself only when both hold:
+			- Eval cases cover the behaviour that paragraph asks for.
+			- Every harness and model in use passes those cases with the paragraph removed.
+		- A paragraph with no covering eval case is never pruned by itself. Its first step is one of these:
+			- Write its eval case, then run the test above.
+			- Move it into a skill, as the next section describes.
+		- Other removals:
+			- Delete prose that a mechanical check now enforces, once the check runs in every harness.
 			- Delete a check that tests what another check already tests.
-		- A rule with no case and no example is a candidate too: write its case, or name it in the weekly numbers as unproven.
-		- A rule that agents cite where it has no bearing is pruned from that place, which is how [[My/AI/Rule/Prune useless commandments]] began.
-		- Pages under [[My/AI/Rule]] and [[My/Pref]] are codekiln's own statements. Agents add codekiln's quoted words to them and never delete them.
+			- A rule that agents cite where it has no bearing is pruned from that place, which is how [[My/AI/Rule/Prune useless commandments]] began.
+		- The paragraph's garden page stays, with codekiln's words and the date. Pages under [[My/AI/Rule]] and [[My/Pref]] are codekiln's own statements. Agents add codekiln's quoted words to them and never delete them.
+		- ### Widening the test
+			- The rule above is where pruning starts, not where it stays. codekiln, [[2026-12-18 Fri]]: "in time, I'm open to more ablation as a test suite improves, provided we find a way to test it that's efficient."
+			- As eval cases cover more behaviour, more paragraphs become eligible for removal by the same test.
+			- The condition for widening is an efficient way to run the removal test. Each eval case is tagged with the paragraphs it covers, and removing one paragraph reruns only the cases tagged to it, never the whole suite. Those runs count against the eval budget below, 5% of codekiln's daily usage of each harness. Until the tagging exists, the narrow rule above stands.
+	- ## Move task-specific guidance into skills
+		- codekiln, [[2026-12-18 Fri]]: "in general, i think we need to move more out of global context into skills."
+		- The startup instructions keep only what applies to nearly every session. Guidance that only one kind of task needs goes into a skill. A skill's `description` is all a session reads at start; its body loads only when the task comes up.
+		- The move also makes the evals cheaper. codekiln, [[2026-12-18 Fri]]: "i think moving from agents.md into skills might also help with evals possibly."
+			- A skill is a unit with its own eval cases, so a change to a skill reruns only its cases. That is the efficient check that "Widening the test" asks for.
+			- Whether an agent loaded a skill shows in its transcript, so a script can check that the guidance was found, apart from whether it was followed.
+			- A paragraph in the startup instructions reaches every session, so testing a change to it takes a broad run.
+		- How an agent decides which a paragraph is:
+			- Keep it in the startup instructions when most sessions need it, whatever the task, or when it must stop an agent from doing something it would otherwise do unasked, such as deleting codekiln's uncommitted files or picking Herdr. A skill that loads only for its task cannot stop an action the agent never thought of as that task.
+			- Move it when it names a task that some sessions never touch, such as drafting a message for someone else, committing a `mise.lock`, or messaging another agent session. Its target is an existing skill whose `description` already names the task, or a new skill named for the task.
+		- How a move is checked: an eval case gives the task with the paragraph gone from the startup instructions, and passes when the agent finds the skill through its `description` and does what the paragraph said, on every harness in use. The move merges with that case. If the case fails, the skill's `description` is sharpened, or the paragraph stays.
+		- A move is reversible. The paragraph's garden page stays, and a revert of the dotfiles commit puts the paragraph back in the startup instructions.
+		- The audit of today's startup instructions, with each section's word count, its target skill and its eval coverage, is [dotfiles issue 709, move task-specific startup instructions into skills](https://github.com/codekiln/dotfiles/issues/709). About 1,400 of the 2,170 words are candidates. Nothing has moved yet.
 	- ## Who does what
 		- | Who | Does |
 		  |---|---|
@@ -127,6 +149,7 @@ see-also:: [[My/Principle/Own-the-System-Around-the-Models]], [[Idea/Preferences
 		- ### May an agent remove a paragraph from the startup instructions by itself when the tests show it is no longer needed?
 			- Decided by the managing agent on [[2026-12-18 Fri]]; codekiln can veto. Under [[My/AI/Rule/Escalate-Only-Decisions-at-My-Level]] this is the agent's call, because a revert undoes it and the garden page stays.
 			- What it is about: every agent session in every harness starts by loading a set of global instructions, `~/.claude/CLAUDE.md` for Claude Code and `~/.agents/AGENTS.md` for the others, both generated from the dotfiles. Every paragraph there costs every session some of its attention and context, whether or not the paragraph matters to the job. Some paragraphs stop mattering, for instance when a hook or a test now enforces the same thing, or when a stronger model behaves correctly without it.
-			- Decision: when the eval cases show that every harness and model in use behaves correctly with the paragraph taken out, an agent may remove it from those startup files by itself. It tells codekiln in one line. The paragraph's page in the garden stays, with codekiln's words and the date, and a revert of the dotfiles commit restores the paragraph. Pages under [[My/AI/Rule]] and [[My/Pref]] are never deleted.
+			- Decision: when eval cases cover a paragraph's behaviour and every harness and model in use passes them with the paragraph taken out, an agent may remove it from those startup files by itself. It tells codekiln in one line. The paragraph's page in the garden stays, with codekiln's words and the date, and a revert of the dotfiles commit restores the paragraph. Pages under [[My/AI/Rule]] and [[My/Pref]] are never deleted.
+			- Narrowed by codekiln on [[2026-12-18 Fri]]: "as long as the part they are deleting is related to the tests we are evaling! if we don't have an eval to catch a regression, then we need to be more careful. in general, i think we need to move more out of global context into skills." A paragraph with no covering eval case is not pruned by itself; it first gets an eval case or moves into a skill. See "Pruning" and "Move task-specific guidance into skills" above.
 			- Why not ask first: that would cost codekiln a question for every paragraph, which is the rule-judging they called a slog.
 			- Why not forbid it: the startup files would only grow, and every session would pay for it.
