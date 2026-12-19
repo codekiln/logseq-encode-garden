@@ -1,6 +1,6 @@
 author:: [[Anthropic/Model/Claude/5/2/Fable]]
 date:: [[2026-12-18 Fri]]
-see-also:: [[My/Principle/Own-the-System-Around-the-Models]], [[Idea/Preferences-That-Earn-Interest]], [[Person/Satya-Nadella/Blog/26/12/The-Two-Frontiers-of-Intelligence]], [[Omarchy/Incident/26/12/Dotfiles-Handle-Omarchy-Configs-Six-Ways]], [[My/AI/Rule/Suggest-Fixes-That-Reach-Every-Agent]], [[My/AI/Rule/Escalate-Only-Decisions-at-My-Level]], [[My/AI/Rule/Prune useless commandments]], [[My/AI/Improvement]], [[My/Pref/Dev/AI/Harness/Preference-Order]]
+see-also:: [[My/Principle/Own-the-System-Around-the-Models]], [[Idea/Preferences-That-Earn-Interest]], [[Person/Satya-Nadella/Blog/26/12/The-Two-Frontiers-of-Intelligence]], [[Omarchy/Incident/26/12/Dotfiles-Handle-Omarchy-Configs-Six-Ways]], [[My/AI/Rule/Suggest-Fixes-That-Reach-Every-Agent]], [[My/AI/Rule/Escalate-Only-Decisions-at-My-Level]], [[My/AI/Rule/Prune useless commandments]], [[My/AI/Improvement]], [[My/Pref/Dev/AI/Harness/Preference-Order]], [[My/AI/Agent/Fleet/Explanation/Where-the-Tmux-Standard-and-the-Learning-Loop-Live]], [[My/AI/Rule/Store memory where every agent can read it]]
 
 - # Continual Learning Policy
 	- A design for how codekiln's agents learn from their mistakes in every harness and with every model. Each mistake becomes a check or an eval case that every later agent is graded against, and each question an agent puts to codekiln is graded the same way. codekiln has not adopted it; nothing here is a rule yet.
@@ -89,6 +89,54 @@ see-also:: [[My/Principle/Own-the-System-Around-the-Models]], [[Idea/Preferences
 		- How a move is checked: an eval case gives the task with the paragraph gone from the startup instructions, and passes when the agent finds the skill through its `description` and does what the paragraph said, on every harness in use. The move merges with that case. If the case fails, the skill's `description` is sharpened, or the paragraph stays.
 		- A move is reversible. The paragraph's garden page stays, and a revert of the dotfiles commit puts the paragraph back in the startup instructions.
 		- The audit of today's startup instructions, with each section's word count, its target skill and its eval coverage, is [dotfiles issue 709, move task-specific startup instructions into skills](https://github.com/codekiln/dotfiles/issues/709). About 1,400 of the 2,170 words are candidates. Nothing has moved yet.
+	- ## The garden is the system of record
+		- codekiln, [[2026-12-19 Sat]], after an audit found the tmux rules written in about twenty places: "I would prefer for the system of record to be logseq. The reason why I would prefer the system of record for my tmux and neovim and other rules to be logseq is that I want to be expected to read it and vet it and have it be cross-linked with other things in my garden."
+		- Each standard codekiln sets for agents is stated on one garden page under [[My/AI/Rule]] or [[My/Pref]]: how agents run in [[tmux]], how they use [[nvim]], how they name a branch. The page holds what codekiln wants, the reason, and a worked example. codekiln reads it in the garden, corrects it there, and links it to the pages around it.
+		- ### What a harness file may hold
+			- A harness file is anything a harness loads that the garden doesn't hold: `overview.md` in [[My/Dotfiles]] and the `CLAUDE.md` and `AGENTS.md` that [[rulesync]] writes from it, a skill, a harness's memory file, a hook's message.
+			- codekiln, [[2026-12-19 Sat]]: "I think skills are fine as a technology, as are the other affordances. But I'm hoping that we can come up with a pattern where my knowledge garden is the center of my interactions with AI. And if we have to use some skills and some memory files to point in the correct way to the knowledge garden and then refactor the knowledge garden, then great."
+			- Every part of a harness file is one of these:
+				- A pointer: the name of a garden page and when to read it.
+				- A generated copy: text that a dotfiles task writes from the page, with a check that fails when the copy and the page differ.
+				- A mechanism: a command, a task, a hook, a check or an eval case that carries the standard out. It names the page it serves.
+			- A harness file states no rule of its own. The test: delete every harness file and build them again from the garden and the dotfiles tasks. Everything codekiln said is still there.
+			- A lesson an agent learns while it works in a skill or in `overview.md` goes on the garden page, and the harness file changes to follow the page.
+		- ### When the garden costs too much
+			- codekiln, [[2026-12-19 Sat]]: "it is more important to me that my system is efficient and compatible across harnesses, and then I can hand off one session in one harness to another in another harness. I am pretty attached to my knowledge gardens, but one thing that I don't want is to optimize toward only having something be effective in one model and one agentic harness."
+			- The garden can cost an agent more than a harness file does. On [[2026-12-19 Sat]] `overview.md` is 2,119 words, and it tells every session to read every page under [[My/AI/Rule]], which is 58 pages and 15,551 words. A pointer costs a file read, and it works only where the garden is cloned or the page can be fetched.
+			- So the page says what the rule is, and measurement picks how the rule reaches each agent. An agent tries these in order and stops at the first that passes the rule's eval cases on every harness and model in use:
+				- 1. A pointer alone.
+				- 2. A generated copy of the page's first bullet. It goes in the startup instructions when the rule must stop something an agent would do unasked, and in the task's skill otherwise, as "Move task-specific guidance into skills" decides.
+				- 3. A generated copy worded for one model, as "One rule for every model" below describes.
+				- 4. A rewrite of the garden page. When agents fail because a standard is spread over several pages, or because a page's first bullet needs the rest of the page to make sense, the garden changes: one page states the standard, and its first bullet carries the whole rule. codekiln's quoted words stay on the page.
+			- Between forms that pass, the one that loads the fewest words at the start of a session wins.
+			- A session handed from one harness to another carries on from files any harness can open: the work log, the branch and the garden pages. An eval case tests this by starting a task in one harness, stopping it, and finishing it in another from the work log alone. A step that needs one harness's memory fails that case.
+			- How a rule reaches an agent is the agent's call, because a revert undoes it. The agent records the choice in the results table. What the rule says is codekiln's.
+		- ### One rule for every model
+			- codekiln, [[2026-12-19 Sat]]: "Part of the problem here is that different models need to be prompted differently."
+			- The garden page is written for codekiln: the outcome, the reason and an example, in words that name no model. What varies by harness and model is how the rule is delivered: where it loads, how much of the page loads, and how it is worded.
+			- The results table in "The ratchet" already has a column for each harness and model. A cell shows whether that model passes a rule's cases with the default form.
+			- An adapter file in the dotfiles, beside the results table, lists each harness or model that needs another form for a rule, with the eval case that fails without it. The task that generates the harness files reads the page and the adapter. Today [[rulesync]]'s `targets` field can limit a rule file to named harnesses, and nothing varies by model.
+			- An adapter entry stays only while its case fails without it. When a new model passes with the default form, the removal test under "Pruning" deletes the entry.
+			- An adapter changes delivery and never the rule. When a model needs a sentence that says something the page doesn't say, that sentence is a change to the rule, and it goes on the page.
+			- Whether a model's own wording is kept in the dotfiles or on a garden page codekiln reads is their call: [[My/AI/Continual-Learning-Policy/Decision/Garden-Is-the-System-of-Record-for-Agent-Standards]].
+		- ### The tmux standard as the worked example
+			- [[My/AI/Agent/Fleet/Explanation/Where-the-Tmux-Standard-and-the-Learning-Loop-Live]] lists every place the standard is written today. On [[2026-12-19 Sat]] a managing agent started workers whose window, branch and worktree had different names. It was following the `resolve-dotfiles-issue-with-worker` skill, which spells the names out its own way.
+			- | Part | Today | Under this design |
+			  |---|---|---|
+			  | The statement | Nine garden pages, each with a piece. Window 0 holding the manager is said only on a log page | [[My/AI/Rule/Dev/Workflow/tmux-AI-LazyVim]] states all of it: sessions, window 0, the layout, the one name and the ban on print mode. The other pages link to it |
+			  | Startup instructions | `overview.md` paraphrases one Neovim per window and messaging, and says nothing about names or window 0 | A generated copy of the page's first bullet with a link, per [codekiln/dotfiles#728 Generate overview.md's garden-rule sections from the garden pages they name](https://github.com/codekiln/dotfiles/issues/728) |
+			  | Skills | `tmux-ai-lazyvim` restates the standard. `tend-dotfiles`, `tend-dotfiles-update` and `resolve-dotfiles-issue-with-worker` each restate parts, and one contradicts the page | Each skill holds the command to run and a pointer to the page |
+			  | Tasks | `tmux:ai-lazyvim` takes the window name and the folder as separate arguments | The task works out the one name from the work item and creates the branch and worktree, per [codekiln/dotfiles#718 tmux:ai-lazyvim should derive the worker's name and create its branch and worktree](https://github.com/codekiln/dotfiles/issues/718). A mismatch can't be started |
+			  | Checks | One Neovim per window, an agent in window 0 when someone runs `tmux:check-managers`, and no print-mode worker in the dotfiles' Markdown | A fleet check of window 0, the layout and the names, per [codekiln/dotfiles#727 Extend tmux:check-managers into a fleet check of window 0, names and declared sessions](https://github.com/codekiln/dotfiles/issues/727), and the check that a generated copy matches its page |
+			  | Eval | None | One case per harness: asked to start a worker for an issue, the agent runs the task. The case reads the window, branch, worktree and session names |
+			  | Old text | The `workforce` task and `tmux.conf` still use the session names retired in December | Removed, per [codekiln/dotfiles#726 Retire the old agent session names in start-successor-in-new-window and tmux.conf](https://github.com/codekiln/dotfiles/issues/726) |
+			- After this, a correction to the tmux standard is one edit to one garden page. The generated copies follow on the next apply, in [[Claude/Code]], [[Codex/CLI]] and [[GitHub/CoPilot/CLI]] on every machine, and the checks tell an agent that still does it the old way.
+			- [[My/AI/Rule/Tmux/Window/Max-One-Neovim]] is already close to this shape. The page states the rule, the tasks `tmux:show-page` and `tmux:ai-lazyvim` carry it out, and the paraphrase in `overview.md` is the only part still written by hand.
+		- ### What checks that the garden stays the record
+			- Every section of `overview.md` and every skill names the garden page it serves. A check in the dotfiles fails on a section that states a rule and names no page.
+			- A generated copy is compared with its page on each tend run and in the pull request that changes either.
+			- The tend run counts the places outside the garden that state a rule by hand, and reports the count with the week's numbers.
 	- ## Who does what
 		- | Who | Does |
 		  |---|---|
@@ -111,6 +159,7 @@ see-also:: [[My/Principle/Own-the-System-Around-the-Models]], [[Idea/Preferences
 		- Pass rate for each harness and model, and the gap between the best and the worst. A small gap means a model can be swapped.
 		- The share of the week's improvements whose "How it is checked" names a test or an eval. Today four of fourteen say there is no mechanical check.
 		- The word count of the startup instructions. It should stay level or fall while pass rates hold.
+		- The number of places outside the garden that state a rule by hand. It should fall to zero.
 	- ## What to build first
 		- The count of questions and Decision pages, because it needs no model and gives the baseline.
 		- The harness argument and results table, which dotfiles issue 699 has started.
