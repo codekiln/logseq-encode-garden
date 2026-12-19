@@ -1,0 +1,42 @@
+logseq-entity:: [[Logseq/Entity/Question]]
+
+- # What [[Open Source]] software besides [[FrameOS]], or frames with open-source software, should I know about?
+	- Asked [[2026-12-19 Sat]], while choosing a color touchscreen photo frame to hang on a wall that shows photos and an editable dashboard with a calendar and the weather.
+	- ## [[AI Answer]]
+		- **Short answer:** for photos plus a calendar and weather on a touchscreen, [ImmichFrame](https://github.com/immichFrame/ImmichFrame) is the closest match, provided the photos live in [Immich](https://github.com/immich-app/immich). For a dashboard you edit freely, use [Home Assistant](https://www.home-assistant.io/) or [MagicMirror²](https://github.com/MagicMirrorOrg/MagicMirror) shown full-screen. No consumer LCD frame found ships open-source software. You either put open software on a cheap [[Android]] frame or tablet, or build the frame from a Raspberry Pi or an ESP32-S3 touch panel.
+		- Release dates and licenses below were read from each GitHub repository on 2026-12-19.
+		- ### Software that runs on an Android frame or tablet
+			- **[ImmichFrame](https://immichframe.dev)**, GPL-3.0, release v1.0.40.0 on 2026-11-16.
+				- A Docker server sits beside Immich. It shows the photos in any browser, an [Android app](https://github.com/immichFrame/ImmichFrame_Android) (GPL-3.0, v52 on 2026-11-13, on Google Play or as an APK), and apps for iOS and Apple TV ([apps docs](https://immichframe.dev/docs/getting-started/apps)).
+				- Its config takes `.ics` calendar URLs (`Webcalendars`), an OpenWeatherMap key with a location for weather, and a clock ([configuration docs](https://immichframe.dev/docs/getting-started/configuration)).
+				- The apps docs cover installing it on Frameo frames, "typically ~$40 USD". Their old Android WebView cannot show split view, HEIC, video or the configurable layout unless the WebView is updated, which the docs call risky.
+				- The Android app takes `next`, `previous`, `pause`, `dim` and brightness commands over HTTP on port 53287.
+			- **[Immich Kiosk](https://docs.immichkiosk.app)**, AGPL-3.0, release v0.48.1 on 2026-11-30.
+				- An Immich slideshow served to a browser, with a clock, weather and a Home Assistant integration. Tapping the left side of the screen goes back, the right side goes forward, and the top center pauses and opens the menu ([navigation docs](https://docs.immichkiosk.app/misc/navigation/)).
+				- Its docs include guides for an old tablet and a Pi Zero. A calendar is not in the features its docs list (unverified).
+			- **[Home Assistant](https://github.com/home-assistant/core) dashboards**, Apache-2.0.
+				- Dashboards are edited in the browser and include a [calendar card](https://www.home-assistant.io/dashboards/calendar/) with month, day and seven-day list views, and a weather forecast card.
+				- [WallPanel](https://github.com/thecowan/wallpanel-android), Apache-2.0, is the open-source Android app for showing such a dashboard full-screen on a wall tablet. Its last release, v0.9.5.9, came out on 2021-08-30, and nothing has been pushed since 2021-10-19.
+			- **[MagicMirror²](https://docs.magicmirror.builders/)**, MIT, release v2.38.0 on 2026-10-01.
+				- A modular dashboard whose default modules include calendar, clock and weather. It runs as an Electron app, made for a Raspberry Pi.
+				- A server-only mode lets a tablet's browser show it once the server's `address` is `0.0.0.0` and the tablet's IP is in `ipWhitelist` ([installation docs](https://docs.magicmirror.builders/getting-started/installation.html)). Its docs don't cover touch.
+			- **[wesbos/photo-frame-dashboard](https://github.com/wesbos/photo-frame-dashboard)**, MIT, last push 2026-11-16.
+				- Notes and scripts for unlocking and rooting locked-down Android photo frames, such as the BIUFRAME 10.1", the Skylight Calendar 15", the PF1007L boards and several Frameo frames, then replacing the vendor app.
+				- It includes the family dashboard from the video, a Vite web app, and `dashboard/kiosk/`, a small full-screen WebView app that shows it.
+		- ### Software for a Raspberry Pi frame
+			- **[PictureFrame](https://github.com/helgeerbe/picframe)**, MIT, release 2026.04.22. A photo viewer built on pi3d with a live clock, metadata overlays, touchscreen support and Home Assistant control over MQTT. Tested on the Pi 3B+ and 4.
+			- **[FullPageOS](https://github.com/guysoft/FullPageOS)**, GPL-3.0, last push 2026-12-08. A Raspberry Pi image that boots into a full-screen browser, for showing Immich Kiosk, ImmichFrame, MagicMirror² or a Home Assistant dashboard.
+			- Photo libraries a frame can draw from: Immich (AGPL-3.0), [Nextcloud Photos](https://github.com/nextcloud/photos) (AGPL-3.0) and [PhotoPrism](https://github.com/photoprism/photoprism) (a license of its own, which GitHub doesn't recognize). Their built-in slideshows weren't checked.
+		- ### Open hardware with a color touchscreen
+			- **[Raspberry Pi Touch Display 2](https://www.raspberrypi.com/products/touch-display-2/)**: the 5" ($40) and 7" ($60) panels are 720×1280 with five-finger touch, and the 10" ($80) is 1200×1920 with ten-finger touch. It connects over DSI to every Pi except the Zero line; the 10" fits only the Pi 5 and Compute Modules.
+			- **[Waveshare ESP32-S3-Touch-LCD-7](https://www.waveshare.com/wiki/ESP32-S3-Touch-LCD-7)**: 800×480, five-point capacitive touch (GT911), 16 MB flash and 8 MB PSRAM. Waveshare's demos are Arduino and ESP-IDF with LVGL 8. Waveshare doesn't mention ESPHome, and the [FrameOS device database](https://frameos.net/devices/) doesn't list it.
+			- **Sunton ESP32-8048S070**, the 7" "Cheap Yellow Display": 800×480 capacitive. The FrameOS device database lists it as "Should work", not tested. [openHASP](https://github.com/HASwitchPlate/openHASP) (MIT) and the [esp32-smartdisplay](https://github.com/rzeldent/esp32-smartdisplay) library (GPL-3.0) also support the board.
+			- FrameOS lists the Elecrow CrowPanel Advance 7.0" (800×480) and the Seeed SenseCAP Indicator D1 (4", 480×480) as tested touch LCDs.
+			- **[ESPHome](https://github.com/esphome/esphome)**, with its Python under MIT and its C++ runtime under GPLv3, builds touch dashboards on these panels with its [LVGL component](https://esphome.io/components/lvgl/) (LVGL 9, capacitive touch recommended). Its docs show images as widget backgrounds; whether it runs a smooth photo slideshow at 800×480 is unverified.
+		- ### E-ink frames, without touch
+			- **[TRMNL](https://docs.trmnl.com/go/diy/byos)**: the [device firmware](https://github.com/usetrmnl/trmnl-firmware) is GPL-3.0, and the device can be pointed at your own server, such as [Terminus](https://github.com/usetrmnl/terminus) (MIT) or [LaraPaper](https://github.com/usetrmnl/larapaper) (MIT).
+			- **[Pimoroni Inky Frame](https://github.com/pimoroni/inky-frame)**: a 4", 5.7" or 7.3" frame on a Pico W or Pico 2 W, with MicroPython firmware and examples on GitHub. The repository carries no license file, so its license is unverified.
+		- ### Consumer frames
+			- Frameo licenses its software to the manufacturers that build Frameo frames, for a fee per license ([Frameo company page](https://frameo.com/company/index.html)), so Frameo frames run closed software.
+			- No consumer color touchscreen frame was found shipping open-source software, at any price. The open routes on such a frame replace the vendor app: the FrameOS Frame app on the DPF103, ImmichFrame on Frameo frames, or a kiosk app after the rooting in wesbos/photo-frame-dashboard.
+			- Aura, Nixplay and other brands weren't checked one by one.
