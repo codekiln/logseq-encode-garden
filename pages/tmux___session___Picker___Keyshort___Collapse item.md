@@ -1,5 +1,5 @@
 logseq-entity:: [[Logseq/Entity/Keyshort]], [[Logseq/Entity/Card]]
 - ### Collapse an item in [[tmux/session/Picker]] [[Keyshort]] [[Card]]
-	- `Left` - [[Key/Arrow/Left]]
+	- `Left` - [[←]]
 	- `h` - [[Key/H]]
 	- *hide the child [[tmux/Window]]s beneath a [[tmux/session]], or the child [[tmux/Pane]]s beneath a window*

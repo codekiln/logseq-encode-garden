@@ -17,7 +17,7 @@ see-also:: [[man/Q/Can I browse man pages by heading, including in nvim or LazyV
 			- Select `tmux(1)` and press Enter.
 			- You will see the formatted `TMUX(1)` manual in a Neovim buffer. Notice that ordinary motions, search, marks, and jump-list commands work here.
 		- ### 2. Open the heading outline
-			- Press `gO` ([[Key/G]] + [[Key/Shift]] + [[Key/O]]) This is [[nvim/Keyshort/Outline/Show the Buffer Outline]].
+			- Press `gO` ([[Key/G]] + [[⇧]] + [[Key/O]]) This is [[nvim/Keyshort/Outline/Show the Buffer Outline]].
 			- A location-list window titled **Table of contents** opens. For `tmux(1)`, it includes top-level headings such as `NAME`, `SYNOPSIS`, `DESCRIPTION`, `COMMANDS`, and `OPTIONS`, plus many indented commands and options.
 			- Move with `j` and `k`, select `COMMANDS`, and press Enter. The man-page window jumps to that heading.
 		- ### 3. Search and revisit the outline

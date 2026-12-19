@@ -15,7 +15,7 @@ see-also:: [[Omarchy/Q/Is-there-a-screenshot-tool-for-Omarchy]]
 			  | `tmux capture-pane` piped to `wl-copy` | the pane's text | one tmux binding | none |
 			  | `tmux capture-pane` piped to an image renderer such as charmbracelet's `freeze` | the pane's text drawn as an image, even when the pane is off screen | one tmux binding | install a renderer |
 		- ### 1. A whole window: Omarchy's screenshot keys
-			- Press `Super+Ctrl+Alt+C` ([[Key/Super]], [[Key/Control]], [[Key/Alt]], [[Key/C]]) to start `omasnap`, Omarchy's screenshot program. Press `Enter` and it captures the highlighted window, which is Ghostty. It copies the image to the clipboard and saves a file.
+			- Press `Super+Ctrl+Alt+C` ([[⌘]], [[⌃]], [[⌥]], [[Key/C]]) to start `omasnap`, Omarchy's screenshot program. Press `Enter` and it captures the highlighted window, which is Ghostty. It copies the image to the clipboard and saves a file.
 			- It captures the terminal window: every pane of the tmux window you're on, plus the status line, such as `[gardens] 0:ls-encode* 1:lsg- 2:valheim`, with the session name and the names of its other windows.
 			- To do it with one key and no `Enter`, bind a script that asks Hyprland for the focused window's position and size and passes them to [[grim]]. Tested on [[2026-12-18 Fri]]: the image had the whole window and the status line.
 				- ~~~bash

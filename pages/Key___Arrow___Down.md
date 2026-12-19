@@ -1,3 +1,4 @@
 logseq-entity:: [[Logseq/Entity/Key]]
-- # Down Arrow
+alias:: [[↓]]
+- # Down Arrow (↓)
 	- Directional key that moves a cursor or selection downward.
