@@ -10,7 +10,7 @@ snipd-link:: https://share.snipd.com/episode/447d4aa1-1c3c-46c1-991b-aa2de454e20
 	- ## [Super Screen: a programmable family dashboard](https://www.youtube.com/watch?v=PWby9B3AV7c&t=3037s)
 		- Roose made Newton a tabletop dashboard from a compatible Android digital photo frame he remembers paying about $80 for. The frame was essentially a generic Android tablet with photo-frame software installed; he doesn't name its brand or model in the segment.
 		- He personalized it with weather, calendar, Techmeme headlines, lists, a rotating photo gallery, a hot-tub reminder, and a countdown to Newton’s wedding. Roose says a coding agent helped him get the initial display working and then change the theme by prompt once it was online.
-		- Roose talks about releasing generic software without the recipient’s personal data. That is an intention expressed during the episode, not evidence of a published release.
+		- Roose talks about releasing generic software without the recipient’s personal data. He published it the same night as [[Superscreen]].
 		- [Vibe Coding Turns Photo Frames Into Programmable Screens](https://share.snipd.com/snip/6c2acae9-3e86-4262-a054-c7f4ba73d466)
 		- [Customize A Smart Display With One Prompt](https://share.snipd.com/snip/0098df41-1de1-4e4e-bbcc-9f67c93ce8d2)
 		- [An $80 Photo Frame Became A Family Dashboard](https://share.snipd.com/snip/8b33c9eb-2399-46f4-bce9-d890723174ab)

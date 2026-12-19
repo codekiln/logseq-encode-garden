@@ -1,0 +1,68 @@
+logseq-entity:: [[Logseq/Entity/Software/Project]]
+created-by:: [[Person/Kevin Roose]]
+date-created:: [[2026-12-18 Fri]]
+see-also:: [[Machine-Gods/Pod/26/12-OpenAIs-Skydive-Is-Here-and-Joanna-Stern-on-the-Year-of-Yap]], [[Person/Wes-Bos/GitHub/photo-frame-dashboard]]
+
+- # [machinegods/superscreen](https://github.com/machinegods/superscreen)
+	- [[GitHub/Star]] count: 9 (checked [[2026-12-19 Sat]])
+	- Turns a cheap digital photo frame into a family wall calendar, list board and photo display. [[Person/Kevin Roose]] gave [[Person/Casey Newton]] one, which he calls a Super Screen, on [[Machine-Gods/Pod/26/12-OpenAIs-Skydive-Is-Here-and-Joanna-Stern-on-the-Year-of-Yap]], Dec. 18, 2026. It's an approximately $80 [[Android]] photo frame running a family dashboard he built.
+	- Written in [[JavaScript]]: plain HTML, CSS and JavaScript with one serverless function, hosted free on [[Vercel]] with a free Neon Postgres database.
+	- The README says the license is MIT; GitHub doesn't detect a standard license file.
+	- ## On the show
+		- [Watch Kevin give Casey his Super Screen](https://www.youtube.com/watch?v=PWby9B3AV7c&t=3037s) or [read the show transcript](https://machinegods.fm/transcripts/17/). Snipd clips: [An $80 Photo Frame Became A Family Dashboard](https://share.snipd.com/snip/8b33c9eb-2399-46f4-bce9-d890723174ab) and [Build A Family Organizer Without Coding](https://share.snipd.com/snip/df727df2-d0e2-41e4-a543-4593bb81db49).
+		- [Gift segment, around 50:37 in the video](https://www.youtube.com/watch?v=PWby9B3AV7c&t=3037s): Kevin describes an approximately $80 generic Android device sold as a photo frame, "a generic Android tablet" with "digital photo frame software installed." He connects it to a computer for initial setup and says the display can be changed over the network afterward. Casey is supposed to receive the files and logins.
+		- [Open-source discussion, around 54:20 in the video](https://www.youtube.com/watch?v=PWby9B3AV7c&t=3260s): Kevin says he borrowed from an open-source library and plans to publish a general version without Casey's data. He published it the same night as this repository.
+			- [[My Notes]]
+				- at 52:39, there's a part where they show that it has a touch screen.
+	- ## Software: built on Wes Bos's photo-frame-dashboard
+		- Confidence: high.
+		- The repo was made public at 04:52 UTC on Dec. 18, 2026, as a single commit authored by "Kevin Roose" through the GitHub account [kbroose](https://github.com/kbroose). The same account pushes to [caseyplat/machinegods](https://github.com/caseyplat/machinegods), the source of the Machine Gods website. Its README says "Made by Kevin Roose for his family's kitchen, and shared for listeners of Machine Gods."
+		- It has Today, Week, Lists and Photos screens, and an AI inbox that an assistant can post a daily digest to. The README says it is designed for a 1920×1080 landscape touchscreen. The screen reloads within two minutes of a new deploy. The repo includes a CLAUDE.md so a coding agent can change it.
+		- The "open-source library" Kevin borrowed from: the README credits [[Person/Wes-Bos/GitHub/photo-frame-dashboard]] for the look and for the Home HQ kiosk app (`dashboard/kiosk/`) that runs on the frame. That app is set as the Home app and opens the dashboard URL full screen. The attribution started as a listener guess and is now confirmed.
+		- Casey's screen in the video has Home, Month, Photos and Ring tabs. The public repo has Today, Week, Lists and Photos, which fits Kevin's remark that Casey's copy was customized.
+		- The [hardware guide in the repo](https://github.com/machinegods/superscreen/blob/main/docs/hardware.md) gives the install path: get ADB, back up the firmware, install the kiosk app as the Home app, then run `pm disable-user net.frameo.frame` so the Frameo app can't take the screen back.
+		- [[FrameOS]] is a concrete open-source alternative for the frame, not an identified dependency of Kevin's.
+	- ## Hardware: model not identified
+		- Confidence: low. No source names the brand, SKU or listing as of Dec. 19, 2026. That includes the transcript, this repo and its hardware guide, the Machine Gods website source, GitHub issues in both repos, and the one write-up of the release found so far.
+		- Consistent clues:
+			- On the show: about $80, "a generic Android tablet" with "digital photo frame software installed."
+			- In the repo: the layout targets 1920×1080, the guide says "A 15.6" frame is a great kitchen size," and it recommends a "$60–150 Frameo-style frame."
+			- The guide's lessons learned match one documented frame in particular: a USB-A to USB-C cable required, "WebView 74 on one Android 10 frame," and a boot screen that hangs once the Frameo app is disabled. The [YunQiDeer YQ156001 15.6-inch Frameo write-up](https://github.com/wesbos/photo-frame-dashboard/blob/main/docs/yunqideer-yq156001.md) records all three. It's an Allwinner A133 on Android 10 at 1920×1080, bought on eBay for $59.95. This is an inference, not an identification: the guide may be summarizing the whole device index.
+			- In the video: a black ribbed bezel, a rippled back, a center mount and a straight single kickstand. The shell resembles the DisplayMan OEM housings below. No device photo in the Wes Bos device index or any retail listing checked matches the bezel and stand together.
+		- To confirm: ask Kevin, or read the sticker on the back in a high-resolution video frame. Frameo's Settings → About screen would also show the model.
+		- Frames that can run it: [[Superscreen/Q/Which-wall-mountable-color-touchscreen-Frameo-frames-under-90-dollars-can-run-Superscreen-or-FrameOS]].
+	- ## Hardware clues from the video
+		- [Back at 51:09](https://www.youtube.com/watch?v=PWby9B3AV7c&t=3069s): black rippled rear shell, inset rectangular center mount, and long single kickstand fixed with a knurled thumb-screw. The back only appears at grazing angles, and the 4K frames show no sticker or printing on its left half; the center and right half are never on screen. [Front at 51:56](https://www.youtube.com/watch?v=PWby9B3AV7c&t=3116s): black stepped, ribbed bezel; the dashboard responds to touch. The hand-and-couch view suggests a larger frame, possibly 15.6 inches, but it is not a measurement. Measured against a finger in the 52:28 frame, the visible screen is about 15–17 cm tall, which points nearer 12 inches at 16:10; the whole frame is never in one shot, so the size stays open.
+		- Closest design lead: [DisplayMan's J1011 front and back](https://displayman.com/wp-content/uploads/2026/10/digital-photo-frame-j1011-front-rear.jpg) shows both the ribbed front and rippled back, but its [OEM catalog](https://displayman.com/digital-photo-frames/) lists it at 10.1 inches, and its stand is shaped differently. The [15.6-inch J15609](https://displayman.com/wp-content/uploads/2026/10/digital-photo-frame-j15609-front-rear.jpg) shares the rippled molding and center mount but is pictured with a smooth white bezel. These are housing leads, not a confirmed manufacturer, SKU or software match.
+		- The stand is a stronger clue than the shell pattern. In the video, it's a straight, smooth bar hinged at the top. The J1011 stand flares outward, repeats the shell texture, and has two exposed round fasteners. That mismatch makes the J1011 a visual comparison only, not a candidate to buy. Look for a rear photo that matches the hinge and center mount as well as the shell.
+		- ### Reference images
+			- Back: rippled shell, center mount, single kickstand, cable from the bottom edge.
+				- ![Super Screen back](../assets/Superscreen/super-screen-back.png)
+			- Front: ribbed bezel around a color touchscreen dashboard with Home, Month, Photos and Ring tabs.
+				- ![Super Screen front dashboard](../assets/Superscreen/super-screen-front-dashboard.png)
+			- Kevin holding it, for scale.
+				- ![Kevin holding the Super Screen](../assets/Superscreen/super-screen-kevin-holding.png)
+		- ### 4K stills from the video
+			- Casey holding it up, back to the camera (51:10).
+				- ![Casey holding it up, back to the camera (51:10).](../assets/Superscreen/super-screen-yt-51m10s-back-held.png)
+			- Sharpest view of the back corner (51:13).
+				- ![Sharpest view of the back corner (51:13).](../assets/Superscreen/super-screen-yt-51m13s-back.png)
+			- The same frame brightened and sharpened: louvred texture, thumb-screw, stand leg.
+				- ![The same frame brightened and sharpened: louvred texture, thumb-screw, stand leg.](../assets/Superscreen/super-screen-yt-51m13s-back-enhanced-crop.png)
+			- On the chair arm, with the stand and the power cable (52:27).
+				- ![On the chair arm, with the stand and the power cable (52:27).](../assets/Superscreen/super-screen-yt-52m27s-wide-stand-cable.png)
+			- A finger tapping the dashboard, for scale (52:28).
+				- ![A finger tapping the dashboard, for scale (52:28).](../assets/Superscreen/super-screen-yt-52m28s-touch.png)
+			- Photos mode, the clearest view of the grooved bezel and a bottom foot (52:42).
+				- ![Photos mode, the clearest view of the grooved bezel and a bottom foot (52:42).](../assets/Superscreen/super-screen-yt-52m42s-photos-bezel.png)
+			- Sharpest front view of the dashboard (53:01).
+				- ![Sharpest front view of the dashboard (53:01).](../assets/Superscreen/super-screen-yt-53m01s-front-dashboard.png)
+			- The same frame enlarged; the screen text is readable.
+				- ![The same frame enlarged; the screen text is readable.](../assets/Superscreen/super-screen-yt-53m01s-dashboard-zoom.png)
+		- A readable model or FCC ID from the label, or a rear photo from a retail listing that matches the stand and mount as well as the shell, would move the identification forward. No purchase candidate is confirmed from these images.
+	- ## Forum and community findings
+		- [Wes Bos device index](https://github.com/wesbos/photo-frame-dashboard/blob/main/docs/devices.md): about 75 frames tested by owners, each with SoC, Android version, how ADB was enabled, and root access. Frames sold under one name can ship with different boards, so the index says to match the About screen, not the brand.
+		- [Home Assistant forum: Frameo as HASS wall-mounted dashboard](https://community.home-assistant.io/t/frameo-as-hass-wall-mounted-dashboard/1026111), Sept. 23, 2026: a Pastigio M15R4 (RK3326, Android 8.1, 1 GB) bought for about $40. The poster upgraded WebView from 61 to 106, set the kiFOSSk kiosk app as Home, and disabled Frameo and the vendor OTA services. This is independent confirmation of the Pastigio FRAME156 line in the Wes Bos index.
+		- [AGI Hunt summary of the Superscreen release](https://agihunt.info/en/p/1a28a84d75b415a3ec53c7b4ce3): cites [Kevin's X post](https://x.com/kevinroose/status/2133998820841468197), which couldn't be loaded. The summary names no frame model.
+		- No Reddit, Hacker News or Bluesky thread identifying the frame turned up on Dec. 19, 2026. Reddit and Bluesky search didn't load, so that check is incomplete.
+		- [[Superscreen/Report/26/12/Hackable-Wall-Mountable-Touchscreen-Photo-Frames-Under-90-Dollars]] reached the same conclusion: no source names Kevin's frame.

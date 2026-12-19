@@ -20,9 +20,10 @@ logseq-entity:: [[Logseq/Entity/Question]]
 			- **[MagicMirror²](https://docs.magicmirror.builders/)**, MIT, release v2.38.0 on 2026-10-01.
 				- A modular dashboard whose default modules include calendar, clock and weather. It runs as an Electron app, made for a Raspberry Pi.
 				- A server-only mode lets a tablet's browser show it once the server's `address` is `0.0.0.0` and the tablet's IP is in `ipWhitelist` ([installation docs](https://docs.magicmirror.builders/getting-started/installation.html)). Its docs don't cover touch.
-			- **[wesbos/photo-frame-dashboard](https://github.com/wesbos/photo-frame-dashboard)**, MIT, last push 2026-11-16.
+			- **[[Person/Wes-Bos/GitHub/photo-frame-dashboard]]**, MIT, last push 2026-11-16.
 				- Notes and scripts for unlocking and rooting locked-down Android photo frames, such as the BIUFRAME 10.1", the Skylight Calendar 15", the PF1007L boards and several Frameo frames, then replacing the vendor app.
 				- It includes the family dashboard from the video, a Vite web app, and `dashboard/kiosk/`, a small full-screen WebView app that shows it.
+				- [[Superscreen]] builds on it.
 		- ### Software for a Raspberry Pi frame
 			- **[PictureFrame](https://github.com/helgeerbe/picframe)**, MIT, release 2026.04.22. A photo viewer built on pi3d with a live clock, metadata overlays, touchscreen support and Home Assistant control over MQTT. Tested on the Pi 3B+ and 4.
 			- **[FullPageOS](https://github.com/guysoft/FullPageOS)**, GPL-3.0, last push 2026-12-08. A Raspberry Pi image that boots into a full-screen browser, for showing Immich Kiosk, ImmichFrame, MagicMirror² or a Home Assistant dashboard.
