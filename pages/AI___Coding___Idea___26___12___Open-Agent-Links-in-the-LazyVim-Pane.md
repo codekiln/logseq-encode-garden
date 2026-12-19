@@ -1,6 +1,6 @@
 tags:: [[Idea]]
 date-created:: [[2026-12-15 Tue]]
-see-also:: [[tmux/Q/How can I open a link that Claude Code prints from tmux copy mode with the keyboard?]], [[logseq-url]], [[nvim/Plugin/sidekick.nvim]], [[My/Pref/Dev/AI/Workflow/tmux-AI-LazyVim]]
+see-also:: [[tmux/Q/How can I open a link that Claude Code prints from tmux copy mode with the keyboard?]], [[logseq-url]], [[nvim/Plugin/sidekick.nvim]], [[My/AI/Rule/Dev/Workflow/tmux-AI-LazyVim]]
 
 - # Open agent links in the LazyVim pane
 	- A system URL scheme, like `logseq://` or `obsidian://`, whose links open a file in the LazyVim that sits to the right of the AI agent in the same tmux window. Agents would write their file links in that scheme, so following one lands in the editor beside the agent.

@@ -9,7 +9,7 @@ see-also:: [[My/AI/Rule/Dev/Workflow/Git Worktree PR/Tmux]], [[nvim/Plugin/sidek
 	- [[nvim/Plugin/sidekick.nvim]] in that LazyVim is attached to the Claude session in the left pane, so the `<leader>a` keys send to that worker and no other.
 - # Why
 	- I follow a worker by reading the file it changes, and I talk to it from that file. With LazyVim beside the worker, I can send it a line or a selection without picking its session out of every Claude session on the machine.
-	- A worker in print mode shows nothing until it ends, so neither I nor its manager can steer it. [[My/Pref/Dev/AI/Workflow/Visible-and-Steerable-Workers]] records that trade-off and its memory cost.
+	- A worker in print mode shows nothing until it ends, so neither I nor its manager can steer it. [[My/AI/Rule/Dev/Workflow/Visible-and-Steerable-Workers]] records that trade-off and its memory cost.
 - # How agents do it
 	- The global mise task `tmux:ai-lazyvim` in my dotfiles opens the window, attaches sidekick.nvim, and prints the attached session: [chezmoi/dot_config/mise/tasks/tmux/executable_ai-lazyvim](https://github.com/codekiln/dotfiles/blob/main/chezmoi/dot_config/mise/tasks/tmux/executable_ai-lazyvim).
 	- The global skill `tmux-ai-lazyvim` tells agents when and how to run it: [chezmoi/dot_aiglobal/dot_rulesync/skills/tmux-ai-lazyvim/SKILL.md](https://github.com/codekiln/dotfiles/blob/main/chezmoi/dot_aiglobal/dot_rulesync/skills/tmux-ai-lazyvim/SKILL.md).

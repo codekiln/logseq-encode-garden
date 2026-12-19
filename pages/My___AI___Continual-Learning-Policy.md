@@ -119,7 +119,7 @@ see-also:: [[My/Principle/Own-the-System-Around-the-Models]], [[Idea/Preferences
 	- ## Eval budget
 		- The evals spend each harness's own allowance, never dollars. codekiln has seat-based pricing in three of four harnesses, so a run costs a slice of a seat that is already paid for. The budget is set in [[My/Pref/Dev/AI/Harness/Preference-Order]].
 		- The cap: eval runs on a harness use at most 5% of codekiln's usage of that harness on the same day, measured against that harness's seat or plan limits.
-		- On top of the cap, evals may use room a window would otherwise lose when it resets, under "Room a window would lose at its reset" below.
+		- On top of the cap, evals on a seat harness may use room a window would otherwise lose when it resets, under "Room a window would lose at its reset" below.
 		- Runs go to harnesses in codekiln's order of preference: [[Claude/Code]], then [[Codex/CLI]], then [[CursorAI/CLI]], then [[GitHub/CoPilot/CLI]]. A case that needs only one harness runs on the first with headroom. A case that must run on several harnesses, such as a new model's whole-suite run, runs on each harness that has headroom and reports the rest as not run.
 		- ### How the tend run measures daily usage
 			- An agent never asks codekiln about usage. codekiln, [[2026-12-18 Fri]]: "i must not get prompted by a dumb ai that they don't have a tool to check their usage. the canonical way to check usage is to use my regular logged in chrome and check usage if they don't have a tool. maybe there will eventually be a cli for this."
@@ -157,13 +157,16 @@ see-also:: [[My/Principle/Own-the-System-Around-the-Models]], [[Idea/Preferences
 				- 4. The window's lost room is `90 − projection at reset`, in percentage points. The harness's lost room is the smallest across its windows, because a run spends every window at once: room in the five-hour window is lost only when the weekly window has room too.
 				- 5. When the harness is in its last part and its lost room is above 0, the driver may start a run. It recomputes after each run and stops when the lost room reaches 0.
 			- The 90% guard stays: no eval run starts when any window would pass 90% used at its projected reset, so the last tenth of every window is codekiln's. If codekiln starts working, their rise shows in the rate at the next check and the lost room shrinks.
-			- Runs on lost room still go in the order of [[My/Pref/Dev/AI/Harness/Preference-Order]], among the harnesses that have lost room. Copilot keeps its hard stop at the included credits, so its lost room is at most what the plan includes.
+			- Runs on lost room still go in the order of [[My/Pref/Dev/AI/Harness/Preference-Order]], among the harnesses that have lost room. Copilot has no seat window, so this allowance never applies to it.
 		- ### Seeing what is not being used
 			- One reader writes every window's `used_percent`, `window_mins`, `resets_at` and `read_at` to one cache file. The eval driver reads the cache, and a tmux status segment shows each harness's unused share of its next window to reset and the time to that reset, such as `cc 63%·41m cx 98%·3h12m cu ? gh 71%·13d`. A `?` marks a harness whose reading is stale or missing.
 			- tmux, not an Omarchy bar widget, because codekiln works in tmux on every machine, the work MacBook included, and Omarchy runs only on the Linux machine. A bar widget can read the same cache later.
 			- Filed as [codekiln/dotfiles#712: Show each AI harness's unused capacity and time to reset in the tmux status line](https://github.com/codekiln/dotfiles/issues/712).
 		- ### The pay-per-use harness
 			- Copilot CLI is the one that bills by use. Its allowance is a monthly pool of AI Credits that resets at 00:00 UTC on the first of the month, and credits past the pool cost money. Its cap has two parts: the 5% of the day's usage as above, with the day's usage read as the day's rise in credits used, and a hard stop when the month's credits reach the included amount, so an eval never causes a charge. Copilot is last in the order, so it runs only what the other three could not.
+			- codekiln, [[2026-12-18 Fri]]: "i'm on usage for copilot i think, anyway."
+			- Copilot has no seat window, so the room a window would lose at its reset never applies to it. It runs evals only within the 5% cap, last in the order.
+			- Its usage comes from `gh api` when the token has the `user` scope. When it lacks the scope, the agent reads the [GitHub billing settings](https://github.com/settings/billing) page in codekiln's signed-in Chrome, and never asks codekiln.
 			- Accounts that stayed on the older premium-request billing report that count instead. The driver checks which the account uses.
 	- ## Resolved Questions
 		- ### How much may the evals spend on model runs each month?

@@ -28,6 +28,11 @@ pre-commit:
     logseq-page-names:
       glob: "*.md"
       run: mise run logseq:check-page-names {staged_files}
+    # A new My/Pref page whose text addresses AI agents belongs under
+    # My/AI/Rule. See mise-tasks/logseq/check-my-pref-audience and [[My/Pref]].
+    logseq-my-pref-audience:
+      glob: "pages/My___Pref___*.md"
+      run: mise run logseq:check-my-pref-audience {staged_files}
     # Live files under assets/Ableton/Project must be stored as XML through the
     # ableton clean filter, with no home folder or username, and each .dvc file
     # there must name the private remote. See mise-tasks/ableton/filter/.

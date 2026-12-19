@@ -1,4 +1,4 @@
-see-also:: [[My/Pref/Context-Hoop-Jumping]], [[My/AI/Rule/Bring-Me-a-Decision-With-Zero-Hoops]], [[My/AI/Rule/Tell me before you ask 1Password for a secret]], [[Claude/Code/Settings]], [[jq]], [[My/AI/Rule/Ask-for-My-Go-Where-the-Action-Runs]]
+see-also:: [[My/AI/Rule/Bring-Me-a-Decision-With-Zero-Hoops]], [[My/AI/Rule/Tell me before you ask 1Password for a secret]], [[Claude/Code/Settings]], [[jq]], [[My/AI/Rule/Ask-for-My-Go-Where-the-Action-Runs]]
 
 - When you need me to act on a command, cost it in hoops: every keystroke, click and touch I spend from the moment I read your message to the moment the command has run. Pick the hand-off with the fewest.
 - # Fewest hoops first

@@ -1,6 +1,7 @@
-see-also:: [[My/Pref/Writing/Use-Primary-Sources]], [[My/AI/Rule/Show-a-Checked-Example-Before-Asking-Me-to-Decide]], [[My/AI/Rule/How to Communicate Effectively With Me/A pointer carries a link, an id with a slug, and a reason]]
+see-also:: [[My/AI/Rule/Show-a-Checked-Example-Before-Asking-Me-to-Decide]], [[My/AI/Rule/How to Communicate Effectively With Me/A pointer carries a link, an id with a slug, and a reason]]
 
-- When you make a claim to me, cite the [[Document/Source/Primary]] it rests on wherever one exists. [[My/Pref/Writing/Use-Primary-Sources]] is my own statement of this.
+- When you make a claim to me, cite the [[Document/Source/Primary]] it rests on wherever one exists.
+	- Research methods was a required class at the schools I attended, and agents I work with don't make adequate use of primary sources in their citations.
 - # What a primary source is
 	- The thing itself, or its author's own words about it:
 		- Source code, at a named commit or tag, with file and line.

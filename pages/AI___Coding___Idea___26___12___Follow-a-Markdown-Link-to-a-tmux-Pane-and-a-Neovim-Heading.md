@@ -1,6 +1,6 @@
 tags:: [[Idea]]
 date-created:: [[2026-12-18 Fri]]
-see-also:: [[AI/Coding/Idea/26/12/Open-Agent-Links-in-the-LazyVim-Pane]], [[My/Pref/Dev/AI/Workflow/tmux-AI-LazyVim]]
+see-also:: [[AI/Coding/Idea/26/12/Open-Agent-Links-in-the-LazyVim-Pane]], [[My/AI/Rule/Dev/Workflow/tmux-AI-LazyVim]]
 
 - # Follow a Markdown link to a tmux pane and a Neovim heading
 	- Agents write Markdown links in my knowledge gardens whose address uses a custom scheme, the way `obsidian://` and `logseq://` links do. In LazyVim, a keyboard shortcut on such a link focuses the [[tmux]] pane it names. One step further, the link names a buffer and a heading too, and the shortcut opens that buffer at that heading in the Neovim running in that pane.

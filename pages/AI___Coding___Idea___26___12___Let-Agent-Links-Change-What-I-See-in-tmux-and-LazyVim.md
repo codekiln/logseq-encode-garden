@@ -1,5 +1,5 @@
 date-created:: [[2026-12-18 Fri]]
-see-also:: [[AI/Coding/Idea/26/12/Open-Agent-Links-in-the-LazyVim-Pane]], [[AI/Coding/Idea/26/12/Follow-a-Markdown-Link-to-a-tmux-Pane-and-a-Neovim-Heading]], [[Logseq/Entity/Decision]], [[My/Pref/Dev/AI/Workflow/tmux-AI-LazyVim]]
+see-also:: [[AI/Coding/Idea/26/12/Open-Agent-Links-in-the-LazyVim-Pane]], [[AI/Coding/Idea/26/12/Follow-a-Markdown-Link-to-a-tmux-Pane-and-a-Neovim-Heading]], [[Logseq/Entity/Decision]], [[My/AI/Rule/Dev/Workflow/tmux-AI-LazyVim]]
 
 - # Let agent links change what I see in tmux and LazyVim
 	- One link scheme for AI-driven terminal actions, instead of one scheme per tool. An agent writes a link; when I follow it, a handler acts on it. The link can do one of three things:

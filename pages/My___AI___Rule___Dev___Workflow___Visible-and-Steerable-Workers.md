@@ -1,10 +1,10 @@
 growth-stage:: Seedling
 planted:: [[2026-12-18 Fri]]
-see-also:: [[My/Pref/Dev/AI/Workflow/tmux-AI-LazyVim]], [[My/AI/Rule/Managers-Hand-Work-to-Workers]], [[My/AI/Rule/Dev/Workflow/Git Worktree PR/Tmux]]
+see-also:: [[My/AI/Rule/Dev/Workflow/tmux-AI-LazyVim]], [[My/AI/Rule/Managers-Hand-Work-to-Workers]], [[My/AI/Rule/Dev/Workflow/Git Worktree PR/Tmux]]
 
-- **Seedling, tentative.** An idea I have just started, rough and unrefined, in the sense of the growth stages on [[Person/Maggie Appleton/Garden]] ([[Design/Report/26/12/Design-Survey-of-maggieappleton-com]] quotes her definitions). This is a preference I lean toward, not a rule. I hold it with low confidence, from one example, and expect it to change as I use it.
+- **Seedling, tentative.** An idea I have just started, rough and unrefined, in the sense of the growth stages on [[Person/Maggie Appleton/Garden]] ([[Design/Report/26/12/Design-Survey-of-maggieappleton-com]] quotes her definitions). This is a tentative rule. I hold it with low confidence, from one example, and expect it to change as I use it.
 - # An agent worker runs where I can watch it and steer it
-	- A managing agent starts each worker as an interactive session in its own [[tmux/Window]], in the layout on [[My/Pref/Dev/AI/Workflow/tmux-AI-LazyVim]]: the agent on the left, [[LazyVim]] on the right on the file the job is about, and [[nvim/Plugin/sidekick.nvim]] linking them.
+	- A managing agent starts each worker as an interactive session in its own [[tmux/Window]], in the layout on [[My/AI/Rule/Dev/Workflow/tmux-AI-LazyVim]]: the agent on the left, [[LazyVim]] on the right on the file the job is about, and [[nvim/Plugin/sidekick.nvim]] linking them.
 	- It does not start a worker in print mode, such as `claude -p`, `codex exec`, `copilot -p` or `cursor-agent -p`, where the window shows nothing until the run ends.
 - # What I gain
 	- I can watch what the worker is doing while it does it, not after.

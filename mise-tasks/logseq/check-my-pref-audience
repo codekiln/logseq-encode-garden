@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+#MISE description="Fail on a newly staged My/Pref page whose text addresses AI agents; such instructions belong under My/AI/Rule"
+#USAGE arg "[files]..." help="Staged files, as lefthook passes them; only newly added pages/My___Pref___*.md are checked"
+# My/Pref holds codekiln's preferences about things in the world; instructions
+# for AI agents go under My/AI/Rule. See [[My/Pref]] and [[My/AI/Rule]].
+# Edits to existing pages pass, so the check never blocks unrelated work.
+set -euo pipefail
+
+pattern='\b(an? |the |every |each |no )?(managing |coding |AI )?(agents?|AI engines?|workers?|LLMs?) (should|must|shall|may not|can ?not|never|always|does not|doesn.t|do not|don.t|starts?|picks?|asks?|uses?|reads?|brings?)\b|\bI expect (agents|AI)\b|\bmy preference is that agents\b'
+
+status=0
+while IFS= read -r f; do
+  [[ -f "$f" ]] || continue
+  if hits=$(grep -niE "$pattern" "$f"); then
+    echo "$f: a new My/Pref page addresses AI agents. Put the instruction under My/AI/Rule, or state it as your own preference:" >&2
+    echo "$hits" | cut -c1-200 >&2
+    status=1
+  fi
+done < <(git diff --cached --name-only --diff-filter=AR -- 'pages/My___Pref___*.md')
+exit "$status"
