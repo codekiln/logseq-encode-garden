@@ -68,6 +68,7 @@ date-created:: [[2026-10-04 Sun]]
 				- The basic idea is that a good portion of the informational beauty of the web is its hyperlinks and its url hierarchies, but somehow that never made its way into video and audio, and outside the H1-H6 web standards, Logseq, or custom apps like Reddit, hierarchies or layers of narrative never really developed.
 				- When I asked AI about this, they suggested a number of standards, such as the web annotations standard (I think it was from the w3c), which allows adding a comment to a particular segment of video or audio.
 					- TODO import the web annotation standard as a [[Logseq/Entity/Standard]].
+						- 2026-12-18: imported as [[W3C/Web-Annotation-Data-Model]] for [[Person/codekiln/GitHub/logseq-gardener/Idea/Comment-on-a-Page-in-a-Page-Beside-It]].
 		- ### [[Book/Hackers]]
 		  collapsed:: true
 			- TODO import Hackers, Heroes of the Computer Revolution [[Logseq/Entity/Book]] by Levy under a [[Logseq/Entity/Person]] for him

@@ -16,6 +16,8 @@ see-also:: [[AI/Coding/Idea/26/12/Open-Agent-Links-in-the-LazyVim-Pane]], [[AI/C
 	- ## Earlier, narrower versions of this idea
 		- [[AI/Coding/Idea/26/12/Open-Agent-Links-in-the-LazyVim-Pane]] (2026-12-15) — a link followed from tmux copy mode opens a file in the LazyVim beside the agent. One case of the focus change above.
 		- [[AI/Coding/Idea/26/12/Follow-a-Markdown-Link-to-a-tmux-Pane-and-a-Neovim-Heading]] (2026-12-18 morning) — a link followed from inside LazyVim focuses any tmux pane and a heading in its Neovim. Its research page, [[AI/Coding/Idea/26/12/Follow-a-Markdown-Link-to-a-tmux-Pane-and-a-Neovim-Heading/Q/How-could-a-Markdown-link-focus-a-tmux-pane-and-a-heading-in-its-Neovim]], recommends a `tmux://` link handled inside Neovim by wrapping `vim.ui.open`.
+	- ## Ideas this sparked
+		- [[Person/codekiln/GitHub/logseq-gardener/Idea/Comment-on-a-Page-in-a-Page-Beside-It]] (2026-12-18) — once an agent opens a page in LazyVim, I comment on it in a page beside it.
 	- ## What exists today
 		- [[tmux/Q/How can I open a link that Claude Code prints from tmux copy mode with the keyboard?]] — the copy-mode `O` key this idea reuses, from [codekiln/dotfiles#282 Open a link inside tmux from the keyboard, including a relative link](https://github.com/codekiln/dotfiles/issues/282).
 		- [codekiln/dotfiles#239 Open obsidian:// links from Claude Code in the terminal](https://github.com/codekiln/dotfiles/issues/239) — today an `obsidian://` link from Claude Code opens in Obsidian desktop; this idea would send it to Neovim when I'm in tmux.
