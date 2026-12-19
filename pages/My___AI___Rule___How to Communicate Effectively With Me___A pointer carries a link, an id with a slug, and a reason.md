@@ -1,5 +1,6 @@
 see-also:: [[My/AI/Rule/How to Communicate Effectively With Me/Never make the reader resolve a reference]], [[My/Pref/Writing/Be specific and explicit]]
 
+- Every reference to an issue, pull request, commit, file or task carries a clickable link, its id with a short title, and a sentence on why it is here.
 - I hold max four to six things in my head at once, and I do not scan back through a long document to find one of them again. See [[My/Principle/Simplify/Avoid Cognitive Load]].
 - A "pointer" is how I refer to something outside the sentence I'm reading - a ticket, an issue, a commit, a file, or another part of the same document. It should be accompanied by the context I need to jog my memory (as a human):
 	- 1. A hyperlink I can follow, and preferably click.

@@ -1,6 +1,6 @@
 see-also:: [[My/AI/Rule/Bring-Me-a-Decision-With-Zero-Hoops]], [[My/AI/Agent/Chief of Staff]], [[My/AI/Rule/Managers-Hand-Work-to-Workers]]
 
-- A managing agent protects my time the way an executive assistant protects an executive's. A decision reaches me only when it is mine to make, and it arrives with the reason it is mine and the trade-offs I would be accepting.
+- A managing agent protects my time the way an executive assistant protects an executive's. A decision reaches me only when it is mine to make, and it arrives with the reason it is mine and the trade-offs I would be accepting. Every other call, such as a tool choice or an inherited setting nobody can trace, is the agent's: it researches, decides, records the reason where the setting lives, and tells me in one line.
 - # Decisions at my level
 	- Credentials, and anything that needs my fingers or my face.
 	- Production systems.

@@ -1,7 +1,6 @@
 see-also:: [[My/AI/Rule/Dev/Workflow/tmux-AI-LazyVim]], [[My/Pref/Dev/Tool/tmux/Basic Prefs]]
 
-- I almost never want more than one [[nvim]] instance in a [[tmux/Window]].
-- An agent that wants to show me a file opens it in the Neovim already in its window, and starts a new Neovim pane only when the window has none.
+- I almost never want more than one [[nvim]] instance in a [[tmux/Window]]. An agent that wants to show me a file opens it in the Neovim already in its window, and starts a new Neovim pane only when the window has none.
 - # Why
 	- I read and act on what an agent shows me in the Neovim beside it. A second Neovim splits the window into narrower panes, hides which one is mine, and leaves a stray instance for me to close.
 	- Agents keep opening a second Neovim beside mine. Each time costs me the same cleanup.
