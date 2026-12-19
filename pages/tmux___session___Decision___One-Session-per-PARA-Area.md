@@ -36,7 +36,7 @@ date:: [[2026-12-19 Sat]]
 			- Reply: `name-only`
 	- ## Evidence
 		- Live sessions at 05:55 ET: `dotfiles` (window 0 `dot-manager`), `gardens` (window 0 `encode-manager`, window 1 `tmux-standard-one-home`), `logseq-gardener` (window 0 `gardener-manager`, two job windows).
-		- [[My/AI/Agent/Fleet]] used `<agent>-<REPO>-YYYY-MM-DD-<day>-HHMM` until [[2026-12-19 Sat]]. The `workforce:start-successor-in-new-window` task in the dotfiles still renames sessions to that form.
+		- [[My/AI/Agent/Fleet]] used `<agent>-<REPO>-YYYY-MM-DD-<day>-HHMM` until [[2026-12-19 Sat]]. The dotfiles retired `workforce:start-successor-in-new-window`, the task that renamed sessions to that form, in [codekiln/dotfiles#735](https://github.com/codekiln/dotfiles/pull/735). A managing agent now starts its successor with `tmux:ai-lazyvim --manager --prompt-file <handoff>`, and the session keeps its area name.
 		- [[My/AI/Improvement/26/12/18-One-Managing-Agent-per-Tmux-Session]] records the manager in window 0 of each session.
 	- ## My Decision
 		-
