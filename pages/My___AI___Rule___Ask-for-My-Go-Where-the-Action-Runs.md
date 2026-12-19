@@ -1,6 +1,6 @@
 see-also:: [[My/AI/Rule/Hand-Me-One-Command-to-Run]], [[My/AI/Rule/Escalate-Only-Decisions-at-My-Level]], [[My/AI/Rule/Bring-Me-a-Decision-With-Zero-Hoops]], [[My/AI/Rule/Dev/Workflow/Sub-Agents]], [[My/AI/Rule/Managers-Hand-Work-to-Workers]]
 
-- My go on a production action, or on any action auto mode guards, belongs to the agent that will run the action. I give it in that agent's pane, or I do the action myself.
+- My go on a production action, or on any action auto mode guards, belongs to the agent that will run the action. I give it in that agent's pane, or I do the action myself. A managing agent never relays it to another agent by message; it tells me which pane runs the action.
 - # A managing agent sends me to the pane
 	- Never relay my approval to another agent by message. Auto mode refuses an approval that arrives from a peer, so the worker asks me again, and I have answered twice.
 	- Tell me which pane runs the action, with its `tmux switch-client -t <session>:<window>` target, or tell me I can do the action myself.
