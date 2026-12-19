@@ -3,72 +3,333 @@ cgpt-link:: https://chatgpt.com/c/6b259301-73ec-83e9-9d2c-dc676a9ff6b0
 date-created:: [[2026-12-18 Fri]]
 see-also:: [[LazyVim/Q/Does-LazyVim-Have-Any-Option-for-Displaying-Mermaid-Diagrams]], [[Mermaid/mmdc]]
 - # Mermaid in LazyVim: Fastest Ways to See the Diagram Without Breaking Reading Flow
-	- ## Bottom line
-		- For your priorities, I would use **two layers, in this order**:
-		- 1. **`ascii-mermaid.nvim` as the default opt-in reader path**. It is the best match for “cursor in Markdown → see the diagram immediately, stay in Neovim, work in tmux, work over SSH, avoid Chromium.” It renders Mermaid as terminal-native virtual lines directly below the fenced block, has a content cache, installs a small `mermaid-ascii` binary automatically for macOS/Linux on both x86-64 and ARM64, and as of November 17, 2026 its backend was actively maintained at release 1.6.2. Its main limitation is fidelity: flowcharts are increasingly capable, but sequence-diagram support still omits important Mermaid constructs such as notes, activation boxes, `alt`/`else`, loops, `par`, and related control structures.  [^1]
-		- 2. **Keep LazyVim's existing `markdown-preview.nvim` on `<leader>cp` as the fidelity fallback**, rather than adding Peek or another browser preview immediately. You already pay effectively zero additional installation/configuration cost for it, LazyVim's Markdown extra explicitly wires `<leader>cp` to its preview toggle, and it gives you real Mermaid SVG in a browser with synchronized scrolling. Its weakness is age: upstream Mermaid upgrades have remained unmerged for years, with open work to move beyond the older bundled Mermaid generation.  [^2]
-		- If graphical rendering **inside Neovim** matters enough to accept Puppeteer/Chromium and ImageMagick, then **Snacks.image is the image solution I would choose**, not `image.nvim` plus `diagram.nvim`. Snacks is already part of LazyVim, Ghostty 1.4 has a complete Kitty graphics implementation with optimized Unicode-placeholder rendering, and Snacks explicitly supports Ghostty, tmux passthrough, Mermaid via `mmdc`, SSH transmission, document-inline images, and cursor hover. The price is substantial: `mmdc` currently depends on Puppeteer, and Snacks' Mermaid path shells out to it. That makes the cold path materially heavier than ASCII and the browser-side pure-JavaScript solutions.  [^3]
-		- My ranking for **your** priorities is therefore:
-		- **1** `ascii-mermaid.nvim` + `mermaid-ascii`
-			- Reading-flow fit: Excellent
-			- Dependencies: Very light
-			- tmux/Ghostty: Excellent
-			- SSH: Excellent
-			- Fidelity: Medium
-		- **2** Existing `markdown-preview.nvim`
-			- Reading-flow fit: Good
-			- Dependencies: Already installed
-			- tmux/Ghostty: N/A: browser
-			- SSH: Fair
-			- Fidelity: High, but old Mermaid
-		- **3** `mdkite.nvim`
-			- Reading-flow fit: Good
-			- Dependencies: Light, browser only
-			- tmux/Ghostty: N/A: browser
-			- SSH: Good with tunnel
-			- Fidelity: Very high/current
-		- **4** Snacks.image + `mmdc`
-			- Reading-flow fit: Excellent when warm
-			- Dependencies: Heavy
-			- tmux/Ghostty: Good, with caveats
-			- SSH: Good, with caveats
-			- Fidelity: High
-		- **5** `diagram.nvim` + `image.nvim` + `mmdc`
-			- Reading-flow fit: Excellent
-			- Dependencies: Heavy + more plugins
-			- tmux/Ghostty: Good but less directly documented for Ghostty
-			- SSH: Fair/good
-			- Fidelity: High
-		- **6** `live-preview.nvim`
-			- Reading-flow fit: Good
-			- Dependencies: Light, browser only
-			- tmux/Ghostty: N/A: browser
-			- SSH: Fair
-			- Fidelity: High
-		- **7** `peek.nvim`
-			- Reading-flow fit: Good
-			- Dependencies: Deno + browser/webview
-			- tmux/Ghostty: N/A: browser
-			- SSH: Poor/fair
-			- Fidelity: High but version unclear
-		- **8** `mermaider.nvim`
-			- Reading-flow fit: Good
-			- Dependencies: Heavy
-			- tmux/Ghostty: Undocumented Ghostty
-			- SSH: Fair
-			- Fidelity: High
-		- **9** Markview / render-markdown alone
-			- Reading-flow fit: Excellent
-			- Dependencies: None extra
-			- tmux/Ghostty: Excellent
-			- SSH: Excellent
-			- Fidelity: **Does not solve Mermaid rendering**
-		- The ranking reflects your ordering of defaults, dependency count, SSH portability, and opt-in behavior rather than raw visual fidelity. The major trade-off is that the option with the best terminal ergonomics is not the option with the most complete Mermaid grammar.
-	- ## Terminal-native rendering
-		- ### `ascii-mermaid.nvim`: best match for the actual reading task
-			- This is unusually well aligned with your use case. The plugin uses the Markdown Tree-sitter parser to find fenced `mermaid` blocks, sends their bodies to `mermaid-ascii`, and places the result below the fence using Neovim `virt_lines`. Your Markdown source stays untouched. The README explicitly positions this as working in any terminal, including tmux and SSH, because there is no graphics protocol involved. It hashes each block and does not respawn the backend when an unchanged diagram is already cached.  [^1]
-			- A LazyVim spec optimized for **opt-in rather than always-on** would be:
+	- ## Summary
+		- The report recommends two things:
+			- Add [[nvim/Plugin/ascii-mermaid.nvim]]. It draws each [[Mermaid]] block as box text right under the block, in the [[nvim]] pane, using [[mermaid-ascii]]. It needs no browser and no images, so it works in [[tmux]] and over [[ssh]].
+			- Keep `<leader>cp`, which [[LazyVim]] already maps to [[nvim/Plugin/markdown-preview.nvim]]. When the text drawing leaves something out, press it to see the real diagram in a browser.
+		- For real images inside Neovim, it picks [[nvim/Plugin/snacks.nvim]]'s image module. [[nvim/Plugin/image.nvim]] with [[nvim/Plugin/diagram.nvim]] does the same job with two more plugins. Both routes need [[Mermaid/mmdc]], which runs a headless browser, [[Chrome/ium]], through [[Puppeteer]].
+		- To replace `<leader>cp` with a browser preview that has current Mermaid, it picks [[nvim/Plugin/mdkite.nvim]]. [[nvim/Plugin/live-preview.nvim]] and [[nvim/Plugin/peek.nvim]] rank below it.
+		- [[nvim/Plugin/markview.nvim]] and [[nvim/Plugin/render-markdown.nvim]] format Markdown in the buffer and show a Mermaid block as code.
+		- The report was out of date on one point. It says mermaid-ascii skips sequence-diagram notes, `alt`, loops and `par`, but its README lists all four as supported.
+	- ## Ranking
+		- The ranking weighs, in order: [[LazyVim]] defaults, how few dependencies an option adds, whether it works over [[ssh]], and whether it can stay off until asked for. How faithfully it draws [[Mermaid]] comes after those. The option that fits a terminal best draws the least of Mermaid's syntax.
+		- 1. [[nvim/Plugin/ascii-mermaid.nvim]] with [[mermaid-ascii]]
+			- Seeing a diagram while reading: excellent. Dependencies: one small binary. In [[tmux]] and [[Ghostty]]: excellent. Over SSH: excellent. How much of Mermaid it draws: some.
+		- 2. [[nvim/Plugin/markdown-preview.nvim]], already installed
+			- Seeing a diagram while reading: good. Dependencies: already installed. In tmux and Ghostty: draws in a browser. Over SSH: fair. How much of Mermaid it draws: all of Mermaid 10.2.3, an old version.
+		- 3. [[nvim/Plugin/mdkite.nvim]]
+			- Seeing a diagram while reading: good. Dependencies: a browser. In tmux and Ghostty: draws in a browser. Over SSH: good, through an SSH tunnel. How much of Mermaid it draws: all of current Mermaid.
+		- 4. [[nvim/Plugin/snacks.nvim]] images with [[Mermaid/mmdc]]
+			- Seeing a diagram while reading: excellent once a diagram is cached. Dependencies: heavy. In tmux and Ghostty: good, with known bugs. Over SSH: good, with known bugs. How much of Mermaid it draws: all of it.
+		- 5. [[nvim/Plugin/diagram.nvim]] with [[nvim/Plugin/image.nvim]] and [[Mermaid/mmdc]]
+			- Seeing a diagram while reading: excellent. Dependencies: heavy, plus two plugins. In tmux and Ghostty: good; its docs name [[Kitty]], and Ghostty speaks the same protocol. Over SSH: fair to good. How much of Mermaid it draws: all of it.
+		- 6. [[nvim/Plugin/live-preview.nvim]]
+			- Seeing a diagram while reading: good. Dependencies: a browser. In tmux and Ghostty: draws in a browser. Over SSH: fair. How much of Mermaid it draws: all of it.
+		- 7. [[nvim/Plugin/peek.nvim]]
+			- Seeing a diagram while reading: good. Dependencies: [[Deno]] and a browser or webview. In tmux and Ghostty: draws in a browser. Over SSH: poor to fair. How much of Mermaid it draws: all of an unknown version.
+		- 8. [[nvim/Plugin/mermaider.nvim]]
+			- Seeing a diagram while reading: good. Dependencies: heavy. In tmux and Ghostty: Ghostty is undocumented. Over SSH: fair. How much of Mermaid it draws: all of it.
+		- 9. [[nvim/Plugin/markview.nvim]] or [[nvim/Plugin/render-markdown.nvim]] alone
+			- Both are in the buffer, need nothing extra and work everywhere. Neither draws diagrams.
+	- ## Text in the terminal
+		- ### [[nvim/Plugin/ascii-mermaid.nvim]]
+			- The plugin finds ```` ```mermaid ```` blocks with the Markdown Tree-sitter parser, sends each one to [[mermaid-ascii]], and shows the result under the closing fence as Neovim virtual lines. The Markdown file stays unchanged. Its README says it works in any terminal, tmux and SSH included, because it uses no graphics protocol. It hashes each block and reuses the cached drawing when the block hasn't changed. [^1]
+			- A spec that keeps it off until asked for:
+				- ~~~lua
+				  return {
+				    {
+				      "toboriak/ascii-mermaid.nvim",
+				      ft = "markdown",
+				      build = "./scripts/install_backend.sh",
+				      opts = {
+				        auto_attach = false,
+				      },
+				      keys = {
+				        {
+				          "<leader>cm",
+				          "<cmd>AsciiMermaidAttach<cr>",
+				          ft = "markdown",
+				          desc = "Attach ASCII Mermaid",
+				        },
+				        {
+				          "<leader>cM",
+				          "<cmd>AsciiMermaidToggle<cr>",
+				          ft = "markdown",
+				          desc = "Toggle ASCII Mermaid",
+				        },
+				      },
+				    },
+				  }
+				  ~~~
+				- [[LazyVim]] already maps `<leader>cm` to [[mason.nvim]]. [[LazyVim/Q/Does-LazyVim-Have-Any-Option-for-Displaying-Mermaid-Diagrams]] uses `<leader>uM` with `:AsciiMermaidToggle`, which attaches on its first press.
+			- Its defaults are `enabled = true`, `auto_attach = true`, a 400 ms wait after edits, and `mermaid-ascii --ascii -f -` as the command. It adds `:AsciiMermaidToggle`, `:AsciiMermaidRender`, `:AsciiMermaidEnable`, `:AsciiMermaidDisable` and `:AsciiMermaidAttach`. With `auto_attach = false` it draws nothing until you attach it to a buffer. [^1]
+			- Its `build` script installs mermaid-ascii into the plugin's own `bin/` folder, so neither machine needs a package manager step. With [[Go]] on the `PATH` it builds `github.com/AlexanderGrooff/mermaid-ascii@latest`; otherwise it downloads the release binary for Linux or [[MacOS]], `arm64` included. The same spec works on Apple silicon and on [[Arch]], which suits [[chezmoi]]. [^1]
+			- One key, such as `<leader>uM`, draws the diagrams the first time you want them in a buffer. They then appear under their blocks, and unchanged blocks come from the cache. You don't switch panes, focus a browser, open a [[tmux]] popup or send an image. The report found no published timing on macOS or Arch, so it gives no number. [^1]
+			- mermaid-ascii is maintained: release 1.6.2 came out on November 17, 2026, with recent fixes to its flowchart parser. [^5]
+			- The plugin draws what mermaid-ascii can draw: flowcharts and sequence diagrams. Its README says layout quality and syntax coverage depend on mermaid-ascii. [^1] It suits top-to-bottom architecture flowcharts. For sequence diagrams the report lists notes, `alt`/`else`, loops and `par` as missing, but the current mermaid-ascii README marks them supported and lists only activation boxes as missing. Use it to see a diagram fast, and use a browser preview when you need every [[Mermaid]] feature.
+		- ### [[mermaid-ascii]]
+			- A [[Go]] program with release binaries for [[MacOS]] and Linux, released as recently as November 2026. [^1] [^5]
+			- Drawing diagrams as text means:
+				- no terminal graphics protocol, [[ImageMagick]], [[Puppeteer]], [[Chrome/ium]] or browser;
+				- nothing to pass through [[tmux]] and nothing to forward over [[ssh]];
+				- the drawing scrolls and redraws with the [[nvim]] window like any text;
+				- unchanged blocks come from the plugin's cache. [^1]
+			- That's why it ranks first while drawing less of [[Mermaid]].
+		- ### [[beautiful-mermaid]]
+			- A [[TypeScript]] library with no DOM dependency that draws SVG or ASCII and Unicode text. It handles several diagram types, flowcharts and sequence diagrams among them, advertises fast drawing, and was in development through 2026. [^42]
+			- It has no [[nvim]] plugin comparable to [[nvim/Plugin/ascii-mermaid.nvim]]. Using it from Neovim means adding a JavaScript runtime and writing the code that finds the block and shows the result. Today ascii-mermaid.nvim is the ready-made choice.
+		- ### Virtual lines or a float
+			- A float would hide the drawing once dismissed, but this plugin shows virtual lines and a float would mean writing code. Virtual lines are ordinary [[nvim]] text, so they scroll, clip and switch panes the same way in [[tmux]] and over [[ssh]]. [^1]
+			- Start with the plugin's own behavior. With `auto_attach = false` the drawings appear only when you ask, which covers most of what a float would give.
+	- ## Images in Neovim
+		- ### [[nvim/Plugin/snacks.nvim]] images
+			- snacks.nvim's image module draws images in Markdown documents, inline or in a float, shows the image under the cursor on request, works over [[ssh]], detects what the terminal supports, caches converted images, and converts [[Mermaid]] with [[Mermaid/mmdc]]. It uses the [[Kitty/Graphics/Protocol]] and lists [[Ghostty]] as supported. It tries to turn on [[tmux]]'s [[tmux/Option/allow-passthrough]] itself and notes that you may need to set it by hand. [^3]
+			- The smallest change turns the module on with its defaults:
+				- ~~~lua
+				  return {
+				    {
+				      "folke/snacks.nvim",
+				      opts = {
+				        image = {},
+				      },
+				    },
+				  }
+				  ~~~
+			- Documents then show images inline where the terminal supports Unicode placeholders, and in a float otherwise. `Snacks.image.hover()` shows the image under the cursor in a float. [^3]
+			- To show a diagram only when you ask:
+				- ~~~lua
+				  return {
+				    {
+				      "folke/snacks.nvim",
+				      opts = {
+				        image = {
+				          doc = {
+				            inline = false,
+				            float = false,
+				          },
+				        },
+				      },
+				      keys = {
+				        {
+				          "<leader>ci",
+				          function()
+				            Snacks.image.hover()
+				          end,
+				          ft = "markdown",
+				          desc = "Diagram/Image under cursor",
+				        },
+				      },
+				    },
+				  }
+				  ~~~
+			- snacks.nvim passes the Mermaid source to mermaid-cli and asks for a transparent image with theme and scale settings. It uses [[ImageMagick]] to convert images other than PNG. [^3]
+			- Setup on both machines:
+				- ~~~sh
+				  npm install -g @mermaid-js/mermaid-cli
+				  ~~~
+				- On [[MacOS]], with [[Brew]]:
+				- ~~~sh
+				  brew install imagemagick
+				  ~~~
+				- On [[Arch]]:
+				- ~~~sh
+				  sudo pacman -S imagemagick
+				  ~~~
+			- mermaid-cli installs from [[npm]] and depends on [[Puppeteer]] 25.x. Homebrew's ImageMagick formula supports Apple silicon, and Arch carries `imagemagick` in Extra. [^3] [^8]
+			- That's the main cost: drawing a Mermaid block means driving a browser. mermaid-cli's docs show how to reuse an installed [[Chrome/ium]] by skipping Puppeteer's download and pointing a Puppeteer config at it. [^9]
+			- #### Through tmux in Ghostty
+				- The documents support it, and the evidence is strong, though nobody has tested this exact set of versions. [[nvim/Plugin/snacks.nvim]] documents [[Ghostty]] and [[tmux]], and the Ghostty 1.4.0 release notes, from October 27, 2026, say its [[Kitty]] graphics support is complete, with faster image transfers and faster drawing of Unicode placeholders. [^3] [^37]
+				- A snacks.nvim issue on tmux found a clean Ghostty 1.3 development build drawing placeholder images correctly inside tmux; [[WezTerm]] was the one that failed. [^11] Ghostty had a placeholder width bug with tmux in the 1.3 builds, fixed before 1.4. [^12]
+				- So Ghostty 1.4, tmux and snacks.nvim work together by the evidence. No published test covers Ghostty 1.4.0, tmux 3.8a and snacks.nvim `c3c86b1` together.
+				- Earlier bugs: on [[MacOS]] with Ghostty and tmux, terminal replies leaked into the buffer as text when images and tmux passthrough interacted. [^13] Over [[ssh]] with tmux, snacks.nvim misdetected tmux and passthrough and left artifacts on screen. [^14] Neither report shows the bug in December 2026 versions; they're reasons to keep images off until asked for.
+				- Ghostty's Unicode placeholders scroll and redraw better than the older cursor-position method. A snacks.nvim issue about images left overlapping under tmux found WezTerm at fault and Ghostty clearing and replacing images correctly. [^15] Open reports describe images that fail to redraw after leaving and re-entering a buffer. [^16]
+				- Over SSH, snacks.nvim sends the image data itself, so the image file needn't exist on the machine running the terminal. [^3] SSH with tmux on either end has caused detection bugs. [^14]
+				- The first look at a diagram is slow: [[Mermaid/mmdc]] starts, [[Puppeteer]] starts [[Chrome/ium]], an image comes out, may be converted, and goes through the terminal. snacks.nvim caches converted images in [[nvim]]'s cache folder, so later looks skip most of that. [^3] Someone asked snacks.nvim for a [[Mermaid]] renderer that needs no Chromium, because mmdc is slow and heavy; it wasn't adopted. [^18] The report found no timing for these machines.
+		- ### [[nvim/Plugin/diagram.nvim]] with [[nvim/Plugin/image.nvim]]
+			- diagram.nvim does what [[nvim/Plugin/snacks.nvim]] does for this job. It takes [[Mermaid]] from Markdown, runs [[Mermaid/mmdc]], shows the result with image.nvim, caches the drawing, and offers `show_diagram_hover()`. Its README shows a setup that draws nothing on its own: one key with the cursor anywhere in a Mermaid block opens the diagram in its own tab, and `q` or Escape closes it. [^34]
+			- A spec:
+				- ~~~lua
+				  return {
+				    {
+				      "3rd/diagram.nvim",
+				      dependencies = {
+				        { "3rd/image.nvim", opts = {} },
+				      },
+				      opts = {
+				        events = {
+				          render_buffer = {},
+				          clear_buffer = { "BufLeave" },
+				        },
+				        renderer_options = {
+				          mermaid = {
+				            theme = "dark",
+				            scale = 2,
+				          },
+				        },
+				      },
+				      keys = {
+				        {
+				          "<leader>cd",
+				          function()
+				            require("diagram").show_diagram_hover()
+				          end,
+				          mode = "n",
+				          ft = { "markdown" },
+				          desc = "Show Mermaid diagram",
+				        },
+				      },
+				    },
+				  }
+				  ~~~
+			- It needs mmdc, so the same [[npm]] and [[Puppeteer]] install applies, and image.nvim's [[Kitty]] route needs [[ImageMagick]]. [^34] [^8]
+				- ~~~sh
+				  npm install -g @mermaid-js/mermaid-cli
+				  # macOS
+				  brew install imagemagick
+				  # Arch
+				  sudo pacman -S imagemagick
+				  ~~~
+			- image.nvim has done a lot of [[tmux]] work. Its README says Kitty graphics through tmux works well, and its 2025–2026 changelog adds clipping images while scrolling, popups at the cursor, clearing and redrawing on suspend and resume, a fix for images showing across tmux sessions, a pixel-size fallback over [[ssh]], and a fix for consecutive images drawn on top of each other. [^36] Those fixes show both what it can do and how terminal images go wrong.
+			- image.nvim documents Kitty with tmux. [[Ghostty]] speaks the same protocol, and Ghostty 1.4's complete support makes it likely to work, but the direct evidence is thinner than for snacks.nvim. [^37] [^36]
+			- snacks.nvim is already loaded and already converts Mermaid and detects Ghostty, so adding two plugins for the same result buys little.
+		- ### [[nvim/Plugin/mermaider.nvim]]
+			- Draws `.mmd` files and Markdown [[Mermaid]] blocks with [[Mermaid/mmdc]], caches by content hash, and shows the PNG with [[nvim/Plugin/image.nvim]]. It offers `:MermaidToggle`, a default `<leader>mt`, commands for one block, an inline mode and a split mode. [^38]
+				- ~~~lua
+				  return {
+				    {
+				      "lancekrogers/mermaider.nvim",
+				      dependencies = { "3rd/image.nvim" },
+				      ft = { "mmd", "mermaid", "markdown" },
+				      opts = {},
+				    },
+				  }
+				  ~~~
+			- It needs [[NodeJS]] and npx, mermaid-cli, [[ImageMagick]] and a working image.nvim. Its README names [[Kitty]] and [[WezTerm]]; [[Ghostty]] isn't mentioned. [^38]
+			- It needs everything [[nvim/Plugin/snacks.nvim]] needs plus a second image plugin, with less evidence for Ghostty.
+		- ### [[nvim/Plugin/image.nvim]] on its own
+			- image.nvim shows the images a Markdown file links and has added popups at the cursor. Turning [[Mermaid]] source into an image takes a renderer on top: [[nvim/Plugin/diagram.nvim]], [[nvim/Plugin/mermaider.nvim]] or your own code, and then the dependency costs above apply. [^40]
+		- ### Drawing the block under the cursor to PNG in a tmux popup
+			- Custom code would have to find the [[Mermaid]] block around the cursor, write it to a temporary `.mmd` file, run `mmdc`, pick an image viewer, open a [[tmux]] popup or [[Ghostty]] window, and clean up files, focus and resizing.
+			- It pays the same [[Puppeteer]] and [[Chrome/ium]] cost as [[nvim/Plugin/snacks.nvim]] and [[nvim/Plugin/diagram.nvim]], and rewrites the block finding, caching, error handling and terminal images those plugins have. [[Mermaid/mmdc]] writes PNG, SVG or PDF directly and converts Mermaid blocks in Markdown, so drawing is easy; the [[nvim]] and tmux side is the work. [^8]
+			- It ranks below the plugins.
+		- ### A Ghostty split
+			- It leaves the [[nvim]] and [[tmux]] panes you work in, needs [[Ghostty]]-specific scripting, and still needs a browser or image viewer in the new split. It is hard to use on a remote machine over [[ssh]].
+		- ### Opening the file in [[Obsidian]]
+			- Obsidian draws [[Mermaid]] well and shows the whole page, but it is a separate desktop app. It helps on your own machines as the place to see the full page drawn. Over [[ssh]] it needs the same files synced to your machine.
+			- `<leader>cp` already opens a full drawn page in one key from [[LazyVim]], so a key for Obsidian adds little for diagrams.
+	- ## Browser previews
+		- ### [[nvim/Plugin/markdown-preview.nvim]]
+			- [[LazyVim]]'s markdown extra installs `iamcco/markdown-preview.nvim`, runs its build step, and maps `<leader>cp` to its toggle. [^2] Most other options need installing, configuring and a new command to learn before they draw anything.
+			- It shows Markdown in a normal browser, draws [[Mermaid]], updates as you type and scrolls with [[nvim]]. It uses its own bundled `mermaid.min.js`. [^20]
+			- The bundled Mermaid is old. A March 2024 pull request to move to Mermaid 10.9 was never merged, later ones tried 11.x, and a 2025 issue asked for Mermaid 11 because the bundled copy had stopped being updated. [^21]
+			- Setup: nothing more.
+			- Keys: `<leader>cp` opens and closes it.
+			- You see: the whole page in a browser with the diagrams drawn, scrolling with Neovim. [^20] No command jumps to the diagram under the cursor; scrolling with the buffer is the closest.
+			- Since the browser draws the diagrams, [[tmux]] and [[Ghostty]] don't matter. Your eyes leave the terminal unless a browser window is always visible beside it.
+			- Over [[ssh]], a preview server on the remote machine needs a forwarded port before your browser can reach it. The plugin documents nothing for SSH; [[nvim/Plugin/mdkite.nvim]] does.
+			- The first open starts the preview server and the browser; later opens are faster. No published timing.
+			- Keep it: the old Mermaid is a reason to add something beside it, and `<leader>cp` costs nothing.
+		- ### [[nvim/Plugin/mdkite.nvim]]
+			- The best current browser preview the report found. Its [[nvim]] side is pure Lua, it uses [[nvim/Plugin/kitehost.nvim]], and it needs no [[NodeJS]] or [[npm]]. It draws full Markdown, and draws [[Mermaid]] as SVG you can open full screen, zoom, pan, fit and export. It pushes updates with Server-Sent Events, updates the page by diffing the DOM, and scrolls the browser to the line under the cursor. [^23]
+			- Its default spec:
+				- ~~~lua
+				  return {
+				    {
+				      "selimacerbas/mdkite.nvim",
+				      dependencies = { "selimacerbas/kitehost.nvim" },
+				      config = function()
+				        require("mdkite").setup({
+				          instance_mode = "takeover",
+				          port = 0,
+				          open_browser = true,
+				          default_theme = "dark",
+				          debounce_ms = 300,
+				        })
+				      end,
+				      keys = {
+				        {
+				          "<leader>cp",
+				          "<cmd>MdKite toggle<cr>",
+				          ft = "markdown",
+				          desc = "Markdown Preview",
+				        },
+				      },
+				    },
+				  }
+				  ~~~
+			- It needs only a browser on [[MacOS]] or [[Arch]]. Its commands are `:MdKite`, `:MdKite start`, `stop`, `refresh` and `toggle`; it maps no keys itself. [^23]
+			- Its page loads Mermaid 12.4.1, well ahead of [[nvim/Plugin/markdown-preview.nvim]]'s copy. It was active through 2026, including a 2.x rename and rewrite. [^24] [^23]
+			- The browser loads its Markdown, Mermaid, [[KaTeX]] and highlighting libraries from CDNs and then caches them. Its README says it runs no outside programs, which leaves the CDN fetch: a new machine with no network can't draw a preview. [^23]
+			- Over [[ssh]] it can stay on localhost and be reached through a tunnel:
+				- ~~~sh
+				  ssh -L 8421:localhost:8421 host
+				  ~~~
+				- It can also listen on all addresses with a token in the URL; the project warns that this is plain HTTP. [^26]
+			- The first call opens the browser, and later updates reuse that tab. [^23]
+			- It can draw diagrams with [[mermaid-rs-renderer]], a [[Rust]] program the project says is about 400 times faster than drawing in the browser. [^23] That adds a renderer and a Rust build, and browser drawing is fast enough for a preview. The speed figure is the project's own.
+			- If markdown-preview.nvim stops drawing newer Mermaid from [[QuartzMD]] or [[Obsidian]] notes, mdkite.nvim is the browser preview to switch to.
+		- ### [[nvim/Plugin/live-preview.nvim]]
+			- Serves the preview from [[nvim]], with no [[NodeJS]] or Python, and opens Markdown, HTML, AsciiDoc or SVG in a normal browser. It draws [[Mermaid]] and follows edits live. It had open feature work in December 2026. [^27]
+				- ~~~lua
+				  return {
+				    {
+				      "brianhuster/live-preview.nvim",
+				      dependencies = {
+				        "folke/snacks.nvim",
+				      },
+				      keys = {
+				        {
+				          "<leader>cp",
+				          "<cmd>LivePreview start<cr>",
+				          ft = "markdown",
+				          desc = "Markdown Preview",
+				        },
+				      },
+				    },
+				  }
+				  ~~~
+			- `:LivePreview start` opens it. It needs a modern browser; [[Mermaid/mmdc]], [[Puppeteer]] and [[ImageMagick]] aren't involved. [^28]
+			- Mermaid has broken before: in 2025 it stopped drawing after a change to the page code. [^28] The report couldn't find which Mermaid version it bundles, so [[nvim/Plugin/mdkite.nvim]] ranks above it for Mermaid, [[ssh]], zoomable diagrams and scrolling to the cursor line.
+		- ### [[nvim/Plugin/peek.nvim]]
+			- Updates live, scrolls with the buffer, looks like GitHub, and draws math and [[Mermaid]]. It needs [[Deno]] and opens a webview or browser. Its install step builds the page with a Deno task. [^29]
+				- ~~~lua
+				  return {
+				    {
+				      "toppair/peek.nvim",
+				      event = "VeryLazy",
+				      build = "deno task --quiet build:fast",
+				      config = function()
+				        require("peek").setup()
+				        vim.api.nvim_create_user_command("PeekOpen", require("peek").open, {})
+				        vim.api.nvim_create_user_command("PeekClose", require("peek").close, {})
+				      end,
+				      keys = {
+				        {
+				          "<leader>cp",
+				          "<cmd>PeekOpen<cr>",
+				          ft = "markdown",
+				          desc = "Markdown Preview",
+				        },
+				      },
+				    },
+				  }
+				  ~~~
+			- On [[MacOS]], [[Brew]] packages Deno:
+				- ~~~sh
+				  brew install deno
+				  ~~~
+				- [^30] On [[Arch]], install the `deno` package.
+			- It shows little upkeep: 39 commits, an open issue from September 28, 2026 about the preview failing to open, and an older issue pointing users to a maintained alternative. Mermaid issues include drawing failures on [[Windows]] and no support for newer diagrams such as `block-beta`, with users asking how to update the bundled Mermaid. [^31]
+			- The report couldn't find its Mermaid version. With Deno to install and pure-Lua previews available, it adds little.
+		- ### [[nvim/Plugin/markview.nvim]] and [[nvim/Plugin/render-markdown.nvim]]
+			- markview.nvim is maintained; its changelog has 29.0.0 on October 8, 2026. It draws Markdown, HTML, LaTeX, Typst and AsciiDoc formatting in [[nvim]], with a hybrid editing mode and split views. [^32]
+			- Its README and docs describe no [[Mermaid]] drawing. It styles a Mermaid block as code. [^33] render-markdown.nvim, which you already use, does the same.
+			- Adding markview.nvim duplicates render-markdown.nvim and still shows no diagrams.
+	- ## Recommended setup
+		- Two steps, and nothing else at first.
+		- Add the text drawing, off until you ask for it:
 			- ~~~lua
+			  -- lua/plugins/mermaid.lua
 			  return {
 			    {
 			      "toboriak/ascii-mermaid.nvim",
@@ -82,348 +343,34 @@ see-also:: [[LazyVim/Q/Does-LazyVim-Have-Any-Option-for-Displaying-Mermaid-Diagr
 			          "<leader>cm",
 			          "<cmd>AsciiMermaidAttach<cr>",
 			          ft = "markdown",
-			          desc = "Attach ASCII Mermaid",
+			          desc = "Mermaid: terminal preview",
 			        },
 			        {
 			          "<leader>cM",
 			          "<cmd>AsciiMermaidToggle<cr>",
 			          ft = "markdown",
-			          desc = "Toggle ASCII Mermaid",
+			          desc = "Mermaid: toggle terminal preview",
 			        },
 			      },
 			    },
 			  }
 			  ~~~
-			- The documented default is `enabled = true`, `auto_attach = true`, a 400 ms edit debounce, and a backend invocation of `mermaid-ascii --ascii -f -`; `:AsciiMermaidToggle`, `:AsciiMermaidRender`, `:AsciiMermaidEnable`, `:AsciiMermaidDisable`, and `:AsciiMermaidAttach` are supplied by the plugin. Setting `auto_attach = false` keeps it out of ordinary Markdown reading until you explicitly attach it.  [^1]
-			- There are **no additional system package-manager steps** required on either of your machines if you use the documented Lazy build hook. If Go is present, the installer builds `github.com/AlexanderGrooff/mermaid-ascii@latest`; otherwise it downloads a prebuilt binary for Linux or macOS, including `arm64`, into the plugin's private `bin/` directory. That is especially clean for chezmoi because the same Lazy spec works on Apple silicon and Arch.  [^1]
-			- From a reading position, the minimum practical interaction is one mapping such as `<leader>cm` the first time you want rendering in the buffer. Once attached, diagrams appear directly underneath their source; unchanged blocks are cache hits. There is no pane switch, browser focus, tmux popup, image transfer, or cursor-position protocol round trip. The plugin's architecture therefore strongly favors both cold and warm latency, although I found **no primary-source benchmark of actual render latency on macOS ARM or Arch**, so I would not put a fabricated millisecond number on it.  [^1]
-			- The backend is not abandoned. `mermaid-ascii` 1.6.2 was released November 17, 2026, with recent flowchart parser fixes.  [^5]
-			- The fidelity caveat matters. The Neovim wrapper says it supports the diagram classes the backend supports, currently flowcharts and sequence diagrams. Its own README explicitly warns that layout quality and syntax coverage are bounded by `mermaid-ascii`.  [^1] For simple architecture `flowchart TD` diagrams this is a strong fit. For sequence diagrams, the backend's current feature documentation still leaves several commonly used Mermaid constructs unimplemented, so this should be viewed as a **fast reader**, not a complete Mermaid reference renderer.
-		- ### Snacks.image: best true-graphics path, but dependency-heavy
-			- Snacks' image module is not merely an image opener. Its current documentation includes document rendering for Markdown, inline placement, floating placement, cursor hover, remote transmission, terminal capability detection, conversion caching, and Mermaid conversion through `mmdc`. The module uses the Kitty Graphics Protocol; Ghostty is explicitly listed as supported. tmux is also explicitly handled: Snacks attempts to enable `allow-passthrough`, while noting that it can require manual configuration.  [^3]
-			- The smallest LazyVim-native configuration is exactly the kind of declarative change you prefer:
-			- ~~~lua
-			  return {
-			    {
-			      "folke/snacks.nvim",
-			      opts = {
-			        image = {},
-			      },
-			    },
-			  }
-			  ~~~
-			- That enables the image module while retaining Snacks' defaults. In document rendering, inline placement is the default when Unicode placeholders are available; floating placement is the fallback when inline is disabled or unsupported. `Snacks.image.hover()` is the documented cursor-oriented API for showing the image under the cursor in a float.  [^3]
-			- If you want it opt-in rather than having Markdown diagrams constantly occupy screen real estate, I would favor hover/manual viewing over always-on inline rendering:
-			- ~~~lua
-			  return {
-			    {
-			      "folke/snacks.nvim",
-			      opts = {
-			        image = {
-			          doc = {
-			            inline = false,
-			            float = false,
-			          },
-			        },
-			      },
-			      keys = {
-			        {
-			          "<leader>ci",
-			          function()
-			            Snacks.image.hover()
-			          end,
-			          ft = "markdown",
-			          desc = "Diagram/Image under cursor",
-			        },
-			      },
-			    },
-			  }
-			  ~~~
-			- The renderer for Mermaid is `mmdc`; Snacks' conversion configuration passes the source to Mermaid CLI and asks it for a transparent rendered file with theme and scale arguments. Snacks also uses ImageMagick for image conversion outside already-usable PNG cases.  [^3]
-			- On both machines, that means:
-			- ~~~sh
-			  npm install -g @mermaid-js/mermaid-cli
-			  ~~~
-			- and on macOS:
-			- ~~~sh
-			  brew install imagemagick
-			  ~~~
-			- while on Arch:
-			- ~~~sh
-			  sudo pacman -S imagemagick
-			  ~~~
-			- Mermaid CLI documents the npm installation and currently depends on Puppeteer; its package metadata lists Puppeteer 25.x. Homebrew's current ImageMagick formula supports Apple silicon, and Arch's current `imagemagick` package is in Extra.  [^8]
-			- This is the central cost of Snacks for Mermaid: **the renderer itself brings browser automation into what is otherwise a terminal-native workflow**. Mermaid CLI documents Puppeteer and has specific guidance for reusing an already installed Chromium by suppressing Puppeteer's Chromium download and supplying a Puppeteer config.  [^9] That is precisely the dependency class you said you would rather avoid.
-			- #### Does it really work through tmux in Ghostty?
-				- **Documented compatibility: yes. Exact-combination proof: strong, but not absolute.** Snacks documents Ghostty and tmux; Ghostty 1.4.0's October 27, 2026 release notes say its Kitty graphics implementation is now complete and specifically discuss faster graphics transfers and Unicode-placeholder rendering.  [^3]
-				- There is also more useful empirical evidence than a simple support matrix. A Snacks image issue investigating tmux rendering reported a clean Ghostty 1.3 development build rendering Unicode-placeholder images correctly inside tmux, while the problematic case was WezTerm's fallback behavior.  [^11] Ghostty itself had a Kitty Unicode-placeholder width bug with tmux in the 1.3 era, but the issue was fixed on development builds before the 1.4 line.  [^12]
-				- That is enough for me to call **Ghostty 1.4 + tmux + Snacks a reasonable supported configuration**, but not enough to claim I reproduced your exact Ghostty 1.4.0 / tmux 3.8a / Snacks `c3c86b1` tuple. I did not find a primary-source test matrix for those exact pins.
-				- There are historical rough edges. A Snacks issue from a macOS Ghostty + tmux setup documented terminal-response escape sequences leaking into the buffer when image handling and tmux passthrough interacted badly.  [^13] Another SSH/tmux report documented incorrect remote tmux/passthrough detection and terminal artifacts.  [^14] These do not prove the bugs persist in your December 2026 versions, but they are reasons I would keep image rendering opt-in.
-				- Scrolling/redraw behavior is materially better with Ghostty's Unicode-placeholder support than with older cursor-position fallback schemes. A Snacks issue about persistent overlapping images under tmux specifically contrasted problematic WezTerm behavior with Ghostty, where images were cleared/replaced correctly.  [^15] Still, Snacks has had open reports involving images failing to redraw after buffer re-entry, so “no redraw bugs” would be too strong a claim.  [^16]
-				- For SSH, Snacks explicitly says remote operation is supported by sending image data rather than assuming the image file exists on the local terminal host.  [^3] That is conceptually much better than browser preview over SSH. The caution is that SSH **plus tmux on one or both ends** has produced environment-detection bugs in practice.  [^14]
-				- Cold rendering is the other weakness. An uncached Mermaid block requires starting `mmdc`, starting or connecting Puppeteer/Chromium, producing output, possibly converting it, and transferring it through the terminal protocol. Snacks caches converted images under its Neovim cache directory, so repeated views can avoid much of that work.  [^3] The Snacks project itself has received requests for a non-Chromium Mermaid renderer specifically because `mmdc` is slow/heavy; that request was not adopted as the default path.  [^18] I found no controlled primary-source benchmark for your exact hardware, so latency comparisons here are architectural rather than measured.
-	- ## Browser and webview previews
-		- ### Existing `markdown-preview.nvim`: lowest-friction high-fidelity fallback
-			- LazyVim's current Markdown extra installs `iamcco/markdown-preview.nvim`, arranges its build/install step, and binds `<leader>cp` to the preview toggle.  [^2] That matters: most alternatives lose points before rendering anything because you have to install, configure, and remember another command.
-			- The plugin renders Markdown in a normal browser, supports Mermaid, updates asynchronously, and synchronizes browser scrolling with Neovim. Its frontend loads a bundled `mermaid.min.js` rather than using whatever Mermaid version your system happens to have.  [^20]
-			- For your pinned install, you reported that bundled Mermaid is 10.2.3. Upstream evidence is consistent with the important conclusion: **the Mermaid dependency is stale**. A March 2024 PR to move to Mermaid 10.9 remained unmerged, later PRs attempted newer 11.x versions, and a 2025 issue explicitly asked for Mermaid 11+ because upstream had effectively stopped updating the embedded version.  [^21]
-			- Setup: **none beyond what you already have**.
-			- Keystrokes: **`<leader>cp`** to start/toggle. That is hard to beat for a real Mermaid render.
-			- What appears: the whole Markdown document in a browser, with Mermaid rendered inline. Scroll synchronization reduces the manual searching you would otherwise need.  [^20] I did not find a documented command that means “open preview and jump specifically to the Mermaid fence currently under the cursor”; the mechanism is document scroll synchronization, not a block-specific Mermaid jump.
-			- tmux and Ghostty are irrelevant to the graphics path because rendering occurs in the browser. That is both a strength and a workflow cost: it avoids terminal graphics bugs but necessarily changes focus/window context unless your window manager layout makes the browser permanently visible.
-			- SSH is less elegant. A browser preview server created on a remote host is not intrinsically visible on your local machine without forwarding or remote browser plumbing. I did not find current first-party SSH-specific ergonomics in this plugin comparable to mdkite's documented tunneling path.
-			- Cold start involves the preview server plus browser launch; warm behavior is better once the browser is already running and static assets are cached. I found no maintained benchmark.
-			- **Verdict:** keep it. Its age is a reason not to make it your only renderer, but not a reason to replace a zero-cost `<leader>cp` fallback.
-		- ### `mdkite.nvim`: the browser preview I would install if replacing the old one
-			- `mdkite.nvim` is the strongest current browser alternative I found. It is pure Lua on the Neovim/server side, depends on `kitehost.nvim`, needs no Node or npm, renders full Markdown, and renders Mermaid inline as interactive SVG with fullscreen expansion, zoom, pan, fit controls, and SVG export. Updates use Server-Sent Events, browser state is updated with DOM diffing, and cursor-to-browser line-level scroll synchronization is documented.  [^23]
-			- Its default Lazy spec is:
-			- ~~~lua
-			  return {
-			    {
-			      "selimacerbas/mdkite.nvim",
-			      dependencies = { "selimacerbas/kitehost.nvim" },
-			      config = function()
-			        require("mdkite").setup({
-			          instance_mode = "takeover",
-			          port = 0,
-			          open_browser = true,
-			          default_theme = "dark",
-			          debounce_ms = 300,
-			        })
-			      end,
-			      keys = {
-			        {
-			          "<leader>cp",
-			          "<cmd>MdKite toggle<cr>",
-			          ft = "markdown",
-			          desc = "Markdown Preview",
-			        },
-			      },
-			    },
-			  }
-			  ~~~
-			- There are no extra OS packages on macOS or Arch beyond a browser. The documented commands are `:MdKite`, `:MdKite start`, `stop`, `refresh`, and `toggle`; the plugin intentionally defines no keymaps itself.  [^23]
-			- The current browser asset loads **Mermaid 12.4.1**, making this dramatically more current than your existing preview's bundled Mermaid.  [^24] It was also active through 2026; the project has undergone a 2.x rename/rewrite rather than merely sitting on an old embedded frontend.  [^23]
-			- The dependency story is unusually good but has one subtle qualification: its browser-side Markdown/Mermaid/KaTeX/highlight libraries are loaded from CDNs and then cached by the browser. The README therefore describes the plugin as having zero external executable dependencies, not as being fully offline/self-contained.  [^23] If you need a fresh machine to preview in an isolated network, that distinction matters.
-			- SSH is better documented than with most peers. It can remain bound to loopback and be reached with:
-			- ~~~sh
-			  ssh -L 8421:localhost:8421 host
-			  ~~~
-			- or can bind externally with a tokenized URL, though the project warns that the latter uses plain HTTP and has corresponding security implications.  [^26]
-			- The first invocation opens the browser; later updates reuse the same tab.  [^23] That gives it a good warm interaction path, though again I found no reliable cross-platform cold-start benchmark.
-			- A particularly interesting optional path is its Rust `mermaid-rs-renderer`, which the project describes as roughly 400× faster than browser Mermaid rendering.  [^23] I would **not** choose that initially for you: it adds another renderer and build tool, and the browser's own Mermaid render is already fast enough for a fallback layer. The claimed multiplier is also the project's benchmark/claim, not a benchmark I independently reproduced.
-			- **Verdict:** if the old `markdown-preview.nvim` starts rejecting newer Mermaid syntax from Quartz/Obsidian documents, this is the browser replacement I would choose.
-		- ### `live-preview.nvim`: credible, lighter than Peek
-			- `live-preview.nvim` uses a Neovim-side server rather than Node/Python, previews Markdown/HTML/AsciiDoc/SVG in a normal browser, and supports Mermaid plus live synchronization. Its project remained active enough to have open feature work in December 2026.  [^27]
-			- A representative Lazy spec is:
-			- ~~~lua
-			  return {
-			    {
-			      "brianhuster/live-preview.nvim",
-			      dependencies = {
-			        "folke/snacks.nvim",
-			      },
-			      keys = {
-			        {
-			          "<leader>cp",
-			          "<cmd>LivePreview start<cr>",
-			          ft = "markdown",
-			          desc = "Markdown Preview",
-			        },
-			      },
-			    },
-			  }
-			  ~~~
-			- `:LivePreview start` is the documented start command.  [^28] You need a modern browser but not `mmdc`, Puppeteer, or ImageMagick.
-			- There have been Mermaid regressions in the project's history, including a 2025 report where Mermaid stopped rendering after another frontend change; the issue trail indicates this class of problem has occurred even though the plugin is substantially more current than iamcco's preview.  [^28] I could not verify the exact Mermaid library version in the current plugin from a primary source, which prevents me from preferring it over mdkite for a Mermaid-centric replacement.
-			- **Verdict:** solid option, but mdkite is better documented for your exact concerns—Mermaid currency, SSH, interactive diagrams, and line-level cursor sync.
-		- ### `peek.nvim`: appealing UI, wrong dependency/maintenance trade-off
-			- Peek provides live Markdown updates, synchronized scrolling, GitHub-style presentation, math, and Mermaid. It requires Deno and defaults toward a webview/browser style workflow. Its installation builds frontend assets with a Deno task.  [^29]
-			- ~~~lua
-			  return {
-			    {
-			      "toppair/peek.nvim",
-			      event = "VeryLazy",
-			      build = "deno task --quiet build:fast",
-			      config = function()
-			        require("peek").setup()
-			        vim.api.nvim_create_user_command("PeekOpen", require("peek").open, {})
-			        vim.api.nvim_create_user_command("PeekClose", require("peek").close, {})
-			      end,
-			      keys = {
-			        {
-			          "<leader>cp",
-			          "<cmd>PeekOpen<cr>",
-			          ft = "markdown",
-			          desc = "Markdown Preview",
-			        },
-			      },
-			    },
-			  }
-			  ~~~
-			- On macOS, Deno is available as:
-			- ~~~sh
-			  brew install deno
-			  ~~~
-			- Homebrew currently packages Deno directly.  [^30] On Arch, install the distribution's `deno` package.
-			- The maintenance signals are not attractive relative to alternatives. The repository had only 39 commits at the time of the current crawl, a September 28, 2026 open issue reported preview opening trouble under another installation method, and an earlier issue explicitly pointed users toward a maintained alternative. Mermaid-specific open issues include Windows rendering failures and inability to render newer constructs such as `block-beta`; users were asking how to update the embedded Mermaid version.  [^31]
-			- I could not verify an exact current Mermaid version from a primary source. Given that uncertainty, the extra Deno runtime, and the availability of pure-Lua current alternatives, Peek does not improve your setup enough to justify itself.
-		- ### Markview and render-markdown: useful previews, not Mermaid renderers
-			- `markview.nvim` is actively maintained—its changelog includes 29.0.0 dated October 8, 2026—and provides rich in-Neovim Markdown/HTML/LaTeX/Typst/AsciiDoc rendering, hybrid editing, split views, and Unicode-based presentation.  [^32]
-			- However, I found **no current documented Mermaid diagram renderer** in its README or integration documentation. Its Markdown code-block rendering is presentation of the block, not execution of Mermaid into a graph.  [^33] That makes it analogous to your existing `render-markdown.nvim` for this question: useful for making prose/code attractive, but not the missing diagram renderer.
-			- Adding Markview would therefore add overlap without solving the requirement that prompted the research.
-	- ## Image plugins and custom graphical paths
-		- ### `diagram.nvim` + `image.nvim`: excellent manual-hover UX, but redundant in your stack
-			- `diagram.nvim` is perhaps the closest direct competitor to Snacks for your intended interaction. It extracts Mermaid from Markdown, invokes `mmdc`, uses `image.nvim` to display the result, caches render results, and exposes `show_diagram_hover()`. Its README specifically documents a manual-only configuration where automatic rendering is disabled and a single key while the cursor is anywhere inside a Mermaid block opens the rendered diagram in a dedicated Neovim tab; `q` or Escape closes it.  [^34]
-			- A literal Lazy spec is:
-			- ~~~lua
-			  return {
-			    {
-			      "3rd/diagram.nvim",
-			      dependencies = {
-			        { "3rd/image.nvim", opts = {} },
-			      },
-			      opts = {
-			        events = {
-			          render_buffer = {},
-			          clear_buffer = { "BufLeave" },
-			        },
-			        renderer_options = {
-			          mermaid = {
-			            theme = "dark",
-			            scale = 2,
-			          },
-			        },
-			      },
-			      keys = {
-			        {
-			          "<leader>cd",
-			          function()
-			            require("diagram").show_diagram_hover()
-			          end,
-			          mode = "n",
-			          ft = { "markdown" },
-			          desc = "Show Mermaid diagram",
-			        },
-			      },
-			    },
-			  }
-			  ~~~
-			- Mermaid requires `mmdc`, so the same npm/Puppeteer installation applies; `image.nvim`'s normal Kitty path also expects ImageMagick.  [^34] Thus the OS setup is again:
-			- ~~~sh
-			  npm install -g @mermaid-js/mermaid-cli
-			  
-			  # macOS
-			  brew install imagemagick
-			  
-			  # Arch
-			  sudo pacman -S imagemagick
-			  ~~~
-			- `image.nvim` has done substantial tmux work. Its README says Kitty Graphics through tmux now works well, and its 2025–2026 changelog includes image clipping while scrolling, render-at-cursor/popup support, clearing/rerendering on suspend/resume, a fix for images appearing across tmux session switches, an SSH pixel-dimension fallback, and a fix for consecutive images drawing on top of each other.  [^36] Those fixes are useful evidence both of capability and of the failure modes image-in-terminal plugins have to manage.
-			- The weakness for your exact setup is that `image.nvim` primarily documents **Kitty + tmux**, not Ghostty + tmux. Ghostty implements the same graphics protocol, so compatibility is a reasonable inference, but I found less direct primary evidence for this exact combination than I found for Snacks. Ghostty 1.4's complete Kitty protocol implementation strengthens the inference.  [^37]
-			- Because Snacks is already in your LazyVim stack and already has a Mermaid converter plus Ghostty-specific detection, I would not add two plugins to obtain an interaction Snacks can nearly provide by itself.
-		- ### `mermaider.nvim`: specialized, but strictly more moving parts than Snacks
-			- `mermaider.nvim` renders `.mmd` files and Markdown Mermaid fences using Mermaid CLI, caches output by content hash, and displays PNGs with `image.nvim`. It provides `:MermaidToggle`, a default `<leader>mt`, block-specific render commands, inline mode, and split mode.  [^38]
-			- ~~~lua
-			  return {
-			    {
-			      "lancekrogers/mermaider.nvim",
-			      dependencies = { "3rd/image.nvim" },
-			      ft = { "mmd", "mermaid", "markdown" },
-			      opts = {},
-			    },
-			  }
-			  ~~~
-			- Its documented prerequisites are Node/npx, Mermaid CLI, ImageMagick, and a functional `image.nvim` graphics backend. The README explicitly names Kitty and WezTerm, not Ghostty.  [^38]
-			- That means it has no meaningful dependency advantage over Snacks, adds another image stack, and has weaker direct evidence for your terminal. I would not select it.
-		- ### Plain `image.nvim` Markdown integration
-			- `image.nvim` itself can integrate with Markdown images and has added cursor-only popup rendering, but it does not turn Mermaid source into an image by itself; something still has to run a Mermaid renderer.  [^40] Once `diagram.nvim`, `mermaider.nvim`, or your own glue is added to supply that renderer, you are back to the dependency comparisons above.
-		- ### Render current block to PNG and show in a tmux popup
-			- This is technically straightforward but loses badly on your “defaults before customization” criterion. You would need custom code to:
-			- 1. find the enclosing Mermaid fence,
-			- 2. write it to a temporary `.mmd`,
-			- 3. call `mmdc`,
-			- 4. choose an image viewer,
-			- 5. open a tmux popup or Ghostty surface,
-			- 6. clean the temporary files and deal with focus/resizing.
-			- It still pays the same Puppeteer/Chromium cost as Snacks and `diagram.nvim`, while duplicating extraction, caching, error handling, and terminal-image logic those plugins already implement. Mermaid CLI itself supports direct PNG/SVG/PDF generation and basic fenced-Markdown conversion, so the renderer piece is easy; the Neovim/tmux UX is the custom work.  [^8]
-			- I therefore rank this below the packaged image solutions.
-		- ### Ghostty split
-			- A Ghostty split is similarly unattractive for this particular goal. It would move you out of the Neovim/tmux pane abstraction you deliberately use, requires terminal-specific orchestration, and still needs either a browser or image viewer in the new surface. It trades one keystroke path for a custom Ghostty IPC workflow and becomes harder to share with a generic remote SSH host.
-		- ### Obsidian URI
-			- Opening the Markdown in Obsidian gives you a mature Mermaid renderer and exact document context, but it is a local-GUI escape hatch rather than a LazyVim reading enhancement. On your local Macs/Linux desktops it can be useful as a “full-document rendered truth” fallback; over ordinary SSH there is no comparable local-file assumption unless the same vault is independently synchronized to the client.
-			- It also gives you no dependency win versus your already-installed browser preview: both are external-GUI context switches, and `<leader>cp` already gives you a one-command path from LazyVim. I would not add an Obsidian URI keymap solely for diagrams.
-	- ## Mermaid-to-text alternatives
-		- ### `mermaid-ascii`: mature enough to be useful, not a full Mermaid implementation
-			- `mermaid-ascii` is the standout here because there is now a Neovim wrapper designed for fenced blocks. The backend is a Go program, publishes binaries for the platforms you care about, and its November 2026 release activity shows it is not merely an old experiment.  [^1]
-			- Its advantages over image rendering are fundamental:
-			- no terminal graphics protocol;
-			- no ImageMagick;
-			- no Puppeteer/Chromium;
-			- no browser;
-			- no tmux passthrough;
-			- no SSH graphics forwarding;
-			- text naturally scrolls and redraws with the Neovim window;
-			- unchanged blocks can be served from the plugin cache.  [^1]
-			- This is why it wins your ranking despite lower fidelity.
-		- ### `beautiful-mermaid`: attractive engine, no equally clean LazyVim path
-			- `beautiful-mermaid` is another interesting renderer because it is DOM-free TypeScript and can produce SVG as well as ASCII/Unicode output. The project supports several diagram families, including flowcharts and sequence diagrams, and advertises fast synchronous rendering. It remained under development in 2026.  [^42]
-			- The problem is integration. I did not find a comparably mature LazyVim plugin that gives you the specific “fence under cursor → terminal text in float/virt-lines” path with no Node/Bun glue. Using it directly would mean adding a JS runtime and writing extraction/display code. That is the opposite of your preference for plugin defaults and declarative configuration.
-			- It may become the more capable terminal-text engine eventually, but today `ascii-mermaid.nvim` is the better product-level choice.
-		- ### Why a float is not necessarily better than virtual lines
-			- For your reading workflow, an ASCII float sounds appealing because it hides the graph after dismissal, but it introduces custom integration unless the plugin already owns that UX. `ascii-mermaid.nvim`'s virtual lines are native Neovim text and therefore inherit scrolling, clipping, pane switching, tmux, and SSH behavior without special graphics handling.  [^1]
-			- I would start with its built-in overlay semantics rather than writing a float wrapper. If you find the overlay too noisy, keeping `auto_attach = false` gets most of the “hover only when wanted” property without adding imperative code.
-	- ## Recommended configuration
-		- I would deploy this as a **two-tier reader** and change nothing else initially.
-		- First, add terminal-native ASCII as an explicit opt-in:
-		- ~~~lua
-		  -- lua/plugins/mermaid.lua
-		  return {
-		    {
-		      "toboriak/ascii-mermaid.nvim",
-		      ft = "markdown",
-		      build = "./scripts/install_backend.sh",
-		      opts = {
-		        auto_attach = false,
-		      },
-		      keys = {
-		        {
-		          "<leader>cm",
-		          "<cmd>AsciiMermaidAttach<cr>",
-		          ft = "markdown",
-		          desc = "Mermaid: terminal preview",
-		        },
-		        {
-		          "<leader>cM",
-		          "<cmd>AsciiMermaidToggle<cr>",
-		          ft = "markdown",
-		          desc = "Mermaid: toggle terminal preview",
-		        },
-		      },
-		    },
-		  }
-		  ~~~
-		- That configuration has no platform conditional and lets the plugin install the correct backend binary for macOS ARM64 or Linux automatically.  [^1]
-		- Then retain LazyVim's existing:
-		- ~~~text
-		  <leader>cp
-		  ~~~
-		- for the browser-fidelity path. LazyVim already defines that toggle through its Markdown extra.  [^2]
-		- The resulting reading workflow is:
-		- **Simple flowchart or sequence diagram:** cursor anywhere in the Markdown file → `<leader>cm` once for that buffer → read the terminal rendering inline. No external focus change, and subsequent unchanged diagrams are cached.  [^1]
-		- **ASCII renderer rejects syntax or layout is ambiguous:** `<leader>cp` → browser preview with the real Mermaid engine.  [^2]
-		- If your documents begin using Mermaid syntax newer than the bundled version in `markdown-preview.nvim`, replace only that second layer with `mdkite.nvim`, mapped to the same `<leader>cp`. Its current frontend uses Mermaid 12.4.1 and retains a browser-only, no-Node server architecture.  [^24]
-		- I would **not install `mmdc` or ImageMagick yet**. The terminal-text + existing-browser combination covers both the “fastest glance” and “full-fidelity truth” cases while adding only one small backend executable. `mmdc`'s Puppeteer dependency is a disproportionate cost if graphical inline rendering is merely a third way of seeing a diagram you can already see through the browser.  [^8]
-		- If, after using that setup, you decide that a real graphical diagram **inside the current Neovim/tmux reading surface** is materially better than ASCII, then enable Snacks.image as the third layer rather than installing `diagram.nvim`/`image.nvim`. It is already part of your ecosystem, documents Ghostty directly, handles Unicode placeholders and SSH, and already has the Mermaid conversion hook.  [^3]
-	- ## What I could and could not verify
-		- I could verify from primary sources that Ghostty 1.4.0 implements the Kitty graphics protocol comprehensively, that Snacks explicitly supports Ghostty and tmux passthrough, that its Mermaid renderer shells out to `mmdc`, and that Mermaid CLI currently depends on Puppeteer. I also found real issue evidence of Ghostty+tmux Unicode-placeholder rendering working in a Snacks investigation, plus historical Ghostty/tmux and SSH/tmux failure reports.  [^37]
-		- I **did not find an upstream automated test or maintainer statement covering your exact pinned quartet** of Ghostty 1.4.0, tmux 3.8a, Neovim 0.13.0, and Snacks commit `c3c86b1`. Accordingly, “supported and strongly evidenced” is justified; “personally tested and artifact-free on exactly those versions” is not.
-		- I could verify that `image.nvim` has specific fixes for scroll clipping, tmux-session image leakage, overlapping consecutive images, terminal-size-query failure, and SSH pixel-dimension fallback.  [^47] I could **not** find equivalent explicit Ghostty-specific support language in `image.nvim`; its README's strongest direct terminal claim is Kitty + tmux.  [^36]
-		- I could verify that LazyVim currently supplies the existing `<leader>cp` `markdown-preview.nvim` integration and that upstream Mermaid-version upgrade work has been stale/unmerged.  [^2] I did **not independently extract a version string of 10.2.3 from the minified frontend bundle**; that exact version is part of your pinned-install description. The repository evidence supports the broader conclusion that the embedded Mermaid is several generations behind current Mermaid.
-		- I could verify `mdkite.nvim`'s current source reference to Mermaid 12.4.1, its SSH-tunnel instructions, and its zero-Node server architecture.  [^24] I could not verify how reliably its CDN-loaded frontend works on a machine that has never cached the assets and is subsequently fully offline.
-		- I could verify current `mermaid-ascii` release activity and the Neovim wrapper's cache/install/SSH design.  [^1] I could **not establish a universal percentage of Mermaid files that it will render correctly today**; older corpus experiments are already stale because the backend gained significant syntax support afterward. Its documented unsupported sequence constructs remain the more useful limitation.
-		- Finally, I found no trustworthy primary-source benchmark comparing **cold and cached end-to-end latency** across `mermaid-ascii`, `mmdc`, Snacks, browser Mermaid, Peek, and mdkite on Apple silicon or Arch. Any exact timing numbers would therefore be invented. The defensible ordering is architectural: a cached in-process/virtual-text result has the fewest moving parts; a small native CLI spawn is next; an already-open browser running Mermaid is generally a warmer path; and a fresh `mmdc` invocation that launches Puppeteer/Chromium has the heaviest cold path. The cache behavior of `ascii-mermaid.nvim`, Snacks, `diagram.nvim`, and `mermaider.nvim` is documented, but the elapsed-time consequences are machine-dependent.  [^1]
-	- ## Footnotes
+			- The same spec works on both machines; the plugin installs the right binary for [[MacOS]] ARM64 or Linux. [^1] `<leader>cm` is [[mason.nvim]] in [[LazyVim]], so pick another key, such as `<leader>uM`.
+		- Keep LazyVim's `<leader>cp` for the browser. LazyVim's markdown extra maps it. [^2]
+		- Reading then goes:
+			- A simple flowchart or sequence diagram: press the key once in the buffer and read the drawing under each block. Your focus stays put, and unchanged diagrams come from the cache. [^1]
+			- [[mermaid-ascii]] can't parse the syntax, or the layout is unclear: `<leader>cp` shows the diagram drawn by [[Mermaid]] in the browser. [^2] [^20]
+		- If your notes start using Mermaid newer than [[nvim/Plugin/markdown-preview.nvim]]'s copy, map [[nvim/Plugin/mdkite.nvim]] to `<leader>cp` in its place. Its page uses Mermaid 12.4.1 and needs only a browser. [^24] [^23]
+		- Hold off on [[Mermaid/mmdc]] and [[ImageMagick]]. Text plus the browser covers both the quick look and the full drawing with one small binary added. [[Puppeteer]] is a large cost for a third way to see a diagram the browser already shows. [^8]
+		- If you later want real images in the pane, turn on [[nvim/Plugin/snacks.nvim]]'s image module. It is already loaded, documents [[Ghostty]], handles Unicode placeholders and [[ssh]], and converts Mermaid already. [^3]
+	- ## What the report could and could not check
+		- Checked in primary sources: [[Ghostty]] 1.4.0 implements the [[Kitty/Graphics/Protocol]] in full; [[nvim/Plugin/snacks.nvim]] supports Ghostty and [[tmux]] passthrough; its [[Mermaid]] conversion runs mmdc; [[Mermaid/mmdc]] depends on [[Puppeteer]]. Issue reports show Ghostty with tmux drawing placeholder images correctly in a snacks.nvim investigation, and earlier bugs with Ghostty and tmux and with [[ssh]] and tmux. [^37] [^3] [^18] [^8] [^11] [^13] [^14]
+		- Unchecked: no upstream test or maintainer statement covers Ghostty 1.4.0, tmux 3.8a, [[nvim]] 0.13.0 and snacks.nvim `c3c86b1` together. The evidence supports "works"; nobody has shown it free of artifacts on those versions.
+		- Checked: [[nvim/Plugin/image.nvim]] has fixes for clipping while scrolling, images showing across tmux sessions, consecutive images overlapping, failed terminal size queries, and pixel sizes over SSH. [^47] [^36] Unchecked: image.nvim's README names [[Kitty]] with tmux and says nothing specific about Ghostty. [^36]
+		- Checked: [[LazyVim]] maps `<leader>cp` to [[nvim/Plugin/markdown-preview.nvim]], and the work to update its Mermaid has sat unmerged. [^2] The report didn't read the 10.2.3 version string from the bundle itself; that came from the question. The repository shows the bundled Mermaid is several versions behind.
+		- Checked: [[nvim/Plugin/mdkite.nvim]]'s page loads Mermaid 12.4.1, its README gives SSH tunnel steps, and it runs without [[NodeJS]]. [^24] Unchecked: whether its CDN-loaded page works on a machine that has never cached it and is offline.
+		- Checked: [[mermaid-ascii]]'s recent releases and the plugin's caching, install and SSH design. [^1] Unchecked: what share of real Mermaid files it draws correctly; older tests predate its newer syntax support.
+		- No trusted benchmark compares first and cached drawing times for mermaid-ascii, mmdc, snacks.nvim, browser Mermaid, [[nvim/Plugin/peek.nvim]] and mdkite.nvim on Apple silicon or [[Arch]], so the report gives no timings. By how many parts each one runs: a cached drawing in Neovim is quickest, then starting a small binary, then a browser already open, and slowest a fresh mmdc that starts [[Chrome/ium]] through Puppeteer. The caching in [[nvim/Plugin/ascii-mermaid.nvim]], snacks.nvim, [[nvim/Plugin/diagram.nvim]] and [[nvim/Plugin/mermaider.nvim]] is documented; the times depend on the machine. [^1] [^3] [^34] [^38]
 	- ## Footnotes
 		- [^1]: https://github.com/toboriak/ascii-mermaid.nvim
 		- [^2]: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/plugins/extras/lang/markdown.lua
