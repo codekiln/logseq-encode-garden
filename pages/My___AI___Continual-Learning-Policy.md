@@ -79,6 +79,10 @@ see-also:: [[My/Principle/Own-the-System-Around-the-Models]], [[Idea/Preferences
 	- ## Move task-specific guidance into skills
 		- codekiln, [[2026-12-18 Fri]]: "in general, i think we need to move more out of global context into skills."
 		- The startup instructions keep only what applies to nearly every session. Guidance that only one kind of task needs goes into a skill. A skill's `description` is all a session reads at start; its body loads only when the task comes up.
+		- The move also makes the evals cheaper. codekiln, [[2026-12-18 Fri]]: "i think moving from agents.md into skills might also help with evals possibly."
+			- A skill is a unit with its own eval cases, so a change to a skill reruns only its cases. That is the efficient check that "Widening the test" asks for.
+			- Whether an agent loaded a skill shows in its transcript, so a script can check that the guidance was found, apart from whether it was followed.
+			- A paragraph in the startup instructions reaches every session, so testing a change to it takes a broad run.
 		- How an agent decides which a paragraph is:
 			- Keep it in the startup instructions when most sessions need it, whatever the task, or when it must stop an agent from doing something it would otherwise do unasked, such as deleting codekiln's uncommitted files or picking Herdr. A skill that loads only for its task cannot stop an action the agent never thought of as that task.
 			- Move it when it names a task that some sessions never touch, such as drafting a message for someone else, committing a `mise.lock`, or messaging another agent session. Its target is an existing skill whose `description` already names the task, or a new skill named for the task.
