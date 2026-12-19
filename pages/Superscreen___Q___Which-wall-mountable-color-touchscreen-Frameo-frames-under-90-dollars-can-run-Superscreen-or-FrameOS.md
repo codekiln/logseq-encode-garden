@@ -32,6 +32,11 @@ see-also:: [[FrameOS/Q/What-open-source-software-besides-FrameOS-or-frames-with-
 			- 5. [Walmart: onn. 10.1-inch black Frameo frame](https://www.walmart.com/ip/19925459443), $68.77 before tax on Dec. 19. Fallback when arrival matters more than evidence.
 				- Hardware: 10.1 inches, Android 11 on paper, looks like a picture frame out of the box.
 				- Custom software: not in the Wes Bos index. [Frameo documents a USB debugging toggle](https://support.frameo.com/hc/en-us/articles/6126183308434--How-to-Enable-ADB-on-Your-Frame), but no owner record shows this SKU installing a Home app.
+			- 6. [Frameo 10.1-inch Digital Picture Frame, Amazon B0BYHJ1NXT](https://www.amazon.com/dp/B0BYHJ1NXT), about $60. A cautionary candidate: price and delivery unverified, because Amazon blocked the check.
+				- One record: an owner in the unmerged [photo-frame-dashboard PR #356](https://github.com/wesbos/photo-frame-dashboard/pull/356) reports that this listing shipped a SOMY / DPF M10R7 on firmware `M10R7_20251110`: [[Allwinner]] A33, Android 6.0.1, 1280×800, WebView 106.
+				- Access: Frameo Settings → About → Beta Program → ADB access gave USB ADB over a USB-A to USB-C cable, and the firmware ships `su 0` for a root shell. The KISS launcher and Firefox ran.
+				- Likely fine for a Home HQ or Superscreen kiosk. FrameOS won't run, because Android 6 is below its Android 7 minimum.
+				- Risk: the same model on firmware `M10R7_20260313` (Amazon B0F33714J4, in the [device index](https://github.com/wesbos/photo-frame-dashboard/blob/main/docs/devices.md)) had no USB ADB and needed an SD-card boot patch. Check the firmware string under Frameo → About before starting.
 		- ### Near misses
 			- PF1508 / Anna Bella 15.6": Android 15, Allwinner A333, persistent USB ADB through its factory test screen, kiosk compatible, but about $94.99, over $90.
 			- Frameo "Digital Photo Frame 159K" 15.6": RK3326, Android 8.1, ADB only over TCP after a boot-image patch; sold only in the UK and Canada.
