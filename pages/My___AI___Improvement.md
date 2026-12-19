@@ -3,6 +3,7 @@ see-also:: [[Logseq/Entity/AI/Improvement]], [[My/AI/Rule]]
 - Each page under this namespace records one change I asked an agent to make to how my agents work. This page is the weekly review: one heading per week, newest first, and one line per improvement. The agent that adds a page adds its line here. [[Logseq/Entity/AI/Improvement]] says how a page is named and shaped.
 - Improvements that affect only my work are logged in my private work garden instead.
 - ## Week of [[2026-12-14 Mon]] (2026-W51)
+	- [[My/AI/Improvement/26/12/19-Lsg-Agents-Claim-Issues-Without-Comments]]: `lsg` agents count an assignee, a draft pull request or a branch named for an issue as a claim, and claim without comments.
 	- [[My/AI/Improvement/26/12/19-Main-Manager-Wakes-the-Fleet]]: each computer's main manager wakes the other agents by message after a usage limit resets, and a timer wakes it after a suspend.
 	- [[My/AI/Improvement/26/12/19-Failed-Seat-Start-Is-Recorded-in-the-Garden]]: a failed macOS start of `tmux:ai-lazyvim` is recorded in this garden, and a private copy of the task is not the fix.
 	- [[My/AI/Improvement/26/12/19-ChatGPT-Deep-Research-Runs-From-a-Garden-Page]]: Deep Research runs from one garden page, and its skill only points there.
