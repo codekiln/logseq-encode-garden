@@ -3,7 +3,7 @@ date:: [[2026-12-19 Sat]]
 week:: 2026-W51
 
 - ## What changed
-	- Before an agent starts a `lsg` issue, `mise run work:claim` now counts an assignee and a branch named for the issue as a claim, beside the open or draft pull request it already counted. The task posts no comment when it claims or releases an issue.
+	- Before an agent starts a `lsg` issue, `mise run work:claim` now counts an assignee and a branch named for the issue as a claim, beside the open or draft pull request it already counted. A branch counts only while it has an open pull request or its last commit is less than eight hours old, because a crash or a suspend leaves branches behind; an assignee holds the issue until someone removes it. The task posts no comment when it claims or releases an issue.
 	- The `lsg` rule asks an agent to claim with a `ghi-<issue>-<short-name>` branch and an early draft pull request, and to write a comment only when it hands an issue to someone else.
 - ## Why
 	- I run `lsg` agents on more than one computer, and they must not start the same issue twice. The state GitHub already holds, a pull request, a branch or an assignee, is the claim; a comment adds noise, and the repository is public, so nothing about the computer an agent runs on belongs there.
