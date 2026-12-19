@@ -4,6 +4,7 @@ see-also:: [[Logseq/Entity/AI/Improvement]], [[My/AI/Rule]]
 - Improvements that affect only my work are logged in my private work garden instead.
 - ## Week of [[2026-12-14 Mon]] (2026-W51)
 	- [[My/AI/Improvement/26/12/19-Lsg-Agents-Claim-Issues-Without-Comments]]: `lsg` agents count an assignee, a draft pull request or a branch named for an issue as a claim, and claim without comments.
+	- [[My/AI/Improvement/26/12/19-Main-Manager-Wakes-the-Fleet]]: each computer's main manager wakes the other agents by message after a usage limit resets, and a timer wakes it after a suspend.
 	- [[My/AI/Improvement/26/12/19-Failed-Seat-Start-Is-Recorded-in-the-Garden]]: a failed macOS start of `tmux:ai-lazyvim` is recorded in this garden, and a private copy of the task is not the fix.
 	- [[My/AI/Improvement/26/12/19-ChatGPT-Deep-Research-Runs-From-a-Garden-Page]]: Deep Research runs from one garden page, and its skill only points there.
 	- [[My/AI/Improvement/26/12/19-Startup-Rule-Quotes-Its-Garden-Pages]]: each section of my startup rule that restates a garden rule quotes its page's first bullet, checked, so a rule is written once.
