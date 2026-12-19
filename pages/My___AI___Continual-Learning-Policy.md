@@ -58,10 +58,10 @@ see-also:: [[My/Principle/Own-the-System-Around-the-Models]], [[Idea/Preferences
 			- The results table shows each harness and model's rate of unnecessary questions beside its pass rate, and the routing above uses both.
 		- Today's baseline: the garden holds four Decision pages, all filed on [[2026-12-18 Fri]], all still `status:: open`.
 	- ## Pruning
-		- The always-on global rules, `overview.md` in the dotfiles, are 2,119 words that every session in every harness reads. Each paragraph there has to earn its place.
-		- The test is an ablation: run a rule's eval cases with the rule removed. `merge-into-open-nvim-buffer` already runs each agent with the design and without it. When every harness and model in use passes without the rule, the rule has stopped earning its keep. The Hatchery essay predicts this: written guidance helped weaker models and did nothing measurable for the strongest.
+		- The global startup instructions, `overview.md` in the dotfiles, are 2,119 words that every session in every harness reads. Each paragraph there has to earn its place.
+		- The test: run a rule's eval cases with the rule removed. `merge-into-open-nvim-buffer` already runs each agent with the design and without it. When every harness and model in use passes without the rule, the rule has stopped earning its keep. The Hatchery essay predicts this: written guidance helped weaker models and did nothing measurable for the strongest.
 		- What an agent then does, most likely first:
-			- Move the paragraph out of the always-on rules. Its garden page stays, with codekiln's words and the date.
+			- Move the paragraph out of the startup instructions. Its garden page stays, with codekiln's words and the date.
 			- Delete prose that a mechanical check now enforces.
 			- Delete a check that tests what another check already tests.
 		- A rule with no case and no example is a candidate too: write its case, or name it in the weekly numbers as unproven.
@@ -81,14 +81,14 @@ see-also:: [[My/Principle/Own-the-System-Around-the-Models]], [[Idea/Preferences
 		- Per change to a rule, skill or check: the cases it touches, on at least two harnesses. Every run counts against the eval budget below, and a harness whose cap is spent is skipped.
 		- Weekly, inside a tend run codekiln already starts: the free checks and the counts. On dotfiles issue 85 codekiln asked for no scheduled task until a step has run by hand about fifteen times, so the policy adds no scheduler.
 		- Per new model or harness: the whole suite once.
-		- Quarterly: the ablation runs for pruning.
+		- Quarterly: the removal tests for pruning.
 		- codekiln's cost: nothing new to read except one line of numbers a week.
 	- ## How to tell it is working
 		- Repeat corrections: how often codekiln corrects a fault that already has a case. This should fall toward zero.
 		- Questions reaching codekiln each week, and the share graded as defects. Both should fall.
 		- Pass rate for each harness and model, and the gap between the best and the worst. A small gap means a model can be swapped.
 		- The share of the week's improvements whose "How it is checked" names a test or an eval. Today four of fourteen say there is no mechanical check.
-		- The word count of the always-on rules. It should stay level or fall while pass rates hold.
+		- The word count of the startup instructions. It should stay level or fall while pass rates hold.
 	- ## What to build first
 		- The count of questions and Decision pages, because it needs no model and gives the baseline.
 		- The harness argument and results table, which dotfiles issue 699 has started.
@@ -99,15 +99,21 @@ see-also:: [[My/Principle/Own-the-System-Around-the-Models]], [[Idea/Preferences
 		- The cap: eval runs on a harness use at most 5% of codekiln's usage of that harness on the same day, measured against that harness's seat or plan limits.
 		- Runs go to harnesses in codekiln's order of preference: [[Claude/Code]], then [[Codex/CLI]], then [[CursorAI/CLI]], then [[GitHub/CoPilot/CLI]]. A case that needs only one harness runs on the first with headroom. A case that must run on several harnesses, such as a new model's whole-suite run, runs on each harness that has headroom and reports the rest as not run.
 		- ### How the tend run measures daily usage
+			- An agent never asks codekiln about usage. codekiln, [[2026-12-18 Fri]]: "i must not get prompted by a dumb ai that they don't have a tool to check their usage. the canonical way to check usage is to use my regular logged in chrome and check usage if they don't have a tool. maybe there will eventually be a cli for this."
 			- Every harness reports usage as a share of a limit, so the run records `used_percent` for each harness's window at the start of the local day, before and after each eval run, and when it checks a cap. Daily usage is the day's rise in `used_percent`; eval usage is the sum of the rises across eval runs; codekiln's own usage is the difference. The cap is met when eval usage reaches 5% of the day's total rise. A day on which codekiln has used nothing has a cap of nothing, so evals wait for a day codekiln works.
-			- Where each number comes from, per the research in [[ChatGPT/Deep Research/Report/26/09/Autonomous Usage-Quota Discovery for Claude Code, Codex CLI, GitHub Copilot CLI, and Cursor Agent]]. None of these calls makes a model request:
-				- | Harness | Billing | Source of used percent |
-				  |---|---|---|
-				  | [[Claude/Code]] | Seat | The `rate_limits.five_hour` and `rate_limits.seven_day` `used_percentage` fields that Claude Code sends to a configured status-line command, which a small command copies to a cache file. It is only as fresh as the last session. For a one-shot read the research names Anthropic's OAuth usage endpoint, which is private |
-				  | [[Codex/CLI]] | Seat | `codex app-server` over stdio, request `account/rateLimits/read`: `usedPercent`, `windowDurationMins` and `resetsAt` for the five-hour and weekly windows. Keep the window length from the reply, because it varies by plan |
-				  | [[CursorAI/CLI]] | Seat | No command in `cursor-agent` reports plan usage. Its `/usage` shows activity such as lines edited, not plan use. An individual seat is read from the Settings usage page in a signed-in browser profile, and a Cursor Enterprise team has the Admin API `POST /teams/spend`. Cursor is third in the order, so this gap costs little: when the usage cannot be read, Cursor gets no eval runs |
-				  | [[GitHub/CoPilot/CLI]] | Pay per use | Monthly GitHub AI Credits, read with `gh api /users/<login>/settings/billing/ai_credit/usage`, which returns the credits used. `copilot --help` also lists `billing` and `limits` subcommands, which the first build should try before the API |
-			- `aistat`, an open-source Go CLI named in the research, already reads Claude, Codex and Copilot as `used_percent` JSON, so the first build can wrap it and add Cursor. The research marks several of its sources as private endpoints that can change, so the tend run treats an unreadable harness as having no headroom and logs it.
+			- The agent reads each number from the first of these that the harness has:
+				- 1. The harness's own CLI or API, which makes no model request.
+				- 2. The harness's usage page, opened in codekiln's regular signed-in Chrome through the Claude in Chrome tools (`mcp__claude-in-chrome__*`, and the `chrome-browser` skill). The agent reads the percentages off the page. It never asks codekiln to open the page or read it out.
+				- When a CLI for a harness appears, it replaces that harness's browser step.
+			- If the browser step fails, such as a page that will not load or a signed-out session, the agent skips eval runs on that harness for the rest of the day and lists the harness and the failure in the tend summary. It does not ask codekiln. A harness whose usage cannot be read has no headroom.
+			- Where each number comes from, per the research in [[ChatGPT/Deep Research/Report/26/09/Autonomous Usage-Quota Discovery for Claude Code, Codex CLI, GitHub Copilot CLI, and Cursor Agent]]. The CLI or API source makes no model request; the usage page is the fallback:
+				- | Harness | Billing | CLI or API source | Usage page in codekiln's Chrome |
+				  |---|---|---|---|
+				  | [[Claude/Code]] | Seat | The `rate_limits.five_hour` and `rate_limits.seven_day` `used_percentage` fields that Claude Code sends to a configured status-line command, which a small command copies to a cache file. It is only as fresh as the last session. Anthropic's OAuth usage endpoint is private | [Settings, Usage](https://claude.ai/settings/usage): progress bars for the five-hour session and the weekly limit. The page does not refresh itself; use its refresh icon next to "Last updated" |
+				  | [[Codex/CLI]] | Seat | `codex app-server` over stdio, request `account/rateLimits/read`: `usedPercent`, `windowDurationMins` and `resetsAt` for the five-hour and weekly windows. Keep the window length from the reply, because it varies by plan | [Codex usage settings](https://chatgpt.com/codex/settings/usage): remaining five-hour and weekly allowance, reset times and credit balance. Sign in with the ChatGPT account Codex uses. The API dashboard at platform.openai.com/usage is a different system and is not the one |
+				  | [[CursorAI/CLI]] | Seat | None. `/usage` in `cursor-agent` shows activity such as lines edited, not plan use. A Cursor Enterprise team has the Admin API `POST /teams/spend` | [Dashboard, Usage](https://cursor.com/dashboard/usage) for requests and tokens, and [Dashboard, Spending](https://cursor.com/dashboard/spending) for the pools and the reset date. Which bars show depends on the plan |
+				  | [[GitHub/CoPilot/CLI]] | Pay per use | Monthly GitHub AI Credits, read with `gh api /users/<login>/settings/billing/ai_credit/usage`, which returns the credits used. `copilot --help` also lists `billing` and `limits` subcommands, which the first build should try before the API | [GitHub billing settings](https://github.com/settings/billing), then "AI usage" in the side bar: credits consumed and cost by model for the month, per [GitHub's page on monitoring AI credits usage](https://docs.github.com/en/copilot/how-tos/manage-and-track-spending/monitor-ai-usage) |
+			- `aistat`, an open-source Go CLI named in the research, already reads Claude, Codex and Copilot as `used_percent` JSON, so the first build can wrap it and add Cursor. The research marks several of its sources as private endpoints that can change, so when one stops working the agent falls back to the usage page.
 		- ### How it stops at the cap
 			- The tend run's eval driver checks before it starts each run and again after it. Before a run it reads the harness's `used_percent`, and it does not start the run when eval usage has reached 5% of the day's total or when any window is above 90% used, so evals never use up a window codekiln needs. After a run it records the rise. A run in progress is stopped by the harness's own turn or time limit, which the eval script sets; the cap is checked between runs, so one run may pass the cap. A harness at its cap is skipped for the rest of the day, and the next in the order takes the run.
 			- The tend report lists each harness's eval usage, the day's total, and the runs skipped.
@@ -118,9 +124,9 @@ see-also:: [[My/Principle/Own-the-System-Around-the-Models]], [[Idea/Preferences
 		- ### How much may the evals spend on model runs each month?
 			- Answered by codekiln on [[2026-12-18 Fri]]. A dollar budget does not fit how they pay. In their words: "this doesn't make sense. I have seat-based pricing in 3 of four harnesses, and I prefer claude > codex > cursor-agent > copilot (usage). I'd say no more than 5% of my daily usage."
 			- Decision: the cap is 5% of daily usage on each harness, measured against its seat or plan limits, and runs go in codekiln's order of preference. The detail is under "Eval budget" above, and the preference order is recorded at [[My/Pref/Dev/AI/Harness/Preference-Order]].
-	- ## Open Questions
-		- ### May an agent move a paragraph out of the always-on global rules by itself when the evals pass without it?
-			- Recommendation: yes, with one line to codekiln and the garden page left in place. A revert restores the paragraph, and waiting for approval would bring back the rule-judging codekiln called a slog.
-			- Ask first: codekiln sees every removal, at the price of one question per pruned paragraph.
-			- Never remove: no questions, and the always-on rules only grow.
-			- This is codekiln's because the global rules are their standing instructions to every agent.
+		- ### May an agent remove a paragraph from the startup instructions by itself when the tests show it is no longer needed?
+			- Decided by the managing agent on [[2026-12-18 Fri]]; codekiln can veto. Under [[My/AI/Rule/Escalate-Only-Decisions-at-My-Level]] this is the agent's call, because a revert undoes it and the garden page stays.
+			- What it is about: every agent session in every harness starts by loading a set of global instructions, `~/.claude/CLAUDE.md` for Claude Code and `~/.agents/AGENTS.md` for the others, both generated from the dotfiles. Every paragraph there costs every session some of its attention and context, whether or not the paragraph matters to the job. Some paragraphs stop mattering, for instance when a hook or a test now enforces the same thing, or when a stronger model behaves correctly without it.
+			- Decision: when the eval cases show that every harness and model in use behaves correctly with the paragraph taken out, an agent may remove it from those startup files by itself. It tells codekiln in one line. The paragraph's page in the garden stays, with codekiln's words and the date, and a revert of the dotfiles commit restores the paragraph. Pages under [[My/AI/Rule]] and [[My/Pref]] are never deleted.
+			- Why not ask first: that would cost codekiln a question for every paragraph, which is the rule-judging they called a slog.
+			- Why not forbid it: the startup files would only grow, and every session would pay for it.
