@@ -1,0 +1,44 @@
+logseq-entity:: [[Logseq/Entity/Question]]
+see-also:: [[Tool/Dictation]], [[Claude/Code/Q/Why does voice dictation work in only one of my Claude Code terminals on macOS when I run several in tmux?]]
+
+- # How do I dictate into [[LazyVim]]?
+	- Asked 2026-12-19 in [codekiln/dotfiles#756 · Find a way to dictate (speech-to-text) into LazyVim](https://github.com/codekiln/dotfiles/issues/756): "all of a sudden I realize that I don't have any good way of doing STT in LazyVim!"
+	- ## [[AI Answer]]
+		- **Short answer:** press `<leader>v` in normal mode, speak, and press `<leader>v` again. Neovim records the microphone, Superwhisper transcribes the recording, and the text lands after the cursor. The key comes from [codekiln/dotfiles#757 · Dictate into LazyVim with <leader>v through Superwhisper](https://github.com/codekiln/dotfiles/pull/757). Omarchy's own dictation keys also work, but only when Neovim is already in insert mode.
+		- ## What this machine has
+			- Superwhisper for Linux, `superwhisper-bin` 1.4.1, runs as the user service `superwhisper.service` in cloud mode, with English and the semi-formal tone. Its offline models are not downloaded: `superwhisper models show` lists Parakeet and Cohere Transcribe as `missing`.
+			- Omarchy 4.6.1 picks the dictation app with `omarchy-default-dictation`, which prints `superwhisper`. `/usr/share/omarchy/default/hypr/bindings/dictation.lua` binds **Alt+Space** to toggle dictation and **holding Right Alt** to push-to-talk, both through `omarchy-dictation`, which runs `superwhisper record`, `start` and `stop`. Superwhisper's own toggle is **Ctrl+Alt+Space**.
+			- `superwhisper doctor` reports `text commit: fcitx5 addon 3`: Superwhisper hands the text to the fcitx5 input method, which commits it into the focused window. Ghostty passes it on to tmux and Neovim as typed keys.
+			- No Neovim speech plugin is installed in LazyVim.
+		- ## The options, and what each did here
+			- ### `<leader>v` in LazyVim (recommended)
+				- `<leader>v` starts `pw-record` on a 16 kHz mono temp file. The second press stops it, runs `superwhisper transcribe` on the file, waits until `superwhisper read` reports that session, and puts the text after the cursor with `nvim_buf_set_text`. Source: [chezmoi/dot_config/nvim/lua/config/dictate.lua](https://github.com/codekiln/dotfiles/blob/main/chezmoi/dot_config/nvim/lua/config/dictate.lua).
+				- `superwhisper transcribe` returns the text without typing it anywhere: `superwhisper read` reported `"route":"none"` and `"delivery":"none"` for it.
+				- Tried 2026-12-19: a recorded sentence played into a PipeWire virtual microphone, with the cursor on `k` in `Ask the first line`, gave `Ask Ask not what your country can do for you. the first line`. Neovim stayed in normal mode.
+				- It uses Superwhisper's processing mode, language and vocabulary, so it gives the same text as Alt+Space. A 4.7-second clip came back in 730 ms in cloud mode.
+			- ### Omarchy's Alt+Space or Right Alt, in insert mode
+				- Tried 2026-12-19 with the same recording, through Superwhisper's live path into a scratch LazyVim in Ghostty and tmux:
+					- **Insert mode:** the sentence landed intact. `superwhisper read` reported `"route":"fcitx5"` and `"delivery":"pasted"`, 312 ms from the end of the recording to the text.
+					- **Normal mode:** the sentence ran as Vim commands. `A` appended the rest of it to the end of the line, and the first letter was lost. A sentence that starts with `d`, `c`, `x` or `u` would edit the buffer.
+				- Typing into insert mode with `tmux send-keys`, which stands in for keys from the terminal, blink.cmp showed a completion for `fir`, and the Enter typed after it accepted `first` instead of starting a new line. A transcript with a line break in it can do the same.
+				- So this works when you press `i`, `a` or `o` first and wait for the text before pressing `<Esc>`. Superwhisper commits the text a few hundred milliseconds after the key is released.
+			- ### A bracketed paste
+				- Text pasted with Ghostty's Ctrl+Shift+V reaches Neovim as a bracketed paste, which Neovim inserts as text in normal mode too. Tried 2026-12-19 with `tmux paste-buffer -p`: `Delete this? (yes) "ok"` was inserted before the cursor and no command ran.
+				- Omarchy's Hex adapter pastes this way, per the comment in `/usr/share/omarchy/bin/omarchy-dictation-hex`: Hex's own Ctrl+V does nothing in a terminal, so the adapter pastes with Ctrl+Shift+V. Hex is not installed here.
+			- ### Voxtype
+				- Omarchy also ships a Voxtype adapter. Its default config, `/usr/share/omarchy/default/voxtype/config.toml`, sets `[output] mode = "type"`, which types the text with `wtype`, so in Neovim it behaves like Superwhisper's fcitx5 path. Voxtype is not installed here.
+			- ### A Neovim speech plugin
+				- None is installed. A plugin brings its own speech engine, a model download or an API key, and its own vocabulary, beside the Superwhisper that Omarchy already runs.
+		- ## What the Deep Research report adds, checked here
+			- [[LazyVim/Report/26/12/Dictating-Into-Neovim-on-Omarchy-Wayland-Ghostty-tmux-Fcitx5-and-Local-Speech-Recognition]] ranks Superwhisper first, Voxtype and hyprwhspr next, and a small Neovim integration that inserts through `nvim_buf_set_text` as the cleanest way inside Neovim. `<leader>v` is that integration, built on the Superwhisper already installed.
+			- Where the report and this machine differ:
+				- The report gives Omarchy's keys as F9 and Super+Ctrl+X, from Superwhisper's Omarchy blog post. Omarchy 4.6.1 binds Alt+Space and Right Alt; its migration `/usr/share/omarchy/migrations/1793477875.sh` keeps F9 and Super+Ctrl+X only for people who used dictation before the change.
+				- The report reasons that an fcitx5 commit is closer to an input-method commit than to typed keys. Here Neovim received it as typed keys: in normal mode, `A` from the transcript ran as the append command.
+				- The report asks whether `GTK_IM_MODULE` is set. It is unset here, with `XMODIFIERS=@im=fcitx`, `QT_IM_MODULE=fcitx` and `SDL_IM_MODULE=fcitx`, so Ghostty takes input through Wayland's text-input protocol, the setup fcitx5's Wayland guide recommends.
+				- The report could not find a recording command in Superwhisper's Linux CLI. `superwhisper help` in 1.4.1 lists `record`, `start`, `stop`, `cancel`, `transcribe FILE [--insert]` and `read`.
+			- Claims checked at their source on 2026-12-19:
+				- gp.nvim's `:GpWhisper` sends audio to OpenAI: `whisper.endpoint` is `https://api.openai.com/v1/audio/transcriptions` in [lua/gp/config.lua](https://github.com/Robitx/gp.nvim/blob/main/lua/gp/config.lua), and the repository's last push was 2025-08-11.
+				- The two Neovim speech plugins the report would try first are small: [kyza-builds/vocal.nvim](https://github.com/kyza-builds/vocal.nvim) has 20 stars and a last push on 2025-09-23, and [Avi-D-coder/whisper.nvim](https://github.com/Avi-D-coder/whisper.nvim) has 28 stars and a last push on 2025-12-25.
+				- [Voxtype v1.3.2](https://github.com/peteonrails/voxtype/releases/tag/v1.3.2), published 2026-11-28, added an opt-in Hyprland paste driver, `driver_order = ["hyprland", "wtype"]`, which works with Hyprland's Lua dispatch from 0.55 on.
+		- ## Privacy
+			- Superwhisper is in cloud mode, so both `<leader>v` and Alt+Space send audio off the machine. `superwhisper models select offline_lite` (Parakeet, about 485 MB) or `offline` (Cohere Transcribe, about 2.2 GB) keeps it local for both, once the models are downloaded.
