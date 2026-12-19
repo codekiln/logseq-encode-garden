@@ -3,6 +3,7 @@ see-also:: [[Logseq/Entity/AI/Improvement]], [[My/AI/Rule]]
 - Each page under this namespace records one change I asked an agent to make to how my agents work. This page is the weekly review: one heading per week, newest first, and one line per improvement. The agent that adds a page adds its line here. [[Logseq/Entity/AI/Improvement]] says how a page is named and shaped.
 - Improvements that affect only my work are logged in my private work garden instead.
 - ## Week of [[2026-12-14 Mon]] (2026-W51)
+	- [[My/AI/Improvement/26/12/19-Marksman-Back-On-in-Agent-Neovims]]: agent Neovims run Marksman again and `gd` is its own, after the dotfiles' disk watcher stopped sending it a worktree's pages and a notice per save.
 	- [[My/AI/Improvement/26/12/19-Week-Reviews-Have-a-Standard-Home]]: a week review goes at `Week/Review/<YY>/<MM>/<DD>-Sun`, shaped by [[Logseq/Entity/Week/Review]], with work kept out.
 	- [[My/AI/Improvement/26/12/19-Warn-Before-Reaching-Another-Apps-Data]]: agents avoid or warn me before a step that reads another app's data on my Mac, a hook in Claude Code and Codex blocks one and names it, and my shell no longer runs `op` while it starts.
 	- [[My/AI/Improvement/26/12/19-Human-Decision-Pages]]: a Decision page is only for a call I alone can make; the agent's part is a Recommendation, and the page records my choice, my reason and later the outcome.
