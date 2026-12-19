@@ -39,6 +39,7 @@ see-also:: [[My/AI/Agent/Chief of Staff]], [[tmux]], [[herdr]], [[Terminal/Multi
 		- **The brief goes by path, never interpolated into the command.** Content inlined into a double-quoted shell string has its backticked terms executed and silently replaced, which deletes exactly the measurements a brief exists to carry.
 	- ## What the fleet expects of a seat
 		- Bed down at 200k tokens rather than letting a session balloon — [[My/AI/Agent/Fleet/Bed Down]].
+		- Each computer has one main manager, the manager of its primary garden, and it wakes the other seats when usage comes back after a limit — [[My/AI/Rule/Main-Manager-Wakes-the-Fleet]].
 		- Start a worker with no `--add-dir` for repos under `~/ghq`: the user settings already add `~/ghq`, and the flag makes every new worker stop at a folder-trust prompt only codekiln can answer — [[Claude/Code/--add-dir]].
 		- Browser-shaped work takes `claude --chrome` first and Playwright only when that is unavailable, one browser task at a time across the fleet — [[My/AI/Agent/Fleet/Browser]].
 		- Absorb rather than relay. A question answerable by reading something is not an escalation; it reaches the human only when a person outside the fleet is waiting on it, or when it needs authority only the human has.

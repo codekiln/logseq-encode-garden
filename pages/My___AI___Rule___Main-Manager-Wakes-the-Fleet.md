@@ -1,0 +1,30 @@
+see-also:: [[My/AI/Agent/Fleet]], [[My/AI/Rule/Dev/Workflow/tmux-AI-LazyVim]], [[My/AI/Rule/Managers-Hand-Work-to-Workers]], [[My/AI/Rule/Check-My-Harness-Usage-Yourself]]
+
+- Each computer I run agents on has one main manager: the manager of the computer's primary garden. On my Omarchy laptop it is the gardens manager, in window 0 of the `gardens` [[tmux/session]]. One of its jobs is to wake the other managing agents, and their workers, when my usage comes back after a limit.
+- [[My Note]] [[2026-12-19 Sat]]
+	- > you are the main manager. process improvement: each computer should have a main manager. one of the main manager's jobs is to reawaken the other managing agents after usage credits come back. on this omarchy, it's the gardens manager. on my work computer it's one that manages my work garden.
+- # How an agent is woken
+	- Send it a message: `SendMessage` to a [[Claude Code]] session, and `mise run msg:send <name> <message>` to a session in any other harness. A message arrives as a new turn and leaves the composer alone.
+	- Never press Enter in its pane with `tmux send-keys`. The composer may hold my unsent text, or Claude Code's dim prompt suggestion, such as "Go ahead and merge once CI is green", and Enter would submit it. Auto mode refuses that keystroke.
+	- Messaging an agent that is already awake costs one short turn, so when in doubt, send the message.
+- # Which agents need waking
+	- An agent needs waking when its session is idle and nothing was written to its transcript after the reset time. In Claude Code the transcript's last entry is then the limit error, such as "You've hit your 5-hour limit · resets 9am (America/New_York)", or the notice "Usage limit has reset · enter to continue".
+	- The screen alone doesn't tell. Claude Code's "⚠ Your usage limit has reset · enter to continue" banner stays drawn after the agent resumes and finishes its work.
+	- [[Example]] [[2026-12-19 Sat]]: after the 9am reset, five Claude Code panes sat on that banner: the gardener manager, its three workers, and a dotfiles worker. One `SendMessage` each woke all five within seconds, and the banner was still drawn on every one afterward.
+- # What each harness does at its limit
+	- [[Claude Code]] waits and continues the task by itself at the reset time. The setting `autoContinueAtUsageLimit`, "Continue automatically at usage limit" in `/config`, is on by default since v2.1.234 for a claude.ai subscription, and `/rate-limit-options` arms or cancels a wait. It stops after three automatic continuations in a row, and it doesn't start a wait when the reset is more than 24 hours away. Source: [Claude Code docs, interactive mode](https://code.claude.com/docs/en/interactive-mode) and [costs](https://code.claude.com/docs/en/costs).
+		- It does not continue across a suspend. On [[2026-12-19 Sat]] the laptop slept from 07:44 to 09:47, across the 9am reset. Each Claude Code v2.1.352 pane had shown "Continuing automatically at 9am · esc to cancel"; on resume each wrote "Usage limit has reset · enter to continue" to its transcript and stopped. Observed in the session transcripts and `journalctl`, which logged `PM: suspend entry` at 07:44 and the resume at 09:47:18.
+		- A scheduled task the session set itself, such as a `/loop` wakeup, does run after the resume. The gardener manager's loop fired at 09:47:18 and ran a full turn.
+	- [[Codex/CLI]] 0.179.0 ends the turn with "You've hit your usage limit." and a time to try again, and waits at its prompt. It has no automatic continue; `/usage` offers a usage limit reset when the account holds one. A message through `codex queue`, which `msg:send` uses, starts the next turn. Source: the strings in the installed `codex` binary.
+	- [[GitHub/CoPilot/CLI]] asks me to wait when an account-wide request limit is hit, and has no automatic continue; `--resume` and `--continue` pick a session back up by hand. Source: [copilot-cli changelog](https://github.com/github/copilot-cli/blob/main/changelog.md), 1.0.126.
+	- [[CursorAI/CLI]]: its limit text comes from Cursor's servers, and its documentation pages now redirect to another host, so what it shows at a limit is not yet recorded. The first pane caught at a limit becomes the test fixture.
+- # How the main manager itself is woken
+	- Claude Code's automatic continue covers a reset while the computer is awake.
+	- For a reset during a suspend, a timer outside every agent runs the wake task, which messages the main manager and every other agent that needs waking.
+		- On Linux, a [[systemd]] user timer with `OnClockChange=yes`, which fires on resume because resuming makes the wall clock jump against the monotonic clock, plus `OnCalendar=` every 15 minutes for a reset while awake. `man systemd.timer`, systemd 262. Omarchy's own `omarchy-clock-resync.timer` uses `OnClockChange=yes` and fired at the 09:47:18 resume above.
+		- On macOS, a launchd agent with `StartCalendarInterval`, which launchd starts on wake when its time passed during sleep, per `man launchd.plist`.
+	- The main manager keeps a recurring `/loop`, so a scheduled turn after the resume wakes it even if the timer's message is missed.
+	- Once awake, the main manager checks each managing agent, wakes any the task missed, such as a Claude Code session with no `msg:wait` running, and tells me in one line who it woke.
+- # How agents do it
+	- The mise task in my dotfiles that finds stalled agent panes and messages each by its registered name, and the timer that runs it: [codekiln/dotfiles#769 · agents:wake: wake agents stalled at a usage limit, and a timer that wakes the main manager](https://github.com/codekiln/dotfiles/issues/769).
+	- `mise run tmux:check-prompts` reports a pane on Claude Code's usage-reset banner: [codekiln/dotfiles#763 · report Claude Code's usage-reset notice in tmux:check-prompts](https://github.com/codekiln/dotfiles/pull/763).
