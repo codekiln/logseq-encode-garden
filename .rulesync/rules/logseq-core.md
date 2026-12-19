@@ -48,6 +48,7 @@ These guardrails apply to every edit of a page or journal in this garden. Deeper
 - Links use `/`: `[[Project/Tasks]]`. On disk that is `Project___Tasks.md` (triple underscore). Never create real folders for namespaces; never use `___` inside a `[[link]]`.
 - Page names are **singular**; plural or contextual forms belong in `alias::`, not in the page name (`[[Project]]` + `alias:: [[Projects]]`, not `[[Projects]]`). Do not add `alias::` values speculatively — aliases are human-curated. If an alias seems useful, suggest it in the chat response; do not write it to the page without explicit instruction.
 - New page names follow `[[My/Principle/Referential-Transparency]]`: hyphens in place of spaces, Title Case kept (`Referential-Transparency`), no characters Logseq percent-encodes. Existing page names stay as they are.
+- `[[My/Pref]]` holds codekiln's preferences about things in the world; instructions for AI agents go under `[[My/AI/Rule]]`, never under My/Pref.
 - Do not invent namespaces or link to pages that don't already exist (use the `logseq-link-hygiene` skill if unsure).
 - Do not link a page to itself (no `[[This Page]]` in its own body).
 

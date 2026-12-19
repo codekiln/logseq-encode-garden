@@ -19,6 +19,12 @@ Use this skill when work touches **how** this encode garden titles pages and nam
 2. Follow links to concrete preference pages—typically **`[[Logseq/Pref/Page/Name]]`** for singular names, nested paths, and **`[[My/Principle/Referential-Transparency]]`** (hyphens in place of spaces, Title Case kept).
 3. Do **not** invent prefs that are not on those pages; defer gaps to the human or to **`[[Logseq/Entity]]`** for entity-specific rules.
 
+## My/Pref versus My/AI/Rule
+
+- **`[[My/Pref]]`** holds codekiln's preferences about things in the world: tools, writing, dev setups, products.
+- Instructions for AI agents go under **`[[My/AI/Rule]]`**, never under My/Pref. A page that mixes the two splits: the preference stays under My/Pref, the instruction moves to My/AI/Rule, and each links the other.
+- The `logseq-my-pref-audience` pre-commit hook fails on a new My/Pref page whose text addresses agents ("an agent must", "agents should").
+
 ## Relationship to other skills
 
 - **logseq-entity** covers registry, dedupe, instances, and **`[[Logseq/Entity/<Type>]]`** entity definitions. Load **logseq-pref** first when naming **new** entity definition pages or choosing their namespace so prefs and registry stay aligned.

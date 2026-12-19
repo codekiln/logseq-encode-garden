@@ -1,4 +1,4 @@
-see-also:: [[My/Pref/Context-Hoop-Jumping]], [[My/AI/Rule/Escalate-Only-Decisions-at-My-Level]], [[My/AI/Rule/Show-a-Checked-Example-Before-Asking-Me-to-Decide]], [[My/AI/Rule/How to Communicate Effectively With Me/Never make the reader resolve a reference]]
+see-also:: [[My/AI/Rule/Escalate-Only-Decisions-at-My-Level]], [[My/AI/Rule/Show-a-Checked-Example-Before-Asking-Me-to-Decide]], [[My/AI/Rule/How to Communicate Effectively With Me/Never make the reader resolve a reference]]
 
 - Every keystroke and mouse click I spend gathering context for a decision is a hoop, and each hoop costs my attention more than the one before it. A decision you bring me arrives with zero hoops: everything I need to make the call is on one page, open beside the chat I'm reading.
 - # A decision goes on a Decision page, never in chat
@@ -24,6 +24,7 @@ see-also:: [[My/Pref/Context-Hoop-Jumping]], [[My/AI/Rule/Escalate-Only-Decision
 	- A vague word or an unexplained name, such as a tool I've never heard of, that sends me searching to learn what it is.
 	- A link I have to open to learn what the question is.
 	- A pull request whose diff, file and heading I have to find before I can see what changed.
+	- [[Example]] [[2026-12-16 Wed]]: a vague word in a question sent me through `ctrl-b [` into tmux copy mode, a scroll up, `O` to open the pull request in my browser, its diff view, the right file and the right heading, only to find the question lacked the context I needed to answer it. A chain like that has a negative net present value to me.
 	- A command I have to copy, rebuild or carry to the right folder before it runs. Hand it over per [[My/AI/Rule/Hand-Me-One-Command-to-Run]].
 - # How it relates to other pages
 	- A question I ask to understand something goes on a Question page, per [[My/AI/Rule/Answer-My-Question-on-a-Q-Page]]. A call I have to make goes on a Decision page.
