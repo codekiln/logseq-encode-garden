@@ -1,0 +1,2 @@
+- # [[2026-12-19 Sat]] [[lsg]] log
+	- Toggling a todo from `TODO` to `DOING` adds the block's meta parameters and a Logseq timestamp. Pressing `o` then opens on that exact next line, instead of creating a new indented block and moving focus there, beneath those parameters.
