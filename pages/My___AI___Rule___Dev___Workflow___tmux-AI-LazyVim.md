@@ -1,6 +1,6 @@
 see-also:: [[My/AI/Rule/Dev/Workflow/Git Worktree PR/Tmux]], [[nvim/Plugin/sidekick.nvim]], [[LazyVim/Tutorial/Use Claude Code from Neovim with sidekick.nvim]]
 
-- When I name the workflow "tmux AI lazyvim", a managing agent starts each worker like this. It is my default for workers for now.
+- Every agent I run in [[tmux]] starts like this, whether or not I name the workflow. A new session starts with its managing agent in window 0 in this layout, and the manager starts each worker in a new window the same way.
 - # The window
 	- One [[tmux/session]] per area of work, and one agent per [[tmux/Window]], with the window named for the agent, as [[My/AI/Rule/Dev/Workflow/Git Worktree PR/Tmux]] says.
 	- The left [[tmux/Pane]] runs [[Claude Code]]: `claude --chrome --name <name> --permission-mode auto`, with the window's name as the session name.
