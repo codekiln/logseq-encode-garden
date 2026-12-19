@@ -16,9 +16,9 @@ see-also:: [[US/Gov/ADL]], [[AICC]]
 				- [[US/Gov/ADL/CATAPULT]]
 				- [[US/Gov/ADL/TLA]]
 				- [[EdTech/Co/eLearning Industry/Blog/21/05/5 elearning standards explained]]
-	- ## [[ChatGPT/Deep Research/Query]]
+	- ## [[ChatGPT/Deep-Research/Query]]
 		- Given [[EdTech/Idea/LearnMark]], what precedents exist for What precedents exist for an LMS-agnostic format that an AI could both read and write?
-	- ## [[ChatGPT/Deep Research/Response]]
+	- ## [[ChatGPT/Deep-Research/Response]]
 		- # LMS-Neutral Course Content Formats for Portability and AI-Assisted Authoring
 			- ## [[SCORM]] (Sharable Content Object Reference Model)
 			  collapsed:: true

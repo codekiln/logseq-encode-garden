@@ -4,7 +4,7 @@ cgpt-link:: [Idea/langgraph-streamio-aichat - StreamIO Chat API v2](https://chat
 	- [[My Notes]]
 		- [[2025-05-12 Mon]]
 		  id:: 682200ae-9789-4693-abfa-fee47423adba
-			- Was surprised that a general [[o3]] query returned results that seemed more like a [[ChatGPT/Deep Research/Response]], even though that was not stipulated.
+			- Was surprised that a general [[o3]] query returned results that seemed more like a [[ChatGPT/Deep-Research/Response]], even though that was not stipulated.
 			- Via this response, I found [[StreamIO/GitHub/protocol]] which is a repository for the Stream public #API and for generating some of the client SDKs. Though o3 came up with [Platform API SDKs · GetStream/protocol · Discussion #177](https://github.com/GetStream/protocol/discussions/177) as a dictation; that's an old thread and there isn't that much recent information in any of the discussions.
 			- Some stuff below doesn't quite make sense and might need to be updated. The python library I'm more familiar with is [[Py/Lib/stream-chat]] and exists in github repo [[StreamIO/GitHub/stream-chat-python]], not `stream-py` as indicated. I did end up finding [[StreamIO/GitHub/stream-py]] which, as in the report below, seems to be auto-generated from the [[OpenAPI]] [spec as per the README here](https://github.com/GetStream/stream-py?tab=readme-ov-file#generate-code-from-spec).
 	- [[ChatGPT/Response]]

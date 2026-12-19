@@ -1,3 +1,4 @@
+logseq-entity:: [[Logseq/Entity/ChatGPT/Deep-Research/Report]]
 tags:: [[Report]], [[AI Deep Research]], [[Claude/Code]]
 alias:: [[Claude/Code/EnvVar/CLAUDE_CODE_MAX_OUTPUT_TOKENS/Report/Avoid api error token max on bedrock]]
 title:: Claude/Code/EnvVar/CLAUDE_CODE_MAX_OUTPUT_TOKENS/Report/Avoid api error token max on bedrock

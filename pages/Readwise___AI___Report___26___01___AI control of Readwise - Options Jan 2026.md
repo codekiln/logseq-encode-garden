@@ -1,4 +1,5 @@
-tags:: [[ChatGPT/Deep Research]]
+logseq-entity:: [[Logseq/Entity/ChatGPT/Deep-Research/Report]]
+tags:: [[ChatGPT/Deep-Research]]
 chatgpt-link:: https://chatgpt.com/c/69712a75-4598-8333-8850-da1906b4dcbe?ref=mini
 
 - # Tools to Connect AI Agents with Readwise Reader & Highlights

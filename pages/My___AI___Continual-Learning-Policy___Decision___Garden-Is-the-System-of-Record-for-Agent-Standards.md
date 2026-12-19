@@ -41,6 +41,7 @@ date:: [[2026-12-19 Sat]]
 		- [codekiln/dotfiles#728 Generate overview.md's garden-rule sections from the garden pages they name](https://github.com/codekiln/dotfiles/issues/728) builds the generated copy for `overview.md`. It is open and doesn't wait on this decision.
 		- `overview.md` begins with `targets: ["claudecode", "codexcli", "copilotcli"]`. That [[rulesync]] field limits a rule file to named harnesses. Nothing in the dotfiles varies a rule by model today, and the adapter file is proposed here.
 		- [[Hatchery/Article/26/12/The-Bitter-Lesson-for-Agent-Memory]] found written guidance helped weaker models and did nothing measurable for the strongest, which is why wording for one model should be expected to come and go.
+		- A worked example on [[2026-12-19 Sat]]: [[ChatGPT/Deep-Research/How-To/Run-a-Report-and-File-It]] holds the whole Deep Research process, and the skill `chatgpt-deep-research` only names that page and two others. It fits every option above but `wait`.
 		- Related rules: [[My/AI/Rule/Store memory where every agent can read it]], [[My/AI/Rule/Suggest-Fixes-That-Reach-Every-Agent]], [[My/Principle/Own-the-System-Around-the-Models]].
 	- ## My Decision
 		-

@@ -3,7 +3,7 @@
 		- Determine how to reproduce (or closely approximate) [[PyCharm]] workflows in [[nvim]] for:
 			- "Find usages" of symbol under cursor
 			- "Copy reference" for symbol under cursor as a dotted [[Python]] import path
-	- ## [[ChatGPT/Deep Research/Query]]
+	- ## [[ChatGPT/Deep-Research/Query]]
 		- You are doing deep technical research on modern [[nvim]] (2025-2026 era) with built-in [[LSP]] support and ecosystem plugins.
 		- I want concrete, battle-tested ways to reproduce two [[PyCharm]] features for [[Python]] development:
 			- 1. Find usages of the symbol under cursor (class, function, method, variable, imported symbol), with fast navigation across a medium-to-large codebase.
@@ -47,7 +47,7 @@
 			- Assume macOS first, but call out Linux differences when relevant.
 			- Assume terminal-first workflow and git-based Python projects.
 			- Prioritize low-latency navigation and minimal keystrokes over flashy UI.
-	- ## [[ChatGPT/Deep Research/Response]]
+	- ## [[ChatGPT/Deep-Research/Response]]
 		- ## Executive summary
 			- A [[nvim]] setup can get close to [[PyCharm]] for "find usages", but indexing depth is bounded by the Python language server, not by UI plugins.[^1] [^12]
 			- Recommended default stack for terminal-first [[Python]] on macOS:

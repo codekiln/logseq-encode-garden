@@ -1,4 +1,5 @@
-tags:: [[ChatGPT/Deep Research]]
+logseq-entity:: [[Logseq/Entity/ChatGPT/Deep-Research/Report]]
+tags:: [[ChatGPT/Deep-Research]]
 cgpt-link:: https://chatgpt.com/c/6b2329e0-66f8-83e9-859c-2b461157917e
 date-created:: [[2026-12-16 Wed]]
 see-also:: [[Neomd]], [[LazyVim]]

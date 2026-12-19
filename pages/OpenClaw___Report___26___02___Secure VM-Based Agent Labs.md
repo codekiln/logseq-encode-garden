@@ -1,3 +1,4 @@
+logseq-entity:: [[Logseq/Entity/ChatGPT/Deep-Research/Report]]
 tags:: [[OpenClaw]], [[Report]], [[AI Deep Research]], [[UTM]], [[Ubuntu]]
 - # Secure VM-Based Agent Labs on Apple Silicon with UTM, Ubuntu ARM64, and Rootless Containers
 	- ## Source

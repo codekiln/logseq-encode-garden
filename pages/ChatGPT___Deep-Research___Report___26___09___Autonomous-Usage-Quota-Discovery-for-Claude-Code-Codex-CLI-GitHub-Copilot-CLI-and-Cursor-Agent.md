@@ -1,4 +1,5 @@
-tags:: [[ChatGPT/Deep Research]]
+logseq-entity:: [[Logseq/Entity/ChatGPT/Deep-Research/Report]]
+tags:: [[ChatGPT/Deep-Research]]
 date-created:: [[2026-09-15 Tue]]
 see-also:: [[Claude/Code]], [[Codex/CLI]], [[GitHub/CoPilot/CLI]], [[CursorAI/CLI]], [[CursorAI/Usage-Based Pricing]]
 

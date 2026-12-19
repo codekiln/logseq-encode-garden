@@ -1,3 +1,4 @@
+logseq-entity:: [[Logseq/Entity/ChatGPT/Deep-Research/Report]]
 cgpt-link:: https://chatgpt.com/c/6b21ce37-e214-83ea-884f-f60ffd4304fe
 date-created:: [[2026-12-15 Tue]]
 see-also:: [[Spotify/Q/Is-there-a-secure-Spotify-TUI-that-plays-Lossless]], [[Spotify/Tool/TUI]]

@@ -1,0 +1,64 @@
+tags:: [[Diataxis/How To]]
+see-also:: [[Logseq/Entity/ChatGPT/Deep-Research/Report]], [[ChatGPT/Deep-Research/mise/Task/footnotes]]
+
+- # How To Run a ChatGPT Deep Research Report and File It
+	- ## Overview
+		- Takes a research question from [[Person/codekiln]] to a filed [[Logseq/Entity/ChatGPT/Deep-Research/Report]] page: run Deep Research in their signed-in ChatGPT, wait for it, export it, and import it with every citation kept.
+		- An agent starts this when codekiln writes "ChatGPT Deep Research:" followed by a question, in chat or in a journal block, or links [[ChatGPT/Deep-Research]] beside a question.
+	- ## Prerequisites
+		- The Claude in Chrome tools, connected to codekiln's regular Chrome, where they are signed in to ChatGPT.
+		- `pdftohtml` from Poppler, which the footnotes task calls.
+		- A worktree of the garden the report goes in, per [[My/AI/Rule/Dev/Workflow/Knowledge-Garden-Change-End-to-End]].
+	- ## Steps
+		- ### 1. Write the prompt
+			- Write the question, what codekiln already knows or has ruled out, their setup where it matters, and the date the report should be current to.
+			- Read the garden pages on the topic first, so the prompt names what the report should add.
+		- ### 2. Start Deep Research in Chrome
+			- List the tabs the Chrome tools can use and open a new tab. When several browsers are connected, use the one on the machine you run on. Ask codekiln only when none of them is.
+			- Go to `https://chatgpt.com/`. Use codekiln's personal account for this garden; a work garden names its own account.
+			- Open the composer's **+** menu, choose **Deep research**, and check in a screenshot that the composer shows it.
+			- Type the prompt and press Enter.
+			- Deep Research may answer first with clarifying questions. Answer them from the request and the garden pages, and note each assumption for your report to codekiln. Ask codekiln only a question no page answers.
+			- Record the conversation URL, `https://chatgpt.com/c/<id>`, for the page's `cgpt-link::`.
+		- ### 3. Wait
+			- A run takes about 5 to 30 minutes. Check the tab about every ten minutes with a screenshot, and do other work between checks, such as reading the sources the question names.
+			- Wait with a background timer, such as a background `sleep 600`, so the session stays free to answer messages.
+			- The run is done when the conversation shows the finished report with its title and a download button.
+		- ### 4. Export the PDF and the Markdown
+			- Open the report's download menu and choose **Export to PDF**, then open it again and choose **Export to Markdown**. When the report opens in a side viewer, close the viewer and use the download button in the conversation.
+			- Chrome saves them to `~/Downloads`: the PDF under the report's title and the Markdown as `deep-research-report.md`, with a number added when an older export has that name. Move both into your scratch folder at once, so a later run can't be confused with this one.
+		- ### 5. Restore the citations
+			- Run, with absolute paths:
+				- ~~~sh
+				  mise run chatgpt:deep-research:footnotes --pdf /path/to/report.pdf --markdown /path/to/deep-research-report.md --output /path/to/report-footnoted.md
+				  ~~~
+			- It prints how many citation groups became how many unique URL footnotes. A failure stops the import; [[ChatGPT/Deep-Research/mise/Task/footnotes]] lists the causes.
+		- ### 6. Write the report page
+			- Name the page and set its frontmatter per [[Logseq/Entity/ChatGPT/Deep-Research/Report]]. Check that no page by that name exists.
+			- Convert the footnoted Markdown to Logseq-Flavored Markdown with the `logseq-convert-md-to-lfm` skill: headings as bullets, code fences nested in bullets, wide tables as label-value bullets.
+			- Link existing pages where a link helps a reader, with the `logseq-link-hygiene` skill. Create no new pages as a side effect.
+			- Leave the PDF and Markdown exports out of the garden.
+		- ### 7. Answer the question and record it
+			- When a question page asked for the report, answer there in a few sentences and link the report.
+			- Add the report under `[[Filed]]` in today's journal, with one sentence on what it found.
+		- ### 8. Check the page
+			- No ChatGPT citation markers remain:
+				- ~~~sh
+				  rg -n '|filecite|turn[0-9]+(search|view|file)' pages/<report>.md
+				  ~~~
+			- Every `[^n]` in the text has one definition, and every definition is a single URL.
+			- No blank lines, and no table or code fence at the top level:
+				- ~~~sh
+				  awk 'length($0)==0 { print FILENAME ":" NR }' pages/<report>.md
+				  rg -n '^```|^\|' pages/<report>.md
+				  ~~~
+			- The links resolve:
+				- ~~~sh
+				  nbb-logseq .rulesync/skills/logseq-link-hygiene/scripts/resolve-wikilinks.cljs --changed pages/<report>.md journals/YYYY_MM_DD.md
+				  ~~~
+		- ### 9. Close the tab and finish the change
+			- Close the ChatGPT tab you opened, then commit, open the pull request and merge it per [[My/AI/Rule/Dev/Workflow/Knowledge-Garden-Change-End-to-End]].
+			- Tell codekiln the report's page, the number of footnotes, and any assumption you made answering Deep Research's questions.
+	- ## Troubleshooting
+		- **Deep research is missing from the + menu:** the account's Deep Research quota may be used up for the month. Tell codekiln, and file the question page without the report.
+		- **The footnotes task finds fewer PDF links than citation groups, or none:** export the PDF again from the report's download menu. If it still fails, stop and tell codekiln; a report without its footnotes isn't filed.

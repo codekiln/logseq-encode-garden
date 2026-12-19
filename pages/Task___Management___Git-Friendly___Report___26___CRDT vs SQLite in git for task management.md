@@ -1,4 +1,5 @@
-tags:: [[ChatGPT/Deep Research]]
+logseq-entity:: [[Logseq/Entity/ChatGPT/Deep-Research/Report]]
+tags:: [[ChatGPT/Deep-Research]]
 chatgpt-link:: https://chatgpt.com/c/69bbc164-0ce0-8327-bdfa-ebd271c750d3?ref=mini
 
 - # CRDT vs SQLite in git for task management

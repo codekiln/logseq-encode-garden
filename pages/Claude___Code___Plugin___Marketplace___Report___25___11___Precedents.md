@@ -1,3 +1,4 @@
+logseq-entity:: [[Logseq/Entity/ChatGPT/Deep-Research/Report]]
 tags:: [[AI Deep Research]], [[Report]]
 
 - # Comprehensive Analysis of Claude Code Plugin Marketplace Precedents

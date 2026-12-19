@@ -59,7 +59,7 @@ see-also:: [[My/Pref/Dev/Tool/Editor/Start-Minimal-and-Add-Opt-In-Layers]], [[Ch
 		- Whether to add it: [[LazyVim/Decision/Add-ascii-mermaid-nvim-for-Mermaid-in-the-Pane]].
 		- The [Deep Research report](https://chatgpt.com/c/6b259301-73ec-83e9-9d2c-dc676a9ff6b0) ranks nine options, including mdkite.nvim, a newer browser preview with Mermaid 12, as the replacement if `<leader>cp`'s old Mermaid falls short: [[ChatGPT/Deep-Research/Report/26/12/Mermaid-in-LazyVim-Fastest-Ways-to-See-the-Diagram-Without-Breaking-Reading-Flow]].
 	- ## Deep Research prompt
-		- The prompt sent to [[ChatGPT/Deep Research]] on [[2026-12-18 Fri]]:
+		- The prompt sent to [[ChatGPT/Deep-Research]] on [[2026-12-18 Fri]]:
 		- ~~~
 		  I read architecture reports written in Markdown inside LazyVim, and their Mermaid diagrams show as code. Goal: from reading a Markdown file in LazyVim, see its Mermaid diagram rendered as fast as possible, with few keystrokes and without leaving my reading flow. Speed of seeing the diagram matters more than editing or exporting it.
 		  

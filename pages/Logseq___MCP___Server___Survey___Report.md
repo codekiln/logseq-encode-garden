@@ -1,4 +1,4 @@
-tags:: [[MCP/Server]], [[ChatGPT/Deep Research/Response]]
+tags:: [[MCP/Server]], [[ChatGPT/Deep-Research/Response]]
 
 - # Survey of available Logseq [[MCP/Server]]s and their abilities
 	- ## [[My Notes]]
@@ -19,7 +19,7 @@ tags:: [[MCP/Server]], [[ChatGPT/Deep Research/Response]]
 				  collapsed:: true
 					- {{embed ((681f9276-1927-4b40-b629-cf360eb855aa))}}
 					-
-	- [[ChatGPT/Deep Research/Response]]
+	- [[ChatGPT/Deep-Research/Response]]
 		- ## Overview
 		  id:: 681f7f60-faca-42fe-9c7a-134526a9c5ad
 			- Logseq's **Local HTTP API** (available when Logseq is running in developer mode) and its underlying **graph data** can be tapped by external tools to read and write your notes. Several open-source projects provide structured access to Logseq "graphs" (knowledge bases) via these two approaches:

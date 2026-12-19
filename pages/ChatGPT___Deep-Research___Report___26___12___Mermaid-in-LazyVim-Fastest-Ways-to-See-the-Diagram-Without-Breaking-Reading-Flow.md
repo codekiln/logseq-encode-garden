@@ -1,3 +1,4 @@
+logseq-entity:: [[Logseq/Entity/ChatGPT/Deep-Research/Report]]
 cgpt-link:: https://chatgpt.com/c/6b259301-73ec-83e9-9d2c-dc676a9ff6b0
 date-created:: [[2026-12-18 Fri]]
 see-also:: [[LazyVim/Q/Does-LazyVim-Have-Any-Option-for-Displaying-Mermaid-Diagrams]], [[Mermaid/mmdc]]
