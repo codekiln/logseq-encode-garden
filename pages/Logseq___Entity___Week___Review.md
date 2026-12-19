@@ -1,0 +1,34 @@
+logseq-entity:: [[Logseq/Entity/Definition]]
+see-also:: [[Logseq/Journal]], [[My/AI/Improvement]], [[Logseq/Best Practice/Utilize Date Namespacing Under Entity Name]]
+
+- # Week Review
+	- In this garden, **Week Review** pages model one week of [[Person/codekiln]]'s public technical life, Monday to Sunday: what they wrote in this garden, what changed in their dotfiles and other public repositories, and how their agents' ways of working changed.
+	- ## What counts as an instance
+		- One page for one week. It holds codekiln's own reflection on the week, an agent's researched review of it, or both.
+		- Not an instance: a day's journal, or the weekly list on [[My/AI/Improvement]], which a Week Review links to.
+		- This garden is public. A Week Review names nothing from codekiln's work: no employer, colleague, ticket or work repository. The review of their work week lives in their private work garden, which links here; this garden never links there.
+	- ## Naming
+		- `Week/Review/<YY>/<MM>/<DD>-Sun`, dated the Sunday that ends the week, following [[Logseq/Best Practice/Utilize Date Namespacing Under Entity Name]] and [[My/Principle/Referential-Transparency]].
+		- [[Example]] [[Week/Review/26/12/20-Sun]], stored as `pages/Week___Review___26___12___20-Sun.md`, reviews Monday 2026-12-14 to Sunday 2026-12-20.
+		- The four reviews from [[2026-09-20 Sun]] to [[2026-10-11 Sun]] have a space before `Sun` and keep their names.
+	- ## Frontmatter
+		- Mark an instance with `logseq-entity:: [[Logseq/Entity/Week/Review]]`.
+		- Its `week::` is the ISO week, as `2026-W51`, the value `date +%G-W%V` prints for any day in it. It matches `week::` on [[Logseq/Entity/AI/Improvement]] pages.
+		- Its `prev::` and `next::` link the reviews before and after. A week with no review is skipped.
+	- ## Page shape
+		- An H1 `Week Review` followed by the journal page of the Sunday, as `# Week Review [[2026-12-20 Sun]]`.
+		- codekiln's own writing comes first, as direct children of the H1 or under `[[My Note]]`. An agent neither writes nor edits it.
+		- An agent's review sits under one block, `[[AI/Response]] from` the model's page and the journal page of the day it was written, as on [[My/Principle/Referential-Transparency]]. Under it, these H2 blocks in order:
+			- `## What mattered most`: the week's themes, ranked, a few sentences each. A reader who stops here has the week.
+			- `## In the garden`: new and changed pages by topic, each as a link with a clause on what it says.
+			- `## In the dotfiles and other repositories`: merged pull requests by theme, each as a Markdown link with its repository, number and title.
+			- `## Agent improvements`: the week's improvements in a sentence or two, with a link to [[My/AI/Improvement]].
+			- `## Still open`: questions, ideas and pull requests that carry into next week.
+		- A review written before Sunday says in its first line which day it was written and what it covers through.
+	- ## Sources
+		- The week's journals in `journals/`, and the pages they list under [[Filed]] and [[Updated]].
+		- `git log --since=<Monday> --name-status` in this garden.
+		- Pull requests merged during the week in codekiln/logseq-encode-garden, codekiln/dotfiles and codekiln's other public repositories: `gh search prs --owner codekiln --merged-at <Monday>..<Sunday>`. A private repository is left out.
+		- The week's heading on [[My/AI/Improvement]].
+	- ## Who writes it
+		- codekiln, an agent they ask, or both on the same page.
