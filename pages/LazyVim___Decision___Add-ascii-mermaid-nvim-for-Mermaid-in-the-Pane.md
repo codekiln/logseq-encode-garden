@@ -38,5 +38,7 @@ date:: [[2026-12-18 Fri]]
 		- [mermaid-ascii supported diagram types](https://github.com/AlexanderGrooff/mermaid-ascii#supported-diagram-types), and [release 1.6.2](https://github.com/AlexanderGrooff/mermaid-ascii/releases/tag/1.6.2) on 2026-11-17.
 		- LazyVim 16.0.3 `lua/lazyvim/plugins/lsp/init.lua` line 285 maps `<leader>cm` to Mason, so the toggle goes on `<leader>uM`, which nothing maps.
 		- Not yet seen on this machine: no diagram has been drawn with mermaid-ascii here.
+	- ## Related
+		- Reading this page in LazyVim sparked [[Person/codekiln/GitHub/logseq-gardener/Idea/Comment-on-a-Page-in-a-Page-Beside-It]].
 	- ## My Decision
 		-
