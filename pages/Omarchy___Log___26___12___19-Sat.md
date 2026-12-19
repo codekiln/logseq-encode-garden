@@ -1,2 +1,5 @@
 - # [[2026-12-19 Sat]] Omarchy log
 	- At 04:15, while I was away, systemd-oomd killed my tmux server and every agent in it. When I restarted tmux, the status bar was at the top with no clock, because last night's dotfiles change had made Omarchy's tmux config the one on disk. [[Omarchy/Incident/26/12/systemd-oomd-Killed-tmux-and-the-Restart-Changed-Its-Theme]]
+	- Dictation works across the desktop now: hold Right Alt to talk, or press Alt+Space to start and again to stop, and Superwhisper types the text into the focused window. In LazyVim, `<leader>v` dictates from normal mode. [[Omarchy/How-To/Dictate-With-Superwhisper]], [[Omarchy/Keyshort/Dictate]]
+		- How each path behaves in Neovim: [[LazyVim/Q/How-do-I-dictate-into-LazyVim]]
+		- The research behind `<leader>v`: [[LazyVim/Report/26/12/Dictating-Into-Neovim-on-Omarchy-Wayland-Ghostty-tmux-Fcitx5-and-Local-Speech-Recognition]]

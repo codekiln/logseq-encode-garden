@@ -1,0 +1,42 @@
+tags:: [[Diataxis/How To]]
+logseq-entity:: [[Logseq/Entity/Diataxis/How To]]
+see-also:: [[Omarchy/Keyshort/Dictate]], [[LazyVim/Q/How-do-I-dictate-into-LazyVim]], [[LazyVim/Report/26/12/Dictating-Into-Neovim-on-Omarchy-Wayland-Ghostty-tmux-Fcitx5-and-Local-Speech-Recognition]], [[Tool/Dictation]], [[Mac/App/SuperWhisper]]
+
+- # How to dictate on [[Omarchy]] with Superwhisper
+	- ## Overview
+		- Omarchy sends its dictation keys to Superwhisper for Linux, which records the microphone, transcribes the recording and types the text into the focused window. This works in a browser, a text field, the [[Claude/Code]] prompt, and any app in [[Ghostty]] and [[tmux]]. [[LazyVim]] has a key of its own, `<leader>v`, because Neovim in normal mode would run the typed text as commands.
+		- What this machine has, read on [[2026-12-19 Sat]]: Omarchy 4.6.1 with `omarchy default dictation` set to `superwhisper`, and `superwhisper-bin` 1.4.1 running as the user service `superwhisper.service`, in cloud mode, English, semi-formal tone. Sources: `/usr/share/omarchy/default/hypr/bindings/dictation.lua`, `hyprctl binds`, `superwhisper status` and `superwhisper shortcuts show`.
+	- ## Prerequisites
+		- A microphone. Superwhisper records the system default; `superwhisper audio show` lists the microphones it sees. On [[2026-12-19 Sat]] the only one listed was the Zoom H5 over USB, `Handy Recorder stereo mix`.
+		- Internet, while Superwhisper is in cloud mode. Cloud mode works without a Superwhisper license: `superwhisper license status` reports `unlicensed`, and today's test dictations came back in about 300 ms.
+	- ## Steps
+		- ### 1. Dictate into any window
+			- Click into the place the text should go.
+			- If you want to talk and let go, hold Right Alt, `Alt_R` ([[⌥]], the right-hand key), speak, and release. Push-to-talk.
+			- If you want your hands free, press `Alt+Space` ([[⌥]] + [[Key/Space]]), speak, and press `Alt+Space` again.
+			- Superwhisper's own toggle, `Ctrl+Alt+Space` ([[⌃]] + [[⌥]] + [[Key/Space]]), does the same as `Alt+Space`. `Escape` ([[⎋]]) cancels a recording.
+			- The text appears a few hundred milliseconds after you stop. Superwhisper hands it to the fcitx5 input method, which commits it into the window as typed text.
+		- ### 2. Dictate into Claude Code
+			- With the Claude Code prompt focused in Ghostty, use `Alt+Space` or Right Alt as in step 1. Hyprland takes the key before Ghostty does, so Claude Code never sees it.
+			- The text lands in the prompt. Read it, then press `Enter` ([[⏎]]) yourself.
+			- Claude Code also has its own dictation, `/voice`, which holds `Space` to talk and transcribes on Anthropic's servers: [[Claude/Code/Q/Does Claude Code have a dictation or voice-to-text command like Claude Desktop?]].
+		- ### 3. Dictate into LazyVim
+			- In normal mode, press `<leader>v` ([[Key/Space]], [[Key/V]]), speak, and press `<leader>v` again. Neovim records the microphone, Superwhisper transcribes the recording, and the text lands after the cursor without leaving normal mode. Source: `~/.config/nvim/lua/config/dictate.lua`, from [codekiln/dotfiles#757 · Dictate into LazyVim with <leader>v through Superwhisper](https://github.com/codekiln/dotfiles/pull/757).
+			- To use Omarchy's keys in Neovim instead, press `i`, `a` or `o` first, dictate, and wait for the text before pressing `Escape`.
+			- How each path behaved when tried: [[LazyVim/Q/How-do-I-dictate-into-LazyVim]].
+		- ### 4. Check what Superwhisper heard
+			- `superwhisper read` prints the most recent dictation, with `route` and `delivery` showing where it went. `superwhisper history list` shows earlier ones.
+			- `omarchy-shell superwhisper open` opens Superwhisper's panel in the Omarchy bar, for language, tone and microphone.
+	- ## Troubleshooting
+		- ### Words ran as Vim commands
+			- Neovim was in normal mode, so the text arrived as keystrokes: an `A` in the sentence appends, a `d` or `x` deletes. Press `u` to undo, then use `<leader>v`, or enter insert mode before `Alt+Space`.
+		- ### A line break picked a completion instead
+			- In LazyVim's insert mode, an Enter in the transcript can accept blink.cmp's open completion. Use `<leader>v`, which inserts the text through the Neovim API.
+		- ### Nothing happens when I press the key
+			- `omarchy default dictation` should print `superwhisper`. Omarchy binds `Alt+Space` and Right Alt only when the selected backend is installed.
+			- `superwhisper status` should show `"ready": true` and `"phase": "idle"`. If it doesn't, read `journalctl --user -u superwhisper -n 100`, then run `systemctl --user restart superwhisper`.
+			- F9 and `Super+Ctrl+X` from Superwhisper's Omarchy announcement are not bound here. Omarchy's migration `/usr/share/omarchy/migrations/1793477875.sh` kept them only for people who used dictation before the move to `Alt+Space`.
+		- ### The first words are missing
+			- Superwhisper's `keepMicrophoneReady` keeps the microphone awake so a dictation isn't clipped while it wakes. `superwhisper audio show` reports it; on this machine it is on.
+		- ### I want the audio to stay on this machine
+			- Cloud mode sends audio to Superwhisper's servers, for Omarchy's keys and `<leader>v` alike. The offline models are not downloaded here: `superwhisper models show` lists them as `missing`. `superwhisper models select offline_lite` (Parakeet, about 485 MB) or `offline` (Cohere Transcribe, about 2.2 GB) switches once the models are downloaded.
