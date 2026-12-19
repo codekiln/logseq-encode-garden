@@ -1,0 +1,2 @@
+- Every piece of art should be seen as an expression of the artist’s karma architecture.
+- An open question for AI and art: When an artist works with a model, what in the finished piece expresses the artist’s karma architecture?
