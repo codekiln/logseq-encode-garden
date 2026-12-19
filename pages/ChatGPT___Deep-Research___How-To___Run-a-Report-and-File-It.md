@@ -36,11 +36,13 @@ see-also:: [[Logseq/Entity/ChatGPT/Deep-Research/Report]], [[ChatGPT/Deep-Resear
 		- ### 6. Write the report page
 			- Name the page and set its frontmatter per [[Logseq/Entity/ChatGPT/Deep-Research/Report]]. Check that no page by that name exists.
 			- Convert the footnoted Markdown to Logseq-Flavored Markdown with the `logseq-convert-md-to-lfm` skill: headings as bullets, code fences nested in bullets, wide tables as label-value bullets.
-			- Link existing pages where a link helps a reader, with the `logseq-link-hygiene` skill. Create no new pages as a side effect.
+			- Rewrite the whole report to codekiln's writing rules, [[My/AI/Rule/State the Positive]] and [[My/AI/Rule/How to Communicate Effectively With Me]], keeping every fact, code block and footnote. Open with a `## Summary` in plain words, and rewrite every "X, not Y" sentence and every coined term there and throughout.
+			- Give every tool, library and protocol the report names an entity page. Search for an existing page first; create each missing one with the `logseq-entity` skill, per its type page, in a line or two with its repo link. Neovim plugins go under `nvim/Plugin/`, and browsers under the existing `Chrome/` namespace.
+			- Link each tool's first mention in every section, and other existing pages where a link helps a reader, with the `logseq-link-hygiene` skill.
 			- Leave the PDF and Markdown exports out of the garden.
 		- ### 7. Answer the question and record it
 			- When a question page asked for the report, answer there in a few sentences and link the report.
-			- Add the report under `[[Filed]]` in today's journal, with one sentence on what it found.
+			- Add the report under `[[Filed]]` in today's journal, with one sentence on what it found, and list the new entity pages with it.
 		- ### 8. Check the page
 			- No ChatGPT citation markers remain:
 				- ~~~sh
