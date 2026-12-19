@@ -1,0 +1,2 @@
+- # [[2026-12-19 Sat]] Omarchy log
+	- At 04:15, while I was away, systemd-oomd killed my tmux server and every agent in it. When I restarted tmux, the status bar was at the top with no clock, because last night's dotfiles change had made Omarchy's tmux config the one on disk. [[Omarchy/Incident/26/12/systemd-oomd-Killed-tmux-and-the-Restart-Changed-Its-Theme]]
