@@ -1,5 +1,5 @@
 logseq-entity:: [[Logseq/Entity/Decision]]
-status:: open
+status:: decided
 asked-by:: `omarchy-config-layering` worker under `encode-helper` in [[Claude Code]]
 date:: [[2026-12-18 Fri]]
 see-also:: [[Omarchy/Incident/26/12/Dotfiles-Handle-Omarchy-Configs-Six-Ways]], [[Omarchy/Q/How-should-my-dotfiles-fit-Omarchy]]
@@ -80,4 +80,11 @@ see-also:: [[Omarchy/Incident/26/12/Dotfiles-Handle-Omarchy-Configs-Six-Ways]], 
 		- The design that asks this, with the inventory of every config Omarchy ships: `openspec/changes/layer-dotfiles-over-omarchy-configs/design.md` in [dotfiles PR 693](https://github.com/codekiln/dotfiles/pull/693).
 		- Not yet seen on this machine: nobody has run tmux or Git here with Omarchy's file and the dotfiles' file layered.
 	- ## My Decision
-		-
+		- `layer`, answered in chat on [[2026-12-18 Fri]] and relayed by `encode-helper` at about 20:00; copied here at 20:37. Then: "it should layer on omarchy (not on other situations)": on macOS and WSL each config stays one plain, whole file.
+	- ## Outcome
+		- tmux and Git are layered on Omarchy, in [dotfiles PR 710, layer tmux and Git on Omarchy; plain files elsewhere](https://github.com/codekiln/dotfiles/pull/710). Omarchy's file comes first, and the dotfiles' settings load last.
+		- tmux on Omarchy keeps Omarchy's status bar, theme and Alt keys. The dotfiles' file puts back `base-index 0`, `pane-base-index 0`, `prefix C-b` with no `prefix2`, and unbinds `C-Space`, so window 0 and LazyVim's Ctrl+Space keep working. A real tmux server started from the layered files reads exactly that.
+		- Git on Omarchy reads Omarchy's `push.autoSetupRemote`, `rerere`, `commit.verbose` and sort settings, and the dotfiles' `init.defaultBranch main` and `diff.colorMoved default`.
+		- Off Omarchy, nothing is layered. Each program's settings live once, in a shared template, which renders as the whole file on macOS and WSL and as `dotfiles.*` on Omarchy. That PR also took back the one-line Ghostty include file the earlier PR had given the Mac.
+		- Closed [dotfiles issue 692, One way to layer my dotfiles over Omarchy's shipped configs](https://github.com/codekiln/dotfiles/issues/692), with the archive in [dotfiles PR 711](https://github.com/codekiln/dotfiles/pull/711).
+		- Not yet on this machine: the next `tend-dotfiles` run applies it. It sets the current `~/.config/tmux/tmux.conf` and `~/.config/git/config` aside under `~/.local/state/agent-set-aside/` and starts both from Omarchy's copies.
