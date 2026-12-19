@@ -1,11 +1,11 @@
 see-also:: [[My/AI/Rule/Escalate-Only-Decisions-at-My-Level]], [[My/AI/Rule/Show-a-Checked-Example-Before-Asking-Me-to-Decide]], [[My/AI/Rule/How to Communicate Effectively With Me/Never make the reader resolve a reference]]
 
 - Every keystroke and mouse click I spend gathering context for a decision is a hoop, and each hoop costs my attention more than the one before it. A decision you bring me arrives with zero hoops: everything I need to make the call is on one page, open beside the chat I'm reading.
-- # A decision goes on a Decision page, never in chat
-	- Every decision you bring me is its own page, made from [[Logseq/Entity/Decision]] in this garden, or from `Meta/Entities/Decision` in a garden built on Obsidian. Not a chat message and not a picker such as `AskUserQuestion`, however short the question.
+- # A decision only I can make goes on a Human Decision page, never in chat
+	- Every decision you bring me is its own page, made from [[Logseq/Entity/Decision/Human]] in this garden, or from `Meta/Entities/Decision/Human` in a garden built on Obsidian. It holds a call only I can make and haven't made yet. Your part is the `## Recommendation`; when you have already decided, or the call is already made, it isn't a Human Decision page, and what's left to explain goes on a Question page. Not a chat message and not a picker such as `AskUserQuestion`, however short the question.
 	- In tmux, open the page in the LazyVim pane of your window with `mise run tmux:show-page <file>` from my dotfiles. Outside tmux, give me a link to it.
 	- In chat, say one line: which page is open, and the one-word replies, recommended first.
-	- I record my decision under the page's `## My Decision`, or reply with the one word, and link the page from wherever I need it.
+	- I record my choice and my reason under the page's `## My Decision`, or reply with the one word, and link the page from wherever I need it. Once the decision has played out, its `## Outcome` says what happened and whether I'd decide the same way again, so a later review can find patterns in my decisions.
 	- Only the agent that will act on my answer brings it, about something that hasn't happened yet, per [[My/AI/Rule/Ask-for-My-Go-Where-the-Action-Runs]].
 	- [[Example]] [[2026-12-18 Fri]]: a manager asked me in chat whether to install the Playwright MCP Bridge extension. At 14:35 I wrote:
 		- > I don't have enough information to make this decision. When any agentic harnesses AI needs to ask me a question like this, I would really like it if they would use the adjacent pane, LazyVim, NeoVim window to open up an appropriate page that gives me all the information I need and context I need in order to make the decision. So here, I need a brief description of what this is. I mean, basically, I need SCQA explanation of this. I need to understand why we were asked, who's asking, what it is. I need hyperlinks to garden entities.
@@ -14,11 +14,12 @@ see-also:: [[My/AI/Rule/Escalate-Only-Decisions-at-My-Level]], [[My/AI/Rule/Show
 		- > I'm sorry but this is unreadable and not usable. I can't open those links. the PRs you're asking me to merge aren't even openeable. the question interface here doesn't help. Use nvim in tmux pane to the right and open it up with the same question where I can open the links.
 - # What the page holds
 	- Who is asking, and why the call is mine, per [[My/AI/Rule/Escalate-Only-Decisions-at-My-Level]].
-	- An SCQA: the situation, the complication, the question, and your recommended answer with its reason.
+	- An SCQA: the situation, the complication, the question, and your recommendation with its reason, under `## Recommendation`. It is your recommendation, not the decision; I decide under `## My Decision`.
+		- When a measurement exists, the situation opens with it: the number, its time window and its sample size, such as "the median build over the last 30 days took 4.2 minutes across 118 runs". A metric like that shapes the whole opening.
 	- The options, each with its trade-offs, recommended first.
 	- A link to the garden entity page for each technical thing the decision is about. When one has no page, create it first, so I can follow the link and learn what the thing is.
 	- The line, setting or passage the decision is about, quoted on the page.
-	- [[Logseq/Entity/Decision]] gives the frontmatter and the section order.
+	- [[Logseq/Entity/Decision/Human]] gives the frontmatter and the section order.
 - # Hoops to remove
 	- A question in chat or in a picker. A picker shows a link as text I can't open, and neither leaves a record I can link to.
 	- A vague word or an unexplained name, such as a tool I've never heard of, that sends me searching to learn what it is.
@@ -27,5 +28,5 @@ see-also:: [[My/AI/Rule/Escalate-Only-Decisions-at-My-Level]], [[My/AI/Rule/Show
 	- [[Example]] [[2026-12-16 Wed]]: a vague word in a question sent me through `ctrl-b [` into tmux copy mode, a scroll up, `O` to open the pull request in my browser, its diff view, the right file and the right heading, only to find the question lacked the context I needed to answer it. A chain like that has a negative net present value to me.
 	- A command I have to copy, rebuild or carry to the right folder before it runs. Hand it over per [[My/AI/Rule/Hand-Me-One-Command-to-Run]].
 - # How it relates to other pages
-	- A question I ask to understand something goes on a Question page, per [[My/AI/Rule/Answer-My-Question-on-a-Q-Page]]. A call I have to make goes on a Decision page.
-	- Approving a command you run, such as a Touch ID or a permission prompt, is not a decision page; [[My/AI/Rule/Hand-Me-One-Command-to-Run]] covers it.
+	- A question I ask to understand something goes on a Question page, per [[My/AI/Rule/Answer-My-Question-on-a-Q-Page]]. A call I have to make goes on a Human Decision page.
+	- Approving a command you run, such as a Touch ID or a permission prompt, is not a Human Decision page; [[My/AI/Rule/Hand-Me-One-Command-to-Run]] covers it.
