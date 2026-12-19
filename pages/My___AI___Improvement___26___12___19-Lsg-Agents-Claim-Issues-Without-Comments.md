@@ -11,4 +11,5 @@ week:: 2026-W51
 	- [logseq-gardener#1236 fix(work): claim without comments and honor assignees and issue branches](https://github.com/codekiln/logseq-gardener/pull/1236) changes the `work:claim` task and the `work-claims` rule, for [logseq-gardener#1235 Make work:claim honor assignees and issue branches, and post no comments](https://github.com/codekiln/logseq-gardener/issues/1235).
 	- [logseq-gardener#1232 feat(work): claim an issue before working on it](https://github.com/codekiln/logseq-gardener/pull/1232) added the task and the rule earlier the same day.
 - ## How it is checked
-	- No mechanical check yet: the task reads and writes GitHub, and the repository has no test for it.
+	- `mise run work:claim-test`, part of `mise run ci`, runs the task against a stand-in for `gh` and fails when a released claim's old label event lets a session take over a fresh `claim/<issue>` branch.
+	- No check yet covers the assignee and issue-branch claims, or that agents leave no routine comment.
