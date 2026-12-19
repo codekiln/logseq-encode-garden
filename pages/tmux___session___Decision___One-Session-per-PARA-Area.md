@@ -1,4 +1,4 @@
-logseq-entity:: [[Logseq/Entity/Decision]]
+logseq-entity:: [[Logseq/Entity/Decision/Human]]
 status:: open
 asked-by:: `tmux-standard-one-home` in [[Claude Code]], a worker under `encode-manager-26-12-19-sun`
 date:: [[2026-12-19 Sat]]
@@ -18,7 +18,7 @@ date:: [[2026-12-19 Sat]]
 		- Work areas are private, and this garden and the dotfiles are public.
 	- ## Question
 		- What is a tmux session named for, and where are the sessions declared?
-	- ## Answer
+	- ## Recommendation
 		- A session is one PARA area, named for it in lowercase with hyphens: `dotfiles`, `gardens`, `logseq-gardener`, and one per work area. A project is a window in its area's session, named `<id>-<slug>` like its branch, and it closes when the project ends, so a closed window is the archive. Sessions are declared in one file in the dotfiles, with work areas in a local file beside it that is never committed, and `mise run tmux:apply` starts any missing session with its manager and LazyVim in window 0, and lists sessions the file doesn't name without closing them.
 		- Areas change slowly, so the picker shows the same buckets every day. Projects come and go as windows, which [[My/AI/Agent/Fleet]] already treats as jobs that finish.
 	- ## Options

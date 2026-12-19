@@ -1,4 +1,4 @@
-logseq-entity:: [[Logseq/Entity/Decision]]
+logseq-entity:: [[Logseq/Entity/Decision/Human]]
 status:: open
 asked-by:: `garden-is-the-system-of-record` in [[Claude Code]], a worker under `encode-manager-26-12-19-sun`
 date:: [[2026-12-19 Sat]]
@@ -16,7 +16,7 @@ date:: [[2026-12-19 Sat]]
 		- If that wording lives in the garden, you are expected to read and vet text written for a model. If it lives in the dotfiles, some text that steers your agents is outside the garden you read.
 	- ## Question
 		- Do you adopt "the garden page is the only hand-written statement of a rule" as a rule under [[My/AI/Rule]], and where is wording for one model kept?
-	- ## Answer
+	- ## Recommendation
 		- Adopt it, and keep wording for one model in the dotfiles. Each rule page stays written for you. Harness files hold a pointer to the page, a generated copy of it, or a command. Wording for one model goes in an adapter file beside the eval results, each entry tied to the eval case that fails without it, and it is deleted when a newer model passes without it.
 		- The reason: that wording is a measured setting, like a timeout. Vetting it would be the rule-judging [[Idea/Preferences-That-Earn-Interest]] calls a slog. The rule itself never leaves the garden, because an adapter that needs to say something new sends that sentence to the page first.
 	- ## Options

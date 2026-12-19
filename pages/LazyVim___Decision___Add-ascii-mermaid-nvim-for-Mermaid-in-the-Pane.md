@@ -1,4 +1,4 @@
-logseq-entity:: [[Logseq/Entity/Decision]]
+logseq-entity:: [[Logseq/Entity/Decision/Human]]
 status:: open
 asked-by:: `lazyvim-mermaid-research` in [[Claude Code]]
 date:: [[2026-12-18 Fri]]
@@ -16,7 +16,7 @@ date:: [[2026-12-18 Fri]]
 		- [[mermaid-ascii]] avoids both: it draws diagrams as box text. But that means a new plugin with two commits and one star, and a drawing that is rougher than Mermaid's.
 	- ## Question
 		- Add ascii-mermaid.nvim and mermaid-ascii to my dotfiles now, try `<leader>cp` first, or go straight to images?
-	- ## Answer
+	- ## Recommendation
 		- Add it, off by default, behind `<leader>uM`.
 		- It's the only option that shows the diagram in the pane I'm reading, with no browser, no image protocol and no Chromium. It stays an opt-in layer, per [[My/Pref/Dev/Tool/Editor/Start-Minimal-and-Add-Opt-In-Layers]], and costs one small Go binary from mise. If the drawings don't help, removing it takes one file and one mise line.
 	- ## Options

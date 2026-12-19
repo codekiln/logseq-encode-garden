@@ -1,4 +1,4 @@
-logseq-entity:: [[Logseq/Entity/Decision]]
+logseq-entity:: [[Logseq/Entity/Decision/Human]]
 status:: decided
 asked-by:: `omarchy-config-layering` worker under `encode-helper` in [[Claude Code]]
 date:: [[2026-12-18 Fri]]
@@ -17,7 +17,7 @@ see-also:: [[Omarchy/Incident/26/12/Dotfiles-Handle-Omarchy-Configs-Six-Ways]], 
 		- Keeping them replaced puts them on the exception list with Neovim, lazygit and herdr, and Omarchy's own fixes to these files stop reaching me, such as migration `1781587663`, which adds an OSC 52 clipboard line to `tmux.conf`.
 	- ## Question
 		- Layer tmux and Git over Omarchy's files, layer only Git, or keep both identical to the Mac?
-	- ## Answer
+	- ## Recommendation
 		- Layer both, and have the dotfiles' tmux file put back the two settings that clash: `base-index 0` and `pane-base-index 0`, plus `prefix C-b` with `prefix2` unset.
 		- It is the one technique, with no exceptions beyond the ones that have no include directive, and Omarchy's updates keep reaching me. Git costs nothing: every Omarchy setting it would add is one I would choose anyway, and its aliases are already mine. For tmux, the clashes are known and four lines fix them. The rest is Omarchy's look and extra Alt keys, which I can try out and unbind later.
 	- ## Options
