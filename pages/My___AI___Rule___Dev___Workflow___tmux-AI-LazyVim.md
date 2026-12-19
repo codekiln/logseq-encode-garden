@@ -3,6 +3,7 @@ see-also:: [[My/AI/Rule/Dev/Workflow/Git Worktree PR/Tmux]], [[nvim/Plugin/sidek
 - Every agent I run in [[tmux]] starts like this, whether or not I name the workflow. A new session starts with its managing agent in window 0 in this layout, and the manager starts each worker in a new window the same way.
 - # The window
 	- One [[tmux/session]] per area of work, and one agent per [[tmux/Window]], with the window named for the agent, as [[My/AI/Rule/Dev/Workflow/Git Worktree PR/Tmux]] says.
+	- The managing agent in window 0 of the computer's primary-garden session is its main manager, which wakes the other agents when usage comes back after a limit, per [[My/AI/Rule/Main-Manager-Wakes-the-Fleet]].
 	- The left [[tmux/Pane]] runs [[Claude Code]]: `claude --chrome --name <name> --permission-mode auto`, with the window's name as the session name.
 	- The right pane runs [[LazyVim]] in the same directory, open on the file the worker's job is about: the page it is writing, the spec it is changing, the source file it is fixing.
 		- That LazyVim is the window's only Neovim, per [[My/AI/Rule/Tmux/Window/Max-One-Neovim]].
