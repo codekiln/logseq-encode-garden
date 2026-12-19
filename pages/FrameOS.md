@@ -15,10 +15,11 @@ date-created:: [[2023-07-21 Fri]]
 		- Frames are managed standalone, from a self-hosted backend (a Docker container or a Home Assistant add-on), or from FrameOS Cloud.
 	- ## On [[Android]]
 		- The [Android frame guide](https://frameos.net/guide/android/) covers the FrameOS Frame app, which makes an Android device a frame rather than a remote control.
-		- Each release ships two APKs, `arm64-v8a` for 64-bit ARM and `armeabi-v7a` for 32-bit ARM. It needs Android 7.0 or newer and no root; there is no x86 build.
+		- Each release ships two APKs, `arm64-v8a` for 64-bit ARM and `armeabi-v7a` for 32-bit ARM. It needs Android 7.0 or newer and no [[Android/Root]]; there is no x86 build.
 		- Scenes render on the device, and every finger on a touchscreen is its own pointer.
-		- Chosen as the Home app, it starts by itself when the device boots.
+		- Chosen as the [[Android/Home-App]], it starts by itself when the device boots.
+		- On a photo frame it replaces the vendor app without replacing Android: [[Frameo/Explanation/How-a-Frameo-Frame-Becomes-a-Dashboard-Without-Replacing-Android]].
 		- A browser on the same network reaches its admin panel at `http://<address>:8787/admin`, signed in as `admin` with a password the frame generates on first start.
 		- Tested on a DPF103 digital photo frame (1280×800, Android 7.1, 32-bit) and a Motorola Razr+ 2025 (Android 16, 64-bit). Android 16 tablets are listed as not yet tried.
 		- Updates install by hand over the old APK; the backend and the cloud cannot update an Android frame. On the DPF103, touch stops answering after a touch with more than one finger until the frame restarts.
-		- Frameo frames under $90 that meet its requirements on paper: [[Superscreen/Q/Which-wall-mountable-color-touchscreen-Frameo-frames-under-90-dollars-can-run-Superscreen-or-FrameOS]].
+		- [[Frameo]] frames under $90 that meet its requirements on paper: [[Superscreen/Q/Which-wall-mountable-color-touchscreen-Frameo-frames-under-90-dollars-can-run-Superscreen-or-FrameOS]].

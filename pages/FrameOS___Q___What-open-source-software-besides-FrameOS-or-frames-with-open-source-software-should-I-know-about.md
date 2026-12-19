@@ -9,7 +9,7 @@ logseq-entity:: [[Logseq/Entity/Question]]
 			- **[ImmichFrame](https://immichframe.dev)**, GPL-3.0, release v1.0.40.0 on 2026-11-16.
 				- A Docker server sits beside Immich. It shows the photos in any browser, an [Android app](https://github.com/immichFrame/ImmichFrame_Android) (GPL-3.0, v52 on 2026-11-13, on Google Play or as an APK), and apps for iOS and Apple TV ([apps docs](https://immichframe.dev/docs/getting-started/apps)).
 				- Its config takes `.ics` calendar URLs (`Webcalendars`), an OpenWeatherMap key with a location for weather, and a clock ([configuration docs](https://immichframe.dev/docs/getting-started/configuration)).
-				- The apps docs cover installing it on Frameo frames, "typically ~$40 USD". Their old Android WebView cannot show split view, HEIC, video or the configurable layout unless the WebView is updated, which the docs call risky.
+				- The apps docs cover installing it on [[Frameo]] frames, "typically ~$40 USD". Their old Android [[Android/WebView]] cannot show split view, HEIC, video or the configurable layout unless the WebView is updated, which the docs call risky.
 				- The Android app takes `next`, `previous`, `pause`, `dim` and brightness commands over HTTP on port 53287.
 			- **[Immich Kiosk](https://docs.immichkiosk.app)**, AGPL-3.0, release v0.48.1 on 2026-11-30.
 				- An Immich slideshow served to a browser, with a clock, weather and a Home Assistant integration. Tapping the left side of the screen goes back, the right side goes forward, and the top center pauses and opens the menu ([navigation docs](https://docs.immichkiosk.app/misc/navigation/)).

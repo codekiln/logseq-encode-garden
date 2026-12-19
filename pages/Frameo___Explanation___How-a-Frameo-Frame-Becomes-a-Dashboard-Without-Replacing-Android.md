@@ -1,0 +1,52 @@
+logseq-entity:: [[Logseq/Entity/Concept]], [[Logseq/Entity/Diataxis/Explanation]]
+tags:: [[Diataxis/Concept]]
+see-also:: [[Superscreen]], [[Superscreen/Q/Which-wall-mountable-color-touchscreen-Frameo-frames-under-90-dollars-can-run-Superscreen-or-FrameOS]]
+
+- # How a [[Frameo]] frame becomes a dashboard without replacing [[Android]]
+	- ## Overview
+		- A Frameo-style photo frame is an Android tablet locked to one photo app. The usual way to turn it into a dashboard keeps the vendor's Android. Nothing bypasses or unlocks the [[Android/Bootloader]], and no new operating system is installed. Over [[Android/ADB]], another app takes the photo app's place as the [[Android/Home-App]], and the photo app is turned off.
+		- The [Superscreen hardware guide](https://github.com/machinegods/superscreen/blob/main/docs/hardware.md) puts it as: "replace that app with a full-screen browser that shows Superscreen."
+		- The new Home app is one of two kinds:
+			- A kiosk app that shows a web page full screen in [[Android/WebView]]. Home HQ, from `dashboard/kiosk/` in [[Person/Wes-Bos/GitHub/photo-frame-dashboard]], does this for [[Superscreen]].
+			- A native app that draws the screen itself. The FrameOS Frame app renders [[FrameOS]] scenes on the device, needs no root, and starts at boot once it is chosen as Home ([FrameOS Android guide](https://frameos.net/guide/android/)).
+		- Fully Kiosk Browser, which is sometimes named alongside these, is what the Superscreen guide suggests for an ordinary Android tablet "without hacking anything", not for a locked frame.
+	- ## Mechanism
+		- 1. **Identify the board.** Frames sold under one name ship with different boards, so the [device index](https://github.com/wesbos/photo-frame-dashboard/blob/main/docs/devices.md) is matched against Settings → About, not the brand. The board's [[SoC]] sets the Android version and [[Android/ABI]].
+		- 2. **Get ADB.** Many Frameo frames have an ADB Access switch under Frameo's About → Beta. Others hide it: the AiMOR PF1506 opens it from a factory test screen after an empty `license.properties` file and five taps. Several frames connect only over a USB-A to USB-C data cable.
+		- 3. **Back up the firmware.** See below.
+		- 4. **Install the app and make it Home.** `adb install`, then `cmd package set-home-activity <package>/<activity>`. Home HQ also takes `WRITE_SECURE_SETTINGS` for its floating Back and Dashboard buttons.
+		- 5. **Turn off the photo app and the vendor updater.** `adb shell pm disable-user net.frameo.frame` stops Frameo from taking the screen back, and disabling the vendor's update app stops an update from undoing the work. On the Pastigio FRAME156 that was `com.muxintu.app.mxota` ([Pastigio write-up](https://github.com/wesbos/photo-frame-dashboard/blob/main/docs/pastigio-frame156.md)).
+		- On the Pastigio FRAME156, every change was a package setting, and nothing on `/system` or any flash partition was written after the backup. The frame still reports `ro.boot.flash.locked=1`: its bootloader stayed locked throughout.
+	- ## Where "nothing is flashed" stops being true
+		- Some frames give no ADB at all until their boot image is patched. The [photo-frame-dashboard README](https://github.com/wesbos/photo-frame-dashboard) lists a boot patch written from an SD card for the PF1007L and a debug-ramdisk route for root on Android 10 and later user builds. The Frameo "159K" got ADB over TCP only after its boot ramdisk was patched.
+		- Fixing an old WebView or a stuck boot logo means writing to a system partition, which takes [[Android/Root]]. Both are described below.
+		- Even then, the frame still runs the vendor's Android. The patches change how it starts or what it ships, not which operating system it is.
+	- ## Why root ADB matters on some boards
+		- An ordinary ADB shell runs as the `shell` user (uid 2000). That is enough to install an app, choose Home and disable packages.
+		- Root is needed for three things on these frames:
+			- Reading the raw flash for a backup over ADB, without the chip's loader mode.
+			- Replacing the system WebView, which lives on `/system` or `/product`.
+			- Adding an init file to end the boot animation.
+		- Many frames ship a `su` that returns root with no prompt, such as the Pastigio FRAME156 and the YunQiDeer YQ156001, whose `adb shell` is already root.
+	- ## Backing up the firmware first
+		- The Superscreen guide warns: "You're modifying a device's firmware. Back it up first … and accept that you might brick a $70 frame." The photo-frame-dashboard README's rule is "No writes before a verified backup".
+		- With root, the backup is a read of the flash over ADB. Without it, Rockchip frames are read in loader mode with `rkdeveloptool`.
+		- A backup is only half of a recovery. On the Pastigio FRAME156, restoring would need Rockchip loader mode and `rkdeveloptool`, and that has not been tried. On the YunQiDeer YQ156001, undoing the WebView swap was not tested.
+	- ## The boot-animation catch
+		- On some firmware, the photo app is what ends the boot animation. On the YunQiDeer YQ156001, the Frameo boot logo stayed over the screen after every boot once Home HQ was Home, with Home HQ running and taking touches underneath. The firmware had removed the line in Android's window manager that sets `service.bootanim.exit`, leaving that job to Frameo, which has root through the shipped `su`.
+		- Setting `service.bootanim.exit=1` cleared it until the next reboot. The permanent fix reported on one unit was an init file on `/system` that sets it once boot completes ([YunQiDeer write-up](https://github.com/wesbos/photo-frame-dashboard/blob/main/docs/yunqideer-yq156001.md)).
+		- The AiMOR PF1506 shows the same symptom: after the Home app is changed, the vendor boot animation stays on top until AiMOR's own activity runs, and one unit was locked out while experimenting ([issue #104](https://github.com/wesbos/photo-frame-dashboard/issues/104)). Whether the cause is the same was not checked. One report boots a kiosk while keeping AiMOR as Home, on older firmware ([PF1506 notes](https://github.com/wesbos/photo-frame-dashboard/blob/main/docs/pf1506-a133.md)).
+	- ## Why the WebView and Android versions limit what runs
+		- A web dashboard is only as modern as the frame's WebView. Some frames ship version 61 or 74, and modern CSS won't render on them. `adb shell dumpsys webviewupdate` shows the version. Owners have updated it, for example to LineageOS WebView 155 on a YunQiDeer, but that is a root write to a system partition. On the PF1506, Firefox rendered a page that its stock WebView 74 did not.
+		- A native app is limited by the Android version and ABI instead. The FrameOS Frame app needs Android 7.0 or later and ships only `arm64-v8a` and `armeabi-v7a` builds, so a [[Rockchip/SoC/RK3126]] board on Android 6.0.1 can't run it. A web kiosk can still work there, after a browser or WebView change.
+	- ## Undoing it
+		- Each package change has a matching command: `pm enable net.frameo.frame` turns Frameo back on with its photos untouched, `pm enable` restores the vendor updater, and `cmd package set-home-activity` points Home back at the vendor app. After `pm disable-user`, Frameo's ENABLE button in Settings is greyed out on the YunQiDeer, so turning it back on needs ADB.
+		- Writes to system partitions, such as a WebView swap or a boot-animation file, come back only from the backup, and the guides record those restores as untested.
+		- The sources don't describe a factory reset as the way back.
+	- ## By contrast: replacing the operating system
+		- Replacing the OS would mean flashing a different system image: a custom Android ROM, or Linux with its own kernel and display drivers. That needs an unlocked bootloader or the chip's loader mode, and drivers for the frame's panel and touch controller.
+		- People have done it on these frames, outside the dashboard guides:
+			- [framarchy](https://github.com/lachieh/framarchy) runs Omarchy Linux on a Pastigio FRAME157 ([[Rockchip/SoC/RK3326]]), with mainline Linux 6.18, a new display driver, and a touch Home Assistant dashboard.
+			- Omarchy Linux has run natively on an Allwinner A33 frame, with a third-party SD-image builder ([community builds](https://github.com/wesbos/photo-frame-dashboard/blob/main/docs/community-builds.md)).
+			- One PF1506 ran LineageOS 20 (Android 13) as a generic system image. The repo keeps it as a historical result, not a procedure, because its backup was incomplete and restoring was not tested ([PF1506 notes](https://github.com/wesbos/photo-frame-dashboard/blob/main/docs/pf1506-a133.md)).
+		- Neither Superscreen nor FrameOS's Android path asks for this; both run on the vendor's Android.
