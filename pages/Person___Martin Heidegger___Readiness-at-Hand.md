@@ -1,6 +1,6 @@
 logseq-entity:: [[Logseq/Entity/Concept]]
 tags:: [[Diataxis/Explanation]]
-see-also:: [[Person/Martin Heidegger]], [[Aletheia]]
+see-also:: [[Aletheia]]
 
 - # Readiness-at-Hand
 	- ## Overview
