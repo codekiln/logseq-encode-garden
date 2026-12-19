@@ -10,7 +10,7 @@ see-also:: [[tmux/Mode/Tree]], [[tmux/Command/choose-tree]], [[tmux/session/Pick
 			- `⌥⇧=` — `⌥` and the `+` key — is `M-+` and does reach tmux, as long as the tree was opened with [[tmux/Prefix]] `s`.
 		- ### Why ⌘+ never arrives
 			- `ghostty +list-keybinds` reports `keybind = super++=increase_font_size:1` and `keybind = super+==increase_font_size:1`. [[Ghostty]] acts on those itself and writes nothing to the pty, so tmux is never offered the keystroke.
-			- `⌘` is not a terminal modifier at all — see [[Key/Mac/Command]]. Terminal programs receive [[Key/Control]] and [[Key/Meta]], never Command.
+			- `⌘` is not a terminal modifier at all — see [[Key/Super]]. Terminal programs receive [[Key/Control]] and [[Key/Meta]], never Command.
 			- [[Key/Meta]] on macOS is `⌥`, and only when the terminal is told to send it that way. `macos-option-as-alt = true` in the [[Ghostty]] config makes `⌥⇧=` send `ESC` then `+`, which tmux reads as `M-+`. [[Ghostty]] ships no built-in `alt+` binding for `+` or `=`, so nothing intercepts it on the way through — unlike `alt+arrow_left` and `alt+arrow_right`, which do collide (see [[tmux/Keyshort/Pane/Resize Pane]]).
 		- ### How far `M-+` actually reaches
 			- | Tree opened with | What `M-+` does |

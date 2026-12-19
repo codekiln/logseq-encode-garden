@@ -1,5 +1,5 @@
 logseq-entity:: [[Logseq/Entity/Key]]
-alias:: [[Key/Shift (S-)]], [[Key/Shift (⇧)]]
+alias:: [[⇧]], [[Key/Shift (S-)]], [[Key/Shift (⇧)]]
 - # Shift (⇧)
 	- Modifier key that selects a key's alternate form — uppercase for letters, the upper symbol for punctuation; written `S-` in Vim-style key notation, so `<S-l>` is `L`.
 	- ## Larger Context
@@ -18,5 +18,5 @@ alias:: [[Key/Shift (S-)]], [[Key/Shift (⇧)]]
 			- `:help key-notation` lists the full set of `<…>` names and modifier prefixes.
 		- ### Related modifier keys
 			- **[[Key/Control]]** — the `Ctrl` modifier, written `C-`.
-			- **[[Key/Meta]]** — maps to `Alt`/`Option` in terminals, written `M-`.
-			- **[[Key/Mac/Command]]** — the macOS `⌘` modifier; not visible to terminal applications.
+			- **[[Key/Alt]]** — `Alt`/`Option`, which terminals call Meta and write `M-`.
+			- **[[Key/Super]]** — the macOS `⌘` modifier and the Windows key; not visible to terminal applications.

@@ -1,4 +1,4 @@
 logseq-entity:: [[Logseq/Entity/Keyshort]], [[Logseq/Entity/Card]]
 - ### Repeat a search backward in [[tmux/session/Picker]] [[Keyshort]] [[Card]]
-	- `N` - [[Key/Shift]] + [[Key/N]]
+	- `N` - [[⇧]] + [[Key/N]]
 	- *move to the previous item matching the most recent search*

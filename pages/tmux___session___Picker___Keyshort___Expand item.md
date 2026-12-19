@@ -1,5 +1,5 @@
 logseq-entity:: [[Logseq/Entity/Keyshort]], [[Logseq/Entity/Card]]
 - ### Expand an item in [[tmux/session/Picker]] [[Keyshort]] [[Card]]
-	- `Right` - [[Key/Arrow/Right]]
+	- `Right` - [[→]]
 	- `l` - [[Key/L]]
 	- *show the child windows beneath a session, or the child panes beneath a window*

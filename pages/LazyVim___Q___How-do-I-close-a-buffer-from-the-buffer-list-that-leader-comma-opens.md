@@ -3,7 +3,7 @@ see-also:: [[LazyVim/Q/What is the difference between <leader>fb and <leader>fB 
 
 - # In [[LazyVim]], how do I close a buffer from the buffer list that `<leader>,` opens?
 	- ## [[AI Answer]]
-		- **Short answer:** move to the buffer and press `<C-x>` ([[Key/Control]], [[Key/X]]). That works while you're typing in the search field. From the list itself, `dd` does the same. The list refreshes and stays open, so you can close several in a row.
+		- **Short answer:** move to the buffer and press `<C-x>` ([[⌃]], [[Key/X]]). That works while you're typing in the search field. From the list itself, `dd` does the same. The list refreshes and stays open, so you can close several in a row.
 		- `<leader>,` opens the [[nvim/Plugin/snacks.nvim/Picker]] `buffers` source (`Snacks.picker.buffers()`), and the buffers source maps both keys to its `bufdelete` action:
 			- `<C-x>` — in the input, in insert and normal mode.
 			- `dd` — in the list window. To get there, press `<Esc>` in the input for normal mode, then `/` (`toggle_focus`); `i` goes back to the input.

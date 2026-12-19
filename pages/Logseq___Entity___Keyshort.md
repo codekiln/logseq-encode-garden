@@ -24,7 +24,9 @@ logseq-entity:: [[Logseq/Entity/Definition]]
 		- Alternative bindings for one action appear as sibling answer blocks beneath the same prompt.
 	- ## Binding notation
 		- Write the binding in backticks, in the notation the tool itself uses: `<A-m>` in Neovim, `Super+F` in Hyprland, `M-1` in tmux.
-		- After the binding, link each key it presses to its [[Logseq/Entity/Key]] page in parentheses, so every Key page's backlinks list the shortcuts that use it: `<A-m>` ([[Key/Meta]], [[Key/M]]), `Super+F` ([[Key/Super]], [[Key/F]]).
+		- After the binding, link each key it presses to its [[Logseq/Entity/Key]] page in parentheses, so every Key page's backlinks list the shortcuts that use it: `<A-m>` ([[⌥]], [[Key/M]]), `Super+F` ([[⌘]], [[Key/F]]).
+		- A key whose Key page has a symbol alias is linked by that symbol: [[⌘]], [[⌥]], [[⌃]], [[⇧]], [[⏎]], [[⎋]], [[↑]], [[↓]], [[←]], [[→]]. Other keys keep their `Key/` name, such as [[Key/F]] and [[Key/Print-Screen]].
+		- A shifted character is two keys: `:` is [[⇧]] + [[Key/Semicolon]], and `+` is [[⇧]] + [[Key/Equals]].
 		- Link a key only when its Key page exists. A missing key stays as plain text until its Key page is written.
 	- ## Relationship to other types
 		- A Keyshort is composed from one or more [[Logseq/Entity/Key]] instances.

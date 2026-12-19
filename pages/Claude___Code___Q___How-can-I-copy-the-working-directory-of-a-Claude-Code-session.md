@@ -37,5 +37,5 @@ see-also:: [[tmux/Pane/Q/What's the easiest way to bind a key that copies a pane
 			- Suspend has also had its own bugs, all closed now: [anthropics/claude-code#16895 Ctrl+Z suspend functionality broken in v2.1.0+](https://github.com/anthropics/claude-code/issues/16895), [anthropics/claude-code#12483 Terminal state corruption after Ctrl+Z suspension](https://github.com/anthropics/claude-code/issues/12483), and [anthropics/claude-code#88249 TUI does not restore raw mode after SIGCONT](https://github.com/anthropics/claude-code/issues/88249).
 	- [[Keyshort]] [[tmux]] [[tmux/Keyshort]] [[tmux/Keyshort/Pane]]
 		- **Copy the pane's directory to the clipboard** [[Keyshort/User]] [[Card]]
-			- Shortcut: `C-b y` ([[Key/Control]], [[Key/B]], then [[Key/Y]])
+			- Shortcut: `C-b y` ([[⌃]], [[Key/B]], then [[Key/Y]])
 			- Description: copies the active pane's directory and shows `copied <path>`; for a Claude pane that is the directory Claude started in. It is codekiln's own binding, not a tmux default: `chezmoi/dot_config/tmux/tmux.conf:96` in codekiln/dotfiles, added in [codekiln/dotfiles#117](https://github.com/codekiln/dotfiles/pull/117), so it works only where that config is loaded.
