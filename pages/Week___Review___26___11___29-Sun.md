@@ -1,3 +1,5 @@
+next:: [[Week/Review/26/12/20-Sun]]
+
 - [[2026/11/29 Sun]]
 	- Listening to Hainbach's 2026 album, _Buchla Stories_. 
 	- Thanksgiving break is coming to a close today, and there are so many projects I want to make progress on. 

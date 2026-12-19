@@ -58,6 +58,7 @@ First-time setup: `mise run setup` (tools, Git hooks, `rulesync generate`; safe 
 - Today I Learned items on the day page → **logseq-til**
 - GitHub / GitLab repo links off the `Person/<Name>/<SCM>/<Project>` form → **logseq-normalize-scm-project-links**
 - Journal formatting (change log + editorial titles) → load **[[Logseq/Journal]]** (graph page)
+- Week reviews (the week of codekiln's public technical life) → load **[[Logseq/Entity/Week/Review]]** (graph page)
 - Working today's journal requests under a Ghost Gardener heading → **ghost-gardener**
 - Git staging/commits → **git-conventions**; end-of-session checkout → **landing-the-plane**
 - Rulesync usage / authoring skills → **rulesync**, **rulesync-create-skill**
