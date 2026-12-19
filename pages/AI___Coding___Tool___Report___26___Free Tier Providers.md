@@ -1,5 +1,6 @@
-tags:: [[ChatGPT/Deep Research]]
-alias:: [[ChatGPT/Deep Research/Report/26/06/Free AI Coding Providers With Current Free Tiers]]
+logseq-entity:: [[Logseq/Entity/ChatGPT/Deep-Research/Report]]
+tags:: [[ChatGPT/Deep-Research]]
+alias:: [[ChatGPT/Deep-Research/Report/26/06/Free-AI-Coding-Providers-With-Current-Free-Tiers]]
 cgpt-link:: https://chatgpt.com/c/6a4161be-577c-83ea-bb32-e2508c374848?ref=mini
 date-created:: [[2026-06-28 Sat]]
 

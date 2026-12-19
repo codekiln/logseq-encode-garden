@@ -1,3 +1,4 @@
+logseq-entity:: [[Logseq/Entity/ChatGPT/Deep-Research/Report]]
 tags:: [[AI Coding]], [[Report]], [[AI Deep Research]] 
 alias:: [[AI/Coding/Tool/Report/25/Skills Comparison]]
 date-created:: [[2025-11-03 Mon]]

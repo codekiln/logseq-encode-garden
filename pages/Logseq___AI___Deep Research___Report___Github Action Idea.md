@@ -1,3 +1,4 @@
+logseq-entity:: [[Logseq/Entity/ChatGPT/Deep-Research/Report]]
 tags:: [[AI Deep Research]], [[Report]]
 
 - # OpenDeepResearch GitHub Action for LogSeq Integration: Survey and Implementation Analysis

@@ -1,3 +1,4 @@
+logseq-entity:: [[Logseq/Entity/ChatGPT/Deep-Research/Report]]
 tags:: [[AI Deep Research]], [[CGPT Deep Research]]
 cgpt-link:: https://chatgpt.com/share/e/6877ac44-d9d4-800a-a7bb-fcb168843d15
 

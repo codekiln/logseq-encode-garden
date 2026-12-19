@@ -1,5 +1,5 @@
 tags:: [[Idea]], [[AI/Output/Post-Format]]
-see-also:: [[ChatGPT/Deep Research/How To/Clean Up Markdown with Citations]]
+see-also:: [[ChatGPT/Deep-Research/How-To/Clean-Up-Markdown-with-Citations]]
 
 - # Library to facilitate spec-described, [[AI/LLM/Tool]] for linting and formatting of Markdown documentation or any [[Programming/Language]], using [[Programming/Dynamic]]
 	- ## Summary

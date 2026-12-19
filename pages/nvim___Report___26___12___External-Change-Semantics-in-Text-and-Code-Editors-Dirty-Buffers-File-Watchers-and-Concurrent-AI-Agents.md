@@ -1,4 +1,5 @@
-tags:: [[ChatGPT/Deep Research]]
+logseq-entity:: [[Logseq/Entity/ChatGPT/Deep-Research/Report]]
+tags:: [[ChatGPT/Deep-Research]]
 date-created:: [[2026-12-05 Sat]]
 source:: https://chatgpt.com/c/6b1403aa-dd30-83ea-b871-14b13f031eb8
 see-also:: [[aider]], [[Claude/Code]], [[Codex/CLI]], [[CRDT]], [[CursorAI]], [[git/worktree]], [[Joplin]], [[LazyVim]], [[LazyVim/Log/26/12/05-Sat]], [[LazyVim/Q/How-can-Neovim-show-outside-changes-to-a-file-as-they-happen-like-Logseq-VS-Code-JetBrains-and-Obsidian]], [[Logseq]], [[nvim]], [[Obsidian]], [[vim]], [[VSCode]], [[Zed]]

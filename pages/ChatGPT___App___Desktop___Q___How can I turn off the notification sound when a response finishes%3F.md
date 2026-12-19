@@ -18,6 +18,6 @@ see-also:: [[Claude/Desktop/Q/How can I disable notifications for Claude Desktop
 			- `System Settings` → `Notifications` → `ChatGPT`, then turn off **Play sound for notification**. `Alert Style` → **None** goes further and drops the banner while still logging the alert to Notification Center.
 			- This is also the more dependable lever. The app's turn-completion alert has been reported as unreliable in both directions after the Codex → ChatGPT app consolidation — [openai/codex#36169](https://github.com/openai/codex/issues/36169) has macOS accepting the notification as `banner` + `sound` while the user perceives neither. An OS-level mute does not depend on the app's own setting landing correctly.
 		- ### Account notifications are a different setting
-			- The `Notifications` pane on the account side governs push for work that finishes while you are away — [[ChatGPT/Task]] runs and [[ChatGPT/Deep Research]] reports. Those toggles reach phone and browser push, not the desktop app's local turn-completion alert, and neither setting affects the other.
+			- The `Notifications` pane on the account side governs push for work that finishes while you are away — [[ChatGPT/Task]] runs and [[ChatGPT/Deep-Research]] reports. Those toggles reach phone and browser push, not the desktop app's local turn-completion alert, and neither setting affects the other.
 		- ### Scope of this answer
 			- Setting names read from OpenAI's published documentation in September 2026. The macOS notification toggles are standard per-app options rather than anything ChatGPT-specific.

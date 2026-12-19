@@ -1,4 +1,5 @@
-tags:: [[ChatGPT/Deep Research]]
+logseq-entity:: [[Logseq/Entity/ChatGPT/Deep-Research/Report]]
+tags:: [[ChatGPT/Deep-Research]]
 date-created:: [[2026-10-06 Tue]]
 see-also:: [[AI/Voice/to/Text]], [[API/Key/Bring Your Own]], [[Brew]], [[Claude/Code]], [[Codex/CLI]], [[Ghostty]], [[iTerm2]], [[Mac/App/WisprFlow]], [[nvim]], [[tmux]], [[vim]], [[Warp]], [[WezTerm]]
 - # Open-source BYOK voice dictation for macOS

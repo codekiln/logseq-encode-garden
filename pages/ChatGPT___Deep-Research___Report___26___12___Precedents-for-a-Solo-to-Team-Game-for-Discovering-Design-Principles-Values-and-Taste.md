@@ -1,4 +1,5 @@
-tags:: [[ChatGPT/Deep Research]]
+logseq-entity:: [[Logseq/Entity/ChatGPT/Deep-Research/Report]]
+tags:: [[ChatGPT/Deep-Research]]
 cgpt-link:: https://chatgpt.com/c/6b196cc5-46bc-83ea-b19c-4e2e39264fd4
 date-created:: [[2026-12-09 Wed]]
 see-also:: [[Game/Cooperative/Find-Design-Principles-for-AI-Built-Software]]

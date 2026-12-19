@@ -1,4 +1,5 @@
-tags:: [[ChatGPT/Deep Research]]
+logseq-entity:: [[Logseq/Entity/ChatGPT/Deep-Research/Report]]
+tags:: [[ChatGPT/Deep-Research]]
 cgpt-link:: https://chatgpt.com/c/69ab05f6-37f8-8330-8b0a-d14fe57f1ccc?ref=mini
 
 - # UX Sampler Website for [[AI/Chat/Streaming]] [[UX/Pattern]]s

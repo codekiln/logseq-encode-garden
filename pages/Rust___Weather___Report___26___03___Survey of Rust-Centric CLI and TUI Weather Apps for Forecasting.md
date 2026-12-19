@@ -1,3 +1,4 @@
+logseq-entity:: [[Logseq/Entity/ChatGPT/Deep-Research/Report]]
 tags:: [[AI Deep Research]], [[Report]]
 
 - # Survey of Rust-Centric CLI and TUI Weather Apps for Forecasting

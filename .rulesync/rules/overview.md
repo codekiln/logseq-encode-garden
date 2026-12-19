@@ -44,7 +44,7 @@ First-time setup: `mise run setup` (tools, Git hooks, `rulesync generate`; safe 
 - AI model mentions and model pages → load **[[Logseq/Entity/AI/Model]]** (graph page)
 - Asset / image / PDF links → **logseq-asset-linker**
 - Proxy pages / `logseq://` URLs → load **[[Logseq/Entity/Proxy/Page]]** (graph page)
-- ChatGPT Deep Research PDF imports → **logseq-import-chatgpt-deep-research**
+- ChatGPT Deep Research, from running it in Chrome to filing the report → **chatgpt-deep-research**, which points at **[[ChatGPT/Deep-Research/How-To/Run-a-Report-and-File-It]]** (graph page)
 - YouTube transcript notes → **logseq-youtube-notes**
 - Slide decks → **logseq-slides**
 - Forum hubs and forum posts → load **[[Logseq/Entity/Forum]]** and **[[Logseq/Entity/Forum/Post]]** (via **logseq-entity**)

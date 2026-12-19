@@ -1,5 +1,14 @@
 #!/usr/bin/env python3
+#MISE description="Turn a ChatGPT Deep Research report's citation markers into Logseq footnotes, with the URLs read from its PDF"
+#MISE tools={python="3.13.16"}
+#MISE dir="{{cwd}}"
+#USAGE flag "--pdf <file>" required=#true help="The report's PDF export"
+#USAGE flag "--markdown <file>" required=#true help="The report's Markdown export"
+#USAGE flag "--output <file>" help="Write the footnoted Markdown here instead of stdout"
+#USAGE flag "--allow-no-citations" help="Accept a report with no web citation markers"
 """Restore ChatGPT Deep Research citations using links embedded in the PDF.
+
+Task reference: [[ChatGPT/Deep-Research/mise/Task/footnotes]].
 
 The script reads a Deep Research Markdown export containing markers like
 `cite turn...` and a matching PDF. It extracts clickable citation anchors from

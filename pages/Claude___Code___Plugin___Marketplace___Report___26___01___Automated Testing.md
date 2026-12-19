@@ -1,4 +1,5 @@
-tags:: [[ChatGPT/Deep Research]]
+logseq-entity:: [[Logseq/Entity/ChatGPT/Deep-Research/Report]]
+tags:: [[ChatGPT/Deep-Research]]
 chatgpt-link:: https://chatgpt.com/c/697b69a0-a06c-8329-9f46-7ad7e80ed941?ref=mini
 
 - # Automated Testing of Claude Code Plugins in Practice

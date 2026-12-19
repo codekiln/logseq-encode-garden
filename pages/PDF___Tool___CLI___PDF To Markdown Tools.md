@@ -1,12 +1,12 @@
-tags:: [[ChatGPT/Deep Research]]
+tags:: [[ChatGPT/Deep-Research]]
 
 - # #PDF to #Markdown [[CLI Tools]]
-	- ## #[[ChatGPT/Deep Research/Query]] - [PDF to Markdown Conversion](https://chatgpt.com/c/67d145bf-8c40-800a-b1e5-07671a210396)
+	- ## #[[ChatGPT/Deep-Research/Query]] - [PDF to Markdown Conversion](https://chatgpt.com/c/67d145bf-8c40-800a-b1e5-07671a210396)
 		- ### **Query: The State of the Art in Local Command-Line PDF to Markdown Conversion**
 		  id:: 67d14d5f-738e-4189-9323-64e17723b94e
 		  collapsed:: true
 			- #### **Primary Objective:**
-				- Identify **the best open-source and battle-tested command-line tools** for converting PDFs to **CommonMark-compliant Markdown** while preserving structure, formatting, and readability. The tools must not require **external APIs** (but LLM APIs are okay) and should be installable via package managers , straightforward compilation, or in a Docker image.
+				- Identify **the best open-source and battle-tested command-line tools** for converting PDFs to **CommonMark-compliant Markdown** while preserving structure, formatting, and readability. The tools must not require **external APIs** (but LLM APIs are okay) and should be installable via package managers , straightforward compilation, or in a Docker image.
 			- #### **Core Requirements:**
 				- **Markdown Output**:
 					- CommonMark-compliant Markdown (GitHub Flavored Markdown preferred).
@@ -46,7 +46,7 @@ tags:: [[ChatGPT/Deep Research]]
 				- **Identify 1-3 best tools** that match the above requirements.
 				- **Contextual reliability**: Prefer references from respected engineering teams, active GitHub projects, or technical blogs over casual forum discussions (e.g., prioritize engineering blogs, well-documented repositories).
 				- **Comparison analysis**: If multiple tools exist, compare their strengths, weaknesses, and any trade-offs.
-		- #[[ChatGPT/Deep Research/Response]] Report
+		- #[[ChatGPT/Deep-Research/Response]] Report
 			- # Introduction
 				- Converting PDFs to Markdown is challenging because PDFs lack inherent structure, yet recent open-source tools have made great strides. The **state of the art** PDF-to-Markdown converters focus on preserving formatting (headings, bold/italic text, lists, code blocks) and document semantics (reading order, tables, footnotes) in **CommonMark/GitHub-Flavored Markdown**. Below, we examine the top open-source command-line tools that meet the stringent criteria, and compare their accuracy, capabilities, and community support.
 			- # Leading Open-Source PDF to Markdown Tools

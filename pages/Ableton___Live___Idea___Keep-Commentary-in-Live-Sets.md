@@ -47,7 +47,7 @@ see-also:: [[Ableton/Live/Idea/Store-Ableton-in-the-Garden]], [[Ableton/Live/Pro
 		- ## From dictation to the Set
 			- ### Recording
 				- Record into the `commentary` track with the Arrangement playing, during the session or on a later listen, as you did for [[GitP/A/Session/26/11/18-Wed]]. Each take lands where the music was, so a time in the transcript converts to a position in the Set.
-				- A note recorded away from Live carries no position. Dictation apps the garden has looked at, such as TypeWhisper in [[ChatGPT/Deep Research/Report/26/10/Open-source BYOK voice dictation for macOS]], type text where the cursor is. Say a bar number or a locator name in such a note, so an agent can place it.
+				- A note recorded away from Live carries no position. Dictation apps the garden has looked at, such as TypeWhisper in [[ChatGPT/Deep-Research/Report/26/10/Open-Source-BYOK-Voice-Dictation-for-macOS]], type text where the cursor is. Say a bar number or a locator name in such a note, so an agent can place it.
 			- ### Transcribing on your Mac
 				- `whisper`, `whisper-cli` and `mlx_whisper` aren't on your `PATH`, and no transcription app is in `/Applications`. ffmpeg is installed through mise.
 				- The garden had a transcription task, `gitpa:episode:transcribe`, which ran MLX Whisper 0.4.3 with the `mlx-community/whisper-large-v3-turbo` model. It was removed on 2026-10-04 with the episode draft tasks. [transcribe at 1e2549677dfb](https://github.com/codekiln/logseq-encode-garden/blob/1e2549677dfb8e070f249c0c9643d492b1956e8f/mise-tasks/gitpa/episode/transcribe)

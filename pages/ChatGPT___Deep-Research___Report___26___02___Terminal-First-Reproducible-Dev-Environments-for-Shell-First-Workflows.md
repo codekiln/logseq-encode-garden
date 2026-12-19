@@ -1,4 +1,5 @@
-tags:: [[ChatGPT/Deep Research]]
+logseq-entity:: [[Logseq/Entity/ChatGPT/Deep-Research/Report]]
+tags:: [[ChatGPT/Deep-Research]]
 cgpt-link:: https://chatgpt.com/g/g-p-69999e9f1d1481918e21b7d8d1450208-devcontainer/c/697d057b-ea84-8396-9e3c-abe358451022?ref=mini
 
 - # Terminal-First Reproducible Dev Environments for Shell-First Workflows
