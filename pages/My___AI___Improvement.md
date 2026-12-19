@@ -3,6 +3,7 @@ see-also:: [[Logseq/Entity/AI/Improvement]], [[My/AI/Rule]]
 - Each page under this namespace records one change I asked an agent to make to how my agents work. This page is the weekly review: one heading per week, newest first, and one line per improvement. The agent that adds a page adds its line here. [[Logseq/Entity/AI/Improvement]] says how a page is named and shaped.
 - Improvements that affect only my work are logged in my private work garden instead.
 - ## Week of [[2026-12-14 Mon]] (2026-W51)
+	- [[My/AI/Improvement/26/12/19-Startup-Rule-Quotes-Its-Garden-Pages]]: each section of my startup rule that restates a garden rule quotes its page's first bullet, checked, so a rule is written once.
 	- [[My/AI/Improvement/26/12/19-Task-Rules-Load-as-Skills]]: rules that only one kind of task needs load as skills when that task comes up, which halves the startup rule every session reads.
 	- [[My/AI/Improvement/26/12/19-Lessons-Land-in-One-Pull-Request]]: a lesson's log page and OpenSpec archive land with its change, and each tend pass lists lessons with no log page.
 	- [[My/AI/Improvement/26/12/18-Commit-What-Mise-Writes-to-mise-lock]]: when mise rewrites a tracked `mise.lock` and `mise.toml` didn't change, an agent commits the file in its own pull request instead of discarding it.
