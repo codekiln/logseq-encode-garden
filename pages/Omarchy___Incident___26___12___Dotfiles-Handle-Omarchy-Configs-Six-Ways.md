@@ -70,7 +70,4 @@ see-also:: [[My/Principle/Simplify/Don't Repeat Yourself DRY]], [[Software/Engin
 		- Reach: `evals/` in the dotfiles, harness-neutral once the runner takes a harness.
 		- Cost to me: none; token cost per run, run on a change to the design rule or the DRY page.
 		- Check: pass or fail per harness and model, so a future model from any vendor is graded against this incident.
-	- **A call an issue names as mine stays open until I answer.** When an issue says a choice is mine, the design carries it under `## Open Questions` or on a Decision page, per the escalation rule added 2026-12-16. A check in `test/openspec-validate.sh` can compare: when the linked issue's body says "codekiln's call", the design must have an open question or a linked Decision page.
-		- Reach: the dotfiles' rules and test, every harness.
-		- Cost to me: the decisions that are mine reach me, which is the point; nothing extra beyond that.
-		- Check: rerun against issue 440 and PR 441's design, which must fail.
+	- **Rejected: a check that a call an issue names as mine stays open until I answer.** Proposed here as a check in `test/openspec-validate.sh` that fails when a linked issue says a choice is mine and the design has no open question or Decision page for it. I rejected it on [[2026-12-18 Fri]]: agents are attention-hungry and would ask defensively, and I don't want 1000 unimportant questions a day to catch one. The fixes above improve the system without asking me anything.
