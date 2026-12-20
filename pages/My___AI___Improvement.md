@@ -3,6 +3,7 @@ see-also:: [[Logseq/Entity/AI/Improvement]], [[My/AI/Rule]]
 - Each page under this namespace records one change I asked an agent to make to how my agents work. This page is the weekly review: one heading per week, newest first, and one line per improvement. The agent that adds a page adds its line here. [[Logseq/Entity/AI/Improvement]] says how a page is named and shaped.
 - Improvements that affect only my work are logged in my private work garden instead.
 - ## Week of [[2026-12-14 Mon]] (2026-W51)
+	- [[My/AI/Improvement/26/12/19-Changelog-Entries-Written-for-Readers]]: agents write changelog entries for the person who upgrades the tool, like Claude Code's, and `lsg` requires a `## Changelog` section in each pull request that its release workflow copies into the release notes.
 	- [[My/AI/Improvement/26/12/19-AI-LazyVim-Pane-Reuses-an-Idle-Pane]]: `tmux:ai-lazyvim --pane` starts Neovim in the window's idle shell pane or names the busy one, so the window keeps two panes, and a test keeps the skill's flags in step with the task.
 	- [[My/AI/Improvement/26/12/19-Links-Titled-With-Only-an-Id-Are-Flagged]]: the bare-reference hook in Claude Code and Codex asks an agent to add a title to a link whose text is only an id, such as `[#1195](…)`.
 	- [[My/AI/Improvement/26/12/19-Tmux-and-Neovim-Socket-Auto-Mode-Rules-Come-From-the-Dotfiles]]: agents open tmux windows, read panes and use the Neovim socket without asking, a command wrapped in tmux is judged as the command, and keystrokes into others' panes are refused, all from my dotfiles.
