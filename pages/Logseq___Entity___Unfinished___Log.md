@@ -1,0 +1,36 @@
+logseq-entity:: [[Logseq/Entity/Definition]]
+see-also:: [[lsg/Log/26/12/20-Sun]], [[LazyVim/Log/26/12/20-Sun]], [[My/Principle/Referential-Transparency]]
+
+- # Unfinished Log
+	- An **Unfinished Log** page lists what [[Person/codekiln]] started on one day and left unfinished: a sentence that trails off, an empty bullet, a term with no page yet. Each entry points to the exact spot and says enough to pick the thought back up without rereading the day.
+	- It works like a heads-up display beside the journal. The journal links to it in one line and never holds its entries.
+	- ## What counts as an entry
+		- Only codekiln's own writing in this garden, never an agent's. codekiln commits directly to `main`, so their text is the working tree's uncommitted changes and the non-merge commits on `main`'s first-parent line. An agent's work arrives as a pull request merge and is left out.
+		- A sentence that trails off, such as one ending in "but", "and" or a comma.
+		- An empty bullet under a thought, or an empty `TODO`.
+		- A `DOING` item with no child and no later follow-up.
+		- A heading with no body.
+		- A `TODO` codekiln addressed to themselves. A `TODO` or `DOING` for `@AI` or [[Ghost Gardener]] is not an entry, since agents work those.
+		- A link to a new term with no page behind it, when codekiln coined it that day.
+		- Not an entry: anything from codekiln's private garden. This garden is public, so a page here only quotes writing that lives in this garden. Uncommitted writing in this garden counts, because it is headed for the same public repository.
+	- ## Naming
+		- `Unfinished/Log/<YY>/<MM>/<DD>-<Ddd>`, one page per day, as in [[Unfinished/Log/26/12/20-Sun]]. This matches the day pages [[lsg/Log/26/12/20-Sun]] and [[LazyVim/Log/26/12/20-Sun]], per [[My/Principle/Referential-Transparency]]: the file is `pages/Unfinished___Log___26___12___20-Sun.md`.
+		- An entry belongs to the day codekiln last touched it. A thought started Saturday and touched again Sunday moves to Sunday's page.
+	- ## Frontmatter
+		- `logseq-entity:: [[Logseq/Entity/Unfinished/Log]]`
+		- `date::` is the day's journal page, as `[[2026-12-20 Sun]]`.
+	- ## Page shape
+		- One top-level block per entry, most recently touched first. Its text is the time codekiln last touched it in US Eastern time, then a link to the page and where on the page, as `08:00 · [[lsg/Log/26/12/20-Sun]], under "difficulty inserting into a new child block"`.
+		- Use a block ref `((uuid))` instead of the page link only when the block already has an `id::`. A refresh never adds `id::` properties to codekiln's pages just to point at them, since those pages may be open in their editor.
+		- Each entry has three children:
+			- A block quote of the unfinished text, a sentence or less, with its links left live.
+			- `Doing:` one sentence on what codekiln seemed to be doing.
+			- `Pick up:` one line on how to return to it.
+		- A page with nothing unfinished says so in one block instead of being deleted, so the journal link still resolves.
+	- ## Refreshing
+		- A refresh rebuilds the day's page from the sources above. It drops an entry once the thought is finished, filled in or deleted, and adds any new one.
+		- The day's journal gets one line under [[Filed]] the first time the page is created, `[[Unfinished/Log/26/12/20-Sun]]` for example, and nothing more on later refreshes.
+	- ## Who writes it
+		- An agent writes and refreshes these pages; codekiln reads them. To drop an entry for good, finish or delete the unfinished spot itself, since each refresh rebuilds the page from those spots.
+	- ## Where a private log would live
+		- codekiln's private garden could keep a matching Unfinished Log for writing that must stay private, built the same way. This garden's pages never point to it.
