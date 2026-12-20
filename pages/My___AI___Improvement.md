@@ -4,6 +4,7 @@ see-also:: [[Logseq/Entity/AI/Improvement]], [[My/AI/Rule]]
 - Improvements that affect only my work are logged in my private work garden instead.
 - ## Week of [[2026-12-14 Mon]] (2026-W51)
 	- [[My/AI/Improvement/26/12/20-Keep-a-Worker-While-Any-of-Its-Pull-Requests-Is-Open]]: the reaper keeps a worker's window while any pull request the worker opened or logged is open.
+	- [[My/AI/Improvement/26/12/20-Apply-Edits-Directly-When-Neovim-Is-Idle]]: an agent applies the requested edit directly once the Neovim activity check passes.
 	- [[My/AI/Improvement/26/12/20-Logseq-Features-Become-Idiomatic-LazyVim-by-a-Table]]: an agent designing an `lsg` feature looks up what each kind of Logseq Desktop feature becomes in LazyVim, such as a shortcut becoming a `<localleader>` key or a menu becoming a picker, and adds a row when none fits.
 	- [[My/AI/Improvement/26/12/20-Keep-Improving-lsg-When-Nothing-Else-Is-Asked]]: when I have asked for nothing else, a manager on `lsg` keeps two or three workers going and picks the next best work: the book and open pull requests first, then a few large issues, then the rest of the open issues.
 	- [[My/AI/Improvement/26/12/20-Unfinished-Log-Lists-What-I-Left-Unfinished]]: an agent builds or refreshes a day's [[Unfinished/Log/26/12/20-Sun]]-style page listing what I started and left unfinished, newest first, linked from that day's journal in one line.
