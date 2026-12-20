@@ -1,2 +1,4 @@
 - # [Zen](https://github.com/folke/snacks.nvim/blob/main/docs/zen.md)
-	- Distraction-free coding module of [[nvim/Plugin/snacks.nvim]] — hides UI elements and dims out-of-scope code using the plugin's own toggle and dim utilities. Similar to zen-mode.nvim, also by [[Person/Folke Lemaitre]].
+	- Distraction-free coding module of [[nvim/Plugin/snacks.nvim]] — hides UI elements and dims out-of-scope code using the plugin's own toggle and dim utilities. Similar to [[nvim/Plugin/zen-mode.nvim]], also by [[Person/Folke Lemaitre]].
+	- [[LazyVim]] maps it to `<leader>uz`, and its full-width sibling, Zoom, to `<leader>uZ` and `<leader>wm`.
+	- The window is 120 columns wide by default; `zen.win.width` changes it. Writing on a wide monitor with it: [[LazyVim/Q/Does-LazyVim-have-a-focus-mode-for-writing-centered-at-a-readable-width]].
