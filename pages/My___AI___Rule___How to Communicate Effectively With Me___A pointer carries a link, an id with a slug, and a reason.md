@@ -33,5 +33,11 @@ see-also:: [[My/AI/Rule/How to Communicate Effectively With Me/Never make the re
 		- Pasted anywhere: the form [[git/Alias/md-url]] and [[yazi/Keyshort/Copy GitHub markdown link]] produce, `[dotfiles/openspec/specs](https://github.com/codekiln/dotfiles/tree/main/openspec/specs)`. The link text carries the repository and the path from its root, so the reference still says where it came from.
 	- ## An [[OpenSpec]] task
 		- If possible, the task number and a brief slug that lets me know what it's about should be used, along with a link to the file in the VCS that stores it. For example, `[<name-of-openspec-change> Task 4.2 Improve the Task Name](https://github.com/<path>)`.
+	- ## A [[tmux/Window]]
+		- Lead with the window's name, its `<id>-<slug>` per [[My/AI/Rule/Tmux/Window/Name-After-the-Work-Item]], and its [[tmux/session]]. Give the `session:index` address only as a secondary detail. A window's index changes as windows open and close; its name stays.
+		- Weak: "the worker is in `logseq-gardener:4`." By the time I looked, the worker was in window 3, and window 4 held a different worker, `ghi-1174-tutorial-existing-setup`.
+		- Good: "the worker is in `tutorial-priority-rule` in `logseq-gardener`, window 3 right now: `tmux switch-client -t '=logseq-gardener:tutorial-priority-rule'`." The `switch-client` target names the window, so it still lands on the right window after the windows are renumbered. Checked on tmux 3.8a.
+		- [[My Note]] [[2026-12-19 Sat]]
+			- > if you had mentioned the id with the slug of the window rather than the address, it would have been easier to be sure I knew which window.
 	- ## An Obsidian Heading
 		- Link directly to the heading I most need to see, at the appropriate level of granularity.
