@@ -6,7 +6,7 @@ see-also:: [[Person/codekiln/GitHub/logseq-gardener]], [[Person/codekiln/GitHub/
 		- Logseq lets people write plugins in TypeScript, and one of them logs what you're listening to on Spotify.
 		- I'd like to query the garden for what I want to hear, play it from Neovim, and log what I'm listening to.
 		- I'm picturing something like `{{spotify ...}}` with parameters. The published site would render it so it can be played, and LazyVim could play it directly. It would set a precedent for a new kind of block, similar to Logseq's YouTube video support, but working in my own static site generator and with parity in LazyVim.
-		- Eventually I want Neovim running as WebAssembly in my own web UI, playing rich interfaces like this one.
+		- Eventually I want Neovim running as [[WebAssembly]] in my own web UI, playing rich interfaces like this one.
 		- I've thought about a plugin system for lsg's Neovim plugin. That is a plugin within a plugin, which only makes sense because lsg's goal is to replace a whole desktop app. Several Neovim plugins that work together are another way to do it.
 		- I want to keep security exposure and dependencies small, and I want to listen sooner rather than later.
 	- ## [[AI/Response]]

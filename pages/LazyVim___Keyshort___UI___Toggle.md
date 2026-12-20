@@ -17,6 +17,7 @@
 	  card-last-reviewed:: 2026-09-13T22:33:04.281Z
 	  card-last-score:: 1
 		- Shortcut: `<leader>uw`
+		- Mnemonic: **u**ser interface, **w**rap.
 		- Description: Toggles `wrap`. My `options.lua` sets `wrap` and `linebreak` on by default, so this turns wrapping *off*.
 	- **Toggle Line Numbers** [[Card]]
 	  card-last-interval:: -1

@@ -9,7 +9,7 @@ see-also:: [[Docker/Sandboxes]], [[Infralovers/Blog/26/02/Sandboxing Claude Code
 	- **Container:** shares the host kernel. A bug in a kernel path the code can reach can affect the host.
 	- **MicroVM:** runs its own guest kernel behind hardware virtualization. The host deals with the VM, not with the workload's Linux syscalls.
 	- **gVisor:** a userspace kernel (the Sentry) answers the workload's syscalls before they reach the host kernel.
-	- **WebAssembly / V8 isolates:** no syscall interface at all. The code can only call the host operations the embedder exposes.
+	- **[[WebAssembly]] / V8 isolates:** no syscall interface at all. The code can only call the host operations the embedder exposes.
 - ## Three questions to ask of any sandbox
 	- **Boundary:** what is shared between this code and the host?
 	- **Policy:** what can the code touch: files, network, devices, syscalls, quotas?

@@ -3,7 +3,7 @@ see-also:: [[Person/codekiln/GitHub/logseq-gardener]], [[Person/codekiln/GitHub/
 - # Rust Desktop App with Neovim at a Block
 	- ## [[My Notes]] [[2026-12-16 Wed]]
 		- Right now, one of the main goals of the project is that everything you can do in the Logseq desktop app, you can do in [[LazyVim]]. Part of that is a language server, and part of it is a LazyVim plugin.
-		- In time, I want something more sophisticated than LazyVim: a desktop app written in [[Rust]], with frontier-level performance, that may use WebAssembly to host LazyVim and also shows the static site page that lsg generates.
+		- In time, I want something more sophisticated than LazyVim: a desktop app written in [[Rust]], with frontier-level performance, that may use [[WebAssembly]] to host LazyVim and also shows the static site page that lsg generates.
 		- I want to do as much as possible in LazyVim proper, inside a terminal. I also want a desktop app that does everything LazyVim can, in an environment that renders a pretty UI like the static site or the Logseq desktop app. The UI constraints aren't worked out. Step one may be a Rust app that can render a Logseq UI.
 		- One design option: the app mostly looks and feels like Logseq today, and editing a block opens [[Neovim]], perhaps in a split, like Neovim in a split with Logseq on the right, and Logseq is controlled by Neovim. Perhaps "use Vim at a block".
 		- Frameworks to weigh: [[Tauri]], and a Rust framework I think is called [[Leptos]]. There may be others; there are still many design decisions.

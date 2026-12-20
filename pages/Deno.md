@@ -3,7 +3,7 @@ created-by:: [[Person/Ryan Dahl]]
 date-created:: [[2018]]
 
 - # [Deno](https://deno.com/)
-	- A "secure-by-default" [[Runtime]] for [[JavaScript]], [[TypeScript]], and WebAssembly. It is a [[Rust]] program that embeds the V8 engine, ships as a single executable, and includes its own tooling for formatting, linting, testing, and bundling.
+	- A "secure-by-default" [[Runtime]] for [[JavaScript]], [[TypeScript]], and [[WebAssembly]]. It is a [[Rust]] program that embeds the V8 engine, ships as a single executable, and includes its own tooling for formatting, linting, testing, and bundling.
 	- [Source repository](https://github.com/denoland/deno) — [[GitHub/Star]] count: 107,367 as of [[2026-06-28 Sun]].
 	- ## Design
 		- "Secure by default" — explicit permission flags gate file, network, and environment access.
