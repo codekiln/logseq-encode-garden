@@ -4,6 +4,7 @@ see-also:: [[Logseq/Entity/AI/Improvement]], [[My/AI/Rule]]
 - Improvements that affect only my work are logged in my private work garden instead.
 - ## Week of [[2026-12-14 Mon]] (2026-W51)
 	- [[My/AI/Improvement/26/12/20-lsg-Parity-Loop-Closes-Logseq-Gaps-One-at-a-Time]]: a manager on `lsg` with nothing else to do takes the next gap in the Logseq Desktop audit, and `docs:check` fails when the audit misses a feature or a key.
+	- [[My/AI/Improvement/26/12/20-New-lsg-Releases-Reach-Every-Neovim-Without-Me]]: each machine installs a new lsg release and its Neovim plugin every 15 minutes, and restarts each Neovim I have left idle onto it with its windows and cursors, never one with unsaved changes.
 	- [[My/AI/Improvement/26/12/20-Cap-Each-Worker-and-Keep-Managers-Out-of-Swap-Kills]]: each worker's agent is capped at 8 GiB by the kernel, managers may not swap so oomd's swap kill skips them, an agent started by hand gets a scope of its own, and a worker's prompt opens with the sandbox rule.
 	- [[My/AI/Improvement/26/12/20-Restore-a-Killed-Neovims-Unsaved-Text]]: my Neovim keeps swap files again and puts a killed Neovim's unsaved text back in the buffer when I open the file, with no E325 prompt.
 	- [[My/AI/Improvement/26/12/20-Keep-a-Worker-While-Any-of-Its-Pull-Requests-Is-Open]]: the reaper keeps a worker's window while any pull request the worker opened or logged is open.
