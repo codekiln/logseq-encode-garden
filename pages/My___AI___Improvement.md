@@ -3,6 +3,7 @@ see-also:: [[Logseq/Entity/AI/Improvement]], [[My/AI/Rule]]
 - Each page under this namespace records one change I asked an agent to make to how my agents work. This page is the weekly review: one heading per week, newest first, and one line per improvement. The agent that adds a page adds its line here. [[Logseq/Entity/AI/Improvement]] says how a page is named and shaped.
 - Improvements that affect only my work are logged in my private work garden instead.
 - ## Week of [[2026-12-14 Mon]] (2026-W51)
+	- [[My/AI/Improvement/26/12/20-Hold-a-Write-While-I-Type-in-the-File]]: before an agent writes a file I may have open, it checks with `mise run nvim:idle` that I'm not writing in it, and holds the change with a notice in my Neovim while I am.
 	- [[My/AI/Improvement/26/12/20-Reload-My-Neovim-After-You-Change-a-File]]: after an agent changes a file I may have open, it reloads it in every Neovim that has it loaded with `mise run nvim:reload`, instead of telling me to reload.
 	- [[My/AI/Improvement/26/12/20-Merge-Into-My-Uncommitted-Work-Never-Set-It-Aside]]: when incoming changes collide with my uncommitted work, an agent merges them in place with `git merge-file` and leaves the result uncommitted, instead of moving my file aside and asking me to copy my edits back.
 	- [[My/AI/Improvement/26/12/19-Changelog-Entries-Written-for-Readers]]: agents write changelog entries for the person who upgrades the tool, like Claude Code's, and `lsg` requires a `## Changelog` section in each pull request that its release workflow copies into the release notes.
