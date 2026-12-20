@@ -1,0 +1,10 @@
+- [[2026-12-20 Sun]]
+	- [[My Notes]]
+		- TODO @AI [[Logseq/Entity/Question]] it's possible to select a line in vim with `0v$`. is there a way to do that in fewer keystrokes?
+		- TODO @AI [[Logseq/Entity/Question]] is there an easy way to flip between the current [[vim/Buffer]] buffer and the last buffer, similar to [[tmux]]'s `<leader>;`, whether in vim, or lazyvim? 
+	- ## simultaneous editing in lazyvim
+		- i wish i didn't have to go to so much trouble to save documents and resolve conflicts when [[AI/Agent]]s and I are simultaneously editing in [[lsg]]. i'd like a way of using [[lsg]] in such a way that agents and i can co-edit the same document without having to worry about save states, and both agents and i can respond dynamically to what others are doing in the same document. if two humans are editing the same [[Google/Docs]] document, they can see each others' insertion points and not step on each others' toes and respond to each other in real time. it's my intention to achieve this use case with [[lsg]] but 
+		- TODO @AI cross-link here to other places in the garden that are about this, and add a heading that we are under about this.
+	- ## lazyvim `<leader>,` buffer search page
+		- TODO @AI get or create a page for the buffer search page in lazyvim, similar to [[nvim/Plugin/snacks.nvim/UI/Keymaps-Picker]]
+			- TODO @AI get or create a tutorial entity for understanding and doing things in the lazyvim buffer search page, drawing from [[LV4AD]] where necessary (without making me go to the web)
