@@ -24,12 +24,14 @@ up:: [[nvim/Plugin/snacks.nvim/UI]]
 		- `Enter` closes the picker and presses the selected key sequence.
 		- `<a-g>` toggles global keymaps, and `<a-b>` toggles buffer keymaps.
 		- `?` in normal mode lists the picker's other keys.
+		- `<a-m>` maximizes the picker to the full screen, and `<a-p>` hides or shows the preview. In the list, `zL` and `zH` scroll a long description sideways.
 		- `<c-y>` in the input, or `y` in the list, copies the selected key and its description, such as `` `<leader>cp` Markdown Preview ``. This key comes from codekiln's LazyVim config, not snacks.nvim.
 	- ## Questions
 		- [[LazyVim/Q/Is-there-a-quick-way-to-copy-a-reference-to-a-keyboard-shortcut-from-the-Keymaps-picker]]
 		- [[lsg/Q/Is-there-a-way-to-scope-the-Keymaps-picker-to-just-the-keymaps-for-lsg]]
 		- [[LazyVim/Q/Why-doesnt-the-keymaps-picker-find-the-fold-commands]]
 		- [[LazyVim/Q/Does-the-window-that-leader-sk-opens-have-a-name]]
+		- [[LazyVim/Q/How-can-I-scroll-to-the-right-in-the-keymaps-picker]]
 	- ## Source
 		- [snacks.nvim `lua/snacks/picker/config/sources.lua` lines 568–608](https://github.com/folke/snacks.nvim/blob/c3c86b1f7bd0b5da81f04d6a36b137ae50f2f44e/lua/snacks/picker/config/sources.lua#L568-L608), the `keymaps` source: its finder, format, preview, modes and toggle keys.
 		- [snacks.nvim `lua/snacks/picker/config/layouts.lua` lines 5–20](https://github.com/folke/snacks.nvim/blob/c3c86b1f7bd0b5da81f04d6a36b137ae50f2f44e/lua/snacks/picker/config/layouts.lua#L5-L20), the `default` layout with its `input`, `list` and `preview` windows.
