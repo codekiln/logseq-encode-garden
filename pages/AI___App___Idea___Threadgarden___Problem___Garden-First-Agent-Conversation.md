@@ -8,6 +8,6 @@ see-also:: [[AI/App/Idea/Threadgarden]], [[AI/App/Idea/Threadgarden/Thread/26/12
 	- ## Needs
 		- A person can write a request in the garden, direct it to an agent and find the response beside the relevant block without losing work in the editor.
 		- The conversation remains readable and navigable as ordinary Logseq content across sessions and agent harnesses.
-		- Agents can discover and follow the current conversation conventions, including attribution and replies, without assuming an older example is authoritative.
+		- Agents can discover and follow the current conversation conventions, including attribution and replies, without assuming an older example is authoritative. For example, garden replies use the [[AI/Response]] reference; an agent missed it when responding to this interaction.
 		- The workflow fits alongside existing LazyVim and tmux guidance and makes the terminal available for diagnosis when the garden interaction fails.
 		- Consider whether a rulesync skill shared across harnesses is an appropriate way to make this workflow available on explicit invocation.
