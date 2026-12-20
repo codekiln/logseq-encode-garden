@@ -9,3 +9,4 @@ logseq-entity:: [[Logseq/Entity/Software/Project]]
 		- [Superwhisper for Linux](https://superwhisper.com/linux), announced in [Superwhisper is now on Linux](https://superwhisper.com/blog/linux).
 		- On [[Omarchy]] it ships as `superwhisper-bin` from Omarchy's package repository; the build recipe is in [omacom-io/omarchy-pkgs · pkgbuilds/superwhisper-bin](https://github.com/omacom-io/omarchy-pkgs/tree/master/pkgbuilds/superwhisper-bin). Version 1.4.1 runs here as the user service `superwhisper.service`, read with `pacman -Qi superwhisper-bin` on [[2026-12-20 Sun]].
 		- [[Omarchy/How-To/Dictate-With-Superwhisper]] covers its keys and how to use it in Claude Code and LazyVim.
+		- [[LazyVim/Tutorial/Dictate-Into-LazyVim-on-Omarchy]] is a first session with it, from a microphone check to text in LazyVim.
