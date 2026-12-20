@@ -3,6 +3,7 @@ see-also:: [[Logseq/Entity/AI/Improvement]], [[My/AI/Rule]]
 - Each page under this namespace records one change I asked an agent to make to how my agents work. This page is the weekly review: one heading per week, newest first, and one line per improvement. The agent that adds a page adds its line here. [[Logseq/Entity/AI/Improvement]] says how a page is named and shaped.
 - Improvements that affect only my work are logged in my private work garden instead.
 - ## Week of [[2026-12-14 Mon]] (2026-W51)
+	- [[My/AI/Improvement/26/12/19-Tmux-and-Neovim-Socket-Auto-Mode-Rules-Come-From-the-Dotfiles]]: agents open tmux windows, read panes and use the Neovim socket without asking, a command wrapped in tmux is judged as the command, and keystrokes into others' panes are refused, all from my dotfiles.
 	- [[My/AI/Improvement/26/12/19-Name-the-Tmux-Window-Not-Its-Number]]: an agent names a tmux window by its `<id>-<slug>` and session, with `session:index` second, and a `switch-client` target by name.
 	- [[My/AI/Improvement/26/12/19-Standing-Priorities-for-lsg-Agents]]: agents on `lsg` put the LazyVim Logseq book first and finish open pull requests before starting new issues, giving a stale pull request a worker or closing it.
 	- [[My/AI/Improvement/26/12/19-Marksman-Back-On-in-Agent-Neovims]]: agent Neovims run Marksman again and `gd` is its own, after the dotfiles' disk watcher stopped sending it a worktree's pages and a notice per save.
