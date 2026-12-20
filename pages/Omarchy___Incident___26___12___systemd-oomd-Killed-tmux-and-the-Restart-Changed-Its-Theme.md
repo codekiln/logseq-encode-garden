@@ -1,4 +1,4 @@
-see-also:: [[Omarchy/Log/26/12/19-Sat]], [[Omarchy/Incident/26/12/Dotfiles-Handle-Omarchy-Configs-Six-Ways]], [[systemd/oomd]], [[tmux/Option/status-position]], [[tmux/Option/status-right]]
+see-also:: [[Omarchy/Log/26/12/19-Sat]], [[Omarchy/Incident/26/12/Dotfiles-Handle-Omarchy-Configs-Six-Ways]], [[systemd/oomd]], [[tmux/Option/status-position]], [[tmux/Option/status-right]], [[Omarchy/Incident/26/12/systemd-oomd-Killed-Idle-Managers-Before-the-Growing-Worker]]
 
 - [[2026-12-19 Sat]] While I was away, every tmux session closed at 04:15 EST, taking about sixteen Claude Code agents with it. When I started Ghostty and tmux again, the status bar sat at the top and the clock was gone.
 - # What ran out of memory
@@ -51,4 +51,5 @@ see-also:: [[Omarchy/Log/26/12/19-Sat]], [[Omarchy/Incident/26/12/Dotfiles-Handl
 	- Put the status bar back the way it was: set `status-position bottom` and tmux's stock `status-right` in the dotfiles' tmux settings, which `dotfiles.conf` loads after Omarchy's file, and change the #710 spec lines quoted above to match.
 	- Make `test/tmux-ai-lazyvim-derive-name.sh` keep mise's tools where they are, for example by setting `MISE_DATA_DIR` and `MISE_CACHE_DIR` to the real folders, so the test stops installing several GB into RAM on every commit. Remove the leftover `/tmp/ai-lazyvim-name.IVoHtx`.
 	- Start each agent window in its own systemd scope, for example with `systemd-run --user --scope` in `tmux:ai-lazyvim`. oomd would then kill the largest agent instead of the whole tmux server.
+		- On 2026-12-20 the panes opened before the tmux server moved to its own scope were still in the terminal's scope, and oomd killed them first: [[Omarchy/Incident/26/12/systemd-oomd-Killed-Idle-Managers-Before-the-Growing-Worker]].
 	- Clear old Claude Code scratch folders from `/tmp`, or have long-running agents keep large copies on disk.

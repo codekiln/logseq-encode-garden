@@ -10,3 +10,4 @@ date-created:: [[2009-09-20 Sun]]
 	- Exclusion rules turn it off on a site, wholly or for a list of pass keys. It cannot run on the Chrome Web Store or the New Tab page.
 	- Written in [[JavaScript]]. MIT license.
 	- Compared with [[Person/Dahan-Gong/GitHub/vimium-c]] and Surfingkeys on [[Chrome/Q/What-is-the-best-way-to-control-Chrome-with-my-keyboard-and-do-vim-keybindings-work]].
+	- Start with [[Vimium/Tutorial/Getting-Started]].
