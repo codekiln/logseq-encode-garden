@@ -1,0 +1,26 @@
+- [[2026-12-20 Sun]]
+	- [[My Notes]]
+		- DONE @AI [[Logseq/Entity/Question]] it's possible to select a line in vim with `0v$`. is there a way to do that in fewer keystrokes?
+			- [[vim/Q/Is-there-a-way-to-select-a-line-in-fewer-keystrokes-than-0v-dollar]]
+		- DONE @AI [[Logseq/Entity/Question]] is there an easy way to flip between the current [[vim/Buffer]] buffer and the last buffer, similar to [[tmux]]'s `<leader>;`, whether in vim, or lazyvim? 
+			- [[vim/Q/Is-there-an-easy-way-to-flip-between-the-current-buffer-and-the-last-buffer-like-tmux-prefix-semicolon]]
+	- ## simultaneous editing in lazyvim
+		- i wish i didn't have to go to so much trouble to save documents and resolve conflicts when [[AI/Agent]]s and I are simultaneously editing in [[lsg]]. i'd like a way of using [[lsg]] in such a way that agents and i can co-edit the same document without having to worry about save states, and both agents and i can respond dynamically to what others are doing in the same document. if two humans are editing the same [[Google/Docs]] document, they can see each others' insertion points and not step on each others' toes and respond to each other in real time. it's my intention to achieve this use case with [[lsg]] but 
+		- DONE @AI cross-link here to other places in the garden that are about this, and add a heading that we are under about this.
+		- ### Co-editing with [[AI/Agent]]s in [[lsg]] elsewhere in the garden
+			- [[Person/codekiln/GitHub/logseq-gardener/Project/Goals]] asks for concurrent writes to the same file and block, with [[CRDT]]s in front of the cache.
+			- [[Person/codekiln/GitHub/logseq-gardener/Project/Brief]], in its Concurrency and CRDT direction section, keeps CRDT-backed editing open without making it an MVP dependency.
+			- [[Person/codekiln/GitHub/logseq-gardener/Analysis/Fable/26/09/12/0658 ET A Logseq-aware git merge driver before a CRDT]]
+			- [[Person/codekiln/GitHub/logseq-gardener/Q/Is-there-open-source-code-from-Teamtype-or-Zed-that-a-logseq-gardener-Neovim-collaborative-editing-plugin-could-reuse-and-do-their-licenses-allow-it]]
+			- [[nvim/Report/26/12/Real-time-collaborative-editing-for-Neovim-Vim-and-AI-coding-agents]]
+			- [[nvim/Report/26/12/External-Change-Semantics-in-Text-and-Code-Editors-Dirty-Buffers-File-Watchers-and-Concurrent-AI-Agents]]
+			- [[LazyVim/Log/26/12/05-Sat]], on saving a page an agent had changed on disk, and its questions:
+				- [[LazyVim/Q/How-can-I-merge-changes-an-AI-agent-saved-to-a-file-with-my-unsaved-edits-in-Neovim]]
+				- [[LazyVim/Q/How-can-Neovim-reload-a-file-the-moment-an-AI-agent-changes-it-on-disk-without-checktime]]
+				- [[LazyVim/Q/How-can-Neovim-show-outside-changes-to-a-file-as-they-happen-like-Logseq-VS-Code-JetBrains-and-Obsidian]]
+				- [[LazyVim/Q/How-can-LazyVim-save-buffers-automatically-so-a-buffer-rarely-holds-unsaved-changes]]
+	- ## lazyvim `<leader>,` buffer search page
+		- DONE @AI get or create a page for the buffer search page in lazyvim, similar to [[nvim/Plugin/snacks.nvim/UI/Keymaps-Picker]]
+			- [[nvim/Plugin/snacks.nvim/UI/Buffers-Picker]]
+			- DONE @AI get or create a tutorial entity for understanding and doing things in the lazyvim buffer search page, drawing from [[LV4AD]] where necessary (without making me go to the web)
+				- [[LazyVim/Tutorial/Switch-Between-Open-Files-with-the-Buffers-Picker]]
