@@ -4,6 +4,15 @@
 			- [[vim/Q/Is-there-a-way-to-select-a-line-in-fewer-keystrokes-than-0v-dollar]]
 		- DONE @AI [[Logseq/Entity/Question]] is there an easy way to flip between the current [[vim/Buffer]] buffer and the last buffer, similar to [[tmux]]'s `<leader>;`, whether in vim, or lazyvim? 
 			- [[vim/Q/Is-there-an-easy-way-to-flip-between-the-current-buffer-and-the-last-buffer-like-tmux-prefix-semicolon]]
+		- DONE @AI [[Logseq/Entity/Question]] is there any quick way to copy a reference to a keyboard shortcut from the [[nvim/Plugin/snacks.nvim/UI/Keymaps-Picker]]? I want to bring up the keymaps view and quickly copy a reference to a particular keymap, ideally with both the shortcut and its name.
+			- [[LazyVim/Q/Is-there-a-quick-way-to-copy-a-reference-to-a-keyboard-shortcut-from-the-Keymaps-picker]]
+		- DONE @AI [[Logseq/Entity/Question]] is there a way to scope the [[nvim/Plugin/snacks.nvim/UI/Keymaps-Picker]] to just the keymaps for [[lsg]]?
+			- [[lsg/Q/Is-there-a-way-to-scope-the-Keymaps-picker-to-just-the-keymaps-for-lsg]]
+		- DONE @AI [[Logseq/Entity/Question]] is my system ready to start doing speech dictation directly into [[LazyVim]], at least in [[Omarchy]]? if so, how can I get started? link a tutorial that has setup steps to validate my mic is working, and explains the technologies involved.
+			- [[LazyVim/Q/Is-my-system-ready-to-dictate-into-LazyVim-on-Omarchy]]
+			- [[LazyVim/Tutorial/Dictate-Into-LazyVim-on-Omarchy]]
+		- DONE @AI [[Logseq/Entity/Question]] how can I interpret the colored lines in the left rail of [[LazyVim]], like a blue and a green line and a red dot? what part of my system adds them, what do they signify, and how can I find that out myself? are they git? they remind me of the rail indicators in [[PyCharm]] for what's uncommitted or new.
+			- [[LazyVim/Q/What-are-the-blue-and-green-bars-and-red-marks-beside-the-line-numbers]]
 	- ## simultaneous editing in lazyvim
 		- i wish i didn't have to go to so much trouble to save documents and resolve conflicts when [[AI/Agent]]s and I are simultaneously editing in [[lsg]]. i'd like a way of using [[lsg]] in such a way that agents and i can co-edit the same document without having to worry about save states, and both agents and i can respond dynamically to what others are doing in the same document. if two humans are editing the same [[Google/Docs]] document, they can see each others' insertion points and not step on each others' toes and respond to each other in real time. it's my intention to achieve this use case with [[lsg]] but 
 		- DONE @AI cross-link here to other places in the garden that are about this, and add a heading that we are under about this.
