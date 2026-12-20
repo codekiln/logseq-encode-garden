@@ -65,7 +65,7 @@ date-created:: [[2025-12-11 Wed]]
 					    }
 					  }
 					  ~~~
-				- **Note on WebAssembly (WASM) Plugins:** dprint uses WebAssembly for its plugin architecture, not because it's web-based, but for architectural benefits in CLI tools:
+				- **Note on [[WebAssembly]] (WASM) Plugins:** dprint uses WebAssembly for its plugin architecture, not because it's web-based, but for architectural benefits in CLI tools:
 					- **Security:** WASM plugins run in a sandboxed environment, preventing plugins from accessing the host system directly. This is critical when running third-party formatting plugins from untrusted sources.
 					- **Cross-platform compatibility:** WASM is platform-independent, allowing plugins to work consistently across different operating systems (Linux, macOS, Windows) without recompilation.
 					- **Performance:** WASM executes at near-native speeds, providing efficient code formatting without significant overhead compared to interpreted languages.
