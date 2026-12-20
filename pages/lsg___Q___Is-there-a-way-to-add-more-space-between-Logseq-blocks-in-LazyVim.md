@@ -34,8 +34,10 @@ see-also:: [[nvim/Plugin/render-markdown.nvim]]
 				    end,
 				  })
 				  ~~~
+			- It runs only in a `.md` file inside a folder that holds a `logseq/` folder, so Markdown outside a Logseq graph keeps its normal spacing.
+			- The cursor skips the gap, so `j` and `k` still move one block line at a time.
 			- To space only top-level blocks, change the pattern to `"^%- "`.
-			- Checked in headless Neovim 0.13.0 on `- a`, `\t- b`, a continuation line and `- c`: it placed gaps above `b` and `c` only.
+			- Checked in headless Neovim 0.13.0 on `- a`, `\t- b`, a continuation line and `- c`: it placed gaps above `b` and `c` only. Not yet tried in codekiln's own LazyVim.
 		- ## Caveats
 			- A line inside a fenced code block that starts with `- ` gets a gap too.
 			- The gap redraws after you leave insert mode, not on each keystroke.
