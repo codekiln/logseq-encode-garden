@@ -29,4 +29,4 @@ see-also:: [[Omarchy/Incident/26/12/systemd-oomd-Killed-tmux-and-the-Restart-Cha
 	- Filed with dot-manager in [codekiln/dotfiles#844 · keep a runaway worker from getting managers killed by systemd-oomd](https://github.com/codekiln/dotfiles/issues/844):
 		- Memory-capped test harnesses and worker scopes: `MemoryHigh` and `MemoryMax` on each worker scope, and harnesses that keep mise's folders on disk and large sandboxes out of `/tmp`.
 		- Managers in their own scopes: `ManagedOOMPreference=avoid` on manager scopes, a scope for a manager started by hand, and existing panes moved along with the tmux server.
-	- An unsaved-buffer safety net for Neovim, so a kill doesn't lose edits: not filed yet.
+	- An unsaved-buffer safety net for Neovim, so a kill doesn't lose edits: [codekiln/dotfiles#845 · Neovim loses unsaved buffers when its process is killed](https://github.com/codekiln/dotfiles/issues/845), which weighs `swapfile` against autosave.
