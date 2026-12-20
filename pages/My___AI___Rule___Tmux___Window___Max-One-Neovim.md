@@ -1,4 +1,4 @@
-see-also:: [[My/AI/Rule/Dev/Workflow/tmux-AI-LazyVim]], [[My/Pref/Dev/Tool/tmux/Basic Prefs]]
+see-also:: [[My/AI/Rule/Dev/Workflow/tmux-AI-LazyVim]], [[My/AI/Rule/Reload-My-Neovim-After-You-Change-a-File]], [[My/Pref/Dev/Tool/tmux/Basic Prefs]]
 
 - I almost never want more than one [[nvim]] instance in a [[tmux/Window]]. An agent that wants to show me a file opens it in the Neovim already in its window, and starts a new Neovim pane only when the window has none.
 - # Why
@@ -25,5 +25,6 @@ see-also:: [[My/AI/Rule/Dev/Workflow/tmux-AI-LazyVim]], [[My/Pref/Dev/Tool/tmux/
 			  ~~~
 		- Send it through `nvim --server <socket> --remote-expr`, as the first argument of `luaeval()` with `[old, new]` as the second, which the chunk reads as `_A`.
 	- After deleting a file that the window's Neovim has open, wipe its buffer with `:bwipeout`, unless it has unsaved changes.
+	- After changing a file that any Neovim has open, reload it there, per [[My/AI/Rule/Reload-My-Neovim-After-You-Change-a-File]].
 - # The exception
 	- A second Neovim is fine when I ask for one, such as two files side by side in separate instances.

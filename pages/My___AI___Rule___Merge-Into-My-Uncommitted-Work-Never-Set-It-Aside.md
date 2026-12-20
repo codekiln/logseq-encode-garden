@@ -1,4 +1,4 @@
-see-also:: [[My/AI/Rule/Dev/Workflow/Knowledge-Garden-Change-End-to-End]], [[My/AI/Rule/Escalate-Only-Decisions-at-My-Level]], [[nvim/Message/W12-Changed-Buffer]]
+see-also:: [[My/AI/Rule/Dev/Workflow/Knowledge-Garden-Change-End-to-End]], [[My/AI/Rule/Escalate-Only-Decisions-at-My-Level]], [[nvim/Message/W12-Changed-Buffer]], [[My/AI/Rule/Reload-My-Neovim-After-You-Change-a-File]]
 
 - In my own checkout, meaning a repository's main working tree and not an agent's worktree, a file that is untracked or has uncommitted changes and that the agent didn't create in this session holds my work: the agent never deletes, overwrites, removes or sets it aside. When incoming changes collide with it, such as a fast-forward of `main` after the agent's pull request merges, resolving the collision is the agent's job: it merges in place with `git merge-file`, my version as ours, the old HEAD's version as base (for an untracked file, the incoming commit's version it started from) and the incoming version as theirs, and leaves the result uncommitted as mine. It keeps every line of mine, and where the two sides truly conflict, it keeps both rather than ask me. It checks that none of my lines were lost, reports the outcome in one line, and never hands me a merge chore such as copying edits back. Agent worktrees, generated output such as rulesync files, scratch files and the agent's own files are outside this rule.
 - # Why
@@ -11,7 +11,7 @@ see-also:: [[My/AI/Rule/Dev/Workflow/Knowledge-Garden-Change-End-to-End]], [[My/
 	- 4. Merge into the file in place: `git merge-file -p ours base theirs > <path>`, with `theirs` the new HEAD's version. Settle each conflict by reading both sides. Where they can't be reconciled, keep both sides' lines, mine first, with no conflict markers, as `git merge-file --union` does.
 	- 5. Leave the result uncommitted. It is my work now, and I commit it the way I commit my own edits.
 	- 6. Check that every line in which my version differs from the base is in the result, such as with `diff base ours`, and report in one line: "Merged your uncommitted edits to `journals/2026_12_20.md` with the incoming entry; every line of yours kept, left uncommitted."
-	- When the file is open in my Neovim with unsaved edits, Neovim merges the new file into the buffer on its own, so the agent touches only the file on disk.
+	- When the file is open in my Neovim with unsaved edits, Neovim merges the new file into the buffer on its own, so the agent touches only the file on disk. A buffer with no unsaved edits the agent reloads, per [[My/AI/Rule/Reload-My-Neovim-After-You-Change-a-File]].
 - # Where it reaches agents
 	- My global startup rule quotes this page's first bullet, generated in my dotfiles, so [[Claude Code]], [[Codex/CLI]] and [[GitHub/CoPilot/CLI]] all carry it.
 	- Step 7 of [[My/AI/Rule/Dev/Workflow/Knowledge-Garden-Change-End-to-End]] fast-forwards my checkout this way.
