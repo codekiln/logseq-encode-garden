@@ -61,4 +61,4 @@ see-also:: [[PiAI/Extension]], [[PiAI/Extension/Architecture]]
 		- A host whose plugins are untrusted needs a real capability model, which means a manifest, which means giving up the capability-not-configuration commitment.
 		- A host with a stable public contract cannot adopt the no-compatibility commitment.
 		- A host with linear history gains nothing from event-sourced plugin state and should use a store.
-		- A host without an in-process scripting runtime cannot expose seams this way at all, and must choose among declarative rules, subprocess protocols, and WebAssembly.
+		- A host without an in-process scripting runtime cannot expose seams this way at all, and must choose among declarative rules, subprocess protocols, and [[WebAssembly]].
