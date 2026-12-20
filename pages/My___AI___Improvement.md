@@ -3,6 +3,7 @@ see-also:: [[Logseq/Entity/AI/Improvement]], [[My/AI/Rule]]
 - Each page under this namespace records one change I asked an agent to make to how my agents work. This page is the weekly review: one heading per week, newest first, and one line per improvement. The agent that adds a page adds its line here. [[Logseq/Entity/AI/Improvement]] says how a page is named and shaped.
 - Improvements that affect only my work are logged in my private work garden instead.
 - ## Week of [[2026-12-14 Mon]] (2026-W51)
+	- [[My/AI/Improvement/26/12/20-Restore-a-Killed-Neovims-Unsaved-Text]]: my Neovim keeps swap files again and puts a killed Neovim's unsaved text back in the buffer when I open the file, with no E325 prompt.
 	- [[My/AI/Improvement/26/12/20-Keep-a-Worker-While-Any-of-Its-Pull-Requests-Is-Open]]: the reaper keeps a worker's window while any pull request the worker opened or logged is open.
 	- [[My/AI/Improvement/26/12/20-Apply-Edits-Directly-When-Neovim-Is-Idle]]: an agent applies the requested edit directly once the Neovim activity check passes.
 	- [[My/AI/Improvement/26/12/20-Logseq-Features-Become-Idiomatic-LazyVim-by-a-Table]]: an agent designing an `lsg` feature looks up what each kind of Logseq Desktop feature becomes in LazyVim, such as a shortcut becoming a `<localleader>` key or a menu becoming a picker, and adds a row when none fits.
