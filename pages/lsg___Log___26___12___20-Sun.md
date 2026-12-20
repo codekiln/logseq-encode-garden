@@ -1,0 +1,21 @@
+- ## [[2026-12-20 Sun]] [[lsg]] [[My Thoughts]]
+	- this morning i was thinking that it might be  nice to have some extra margin or padding around each [[Logseq/Block]] in logseq-gardener; filed [[lsg/Q/Is-there-a-way-to-add-more-space-between-Logseq-blocks-in-LazyVim]]. turns out the most idiomatic thing would be to add an entire terminal character of blocking or padding around each block. i'm curious what that would look like or whether it would mess with the neovim experience too much. 
+	- ## difficulty inserting into a new child [[Logseq/Block]] 
+		- right now, creating a child bullet is cumbersome
+			- `o` in normal mode (i think of this as **open a new line) opens a new sibling block. much of the time, though, I want to quickly make a child block.
+		- the process of converting a sibling block into a child block is cumbersome after `o`; it takes several steps: 
+			- 1 - re-enter normal mode
+			- 2 - use `>>`
+			- 3 - re-enter insert mode
+		- if I'm on the last bullet of the page, it's easier, because I can use the tab key and shift tab key to indent or de-indent in [[vim/Mode/Insert]].
+			- DOING [[Ghost Gardener]] fill out vim insert mode page in the line above 
+		- there's something about the muscle memory from logseq that's messing with my ability to do block management in logseq-gardener. 
+			- 
+		- when I was working on the logseq gardener site generator, my agents work on a logseq compatibility loop to ensure feature parity. i've been trying to have them do the same thing with the lazyvim plugin, but it's a bit more difficult to ask them to ensure feature parity and feature translation at the same time, since it involves a bit of imagination. 
+			- in a way, this is, for me, an [[AI/Benchmark]]: to what degree could AI create logseq-gardener lazyvim plugin from scratch, without me needing to be a human in the loop? I should just be able to say, "create logseq for lazyvim as a neovim plugin." 
+		- in logseq, if I used tab or shift tab on the current block, it would indent or de-indent this block and its children. ideally, someone who is used to writing in logseq would be able to immediately use their muscle memory in lazyvim. 
+			- DOING [[Ghost Gardener]] create a [[Logseq/Entity/Key]] for `Tab` and replace. 
+			- DOING [[Ghost Gardener]] ensure this request is implemented and linked: 
+		- in general, throughout the choices that go into the lsg lazyvim plugin, I want it to feel very familiar to me and others that have done a great deal of editing in [[Logseq]].
+		- I wanted to copy a reference quickly to a new term [[AI/Sovereignty]]. 
+			- DOING @AI in lsg, if we are in vim normal mode, ensure that lsg can quickly select the entire logseq link under the cursor in normal mode. it should be easy to copy the link reference for pasting elsewhere. it should also be easy to select the link and do things with it, like find references to it, etc. basically any action we can take with a link, such as creating a page for it (in the case it doesn't exist), seeing backreferences, exploring hierarchy quickly, etc, should be possible quickly.
