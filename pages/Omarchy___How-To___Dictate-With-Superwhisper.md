@@ -22,7 +22,13 @@ see-also:: [[Omarchy/Keyshort/Dictate]], [[LazyVim/Q/How-do-I-dictate-into-LazyV
 			- Claude Code also has its own dictation, `/voice`, which holds `Space` to talk and transcribes on Anthropic's servers: [[Claude/Code/Q/Does Claude Code have a dictation or voice-to-text command like Claude Desktop?]].
 		- ### 3. Dictate into LazyVim
 			- In normal mode, press `<leader>v` ([[Key/Space]], [[Key/V]]), speak, and press `<leader>v` again. Neovim records the microphone with [[CLI/Tool/ffmpeg]], Superwhisper transcribes the recording, and the text lands after the cursor without leaving normal mode. Source: `~/.config/nvim/lua/config/dictate.lua`, from [codekiln/dotfiles#757 · Dictate into LazyVim with <leader>v through Superwhisper](https://github.com/codekiln/dotfiles/pull/757).
+				- Testing, testing. Can you hear me?
+				- [[My Notes]]
+					- wow, it worked on [[Omarchy]]!
 			- To use Omarchy's keys in Neovim instead, press `i`, `a` or `o` first, dictate, and wait for the text before pressing `Escape`.
+				- [[My Notes]]
+					- I don't understand. I get that you're trying to get me to enter [[vim/Mode/Insert]], but I don't get how I would enter dictation since the instructions above were about normal mode. How do I get dictation in insertion mode in LazyVim?
+						- **AI response · Codex:** Press `i` to enter insert mode. Then press `Alt+Space`, speak, and press `Alt+Space` again to stop. Alternatively, hold Right Alt while speaking and release it. Wait for the transcribed text to appear before pressing `Escape`. These are Omarchy's dictation keys; `<leader>v` is the separate normal-mode method.
 			- How each path behaved when tried: [[LazyVim/Q/How-do-I-dictate-into-LazyVim]].
 		- ### 4. Check what Superwhisper heard
 			- `superwhisper read` prints the most recent dictation, with `route` and `delivery` showing where it went. `superwhisper history list` shows earlier ones.
