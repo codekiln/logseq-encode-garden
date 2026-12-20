@@ -2,7 +2,7 @@ logseq-entity:: [[Logseq/Entity/Question]]
 see-also:: [[My/Dotfiles/Process/Adding a New Global Dependency/Idea]], [[My/Pref/Dev/Management/Configuration/Dependency/Version-Pinning]]
 
 - # When a Neovim plugin I depend on has a bug upstream may not fix, should I fork it, replace it with my own code, or keep vetted forks of every plugin?
-	- Asked [[2026-12-15 Tue]] while reading the [lsg Neovim cheat sheet](https://codekiln.github.io/logseq-gardener/lsg/Ref/Neovim%20Cheat%20Sheet/) in Neovim. Its tables sit in nested Logseq blocks, and [[nvim/Plugin/render-markdown.nvim]] drew each table's top and bottom borders a few columns left of its rows. The goal behind the question is [[Person/codekiln/GitHub/logseq-gardener]] reaching the point where LazyVim replaces the Logseq app.
+	- Asked [[2026-12-15 Tue]] while reading the [lsg Neovim cheat sheet](https://codekiln.github.io/logseq-gardener/lsg/Ref/Neovim-Cheat-Sheet/) in Neovim. Its tables sit in nested Logseq blocks, and [[nvim/Plugin/render-markdown.nvim]] drew each table's top and bottom borders a few columns left of its rows. The goal behind the question is [[Person/codekiln/GitHub/logseq-gardener]] reaching the point where LazyVim replaces the Logseq app.
 	- [[My Note]] [[2026-12-15 Tue]]
 		- I can't really review all those plugin updates. I just don't have the time. But what I could do is have my agents review them.
 	- ## [[AI Answer]]
