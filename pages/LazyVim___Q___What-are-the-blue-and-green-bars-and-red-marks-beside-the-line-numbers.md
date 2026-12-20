@@ -11,13 +11,13 @@ see-also:: [[LazyVim/Q/In LazyVim, how can I navigate to the next or previous gi
 			- snacks.nvim moves every sign whose highlight name contains `GitSign` to the right of the line numbers' strip, away from diagnostics and marks. [[Answer/Official]] from [snacks.nvim `statuscolumn.lua` lines 71–80](https://github.com/folke/snacks.nvim/blob/c3c86b1f7bd0b5da81f04d6a36b137ae50f2f44e/lua/snacks/statuscolumn.lua#L71-L80).
 			- codekiln's dotfiles add nothing to this; they only pick [[Catppuccin]] as the colorscheme, which sets the colors ([codekiln/dotfiles `colorscheme.lua`](https://github.com/codekiln/dotfiles/blob/main/chezmoi/dot_config/nvim/lua/plugins/colorscheme.lua)).
 		- ### What each mark means
-			- gitsigns.nvim names six kinds of sign. LazyVim replaces gitsigns' default characters with a thin bar `▎` and a small triangle ``.
+			- gitsigns.nvim names six kinds of sign. LazyVim replaces gitsigns' default characters with a thin bar `▎` and a small right-pointing triangle, the Nerd Font glyph U+F0DA.
 			- | Kind | When | LazyVim's character | Highlight group | Color in codekiln's Neovim |
 			  | --- | --- | --- | --- | --- |
 			  | `add` | lines that are new | `▎` | `GitSignsAdd` | green `#a6e3a1` |
 			  | `change` | lines whose text differs | `▎` | `GitSignsChange` | blue `#89b4fa` |
-			  | `delete` | lines were removed below this line | `` | `GitSignsDelete` | red `#f38ba8` |
-			  | `topdelete` | lines were removed above line 1 | `` | `GitSignsTopdelete` | red, falls back to `GitSignsDelete` |
+			  | `delete` | lines were removed below this line | triangle U+F0DA | `GitSignsDelete` | red `#f38ba8` |
+			  | `topdelete` | lines were removed above line 1 | triangle U+F0DA | `GitSignsTopdelete` | red, falls back to `GitSignsDelete` |
 			  | `changedelete` | the last line of a change that also removed lines | `▎` | `GitSignsChangedelete` | blue, falls back to `GitSignsChange` |
 			  | `untracked` | every line of a file Git doesn't track yet | `▎` | `GitSignsUntracked` | green, falls back to `GitSignsAdd` |
 			- So the red mark in the screenshot is a `delete` sign: one or more lines below it were removed. A deleted line has no line left to mark, so gitsigns marks the line above the gap.
@@ -79,7 +79,7 @@ see-also:: [[LazyVim/Q/In LazyVim, how can I navigate to the next or previous gi
 				- ```vim
 				  :lua for _, m in ipairs(vim.api.nvim_buf_get_extmarks(0, -1, 0, -1, {details = true, type = 'sign'})) do local ns = '' for n, id in pairs(vim.api.nvim_get_namespaces()) do if id == m[4].ns_id then ns = n end end print(m[2] + 1, ns, m[4].sign_text, m[4].sign_hl_group) end
 				  ```
-				- In the scratch repository with a changed, a deleted and an added line, it printed `2 gitsigns_signs_ ▎ GitSignsChange`, `3 gitsigns_signs_  GitSignsDelete` and `6 gitsigns_signs_ ▎ GitSignsAdd`.
+				- In the scratch repository with a changed, a deleted and an added line, it printed `2 gitsigns_signs_ ▎ GitSignsChange`, `3 gitsigns_signs_ <triangle> GitSignsDelete` and `6 gitsigns_signs_ ▎ GitSignsAdd`.
 			- `:lua print(vim.inspect(vim.fn.sign_getplaced(0, {group = '*'})))` also lists them, with the group name, because Neovim 0.10 and later report extmark signs there too.
 			- `:hi GitSignsChange` shows a group's color, and the Highlights picker (`<leader>sH`, from LazyVim's snacks picker) searches every highlight group by name.
 			- The namespace or group name usually names the plugin. For anything else in the sign column, `:verbose set statuscolumn?` and `:verbose set signcolumn?` say which file set the column.
