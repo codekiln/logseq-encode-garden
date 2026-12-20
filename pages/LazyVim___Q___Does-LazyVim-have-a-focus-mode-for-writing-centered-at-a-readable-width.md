@@ -8,9 +8,9 @@ see-also:: [[nvim/Plugin/snacks.nvim/Zen]], [[lsg/Q/Is-there-a-way-to-add-more-s
 			- | Step | Key | What it does |
 			  | ---- | --- | ------------ |
 			  | Full-screen the terminal | `Super+F` | [[Omarchy/Keyshort/Window/Full-Screen]]: the window covers the whole monitor, over the bar. `Super+Alt+F` keeps the bar. |
-			  | Zoom the tmux pane | `C-b z` | [[tmux/Keyshort/Pane/Zoom Pane]]: the Neovim pane fills the tmux window and the agent pane beside it is hidden until you press it again. |
+			  | Zoom the tmux pane ([[tmux/Pane/Zoom]]) | `C-b z` | [[tmux/Keyshort/Pane/Zoom Pane]]: the Neovim pane fills the tmux window and the agent pane beside it is hidden until you press it again. |
 			  | Zen | `<leader>uz` | Opens the current buffer in a centered float; press it again to close. |
-			  | Zoom (Neovim) | `<leader>uZ` or `<leader>wm` | Maximizes the current Neovim split to the full width, without centering. Useful for code, not for prose. |
+			  | [[nvim/Plugin/snacks.nvim/Zen/Zoom]] | `<leader>uZ` or `<leader>wm` | Maximizes the current Neovim split to the full width, without centering. Useful for code, not for prose. |
 			- Sources: LazyVim v16.0.3 maps `Snacks.toggle.zoom():map("<leader>wm"):map("<leader>uZ")` and `Snacks.toggle.zen():map("<leader>uz")` in [lua/lazyvim/config/keymaps.lua lines 202–203](https://github.com/LazyVim/LazyVim/blob/v16.0.3/lua/lazyvim/config/keymaps.lua#L202-L203). Omarchy 4.6.1 binds `SUPER + F` to "Full screen" and `SUPER + ALT + F` to "Full width" in `/usr/share/omarchy/default/hypr/bindings/tiling.lua`. tmux 3.8a binds `prefix z` to `resize-pane -Z` (`tmux list-keys -T prefix z`); `man tmux` says "z  Toggle zoom state of the current pane."
 		- ## What Zen does
 			- From the [snacks.nvim zen docs](https://github.com/folke/snacks.nvim/blob/main/docs/zen.md) and `lua/snacks/zen.lua` at commit `c3c86b1f`:
