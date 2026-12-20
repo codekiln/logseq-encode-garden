@@ -9,6 +9,6 @@ week:: 2026-W51
 	- My writing leaves trailing sentences and empty bullets across several pages a day, and nothing gathered them in one place.
 - ## Where it lives
 	- [[Logseq/Entity/Unfinished/Log]] defines what counts, the page name and shape, and that private-garden writing stays out.
-	- PR_LINK adds the type page, today's page and the `unfinished-log` skill, whose `candidates.py` lists my own uncommitted and committed lines that trail off, empty bullets and TODOs, DOING items with no follow-up, headings with no body and new terms with no page.
+	- [logseq-encode-garden#870 Add a daily Unfinished Log of what codekiln started and left unfinished](https://github.com/codekiln/logseq-encode-garden/pull/870) adds the type page, today's page and the `unfinished-log` skill, whose `candidates.py` lists my own uncommitted and committed lines that trail off, empty bullets and TODOs, DOING items with no follow-up, headings with no body and new terms with no page.
 - ## How it is checked
 	- No mechanical check yet. The script prints each candidate with its signal and source, so a run shows what a refresh would consider.
