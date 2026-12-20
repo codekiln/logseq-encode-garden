@@ -58,3 +58,5 @@ see-also:: [[Superscreen/Q/Which-wall-mountable-color-touchscreen-Frameo-frames-
 		- NexFoto 15.6": Android 10, root shell over ADB, Fully Kiosk running Home Assistant ([owner's gist](https://gist.github.com/cjlawson02/cdda949d9ce107040bebbc9a8ef3853f)). The [Amazon listing B0B8VKSJ71](https://www.amazon.com/dp/B0B8VKSJ71) showed no price or offer on Dec. 19.
 		- Aluratek AWFC10F 10.1" calendar frame: Android 10, Allwinner A133, ADB over Wi-Fi out of the box ([Home Assistant forum](https://community.home-assistant.io/t/aluratek-awfc10f-digital-photo-frame-and-calendar-great-dashboard-interface/992593)). $119.99 at Aluratek's store, over $90.
 		- BIGASUO 159K 15.6", [B0FN7TSXN2](https://www.amazon.com/dp/B0FN7TSXN2): $99.96, Prime Dec. 20. Over $90.
+	- ## Listings that refused automated access
+		- eBay items [156906181832](https://www.ebay.com/itm/156906181832) and [406775328385](https://www.ebay.com/itm/406775328385) (YunQiDeer YQ156001) returned eBay's error page, and [Walmart 19925459443](https://www.walmart.com/ip/19925459443) (onn. 10.1") returned a robot check. Their price, stock and delivery are unverified.
