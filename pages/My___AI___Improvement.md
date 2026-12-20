@@ -5,7 +5,7 @@ see-also:: [[Logseq/Entity/AI/Improvement]], [[My/AI/Rule]]
 - ## Week of [[2026-12-14 Mon]] (2026-W51)
 	- [[My/AI/Improvement/26/12/19-Tmux-and-Neovim-Socket-Auto-Mode-Rules-Come-From-the-Dotfiles]]: agents open tmux windows, read panes and use the Neovim socket without asking, a command wrapped in tmux is judged as the command, and keystrokes into others' panes are refused, all from my dotfiles.
 	- [[My/AI/Improvement/26/12/19-Name-the-Tmux-Window-Not-Its-Number]]: an agent names a tmux window by its `<id>-<slug>` and session, with `session:index` second, and a `switch-client` target by name.
-	- [[My/AI/Improvement/26/12/19-Standing-Priorities-for-lsg-Agents]]: agents on `lsg` put the LazyVim Logseq book first and finish open pull requests before starting new issues, giving a stale pull request a worker or closing it.
+	- [[My/AI/Improvement/26/12/19-Standing-Priorities-for-lsg-Agents]]: agents on `lsg` put the LazyVim Logseq book first and finish open pull requests before starting new issues, giving a stale pull request a worker and merging without waiting on me for design questions.
 	- [[My/AI/Improvement/26/12/19-Marksman-Back-On-in-Agent-Neovims]]: agent Neovims run Marksman again and `gd` is its own, after the dotfiles' disk watcher stopped sending it a worktree's pages and a notice per save.
 	- [[My/AI/Improvement/26/12/19-Week-Reviews-Have-a-Standard-Home]]: a week review goes at `Week/Review/<YY>/<MM>/<DD>-Sun`, shaped by [[Logseq/Entity/Week/Review]], with work kept out.
 	- [[My/AI/Improvement/26/12/19-Warn-Before-Reaching-Another-Apps-Data]]: agents avoid or warn me before a step that reads another app's data on my Mac, a hook in Claude Code and Codex blocks one and names it, and my shell no longer runs `op` while it starts.
