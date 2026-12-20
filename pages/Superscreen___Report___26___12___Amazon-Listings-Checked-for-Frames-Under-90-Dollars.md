@@ -1,0 +1,62 @@
+date-created:: [[2026-12-19 Sat]]
+see-also:: [[Superscreen/Q/Which-wall-mountable-color-touchscreen-Frameo-frames-under-90-dollars-can-run-Superscreen-or-FrameOS]], [[Superscreen/Report/26/12/Hackable-Wall-Mountable-Touchscreen-Photo-Frames-Under-90-Dollars]]
+
+- # Amazon listings checked for frames under $90
+	- Follow-up to [[Superscreen/Report/26/12/Hackable-Wall-Mountable-Touchscreen-Photo-Frames-Under-90-Dollars]]. The report took its prices from price trackers and eBay category feeds and verified no delivery date. Each listing here was opened on amazon.com on [[2026-12-19 Sat]] between 20:15 and 20:30 EST, signed out, by [[Claude Code]] (Opus 5.5).
+	- ## How to read the dates
+		- Signed out, Amazon picked a delivery ZIP from this machine's network. That ZIP may not be the delivery address, so every date below is unverified until checkout shows it.
+		- Most listings show two dates: the standard free date, and an earlier date "Prime members get". The Prime date counts only if the buyer has Prime.
+	- ## Bottom line
+		- The closest is the Akimart ZN-DP1501 15.6", [B0BCG99GBN](https://www.amazon.com/dp/B0BCG99GBN): $89.99, in stock, Prime delivery Dec. 22. The device index records the ZN-DP1501 model on an RK3326 board with Android 8.1. The listing names neither the board nor wall mounting, so both are unverified.
+		- Every other frame with a board on Android 7 or later costs over $90 new or arrives after Dec. 22.
+		- For [[Superscreen]] alone, which needs only working [[Android/ADB]] and no Android 7 floor, two frames under $90 show Prime delivery on Dec. 20: the Pastigio 10.1" B0BYHJ1NXT and the MONOCUS 10.1" B0HBQ5N8NL. Both have Android 6.0.1 boards on record.
+	- ## Android 7 or later on record (FrameOS-capable)
+		- Akimart ZN-DP1501 15.6", [B0BCG99GBN](https://www.amazon.com/dp/B0BCG99GBN)
+			- Listing: model ZN-DP1501, brand Akimart, 15.6", 1920×1080 IPS touchscreen, Frameo. In stock.
+			- Price: $89.99. Delivery: Jan. 7, or Prime Dec. 22, order within about 3.5 hours of 20:27 EST.
+			- Wall mounting: not stated in the listing's text that was fetched. Unverified.
+			- Board on record: the [device index](https://github.com/wesbos/photo-frame-dashboard/blob/main/docs/devices.md) lists a YENOCK ZN-DP1501 15.6" on an SSA [[Rockchip/SoC/RK3326]] board, Android 8.1, firmware `SSA_Frame_20250814`, with ADB from Frameo's beta toggle and kiosk use. Whether this Akimart listing ships the same board is unverified.
+		- Pastigio FRAME156 15.6", [B0CQN2PKQR](https://www.amazon.com/dp/B0CQN2PKQR)
+			- Listing: model M15R5, 15.6", 1920×1080 touchscreen, wall-mountable (title says "Wall-Mountable"). In stock.
+			- Price: $99.95 new from Pastigio, $139.99 from another seller. Over $90.
+			- Delivery: Dec. 26–28. Fails Dec. 22.
+			- Board on record: [[Rockchip/SoC/RK3326]], Android 8.1, per the [device index](https://github.com/wesbos/photo-frame-dashboard/blob/main/docs/devices.md). The listing's M15R5 differs from the M15R4 in the Home Assistant forum post, so the board in a new unit is unverified.
+		- AiMOR PF1506 15.6" (sold by Humblestead), [B0GJ2XCZV2](https://www.amazon.com/dp/B0GJ2XCZV2)
+			- Listing: 15.6", 1920×1080 touchscreen, "a mounting hole so it can be easily mounted on the wall". Model and firmware not shown.
+			- Offers: $94.98 new, Dec. 31–Jan. 6. $89.44 Used–Very Good from Amazon Resale, Jan. 2, no Prime date shown. $91.29 Used–Like New, Dec. 27, or Prime Dec. 22. $129.99 new from three Humblestead offers, Prime Dec. 20–21.
+			- Result: the only offer under $90 arrives Jan. 2. The offer that arrives Dec. 22 costs $91.29.
+			- Board on record: Allwinner A133, Android 10, `armeabi-v7a`, per [issue #104](https://github.com/wesbos/photo-frame-dashboard/issues/104).
+		- Anna Bella PF1508 15.6", [B0H4VVFPG6](https://www.amazon.com/dp/B0H4VVFPG6)
+			- $95.99, in stock, Dec. 26. Over $90 and late. Board on record: Allwinner A333, Android 15.
+		- Runxion 10.1", [B0FSZ86HTM](https://www.amazon.com/dp/B0FSZ86HTM)
+			- "Currently unavailable. We don't know when or if this item will be back in stock." No offers. The report's $39.99 came from a price tracker.
+		- KPKUE DP-10B, [B0FFHNT5LK](https://www.amazon.com/dp/B0FFHNT5LK)
+			- On amazon.com this ASIN is a 12.7" 1440×1080 frame at $129.99, Prime Dec. 22. Over $90. The index's owner bought it on Amazon.ca.
+	- ## Android 6.0.1 on record (Superscreen only)
+		- Pastigio 10.1" Frameo, [B0BYHJ1NXT](https://www.amazon.com/dp/B0BYHJ1NXT)
+			- Listing: model R7-White, 10.1", 1280×800 touchscreen. Bullets say it can "hang on the wall" with a screw. In stock, only 2 left of one variant.
+			- Price: $59.47. Delivery: Dec. 26, or Prime Dec. 20.
+			- Board on record: SOMY M10R7, Allwinner A33, Android 6.0.1, firmware `M10R7_20251110`, with USB ADB from Frameo's toggle and `su 0`, per the unmerged [PR #356](https://github.com/wesbos/photo-frame-dashboard/pull/356). The same model on firmware `M10R7_20260313` had no USB ADB.
+		- MONOCUS 10.1" Frameo, [B0HBQ5N8NL](https://www.amazon.com/dp/B0HBQ5N8NL)
+			- Listing: model MD-101, 10.1", 1280×800, Frameo, 16 GB. Bullets say "mount it on a wall". In stock.
+			- Price: $53.99. Delivery: Dec. 26, or Prime Dec. 20.
+			- Board on record: the device index lists this ASIN as MONOCUS WF105T, [[Rockchip/SoC/RK3126]], Android 6.0.1, ADB from Frameo's beta toggle. The listing says MD-101, not WF105T, so the board is unverified.
+		- Pastigio M10R5 10.1", [B0H3P1WLT9](https://www.amazon.com/dp/B0H3P1WLT9): $59.96, Prime Dec. 23. Late, and the index records its ADB as `unauthorized` with no prompt.
+		- SOMY M10R7 10.1", [B0F33714J4](https://www.amazon.com/dp/B0F33714J4): $59.49, Prime Dec. 24. Late, and this ASIN's firmware had no USB ADB.
+		- Pastigio ZC002 10.1", [B0D41ZMYB2](https://www.amazon.com/dp/B0D41ZMYB2): $59.47, Dec. 26–27. Late, and ADB stays `unauthorized`.
+	- ## Report claims checked against the repos
+		- Read at [[Person/Wes-Bos/GitHub/photo-frame-dashboard]] commit `346b712`, Superscreen commit `fdc6788` and FrameOS commit `ef90423` (latest release v2026.12.6).
+		- YunQiDeer YQ156001: the ABI is recorded. The doc gives "`armeabi-v7a` userspace" ([yunqideer-yq156001.md line 26](https://github.com/wesbos/photo-frame-dashboard/blob/346b712b8f3c42e7407baae3c620116ebae9c85e/docs/yunqideer-yq156001.md#L26)), so FrameOS's 32-bit APK applies. The Home HQ boot with Frameo disabled and the WebView 155 install come from the second unit, recorded as results, not tested procedures. The doc doesn't mention wall mounting.
+		- Runxion RK3326 board: ABI `armeabi-v7a` ([runxion-zn-dp1002-rk3326.md line 30](https://github.com/wesbos/photo-frame-dashboard/blob/346b712b8f3c42e7407baae3c620116ebae9c85e/docs/runxion-zn-dp1002-rk3326.md#L30)). The hidden `iotv` process was found on the RK3126 board only.
+		- AiMOR PF1506 and PF1508 run the AiMOR app, not Frameo. On PF1506 firmware 20250731, `su 0` has no capabilities, and autostart works only with AiMOR kept as Home ([pf1506-aimor-20250731-report.md](https://github.com/wesbos/photo-frame-dashboard/blob/346b712b8f3c42e7407baae3c620116ebae9c85e/docs/pf1506-aimor-20250731-report.md)). The repo records 2 GB RAM, where the manual says 1 GB.
+		- Pastigio FRAME156: eight units in [pastigio-frame156.md](https://github.com/wesbos/photo-frame-dashboard/blob/346b712b8f3c42e7407baae3c620116ebae9c85e/docs/pastigio-frame156.md), several running Home HQ as Home. WebView 61 on firmware v2025052119 was replaced with a newer build in `/system` on some units. B0CQN2PKQR is not confirmed as the tested listing.
+		- FrameOS uses no WebView ([android-frame/README.md line 5](https://github.com/FrameOS/frameos/blob/ef904236f4a08255df0a1608f274dddec82717a9/android-frame/README.md#L5)), so an old WebView doesn't block it. It needs Android 7.0 (minSdk 24), an ARM APK and no root. No owner has reported FrameOS on a Frameo frame; its tested devices are a DPF103 frame and a Motorola Razr+ 2025.
+		- FrameOS sets itself as Home. Whether that clears the vendor boot animation that stays up on the YQ156001 and PF1506 is untested.
+		- Superscreen names no frame model and sets no Android minimum. It says "A 15.6\" frame is a great kitchen size" and records WebView 74 "on one Android 10 frame" ([hardware.md](https://github.com/machinegods/superscreen/blob/fdc6788a8d5e7b7116bcf47808eeee376f89e1e6/docs/hardware.md)).
+		- Android 7+ frames in open pull requests: SSA 15X1 15.6" "S916" build ([PR #370](https://github.com/wesbos/photo-frame-dashboard/pull/370): RK3326, Android 8.1, Home Assistant kiosk), AMABOO 15.6" April firmware ([PR #337](https://github.com/wesbos/photo-frame-dashboard/pull/337)), NovaRHome 10K1 ([PR #376](https://github.com/wesbos/photo-frame-dashboard/pull/376): Android 11, Amazon B0FGCSYKWK). Their listings were not opened.
+	- ## Owner reports outside the Wes Bos index
+		- NexFoto 15.6": Android 10, root shell over ADB, Fully Kiosk running Home Assistant ([owner's gist](https://gist.github.com/cjlawson02/cdda949d9ce107040bebbc9a8ef3853f)). The [Amazon listing B0B8VKSJ71](https://www.amazon.com/dp/B0B8VKSJ71) showed no price or offer on Dec. 19.
+		- Aluratek AWFC10F 10.1" calendar frame: Android 10, Allwinner A133, ADB over Wi-Fi out of the box ([Home Assistant forum](https://community.home-assistant.io/t/aluratek-awfc10f-digital-photo-frame-and-calendar-great-dashboard-interface/992593)). $119.99 at Aluratek's store, over $90.
+		- BIGASUO 159K 15.6", [B0FN7TSXN2](https://www.amazon.com/dp/B0FN7TSXN2): $99.96, Prime Dec. 20. Over $90.
+	- ## Listings that refused automated access
+		- eBay items [156906181832](https://www.ebay.com/itm/156906181832) and [406775328385](https://www.ebay.com/itm/406775328385) (YunQiDeer YQ156001) returned eBay's error page, and [Walmart 19925459443](https://www.walmart.com/ip/19925459443) (onn. 10.1") returned a robot check. Their price, stock and delivery are unverified.
