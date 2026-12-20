@@ -1,0 +1,32 @@
+see-also:: [[Omarchy/Incident/26/12/systemd-oomd-Killed-tmux-and-the-Restart-Changed-Its-Theme]], [[systemd/oomd]], [[tmux]], [[Ghostty]], [[LazyVim]]
+
+- [[2026-12-20 Sun]] At 10:46, [[systemd/oomd]] killed five user scopes in five seconds. Three of my manager agents went with the first one, while the scope that was growing was killed last. This is the second out-of-memory kill in two days, after [[Omarchy/Incident/26/12/systemd-oomd-Killed-tmux-and-the-Restart-Changed-Its-Theme]].
+- # What oomd killed
+	- Between 10:46:54 and 10:46:59, RAM was at 30.2 to 33.0 of 33.5 GB and swap at 8.0 of 8.0 GB, past oomd's 90% swap limit. oomd killed, in this order:
+		- `app-ghostty-surface-transient-<n>.scope`, with 207 processes. This is the [[Ghostty]] window opened on 2026-12-19 at 05:12, where I first started [[tmux]] after yesterday's kill.
+		- Steam's `gtk-launch` scope, started on 2026-12-18.
+		- Two [[nvim]] scopes.
+		- The scope of a dotfiles worker, the agent for [codekiln/dotfiles#836 · bring each logseq-gardener release to every machine](https://github.com/codekiln/dotfiles/issues/836). This scope was the one growing.
+- # Why the manager agents died
+	- `tmux:ai-lazyvim`'s server-scope step moved the tmux server into its own `app-tmux-server` scope on 2026-12-19 at 06:02:08. Panes and the programs in them that existed before that stayed in the Ghostty window's scope.
+	- Three manager agents were started by hand in that window between 05:15 and 05:30, before the move, so they lived in the Ghostty window's scope and died with it.
+	- Workers started by the launcher run in their own `app-tmux-<window>-*.scope` and survived.
+- # What filled memory
+	- The dotfiles worker's scope peaked at 17.1 GB within 10 minutes. It was running `nvim --headless` with the full [[LazyVim]] config and a fresh XDG profile under `/tmp`. `/tmp` is `tmpfs`, so every file written there counts as RAM.
+	- Memory kept rising through the first four kills and stopped after the fifth.
+	- oomd picks its victim by swap use, so scopes that are long-lived and idle, whose pages have been swapped out, go before a scope that is growing fast. Yesterday's kill at 04:15 followed the same pattern.
+	- Swap stayed at 7.8 of 7.9 GB after the kills, so oomd's swap condition stays half met.
+- # What was lost
+	- My Neovim runs with `swapfile` off, set at `~/.config/nvim/lua/config/options.lua:11`. Unsaved edits in the buffers of the killed Neovims are gone, with no swap file to recover them from.
+- # Timeline (EST, UTC−05:00)
+	- **2026-12-18** Steam starts in its `gtk-launch` scope.
+	- **2026-12-19 05:12** Ghostty window opens; tmux starts in its scope.
+	- **05:15–05:30** three manager agents are started by hand in that window.
+	- **06:02:08** the server-scope step moves the tmux server to `app-tmux-server`. Existing panes stay in the Ghostty scope.
+	- **2026-12-20** the dotfiles #836 worker's scope grows to 17.1 GB within 10 minutes.
+	- **10:46:54–59** oomd kills the Ghostty scope, Steam, two Neovims and finally the worker. Memory stops rising.
+- # Fixes
+	- Filed with dot-manager in [codekiln/dotfiles#844 · keep a runaway worker from getting managers killed by systemd-oomd](https://github.com/codekiln/dotfiles/issues/844):
+		- Memory-capped test harnesses and worker scopes: `MemoryHigh` and `MemoryMax` on each worker scope, and harnesses that keep mise's folders on disk and large sandboxes out of `/tmp`.
+		- Managers in their own scopes: `ManagedOOMPreference=avoid` on manager scopes, a scope for a manager started by hand, and existing panes moved along with the tmux server.
+	- An unsaved-buffer safety net for Neovim, so a kill doesn't lose edits: not filed yet.
