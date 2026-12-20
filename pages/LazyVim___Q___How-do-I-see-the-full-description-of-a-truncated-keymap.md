@@ -1,0 +1,40 @@
+logseq-entity:: [[Logseq/Entity/Question]]
+see-also:: [[LazyVim/Q/Why-doesnt-the-keymaps-picker-find-the-fold-commands]], [[vim/Keyshort/Fold]]
+
+- # How do I see the full description of a truncated keymap in [[LazyVim]]'s [[nvim/Plugin/snacks.nvim/UI/Keymaps-Picker]] or [[nvim/Plugin/which-key.nvim]] popup?
+	- Asked [[2026-12-20 Sun]], first while searching `fold` in `<leader>sk`: eight logseq-gardener keymaps, `zR`, `zM`, `zA`, `zO`, `zC`, `za`, `zo` and `zc`, all cut off at "Fold, and write collapsed:: to t". The which-key popup cut many descriptions short too.
+	- ## [[AI Answer]]
+		- **Short answer:** `:nmap zR` prints a key's whole description and the file and line that set it, whatever the window width. In the picker, `<a-m>` maximizes it and `zL` scrolls the list right. Since [codekiln/dotfiles#833](https://github.com/codekiln/dotfiles/pull/833), the picker and the which-key popup both open wider. But no width helps when keys share one description. All eight fold keys say "Fold, and write collapsed:: to the page as Logseq does", and only the key column tells them apart. [codekiln/logseq-gardener#1344](https://github.com/codekiln/logseq-gardener/issues/1344) gives each key a description of its own.
+		- ### Anywhere: `:map`
+			- `:nmap zR` lists the Normal-mode mappings for `zR`, with the full description on its own line. For a Lua mapping, the action reads like `<Lua 134: ~/…/lsg/fold.lua:115>`, which names the file and line that set it.
+			- `:nmap z` lists every Normal-mode mapping that starts with `z`, each with its whole description. A long list opens in the pager, where `<Space>` pages down and `q` quits.
+			- `:verbose nmap zR` adds a "Last set from" line. For a mapping set in Lua, that line only says "Lua", so the `<Lua …>` part of the action is the more useful pointer.
+			- `@` before the action marks a mapping local to the buffer, and `*` one that can't be remapped.
+		- ### In the Keymaps picker
+			- `<a-m>` maximizes the picker to the full screen, and pressing it again puts it back.
+			- **Scrolling right.** The list window has `wrap` off, and each row holds the whole description, so Neovim's own sideways-scroll keys work once the cursor is in the list. Neither snacks.nvim nor LazyVim binds a key for it.
+				- `<Esc>` leaves insert mode in the search box, then `/` moves to the list. Pressing `<a-w>` twice also gets there.
+				- `zL` scrolls half a screen right and `zH` half a screen left. `zl` and `zh` move one column.
+				- `i` returns to the search box. Typing a new search scrolls the list back to the left edge.
+			- `<a-d>` opens the selected keymap's full record, including its whole `desc`.
+			- `<a-p>` hides or shows the preview. It widens the list only when the preview sits beside it.
+			- `<c-w>K` or `<c-w>J` moves the picker to a full-width panel at the top or the bottom of the screen.
+			- The preview shows where the keymap was defined. For keys set in a loop, it shows the loop, so it doesn't tell them apart.
+			- **Layout.** snacks.nvim's own default puts the preview beside the list at 120 columns or wider, leaving the list 58 columns on a 150-column screen. codekiln's config opens the Keymaps picker in the `vertical` layout at 90% of the screen, with the preview under the list, so the list gets 133 columns there.
+		- ### In the which-key popup
+			- LazyVim uses which-key's `helix` preset, which caps the popup at 60 columns and ends a longer description with `…`. codekiln's config raises the cap to 90% of the screen with `win = { width = { min = 30, max = 0.9 } }`. The popup is as wide as its longest row, so it still stays narrow when its descriptions are short.
+			- `<c-d>` and `<c-u>` scroll the popup down and up when it has more rows than fit. which-key has no sideways scroll.
+			- `<BS>` goes back up one level of the key sequence, and `<Esc>` closes the popup.
+			- For a description that is still cut off, `:nmap` with the same keys prints it in full.
+		- **What each fold key does** — logseq-gardener runs Neovim's own fold command for each key, then writes `collapsed::` to the page. From `:help fold-commands`:
+			- `zc` closes the fold under the cursor, `zo` opens it, and `za` toggles it.
+			- `zC`, `zO` and `zA` do the same to every fold nested under the cursor.
+			- `zM` closes all folds, and `zR` opens all folds.
+		- **Related:** [codekiln/logseq-gardener#1193](https://github.com/codekiln/logseq-gardener/issues/1193) asks for one leading word on every logseq-gardener description, so `<leader>sk` finds them all with one search.
+		- **Sources**, read in the installed plugins on 2026-12-20:
+			- [snacks.nvim `lua/snacks/picker/config/defaults.lua` lines 238–328](https://github.com/folke/snacks.nvim/blob/c3c86b1f7bd0b5da81f04d6a36b137ae50f2f44e/lua/snacks/picker/config/defaults.lua#L238-L328) are the picker's input and list keys: `<a-m>`, `<a-p>`, `<a-w>`, `<a-d>`, `/`, `<c-w>K` and `<c-w>J`. None of them is a sideways scroll. [Lines 124–129](https://github.com/folke/snacks.nvim/blob/c3c86b1f7bd0b5da81f04d6a36b137ae50f2f44e/lua/snacks/picker/config/defaults.lua#L124-L129) choose the layout by screen width.
+			- [snacks.nvim `lua/snacks/win.lua` line 145](https://github.com/folke/snacks.nvim/blob/c3c86b1f7bd0b5da81f04d6a36b137ae50f2f44e/lua/snacks/win.lua#L145) turns `wrap` off for snacks windows. [`lua/snacks/picker/core/list.lua` lines 568–572](https://github.com/folke/snacks.nvim/blob/c3c86b1f7bd0b5da81f04d6a36b137ae50f2f44e/lua/snacks/picker/core/list.lua#L568-L572) scrolls back to the left edge whenever the results change.
+			- [which-key.nvim `lua/which-key/presets.lua` lines 3–17](https://github.com/folke/which-key.nvim/blob/3aab2147e74890957785941f0c1ad87d0a44c15a/lua/which-key/presets.lua#L3-L17) is the `helix` preset with its 60-column cap. [`lua/which-key/config.lua` lines 82–85](https://github.com/folke/which-key.nvim/blob/3aab2147e74890957785941f0c1ad87d0a44c15a/lua/which-key/config.lua#L82-L85) binds `<c-d>` and `<c-u>` to scroll the popup.
+			- [logseq-gardener `lua/lsg/fold.lua` lines 114–124](https://github.com/codekiln/logseq-gardener/blob/e3560ceb2bbaa10c890550e4449691d5e440cb4f/lua/lsg/fold.lua#L114-L124) sets the eight fold keys in one loop with one description.
+			- [Neovim `:help map-listing`](https://neovim.io/doc/user/map.html#map-listing) explains the `*` and `@` marks, and [`:help :verbose`](https://neovim.io/doc/user/various.html#%3Averbose) the "Last set from" line.
+			- Tests in a headless Neovim confirmed that `zL` scrolls the picker's list right by half its width, and that `:nmap` prints a Lua mapping's whole description and `<Lua N: file:line>`.
