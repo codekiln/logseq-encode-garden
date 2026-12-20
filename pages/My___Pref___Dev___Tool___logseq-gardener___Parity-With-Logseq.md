@@ -14,3 +14,8 @@ see-also:: [[Person/codekiln/GitHub/logseq-gardener]], [[My/AI/Rule/Show-a-Check
 		- Logseq's source makes a page for every prefix of a page file's name: [extract.cljc L194-203 at 0.10.15](https://github.com/logseq/logseq/blob/0.10.15/deps/graph-parser/src/logseq/graph_parser/extract.cljc#L194-L203).
 		- Logseq 0.10.15's own frontend, rendering a fresh build of this garden, showed the 6 rows.
 		- My Mac first showed 2 rows; its checkout was out of date. After a `git pull` and with the same page open, it showed 6.
+- # Decision: Finished tasks without a line through in Neovim
+	- [[My Note]] [[2026-12-20 Sun]]
+		- Logseq 0.10.15 draws a line through a `DONE`, `CANCELED` or `CANCELLED` block and dims it: [common.css L216-221 at 0.10.15](https://github.com/logseq/logseq/blob/0.10.15/src/main/frontend/common.css#L216-L221).
+		- I find the line makes finished tasks harder to read in LazyVim, as I asked in [Issue #1310 · Add a Neovim option to show finished tasks without a line through](https://github.com/codekiln/logseq-gardener/issues/1310).
+		- So lsg's Neovim plugin keeps the line by default, as Logseq does, and the option `strikethrough = false` in `require("lsg").setup()` turns it off for me. [PR #1346 · feat(nvim): add a strikethrough option](https://github.com/codekiln/logseq-gardener/pull/1346) builds it.
