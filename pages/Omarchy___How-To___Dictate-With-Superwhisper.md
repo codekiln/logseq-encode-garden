@@ -2,7 +2,7 @@ tags:: [[Diataxis/How To]]
 logseq-entity:: [[Logseq/Entity/Diataxis/How To]]
 see-also:: [[Omarchy/Keyshort/Dictate]], [[LazyVim/Q/How-do-I-dictate-into-LazyVim]], [[LazyVim/Report/26/12/Dictating-Into-Neovim-on-Omarchy-Wayland-Ghostty-tmux-Fcitx5-and-Local-Speech-Recognition]], [[Tool/Dictation]], [[Mac/App/SuperWhisper]]
 
-- # How to dictate on [[Omarchy]] with Superwhisper
+- # How to dictate on [[Omarchy]] with [[Superwhisper]]
 	- ## Overview
 		- Omarchy sends its dictation keys to Superwhisper for Linux, which records the microphone, transcribes the recording and types the text into the focused window. This works in a browser, a text field, the [[Claude/Code]] prompt, and any app in [[Ghostty]] and [[tmux]]. [[LazyVim]] has a key of its own, `<leader>v`, because Neovim in normal mode would run the typed text as commands.
 		- What this machine has, read on [[2026-12-19 Sat]]: Omarchy 4.6.1 with `omarchy default dictation` set to `superwhisper`, and `superwhisper-bin` 1.4.1 running as the user service `superwhisper.service`, in cloud mode, English, semi-formal tone. Sources: `/usr/share/omarchy/default/hypr/bindings/dictation.lua`, `hyprctl binds`, `superwhisper status` and `superwhisper shortcuts show`.
