@@ -17,8 +17,8 @@ see-also:: [[lsg/Log/26/12/20-Sun]], [[LazyVim/Log/26/12/20-Sun]], [[My/Principl
 		- `Unfinished/Log/<YY>/<MM>/<DD>-<Ddd>`, one page per day, as in [[Unfinished/Log/26/12/20-Sun]]. This matches the day pages [[lsg/Log/26/12/20-Sun]] and [[LazyVim/Log/26/12/20-Sun]], per [[My/Principle/Referential-Transparency]]: the file is `pages/Unfinished___Log___26___12___20-Sun.md`.
 		- An entry belongs to the day codekiln last touched it. A thought started Saturday and touched again Sunday moves to Sunday's page.
 	- ## Frontmatter
-		- `logseq-entity:: [[Logseq/Entity/Unfinished/Log]]`
-		- `date::` is the day's journal page, as `[[2026-12-20 Sun]]`.
+		- Mark an instance with `logseq-entity:: [[Logseq/Entity/Unfinished/Log]]`.
+		- Its `date::` is the day's journal page, as `[[2026-12-20 Sun]]`.
 	- ## Page shape
 		- One top-level block per entry, most recently touched first. Its text is the time codekiln last touched it in US Eastern time, then a link to the page and where on the page, as `08:00 · [[lsg/Log/26/12/20-Sun]], under "difficulty inserting into a new child block"`.
 		- Use a block ref `((uuid))` instead of the page link only when the block already has an `id::`. A refresh never adds `id::` properties to codekiln's pages just to point at them, since those pages may be open in their editor.
