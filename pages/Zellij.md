@@ -29,7 +29,7 @@ see-also:: [[tmux]], [[Terminal/Multiplexer]]
 		- `theme` uses a [[Catppuccin]] flavor; see [[Catppuccin]] for palette details and other apps.
 	- ## Notable Features
 		- Layout system using KDL config files — define named layouts for projects
-		- WebAssembly plugin system — plugins run sandboxed in WASM
+		- [[WebAssembly]] plugin system — plugins run sandboxed in WASM
 		- Floating panes
 		- More discoverable UX than tmux — keybindings shown in a persistent status bar
 		- Sessions persist after disconnect (like tmux)

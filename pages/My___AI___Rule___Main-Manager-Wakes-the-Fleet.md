@@ -25,6 +25,13 @@ see-also:: [[My/AI/Agent/Fleet]], [[My/AI/Rule/Dev/Workflow/tmux-AI-LazyVim]], [
 		- On macOS, a launchd agent with `StartCalendarInterval`, which launchd starts on wake when its time passed during sleep, per `man launchd.plist`.
 	- The main manager keeps a recurring `/loop`, so a scheduled turn after the resume wakes it even if the timer's message is missed.
 	- Once awake, the main manager checks each managing agent, wakes any the task missed, such as a Claude Code session with no `msg:wait` running, and tells me in one line who it woke.
+- # Closing finished workers and keeping lsg improving
+	- The main manager also keeps the fleet tidy and busy, through two timers outside every agent, so both happen while I'm away.
+	- A finished worker's window closes once its pull request has merged or closed, its worktree is clean, and its window has sat idle for 10 minutes. The worktree is removed without `--force`, and the branch is deleted only when its pull request merged from that commit. If either step fails, the window stays and the failure goes in the worker's work log.
+		- Window 0, any manager, a prompt where I typed something, and a Neovim with unsaved changes are never closed. Claude Code's dim prompt suggestion doesn't count as my text.
+	- When gardener-manager sits idle with no worker windows, it gets a message to pick the next best logseq-gardener improvement under `priorities.md`. This runs hourly from 07:00 to 23:00, and skips while its usage is limited or the laptop is about to suspend.
+	- Once awake, the main manager checks that both timers ran, with `systemctl --user list-timers`, and tells me in one line about a window the reaper left with a failure in its log.
 - # How agents do it
 	- The mise task in my dotfiles that finds stalled agent panes and messages each by its registered name, and the timer that runs it: [codekiln/dotfiles#769 · agents:wake: wake agents stalled at a usage limit, and a timer that wakes the main manager](https://github.com/codekiln/dotfiles/issues/769).
 	- `mise run tmux:check-prompts` reports a pane on Claude Code's usage-reset banner: [codekiln/dotfiles#763 · report Claude Code's usage-reset notice in tmux:check-prompts](https://github.com/codekiln/dotfiles/pull/763).
+	- `mise run tmux:reap-workers` closes finished workers' windows, a dry run unless `--apply`, and `mise run lsg:nudge` messages an idle gardener-manager; `tmux-reap-workers.timer` and `lsg-nudge.timer` run them on Omarchy: [codekiln/dotfiles#822 · Close finished workers' tmux windows and nudge an idle gardener-manager on timers](https://github.com/codekiln/dotfiles/pull/822), for [codekiln/dotfiles#820](https://github.com/codekiln/dotfiles/issues/820).
