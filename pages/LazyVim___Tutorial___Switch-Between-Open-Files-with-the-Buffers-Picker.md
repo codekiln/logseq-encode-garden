@@ -1,0 +1,50 @@
+logseq-entity:: [[Logseq/Entity/Diataxis/Tutorial]]
+see-also:: [[LV4AD/Ch/04 Opening Files/01 Introducing File Pickers]], [[LazyVim/Keyshort/Buffer]]
+
+- # Tutorial: Switch Between Open Files with the Buffers Picker in [[LazyVim]]
+	- ## What You'll Create
+		- We will open three pages of this garden, then use the buffers picker to read which one is which, jump between them, open one in a split and close another.
+	- ## Prerequisites
+		- [[LazyVim]] with the [[nvim/Plugin/snacks.nvim/Picker]], the default picker of a stock install.
+		- Neovim started in a checkout of this garden, so that `pages/` holds the files named below.
+		- The file picker from [[LV4AD/Ch/04 Opening Files/01 Introducing File Pickers]]: `<Space><Space>` opens it, and a query with a capital letter in it becomes case sensitive.
+	- ## Learning Goals
+		- Open the list of open buffers with `<Space>,`.
+		- Read the `%` and `#` flags to tell the current buffer from the last one.
+		- Move through the list, search it, and open a buffer in place or in a split.
+		- Close a buffer from the list without leaving it.
+	- ## Steps
+		- ### 1. Open three files
+			- Type each of these commands in Normal mode and press `Enter` after it:
+				- `:e pages/LazyVim___Keyshort___Buffer.md`
+				- `:e pages/vim___Keyshort___Buffer.md`
+				- `:e pages/nvim___Plugin___snacks.nvim___UI___Buffers-Picker.md`
+			- You now have three buffers, and the snacks buffers picker page is the one on screen.
+		- ### 2. Open the buffers picker
+			- Press `<Space>,`.
+			- A picker titled **Buffers** opens. You will see three rows, the page you are on at the top with the cursor on it.
+			- Notice the order: the most recently used buffer comes first, so the list reads like your history, newest first.
+		- ### 3. Read the flags
+			- Each row starts with the buffer number and a short code. The top row shows `%a`: `%` is the current buffer and `a` means a window shows it.
+			- The second row shows `#h`: `#` is the alternate buffer, the one you were in before, and `h` means it is loaded but no window shows it.
+			- A `+` after the letter would mean the buffer has unsaved changes.
+			- The [[nvim/Plugin/snacks.nvim/UI/Buffers-Picker]] page lists every flag.
+		- ### 4. Jump to the last buffer
+			- Press `<C-j>` once. The cursor moves to the `#` row, and the preview on the right shows that page.
+			- Press `Enter`. The picker closes and the `vim___Keyshort___Buffer` page is on screen.
+			- Press `<Space>,` again. Notice that the two pages traded places: the one you just left now carries `#`.
+		- ### 5. Search the list
+			- With the picker open, type `Lazy`, with a capital `L`.
+			- Only the LazyVim keyshort page remains. The search matches the file path, and the capital letter makes it case sensitive, the smart case that LV4AD's chapter 4 shows for the file picker, so `vim___Keyshort___Buffer` drops out.
+		- ### 6. Open a buffer in a split
+			- With that row selected, press `<C-v>`.
+			- The picker closes and the page opens in a vertical split beside the one you were reading. `<C-s>` would split horizontally instead.
+		- ### 7. Close a buffer from the list
+			- Press `<Space>,`, then move to the `snacks.nvim___UI___Buffers-Picker` page with `<C-j>` or `<C-k>`.
+			- Press `<C-x>`. The row disappears and the picker stays open, so you could close another.
+			- Press `Esc` twice to leave the picker.
+	- ## What You've Learned
+		- `<Space>,` lists the open buffers, newest first; `%` marks the one you are in and `#` the one you were in before.
+		- `<C-j>` and `<C-k>` move through the list, typing narrows it, `Enter` opens a buffer, `<C-v>` and `<C-s>` open it in a split, and `<C-x>` closes it.
+		- When you only want to go back and forth between two pages, skip the picker: `<C-^>`, or LazyVim's `<Space>bb`, swaps to the `#` buffer directly, as [[vim/Q/Is-there-an-easy-way-to-flip-between-the-current-buffer-and-the-last-buffer-like-tmux-prefix-semicolon]] explains.
+		- Practice next: `<Space>fB` lists every buffer, help pages and plugin panels included — open `:help buffers`, then compare it with `<Space>,`.
