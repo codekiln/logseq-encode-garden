@@ -3,19 +3,35 @@ see-also:: [[vim/Keyshort/Buffer]], [[LazyVim/Keyshort/Buffer]]
 
 - # Is there an easy way to flip between the current [[vim/Buffer]] and the last buffer, similar to [[tmux]]'s `<leader>;`, whether in [[vim]] or [[LazyVim]]?
 	- ## [[AI Answer]]
-		- **Short answer:** `<C-^>` (Ctrl and `6`) in any vim. [[LazyVim]] adds `<leader>bb` and ``<leader>` `` for the same thing. Each press goes to the buffer you were in before, and the next press comes back.
-		- **Vim and Neovim: `<C-^>`**
-			- It edits the alternate file, which vim keeps as the last buffer you left. Pressing it again swaps back, so two presses return you where you started, like tmux's `<prefix> ;`.
-			- `:e #` does the same as a command; `#` is the name of the alternate file.
+		- **Short answer:** press Ctrl+6 in any vim. Vim writes that key as `<C-^>`. [[LazyVim]] adds `<leader>bb` (Space, then `b`, then `b`) and ``<leader>` `` for the same thing. Each press goes to the buffer you were in before, and the next press comes back.
+		- **What `<C-^>` means**
+			- `<C-^>` is vim's key notation, not a sequence to type. `<C-…>` means "hold [[Key/Control]] and press …", so `<C-^>` is Control with the caret ([[Key/Caret]]); the help writes the same key as `CTRL-^` (`:help key-notation`, `:help CTRL-^`).
+			- The caret sits on the [[Key/6]] key on a US layout, so you press Ctrl and `6`. You don't need Shift: holding Ctrl with the `6` key already sends what vim calls `CTRL-^`. Neovim's help tags the same command `CTRL-6`, so `<C-6>` is the same key.
+			- Ctrl+Shift+6 works too. It is the literal "Control and `^`", and in the test below Neovim treated it the same.
+			- On some non-US layouts `CTRL-^` comes from another key combination, so the help says to check your own layout. The garden records no personal layout. This machine's Hyprland uses `us` (Omarchy's default; the override in `~/.config/hypr/input.lua` is commented out), so Ctrl and the top-row `6` is the combination here.
+		- **What happens in Ghostty, then tmux, then Neovim**
+			- Tested 2026-12-20 on a scratch tmux server (tmux 3.8a, NVIM v0.13.0), sending the keys with `tmux send-keys`:
+				- To a program that asks for nothing special (`cat -v`), `C-^`, `C-6` and `C-S-6` all arrive as one byte, `0x1E`, which `cat -v` shows as `^^`. That is the classic terminal encoding of Ctrl+6.
+				- With `extended-keys on` and `extended-keys-format csi-u`, as in `~/.config/tmux/tmux.conf`, a program that asks for extended keys gets three different codes: `ESC[94;5u` (Ctrl+`^`), `ESC[54;5u` (Ctrl+`6`) and `ESC[54;6u` (Ctrl+Shift+`6`).
+				- In Neovim, all three switched from `b.txt` back to `a.txt`, with extended keys on and off, both with `nvim --clean` and with the LazyVim config. Whichever form reaches it, Neovim treats it as `CTRL-^`.
+			- Ghostty 1.4.0 is the outer terminal. The tmux client reports `extkeys` for it (`#{client_termfeatures}`), and `~/.config/ghostty/config` binds nothing on Ctrl+6. A physical keypress through Ghostty was not tested, so the step from Ghostty to tmux rests on that config rather than on a test. If Ctrl+6 ever does nothing, run `cat -v` in a tmux pane and press it: `^^` or an `ESC[…u` code means the key arrives.
+		- **Vim and Neovim: `<C-^>`, the alternate file**
+			- `<C-^>` edits the alternate file. When you open another file, the one you left becomes the alternate file, so it is almost always the buffer you were just in (`:help alternate-file`). Pressing it again swaps back, so two presses return you where you started, like tmux's `<prefix> ;`.
+			- `#` is the alternate file's name on the command line, so `:e #` does the same as a command. `<C-^>` also works when the buffer has no file name.
+			- With a count, `3<C-^>` edits buffer 3 instead (`:e #3`).
 			- The card for it is on [[vim/Keyshort/Buffer]].
 		- **LazyVim: `<leader>bb` and ``<leader>` ``**
 			- Both run `:e #`, described as "Switch to Other Buffer". `<leader>bb` sits in the `<leader>b` buffer group beside `<leader>bd`; ``<leader>` `` is the shorter chord.
 			- `<C-^>` still works in LazyVim; it isn't rebound.
+			- `<leader>bb` is easier when Ctrl+6 is an awkward reach: Space then `b` `b` needs no Ctrl stretch, and which-key lists it under `<leader>b` if you forget it. It is also the one to use on a layout where `CTRL-^` sits somewhere else, or in a terminal that doesn't pass Ctrl+6 through. `<C-^>` is the one that works in every vim, including on a server without your config.
 		- **Where this differs from tmux**
 			- tmux's `<prefix> ;` runs `last-pane`, the previously active pane in the current window. The window version is `<prefix> l`, `last-window`, on [[tmux/Keyshort/Window/Last Window]].
 			- Vim remembers one alternate buffer per window. With splits open, `<C-^>` in each split goes back to that split's own last buffer.
 			- `<S-h>` and `<S-l>` in LazyVim step through the buffer list in order instead; they reach the last buffer only when it happens to sit next to the current one.
 		- **Sources**, read on 2026-12-20:
-			- [[Answer/Official]] from Neovim's help, NVIM v0.13.0, `:help CTRL-^` (`runtime/doc/editing.txt`): "Edit the alternate file. Mostly the alternate file is the previously edited file. This is a quick way to toggle between two files. It is equivalent to ":e #"".
+			- [[Answer/Official]] from Neovim's help, NVIM v0.13.0, as installed in `/usr/share/nvim/runtime/doc/`:
+				- `:help CTRL-^`, tagged `*CTRL-^* *CTRL-6*` (`editing.txt`): "Edit the alternate file. Mostly the alternate file is the previously edited file. This is a quick way to toggle between two files. It is equivalent to ":e #", except that it also works when there is no file name." and "Mostly the ^ character is positioned on the 6 key, pressing CTRL and 6 then gets you what we call CTRL-^. But on some non-US keyboards CTRL-^ is produced in another way."
+				- `:help key-notation` (`intro.txt`): `<C-…>` is "Control-key".
+				- `:help alternate-file` (`editing.txt`): "If there already was a current file name, then that one becomes the alternate file name. It can be used with "#" on the command line … An alternate file name is remembered for each window."
 			- [LazyVim `lua/lazyvim/config/keymaps.lua` lines 34–39](https://github.com/LazyVim/LazyVim/blob/855de2264b7522ee0946c75127acc2ddca674e1b/lua/lazyvim/config/keymaps.lua#L34-L39), the installed commit: `<leader>bb` and ``<leader>` `` map to `<cmd>e #<cr>`, and `<S-h>` / `<S-l>` to `:bprevious` / `:bnext`.
 			- `man tmux` and `tmux list-keys -T prefix` for tmux 3.8a: `;` is bound to `last-pane`, "Move to the previously active pane", and `l` to `last-window`.
