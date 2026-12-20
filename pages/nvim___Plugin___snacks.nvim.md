@@ -8,7 +8,7 @@ created-by:: [[Person/Folke Lemaitre]]
 		- [[nvim/Plugin/snacks.nvim/Dashboard]] — configurable start screen shown on launch.
 		- Other modules, each toggleable independently: [[nvim/Plugin/snacks.nvim/Indent]], [[nvim/Plugin/snacks.nvim/Zen]], [[nvim/Plugin/snacks.nvim/Scratch]], [[nvim/Plugin/snacks.nvim/Terminal]], [[nvim/Plugin/snacks.nvim/Git Browse]], and more.
 	- ## My Setup
-		- No `snacks.nvim` overrides exist in my dotfiles — every module below is switched on (or off) purely by [[LazyVim]]'s own default plugin spec, which my config imports unmodified.
+		- Every module below is switched on (or off) by [[LazyVim]]'s own default plugin spec. Two `snacks.nvim` overrides in my dotfiles change modules without switching any on or off: `plugins/snacks-zen.lua` sets [[nvim/Plugin/snacks.nvim/Zen]]'s width and window options ([codekiln/dotfiles#835](https://github.com/codekiln/dotfiles/pull/835)), and `plugins/snacks-keymaps.lua` adds a copy action to [[nvim/Plugin/snacks.nvim/UI/Keymaps-Picker]].
 		- ### Enabled
 			- [[nvim/Plugin/snacks.nvim/Picker]], [[nvim/Plugin/snacks.nvim/Notifier]], [[nvim/Plugin/snacks.nvim/Dashboard]], [[nvim/Plugin/snacks.nvim/Indent]], [[nvim/Plugin/snacks.nvim/Zen]], [[nvim/Plugin/snacks.nvim/Scratch]], [[nvim/Plugin/snacks.nvim/Terminal]], [[nvim/Plugin/snacks.nvim/Git Browse]], [[nvim/Plugin/snacks.nvim/Explorer]], [[nvim/Plugin/snacks.nvim/Words]]
 			- Also wired up, with no page of their own yet: bufdelete, toggle (the `<leader>u*` UI toggles), rename (rename-on-file-rename), scope, scroll, input, bigfile, quickfile, animate, dim, debug, and profiler.
