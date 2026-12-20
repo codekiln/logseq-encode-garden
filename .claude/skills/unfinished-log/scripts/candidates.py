@@ -18,8 +18,10 @@ alias or a page that only exists by being linked, so check before keeping it.
 
 Prints one TSV row per candidate, newest first:
 time<TAB>source<TAB>file<TAB>line<TAB>signal<TAB>text
-The time is when the line was last touched: the commit's author time, or the
-file's mtime for uncommitted lines. source is direct (codekiln's own commit),
+The time is the earliest the exact line appears: the author time of the first
+commit that added it, or the file's mtime for uncommitted lines. A line's text
+changes whenever codekiln edits it, so the earliest time is when it was last
+touched, and a later bulk commit of the same text doesn't move it. source is direct (codekiln's own commit),
 uncommitted, or merge. A merge row is an agent's pull request; keep it only when
 the line is codekiln's own words that the agent committed as written, which the
 pull request title or the surrounding text shows. Only lines still present in the working
@@ -128,7 +130,7 @@ def main():
         source = "merge" if len(parents) > 1 else "direct"
         diff = git(repo, "diff", "-U0", "--src-prefix=a/", "--dst-prefix=b/", parents[0], sha, "--", "pages", "journals")
         for key in added_lines(diff):
-            touched[key] = max(touched.get(key, (when, source)), (when, source))
+            touched[key] = min(touched.get(key, (when, source)), (when, source))
 
     if day == dt.date.today():
         local = dt.datetime.now().astimezone().tzinfo
@@ -140,7 +142,7 @@ def main():
         for f, texts in files.items():
             when = (dt.datetime.fromtimestamp(os.path.getmtime(os.path.join(repo, f)), local), "uncommitted")
             for t in texts:
-                touched[(f, t)] = max(touched.get((f, t), when), when)
+                touched[(f, t)] = min(touched.get((f, t), when), when)
 
     known = known_pages(repo)
     rows = []
