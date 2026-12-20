@@ -60,4 +60,6 @@ A request may ask for a worker, a worktree and a pull request. Carry it through 
 
 ## Editing the journal safely
 
+After each edit to the journal, or to any page in codekiln's checkout, run `mise run nvim:reload -- <file>...` so every Neovim that has it open shows the change, per [[My/AI/Rule/Reload-My-Neovim-After-You-Change-a-File]]; never ask codekiln to reload.
+
 Marker edits change one word on one line. [references/editing.md](./references/editing.md) has the mechanics — tab depth, `id::` lines, multi-line blocks, and what never gets rewritten. Read it before the first marker flip of a session.
