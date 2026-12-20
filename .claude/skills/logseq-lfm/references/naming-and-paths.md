@@ -50,6 +50,8 @@ Creating new pages; adding aliases; making references; organizing hierarchical c
 | File on disk | `Namespace___SubNamespace___PageName.md` | `OpenAI___Model___GPT___4.md` |
 | Link in content | `[[Namespace/SubNamespace/PageName]]` | `[[OpenAI/Model/GPT/4]]` |
 
+Page file names are unique across the whole graph, since every page lives directly in `pages/`.
+
 ### Common Mistakes to Avoid
 1. ❌ **Do not create actual directories/folders** for namespaces
    - Wrong: `/pages/OpenAI/Academy.md` — Correct: `/pages/OpenAI___Academy.md`

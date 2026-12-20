@@ -2,6 +2,23 @@
 
 Baseline LFM (bullets, headings-as-bullets, TAB nesting, no blank lines, protected `tags::`, namespaces, no self-links, no ordered lists) lives in `logseq-core`. This file covers the finer points.
 
+## Nesting
+
+Every line is a bullet, headings too, and TAB indentation nests each heading under the one above it:
+
+<CORRECT_✅>
+
+~~~markdown
+- # Main Topic
+	- ## Overview
+		- ### Basic Idea
+			- Sub-detail A
+- # Next Topic
+	- First point
+~~~
+
+</CORRECT_✅>
+
 ## Special Formatting
 
 * **Bold:** `**bold text**`
