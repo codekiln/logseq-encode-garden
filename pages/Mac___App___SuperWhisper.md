@@ -1,1 +1,2 @@
 - https://superwhisper.com/
+	- The macOS app of [[Superwhisper]].
