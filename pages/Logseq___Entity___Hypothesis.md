@@ -1,0 +1,35 @@
+logseq-entity:: [[Logseq/Entity/Definition]]
+see-also:: [[Omarchy/Hypothesis]], [[Logseq/Entity/Question]]
+
+- # Hypothesis
+	- In this garden, **Hypothesis** pages state one falsifiable claim about why a system misbehaves, or about what a fix will change. Each names the fixes that rest on the claim, predicts what the next incident or the daily numbers will show if the claim is right and if it is wrong, and keeps a dated history of each incident that tested it.
+	- Its purpose is to turn incident fixes into a hill climb. A fix filed on a guess stays a guess until a later incident or a measurement could have shown it wrong and didn't. A hypothesis that an incident contradicts is marked refuted and kept, so the same guess is not made twice.
+	- ## What counts as one
+		- A cause: "a Neovim held at Press ENTER grows".
+		- A mechanism of a tool the fixes depend on: "systemd-oomd ends the box with the most swap first".
+		- A fix's own promise: "a hard memory ceiling ends a runaway inside its own box".
+		- Not one: a fact read directly off a log, with nothing left to predict. That goes in the topic's incident or log page.
+		- Not one: a question with an answer to look up. That is a [[Logseq/Entity/Question]].
+	- ## Naming
+		- `<Topic>/Hypothesis/<Claim>`, under the system the claim is about, as Question pages sit under `<Topic>/Q/`. `<Claim>` is the claim in Title Case words joined by hyphens, as in [[Omarchy/Hypothesis/A-Neovim-Held-at-Press-ENTER-Grows]], stored as `pages/Omarchy___Hypothesis___A-Neovim-Held-at-Press-ENTER-Grows.md`.
+		- The page `<Topic>/Hypothesis` is the register: it lists every hypothesis for that topic by status and holds the procedure that scores them, as [[Omarchy/Hypothesis]] does.
+		- A claim that turns out wrong keeps its name. A narrower claim that replaces it gets its own page, linked from the old one.
+	- ## Frontmatter
+		- `logseq-entity:: [[Logseq/Entity/Hypothesis]]`
+		- `status::` one of `open`, `supported` or `refuted`.
+			- `open`: no incident or measurement has tested it yet, or the tests so far disagree.
+			- `supported`: at least one incident or experiment could have shown it wrong and didn't. Supported is never proven; a later incident can still refute it.
+			- `refuted`: evidence contradicts it. The page stays.
+		- `since::` the page whose evidence last set the status: the topic's day log when one exists, such as [[Omarchy/Log/26/12/21-Mon]], otherwise the journal day.
+		- `fix::` the issues and pull requests that rest on the claim, as links with their number and title.
+	- ## Page shape
+		- `# Claim`: one or two sentences in plain words.
+		- `# Fixes that rest on it`: each fix with its link, and whether it is merged, open or only proposed.
+		- `# Prediction`, with `## If right` and `## If wrong`: what a capture or the daily numbers will show, in terms a script can check, such as a field of a capture or a threshold on a daily number.
+		- `# Deciding evidence`: which capture fields, daily numbers or experiment settle it.
+		- `# History`: one dated bullet per incident or experiment that tested it, oldest first, linking the day log and saying what it showed and how it moved the status.
+	- ## Scoring
+		- After each incident, and once a day from the daily numbers, every `open` and `supported` hypothesis of the topic gets a score on the topic's day log under `## Hypotheses`: `supported`, `refuted` or `not tested`, with the evidence in one line. A score that changes a status also changes the hypothesis page's `status::`, `since::` and `# History`.
+		- A refuted hypothesis that a merged fix rests on puts that fix up for review on the same day log, with the next fix or experiment proposed.
+	- ## Public and private
+		- Hypothesis pages are public. They quote numbers, scope roles and pull requests, never raw evidence: no memory dumps, file paths of captures, hostnames, session ids or command lines. Raw evidence stays in the private garden.
