@@ -9,6 +9,6 @@ week:: 2026-W52
 - ## Where it lives
 	- [[My/AI/Rule/Fix-the-Class-Not-the-Instance]] holds the rule, linked from [[My/Principle/Own-the-System-Around-the-Models]] and [[My/AI/Rule/Suggest-Fixes-That-Reach-Every-Agent]].
 	- [[Logseq/Entity/AI/Improvement]] now asks each improvement's `What changed` to name the class it fixes.
-	- The global rule pointer and the checks in the `log-agent-improvement` and `codekiln-review` skills go in a codekiln/dotfiles pull request through `dot-manager`.
+	- [codekiln/dotfiles#895](https://github.com/codekiln/dotfiles/pull/895) adds the global rule every harness reads at startup, and the checks in the `log-agent-improvement` and `codekiln-review` skills.
 - ## How it is checked
 	- The `log-agent-improvement` skill asks whether a fix names a single instance before its page is written, and the `codekiln-review` reviewer comments on any added rule, skill, hook or memory that does. Both are agent checks, not mechanical ones.
