@@ -3,6 +3,8 @@
 		- each commit should group files into a single logical change to the codebase
 	- ## [[git/commit/message]] Preferences
 		- {{embed [[My/Pref/Dev/Tool/SCM/Commit Message Style Preferences]]}}
+	- ## Pull Request Title Preferences
+		- {{embed [[My/Pref/Dev/Tool/SCM/Pull-Request-Title]]}}
 	- ## Changelog Preferences
 		- [[My/Pref/Dev/Tool/SCM/Changelog/Write-for-Readers]]
 	- ## RuleSync Rules
