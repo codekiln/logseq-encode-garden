@@ -10,7 +10,7 @@
 			- Plum Village: [Enjoy Each Mindful Breath | Plum Village](https://plumvillage.org/library/dharma-talks/enjoy-each-mindful-breath)
 			- Duration: ~1 hour 35 minutes
 			- Notes: Retreat orientation, silence, purification of speech, basic framing
-			- The date is November 2, 1997 and the sangha is holding a mindfulness retreat in Key West, Florida with the theme of Buddhist psychology. This is the first talk (100-minutes) where Thay introduces the attendees to the basic practices of mindfulness. It’s a wonderful teaching covering breathing, sitting, walking, and silence.
+			- The date is November 2, 1997 and the sangha is holding a mindfulness retreat in Key West, Florida with the theme of Buddhist psychology. This is the first talk (100-minutes) where Thay introduces the attendees to the basic practices of mindfulness. It’s a wonderful teaching covering breathing, sitting, walking, and silence.
 			  We begin with a basic introduction, along with instructions, to the practice. How can we practice mindful breathing? Why is mindful breathing important? Breathe, you are alive. How do we practice sitting meditation? When we sit, don’t struggle. Breathing and sitting can both be very enjoyable. Sitting is not to become someone else but to be aware that you are alive. This is enlightenment.
 			  Do we know how to allow our body to rest? Do we know how to trust our bodies in order to rest?
 			  To worry too much has become a habit for us? We have learned to worry too much. This energy of worry has become to strong and preventing the healing of our body and spirit. We also have a habit of rushing and restlessness. Buddhist meditation can help us deal with these habits of running and worry.
@@ -20,7 +20,7 @@
 			  Instructions for walking mediation. I have arrived. I have arrived. I am home. I am home.
 			  Instructions for eating meditation and eating together in community. This too is an opportunity for being aware of our breathing and it is a moment of practice. A moment of joy. There is no waiting.
 			  Listening to a dharma talk. This is an opportunity for the most precious seeds to grow in us. We don’t need to use our intellect. Allow the dharma rain to fall on your consciousness.
-			  A short teaching on the historical and ultimate dimensions followed by Thay leading everyone with a song – “I Have Arrived, I am Home.”
+			  A short teaching on the historical and ultimate dimensions followed by Thay leading everyone with a song – “I Have Arrived, I am Home.”
 			  The last topic is on the practice of purification of speech. How do we practice with silence during the first four days of the retreat. In the retreat, we will use a notebook to write down the things that we want to say – we can observe the habit energy in us. We can also use the notebook to communicate with others if it’s absolutely necessary. Learning to observe your feelings and ideas during this period of silence. Do you know how to observe and look deeply at your feelings? We can train ourselves to recognize and embrace our feelings.
 			  The conditions of our lives don’t have to make us suffer and we can transform the situation.
 	- ## Day 2 — November 3, 1997

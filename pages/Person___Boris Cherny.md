@@ -42,3 +42,4 @@ logseq-entity:: [[Logseq/Entity/Person]]
 		- Culinary pursuits
 	- ## Related Content
 		- [[Claude/Code/Reddit/26/01/Boris shares his setup with 13 detailed steps]] - Boris shares his Claude Code setup and workflow tips
+		- [[Pragmatic-Engineer/Pod/26/03-Building-Claude-Code-With-Boris-Cherny]] - his Pragmatic Engineer interview, including how he turned recurring code review comments into lint rules
