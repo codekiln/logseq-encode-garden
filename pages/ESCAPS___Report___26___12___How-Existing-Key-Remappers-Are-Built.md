@@ -1,0 +1,59 @@
+date-created:: [[2026-12-21 Mon]]
+see-also:: [[ESCAPS]], [[Key/Remapper/Report/26/12/Cross-Platform-Keyboard-Remapping-Prior-Art-and-the-Case-for-a-New-Rust-Binary]], [[Rust/Idea/26/12/My-Own-Cross-Platform-Key-Remapper]]
+
+- # How existing key remappers are built
+	- Written by an AI agent for [[ESCAPS]] on [[2026-12-21 Mon]], from each project's source at a pinned commit. The copy with a link to the file and line behind each claim is [docs/survey.md](https://github.com/codekiln/escaps/blob/main/docs/survey.md) in the ESCAPS repository. This page asks one question of each tool: what would have to be trusted to let it turn [[Key/Caps-Lock]] into [[Key/Escape]]?
+	- ## The pattern they share
+		- A program that stays running takes the keyboard for itself, reads every key event, and sends the changed events out through a second, pretend keyboard.
+		- On Linux it takes the keyboard with the `EVIOCGRAB` call on the evdev device and types through `/dev/uinput`. Both need root, or the `input` group plus a udev rule that opens `/dev/uinput`.
+		- On macOS it seizes the keyboard through IOKit and types through the Karabiner DriverKit virtual keyboard, which accepts commands from root only. [[Hammerspoon]] uses a Quartz event tap, which macOS turns off while a password field has Secure Input on.
+		- That program can read every password typed, can type anything, and can leave the keyboard dead if it hangs. None of the projects claims formal verification, a model check or a fuzzing harness.
+	- ## Each tool
+		- ### [[kanata]]
+			- Linux: evdev grab and uinput, with the `input` and `uinput` groups. macOS: Karabiner DriverKit, and "the kanata process must run as root".
+			- Beyond the key path: a config language and parser, live reload, an optional TCP server, and command execution behind a build feature.
+			- 279 packages in `Cargo.lock`.
+		- ### [[keyd]]
+			- `EVIOCGRAB` and uinput, as a root system service.
+			- Beyond the key path: a config parser, a Unix socket whose users its manual calls "privileged", and a `command()` action that runs a shell command.
+			- Links libc and pthread only.
+		- ### [[xremap]]
+			- evdev grab and uinput, with sudo or the `input` group and a udev rule.
+			- Beyond the key path: YAML and TOML config, config watching, a `launch` action, an optional socket that can inject keys, and compositor clients.
+			- 182 packages in `Cargo.lock`.
+		- ### [[evremap]]
+			- libevdev grab and uinput, as root or with the `input` group. TOML config.
+			- 57 packages in `Cargo.lock`, and libevdev.
+		- ### [[Interception-Tools]] with caps2esc
+			- `libevdev_grab`, a plugin that filters key events from standard input to standard output, and a uinput writer: three processes in a pipe, started by a root service whose YAML jobs run as `sh -c`.
+			- caps2esc itself is 140 lines of C, the closest to ESCAPS in size. It still needs the root pipeline around it.
+		- ### [[KMonad]]
+			- Linux: `EVIOCGRAB` and uinput. macOS: IOKit seize and Karabiner DriverKit.
+			- Beyond the key path: a config language, and shell command buttons behind an `allow` flag. Fifteen Haskell packages on Linux, and the GHC runtime.
+		- ### [[keymapper]]
+			- A privileged `keymapperd` that grabs and injects, and a user process that reads the config and runs commands, kept apart on purpose. Linux: `EVIOCGRAB` and uinput. macOS: IOKit seize and Karabiner DriverKit.
+		- ### [[Hawck]]
+			- A system user in the `input` group grabs the keyboard and passes a user process only the keys its Lua scripts name.
+		- ### [[input-remapper]]
+			- python-evdev grab and uinput, as a root D-Bus system service with a polkit rule: a Python interpreter in the key path.
+		- ### [[Karabiner-Elements]]
+			- A root daemon seizes keyboards through IOKit and types through its own DriverKit virtual keyboard, which needs an approved system extension and Input Monitoring.
+			- Beyond the key path: JSON config, shell commands, XPC and Unix sockets, a bundled JavaScript engine, and 44 vendored packages.
+		- ### [[Hammerspoon]]
+			- A Quartz event tap and `CGEventPost`, with the Accessibility permission. A Lua engine, a command-line client that evaluates code, and ten CocoaPods.
+	- ## Mechanisms with no program in the key path
+		- A fixed one-to-one mapping decides nothing when a key is pressed, so it can live in a table the operating system already consults.
+		- ### Linux: the kernel's scancode table
+			- Each keyboard driver keeps a table from scancode to keycode, and the `EVIOCSKEYCODE` call changes one entry. The driver then reports the new keycode, and auto-repeat starts from it, so a held Caps Lock repeats as Escape.
+			- The change is below evdev, so [[Hyprland]], the login greeter, X11 and the text consoles all receive Escape.
+			- systemd ships the tool: a `KEYBOARD_KEY_70039=esc` property in the udev hardware database makes udev's `keyboard` builtin make the call when a keyboard appears. Root is needed once, to place a file in `/etc/udev/hwdb.d`.
+		- ### Linux: an XKB option
+			- The compositor's keymap gives the Caps Lock key the Escape symbol, with no root and no program. This is what the dotfiles do today; see [[LazyVim/Q/How-Do-I-Map-Caps-Lock-to-Escape-Across-Platforms]].
+			- It covers the Hyprland session only, and it can keep [[⇧]] + Caps Lock as Omarchy's Compose key, which the kernel table can't.
+			- Holding the key sends one Escape today: `xkbcli compile-keymap` 1.13.2 on Omarchy 4.6.1 prints `repeat= No` for it. Adding `repeat = Yes` to the option would change that.
+		- ### macOS: the keyboard event system's key map
+			- `hidutil property --set '{"UserKeyMapping":[...]}'`, from Apple's [Technical Note TN2450](https://developer.apple.com/library/archive/technotes/tn2450/_index.html). macOS's own keyboard filter applies it before the Caps Lock delay and before key repeat.
+			- TN2450: "No special privileges are required to use key remapping."
+			- TN2450: "Key remappings are lost when the system is restarted or if the keyboard service is removed (for example when the last keyboard is disconnected.)" A launch agent that runs `hidutil` at login covers the restart.
+	- ## What it means for ESCAPS
+		- A remapper needs a running program when it has to decide something as keys arrive: tap or hold, a layer, a chord, which window has focus. Caps Lock as Escape decides nothing. Both operating systems can hold that one fact in a table they already trust, and [[ESCAPS]] is that table entry.
