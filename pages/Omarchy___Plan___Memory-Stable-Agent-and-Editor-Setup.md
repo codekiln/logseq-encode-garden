@@ -102,20 +102,20 @@ see-also:: [[Omarchy/Hypothesis]], [[nvim/Decision/Memory-Cap-for-Neovim-Scopes]
 - # Work items
 	- | Item | Where | Issue |
 	  | --- | --- | --- |
-	  | Budgets file, alert and issue from `memory:sample` | dotfiles | to file |
-	  | Open an issue at each kernel or oomd kill | dotfiles | to file |
+	  | Budgets file, alert and issue from `memory:sample` | dotfiles | [#938](https://github.com/codekiln/dotfiles/issues/938) |
+	  | Open an issue at each kernel or oomd kill | dotfiles | [#939](https://github.com/codekiln/dotfiles/issues/939) |
 	  | Language servers on first use | dotfiles | [#881](https://github.com/codekiln/dotfiles/issues/881), PR open |
-	  | Stop language servers after 30 minutes without focus | dotfiles | to file |
+	  | Stop language servers after 30 minutes without focus | dotfiles | [#940](https://github.com/codekiln/dotfiles/issues/940) |
 	  | One `lsg lsp` for each garden, and a smaller index | logseq-gardener | [#1419](https://github.com/codekiln/logseq-gardener/issues/1419) |
-	  | Wait for messages without `mise` as parent | dotfiles | to file |
+	  | Wait for messages without `mise` as parent | dotfiles | [#941](https://github.com/codekiln/dotfiles/issues/941) |
 	  | Quit a Neovim with no screen; catch a restart held at a prompt | dotfiles | [#878](https://github.com/codekiln/dotfiles/issues/878) |
 	  | No W13 prompt on a new page | dotfiles | [#883](https://github.com/codekiln/dotfiles/issues/883) |
-	  | `lsg:restart-nvims` skips a Neovim with no language server running | dotfiles | to file |
-	  | Test the status-line wait as the leak's trigger | dotfiles | to file |
-	  | Agents' temporary files on disk | dotfiles | to file |
-	  | A kill test the desktop notice ignores | dotfiles | to file |
-	  | `fleet.slice` with its own oomd rules; `MemorySwapMax=0` on the tmux server; no `MemoryHigh` on any scope | dotfiles | to file |
-	  | `fleet:restore` | dotfiles | to file |
+	  | `lsg:restart-nvims` skips a Neovim with no language server running | dotfiles | [#942](https://github.com/codekiln/dotfiles/issues/942) |
+	  | Test the status-line wait as the leak's trigger | dotfiles | [#943](https://github.com/codekiln/dotfiles/issues/943) |
+	  | Agents' temporary files on disk | dotfiles | [#944](https://github.com/codekiln/dotfiles/issues/944) |
+	  | A kill test the desktop notice ignores | dotfiles | [#945](https://github.com/codekiln/dotfiles/issues/945) |
+	  | `fleet.slice` with its own oomd rules; `MemorySwapMax=0` on the tmux server; no `MemoryHigh` on any scope | dotfiles | [#946](https://github.com/codekiln/dotfiles/issues/946) |
+	  | `fleet:restore` | dotfiles | [#947](https://github.com/codekiln/dotfiles/issues/947) |
 - # Calls that are mine
 	- Each comes to me on its own decision page when its issue is worked.
 	- Whether the watchdog may end a Neovim that has been held for 10 minutes and is growing. It weighs an editor against the rest of the machine.
