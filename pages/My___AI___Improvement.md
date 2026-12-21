@@ -3,6 +3,7 @@ see-also:: [[Logseq/Entity/AI/Improvement]], [[My/AI/Rule]]
 - Each page under this namespace records one change I asked an agent to make to how my agents work. This page is the weekly review: one heading per week, newest first, and one line per improvement. The agent that adds a page adds its line here. [[Logseq/Entity/AI/Improvement]] says how a page is named and shaped.
 - Improvements that affect only my work are logged in my private work garden instead.
 - ## Week of [[2026-12-21 Mon]] (2026-W52)
+	- [[My/AI/Improvement/26/12/21-Signal-Commands-Keep-Options-Before-the-Pattern]]: no `pkill`, `pgrep` or `killall` in the dotfiles puts an option after its pattern, and no test signals processes it didn't start; a check refuses both on every commit.
 	- [[My/AI/Improvement/26/12/21-Check-the-Improvement-Log-Before-Every-Merge]]: every skill that merges a pull request checks that an agent-configuration change is logged or opted out first, and the weekly check counts a pull request that adds its own log page.
 	- [[My/AI/Improvement/26/12/21-Fix-the-Class-Not-the-Instance]]: an agent treats a rule, skill, hook or memory that names a single instance as a warning sign, and fixes the class of mistake instead.
 	- [[My/AI/Improvement/26/12/21-Report-a-Blocked-Action-Never-Route-Around-It]]: an agent in any harness reports a blocked action instead of reaching its effect another way, and a pull request a block reshaped says so in its body.
