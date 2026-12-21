@@ -49,13 +49,14 @@ date:: [[2026-12-21 Mon]]
 			- **Ask for a verified program anyway.** ESCAPS becomes a small C daemon proved with [[Frama-C]] that grabs each keyboard and retypes keys. I get a machine-checked proof of its logic. I also get a root daemon that reads every key, more code to keep working as the kernel changes, and a proof that doesn't cover the kernel calls around it. Reply `prove`, alone or after another word, as in `xkb prove`.
 	- ## Evidence
 		- The design, with the comparison table and the threat model: [propose-escaps design.md](https://github.com/codekiln/escaps/blob/main/openspec/changes/propose-escaps/design.md).
-		- The whole Linux mapping, [linux/90-escaps.hwdb](https://github.com/codekiln/escaps/blob/main/linux/90-escaps.hwdb), comments aside:
+		- The whole Linux mapping, [linux/90-escaps.hwdb](https://github.com/codekiln/escaps/blob/main/linux/90-escaps.hwdb), comments aside, as its two records:
 			- ~~~text
 			  evdev:input:b0003*,14,k*
 			  evdev:input:b0005*,14,k*
 			  evdev:input:b0018*,14,k*
 			   KEYBOARD_KEY_70039=esc
-
+			  ~~~
+			- ~~~text
 			  evdev:atkbd:*
 			   KEYBOARD_KEY_3a=esc
 			  ~~~
