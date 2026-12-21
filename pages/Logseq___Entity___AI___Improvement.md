@@ -1,5 +1,5 @@
 logseq-entity:: [[Logseq/Entity/Definition]]
-see-also:: [[My/AI/Improvement]], [[My/AI/Rule/Suggest-Fixes-That-Reach-Every-Agent]]
+see-also:: [[My/AI/Improvement]], [[My/AI/Rule/Suggest-Fixes-That-Reach-Every-Agent]], [[My/AI/Rule/Fix-the-Class-Not-the-Instance]]
 
 - # AI Improvement
 	- In this garden, **AI Improvement** pages model one change [[Person/codekiln]] asked an agent to make to how their agents work, such as a rule, skill, hook, memory, setting or workflow, recorded so the week's changes can be reviewed.
@@ -15,7 +15,7 @@ see-also:: [[My/AI/Improvement]], [[My/AI/Rule/Suggest-Fixes-That-Reach-Every-Ag
 		- Its `week::` is the ISO week of that day, as `2026-W51`, the value `date +%G-W%V` prints.
 	- ## Page shape
 		- Four H2 blocks, each with child bullets:
-			- A `## What changed` block: what an agent now does differently, in one or two sentences.
+			- A `## What changed` block: what an agent now does differently, in one or two sentences, and the class of mistake it fixes, per [[My/AI/Rule/Fix-the-Class-Not-the-Instance]].
 			- A `## Why` block: codekiln's words where they exist, with the time they said them, and a sentence of context.
 			- A `## Where it lives` block: each pull request, commit, rule, skill or page that carries the change, as a link with its id and title and a reason.
 			- A `## How it is checked` block: the test, hook, CI job or scripted agent run that shows it holds, or a sentence saying there is no mechanical check yet.
