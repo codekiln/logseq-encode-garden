@@ -11,5 +11,7 @@ week:: 2026-W51
 - ## Where it lives
 	- [[My/AI/Rule/Main-Manager-Wakes-the-Fleet]] holds the rule and what each harness does at its limit, linked from [[My/AI/Agent/Fleet]] and [[My/AI/Rule/Dev/Workflow/tmux-AI-LazyVim]].
 	- [codekiln/dotfiles#769 · agents:wake: wake agents stalled at a usage limit, and a timer that wakes the main manager](https://github.com/codekiln/dotfiles/issues/769) asks for the wake task and its systemd and launchd timers.
+	- [logseq-encode-garden#828 The main manager wakes the fleet after a usage limit resets](https://github.com/codekiln/logseq-encode-garden/pull/828) adds the rule and this page.
+	- [dotfiles#771 Wake Claude agents stalled at a usage limit with agents:wake and a resume timer](https://github.com/codekiln/dotfiles/pull/771) adds `mise run agents:wake` and its systemd timer, the mechanical half for Claude Code, with `test/agents-wake.sh`; the other harnesses stay open on [dotfiles#769 agents:wake: wake agents stalled at a usage limit](https://github.com/codekiln/dotfiles/issues/769).
 - ## How it is checked
-	- The dotfiles issue asks for a test of the wake task with panes and transcripts captured from real limit stops. Until it merges, nothing checks it mechanically.
+	- `test/agents-wake.sh` in the dotfiles, from [dotfiles#771 Wake Claude agents stalled at a usage limit](https://github.com/codekiln/dotfiles/pull/771), checks the wake task for Claude Code against transcripts captured from real limit stops. Nothing checks the other harnesses yet.

@@ -10,5 +10,6 @@ week:: 2026-W51
 - ## Where it lives
 	- [[My/AI/Rule/Ask-for-My-Go-Where-the-Action-Runs]] holds the rule, linked from [[My/AI/Rule/Hand-Me-One-Command-to-Run]], [[My/AI/Rule/Escalate-Only-Decisions-at-My-Level]] and [[My/AI/Rule/Bring-Me-a-Decision-With-Zero-Hoops]].
 	- [dotfiles#619 docs(rules): ask for codekiln's go in the pane that runs the action](https://github.com/codekiln/dotfiles/pull/619) adds a pointer to the rule in the global rules every harness reads, for [dotfiles#618](https://github.com/codekiln/dotfiles/issues/618).
+	- [logseq-encode-garden#756 ask for my go in the pane that runs the action](https://github.com/codekiln/logseq-encode-garden/pull/756) adds the rule, links it from the hand-off rules, and adds this page.
 - ## How it is checked
 	- Auto mode refuses an approval that arrives from another agent, which stops a relayed go at the moment it would act. Nothing lints manager briefs or agent messages, so the picker half has no mechanical check yet.

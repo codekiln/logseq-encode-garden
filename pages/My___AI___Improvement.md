@@ -5,6 +5,7 @@ see-also:: [[Logseq/Entity/AI/Improvement]], [[My/AI/Rule]]
 - ## Week of [[2026-12-21 Mon]] (2026-W52)
 	- [[My/AI/Improvement/26/12/21-Fix-the-Class-Not-the-Instance]]: an agent treats a rule, skill, hook or memory that names a single instance as a warning sign, and fixes the class of mistake instead.
 	- [[My/AI/Improvement/26/12/21-Report-a-Blocked-Action-Never-Route-Around-It]]: an agent in any harness reports a blocked action instead of reaching its effect another way, and a pull request a block reshaped says so in its body.
+	- [[My/AI/Improvement/26/12/21-Watchdog-Reports-a-Held-Neovim]]: `nvim:watchdog` reports each Neovim held at a prompt or silent for 10 minutes, or over 1 GB, and messages the main manager once per Neovim and state.
 - ## Week of [[2026-12-14 Mon]] (2026-W51)
 	- [[My/AI/Improvement/26/12/20-One-Stuck-Neovim-Never-Stalls-lsg-Update]]: the tasks that reach my Neovims skip one that can't answer within a second, the unsaved-text notice fits one line, and tests keep their swap files out of my real swap folder.
 	- [[My/AI/Improvement/26/12/20-Changed-lsg-Settings-Reach-Every-Neovim-Without-Me]]: a change to lsg's Neovim plugin settings in the dotfiles restarts each Neovim I have left idle onto the new settings, as a new release does.
@@ -22,6 +23,7 @@ see-also:: [[Logseq/Entity/AI/Improvement]], [[My/AI/Rule]]
 	- [[My/AI/Improvement/26/12/20-Hold-a-Write-While-I-Type-in-the-File]]: before an agent writes a file I may have open, it checks with `mise run nvim:idle` that I'm not writing in it, and holds the change with a notice in my Neovim while I am.
 	- [[My/AI/Improvement/26/12/20-Reload-My-Neovim-After-You-Change-a-File]]: after an agent changes a file I may have open, it reloads it in every Neovim that has it loaded with `mise run nvim:reload`, instead of telling me to reload.
 	- [[My/AI/Improvement/26/12/20-Merge-Into-My-Uncommitted-Work-Never-Set-It-Aside]]: when incoming changes collide with my uncommitted work, an agent merges them in place with `git merge-file` and leaves the result uncommitted, instead of moving my file aside and asking me to copy my edits back.
+	- [[My/AI/Improvement/26/12/20-Launcher-Reports-a-Worker-Stuck-at-a-Prompt]]: `tmux:ai-lazyvim` trusts a ghq folder before starting Claude Code, and watches the new agent's pane for 30 seconds to report a prompt it stopped at.
 	- [[My/AI/Improvement/26/12/19-Changelog-Entries-Written-for-Readers]]: agents write changelog entries for the person who upgrades the tool, like Claude Code's, and `lsg` requires a `## Changelog` section in each pull request that its release workflow copies into the release notes.
 	- [[My/AI/Improvement/26/12/19-AI-LazyVim-Pane-Reuses-an-Idle-Pane]]: `tmux:ai-lazyvim --pane` starts Neovim in the window's idle shell pane or names the busy one, so the window keeps two panes, and a test keeps the skill's flags in step with the task.
 	- [[My/AI/Improvement/26/12/19-Links-Titled-With-Only-an-Id-Are-Flagged]]: the bare-reference hook in Claude Code and Codex asks an agent to add a title to a link whose text is only an id, such as `[#1195](…)`.
@@ -40,6 +42,8 @@ see-also:: [[Logseq/Entity/AI/Improvement]], [[My/AI/Rule]]
 	- [[My/AI/Improvement/26/12/19-Startup-Rule-Quotes-Its-Garden-Pages]]: each section of my startup rule that restates a garden rule quotes its page's first bullet, checked, so a rule is written once.
 	- [[My/AI/Improvement/26/12/19-Task-Rules-Load-as-Skills]]: rules that only one kind of task needs load as skills when that task comes up, which halves the startup rule every session reads.
 	- [[My/AI/Improvement/26/12/19-Lessons-Land-in-One-Pull-Request]]: a lesson's log page and OpenSpec archive land with its change, and each tend pass lists lessons with no log page.
+	- [[My/AI/Improvement/26/12/19-Worker-Names-Derived-From-the-Work-Item]]: a worker's window, session, branch and worktree all share one `<id>-<slug>` name that `tmux:ai-lazyvim` derives from its work item, and `tmux:check-managers` reports a window that breaks it.
+	- [[My/AI/Improvement/26/12/19-Listeners-and-Postinstalls-Start-No-Nested-Mise-Install]]: mise postinstalls and `msg:wait` listeners no longer call `mise run`, which could wait forever on mise's install lock.
 	- [[My/AI/Improvement/26/12/18-Commit-What-Mise-Writes-to-mise-lock]]: when mise rewrites a tracked `mise.lock` and `mise.toml` didn't change, an agent commits the file in its own pull request instead of discarding it.
 	- [[My/AI/Improvement/26/12/18-Gd-Follows-Links-Without-Marksman]]: `gd` in an agent's Neovim opens a Markdown link's page without starting Marksman.
 	- [[My/AI/Improvement/26/12/18-Decisions-on-a-Decision-Page]]: agents bring me each call that is mine on its own Decision page opened in LazyVim, never in chat or a picker.
@@ -54,5 +58,25 @@ see-also:: [[Logseq/Entity/AI/Improvement]], [[My/AI/Rule]]
 	- [[My/AI/Improvement/26/12/18-One-Managing-Agent-per-Tmux-Session]]: one managing agent per day's priority, in window 0 of its own tmux session with LazyVim beside it, in any harness.
 	- [[My/AI/Improvement/26/12/18-Marksman-Off-in-Agent-Neovims]]: agent Neovims start without Marksman, and the one I read restarts it once, quietly, after a crash.
 	- [[My/AI/Improvement/26/12/18-Show-Page-Reuses-the-Window-Neovim]]: `tmux:show-page` opens pages in the window's Neovim on macOS and fails on a second one.
+	- [[My/AI/Improvement/26/12/18-Bare-References-Checked-by-a-Stop-Hook]]: the global rule points every agent at the pointer rule, and a Stop hook in Claude Code and Codex sends back a reply with a bare issue, pull request or commit reference.
+	- [[My/AI/Improvement/26/12/18-Neovim-Starts-With-Spell-Checking-Off]]: Neovim starts with spell checking off, `<leader>us` turns it on, and `nvim-spell-review` turns it on only for its scan.
+	- [[My/AI/Improvement/26/12/18-Tmux-Tasks-Reuse-the-Neovim-in-the-Window]]: `tmux:show-page` and `tmux:ai-lazyvim --pane` open the file in the Neovim already in the window, found by `tmux:window-nvim`, and split a pane only when there is none.
+	- [[My/AI/Improvement/26/12/18-Rename-or-Wipe-the-Buffer-of-a-Moved-File]]: after renaming a file open in the window's Neovim, an agent renames its buffer, and after deleting one it wipes the buffer, unless it has unsaved changes.
+	- [[My/AI/Improvement/26/12/18-Tend-Dotfiles-Only-After-a-Dotfiles-Change]]: a garden-only change ends at step 7 of the end-to-end workflow; `tend-dotfiles` runs only after a change that touches the dotfiles.
+	- [[My/AI/Improvement/26/12/18-Every-Agent-Keeps-a-Work-Log-Naming-Its-Transcript]]: `tmux:ai-lazyvim` requires a work log for each agent it starts and writes the agent's transcript path into it, for Claude and Codex.
+	- [[My/AI/Improvement/26/12/18-Signed-In-Browser-Route-per-Harness]]: the `terminal-browser` skill names, for each harness, how to reach a site that needs my sign-in, and never types credentials.
+	- [[My/AI/Improvement/26/12/18-Report-an-Agent-Pane-Waiting-on-a-Prompt]]: `mise run tmux:check-prompts` lists each agent pane, in any session and harness, that waits on a permission or trust prompt.
+	- [[My/AI/Improvement/26/12/18-Agents-Message-Each-Other-Across-Harnesses]]: agents in any harness message each other with `msg:send` and `msg:wait`, and `tmux:ai-lazyvim` registers each agent it starts under its window name.
+	- [[My/AI/Improvement/26/12/18-Codex-Starts-Ready-on-the-Configured-Model]]: `tmux:ai-lazyvim` starts Codex past its hook-trust prompt and on the configured model.
+	- [[My/AI/Improvement/26/12/18-Switch-a-Sessions-Manager-to-Another-Harness-in-One-Command]]: `mise run tmux:switch-harness -- --to codex` parks each idle window-0 manager and puts the other harness's in its place, and `--to claude` brings it back.
+	- [[My/AI/Improvement/26/12/18-lsg-Plugin-Follows-the-lsg-Release]]: `nvim:update-plugins` takes a plugin that mise exempts from the release-age window to its newest release, so lsg's Neovim plugin matches the `lsg` binary.
+	- [[My/AI/Improvement/26/12/18-Maintenance-Workers-Start-Where-I-Can-Watch-Them]]: dotfiles maintenance workers start in the `tmux-ai-lazyvim` layout, never in print mode, so I and their manager can watch and steer them.
+	- [[My/AI/Improvement/26/12/18-Dotfiles-Layer-Over-Omarchy-and-Report-Drift]]: on Omarchy the dotfiles keep Omarchy's own config and add theirs last by one include line, and each update reports edits to configs the dotfiles leave alone.
+	- [[My/AI/Improvement/26/12/18-My-Pref-Holds-Preferences-Agent-Instructions-Live-in-My-AI-Rule]]: instructions for agents live under [[My/AI/Rule]], and [[My/Pref]] holds only my preferences about things in the world, checked by a hook.
+	- [[My/AI/Improvement/26/12/17-AI-Attribution-Is-Searchable-Across-Agents]]: every harness ends what it drafts for me with one `-- AI(...)` footer of named fields, including a search phrase that finds the conversation.
+	- [[My/AI/Improvement/26/12/16-Decide-Below-My-Level-and-Bring-the-Rest-With-Zero-Hoops]]: a managing agent decides every call below my level and records why, and brings me only my calls, with everything I need on one page.
+	- [[My/AI/Improvement/26/12/16-Suggest-Fixes-That-Reach-Every-Agent]]: a suggestion for how I work with agents puts the lesson where every harness, model provider and machine reads it, and says what it costs my attention and how it is checked.
+	- [[My/AI/Improvement/26/12/16-Hand-Me-a-Command-in-the-Fewest-Keystrokes]]: an agent hands me a command in the fewest keystrokes: it runs the command itself when Touch ID or a prompt is the yes, or types it into a pane with `tmux:hand-command`, never inside a paragraph.
+	- [[My/AI/Improvement/26/12/16-Decisions-That-Need-Links-Go-on-a-Page]]: a decision that needs links opens on a page beside the agent with `tmux:show-page`, not in a picker; [[My/AI/Improvement/26/12/18-Decisions-on-a-Decision-Page]] later replaced the picker for every decision.
 - ## All improvements
 	- {{query (page-property logseq-entity [[Logseq/Entity/AI/Improvement]])}}

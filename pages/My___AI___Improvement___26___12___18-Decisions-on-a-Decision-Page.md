@@ -14,6 +14,7 @@ week:: 2026-W51
 	- [codekiln/dotfiles#668 Every harness brings codekiln a decision on a page, never in chat](https://github.com/codekiln/dotfiles/issues/668) is the issue both serve.
 	- [[My/AI/Rule/Ask-for-My-Go-Where-the-Action-Runs]] no longer suggests a picker, and the entity says a Decision page can't sit under a topic with a space in its name; both in this page's pull request.
 	- [[Playwright/Extension/Decision/Install-in-Chrome-Default-Profile]] is the first Decision page.
+	- [logseq-encode-garden#773 Log the Decision page improvement; Ask-for-My-Go drops the picker](https://github.com/codekiln/logseq-encode-garden/pull/773) adds this page and the Ask-for-My-Go and entity changes above.
 - ## How it is checked
 	- `test/decisions-on-a-page.sh` in the dotfiles generates the global rules in a temporary home and fails when a harness's rule file lacks the Decision page or still names a picker.
 	- `evals/decisions-on-a-page/run.sh` gives `claude -p` a task that needs my call. Its first run wrote `Playwright/MCP/Bridge/Decision/Install-the-Extension-in-Chrome` with `status:: open` and `## My Decision`, and replied in one line naming the page and the replies `dedicated`, `everyday` and `no`.
