@@ -1,0 +1,35 @@
+logseq-entity:: [[Logseq/Entity/Question]]
+see-also:: [[tmux/Log/26/12/21-Mon]], [[systemd/oomd]]
+
+- # Why did [[nvim]] stay alive after killing the [[tmux]] session?
+	- At 06:06 on [[2026-12-21 Mon]], codekiln closed the tmux session `logseq-gardener`. Six worker Neovims from it kept running, each an `nvim --embed` server (0.12.6) with its terminal UI gone: the ghi-1199, 1301, 1310, 1319, 1345 and 1356 windows, 244–654 MB each, no unsaved buffers.
+- ## [[AI Answer]]
+	- **Short answer:** none of the six had a UI attached when the session closed, and a Neovim server with no UI attached doesn't exit when its terminal goes away. tmux and the launcher's systemd scope and `set -m` played no part. All six had been restarted with `:restart` by our `lsg:restart-nvims` task at 05:45, and they came out of that restart with no UI. Our tooling caused this, not a Neovim bug or tmux.
+	- ### How a Neovim 0.12 terminal session is built
+		- The `nvim` you run in a pane is only the terminal UI (TUI). It starts a second process, `nvim --embed --listen <socket>`, which holds the buffers and plugins, and draws that server over the socket. `:help --embed` in 0.12.6's `runtime/doc/starting.txt` says an embedded Nvim exits when its channel closes, except by `:detach`.
+		- The server runs in a session of its own: on all six, the session id equals the pid, and `ps` shows no controlling terminal. When tmux closes a pane, the kernel sends `SIGHUP` only to the terminal's foreground process group. That reaches the TUI, never the server.
+		- The server's stdin, stdout and stderr are still the pane's terminal. When that terminal disappears, the server keeps running, idle, waiting on a terminal that no longer exists.
+		- So the server ends only by its UI: when the TUI dies, the server's UI channel closes and the server exits. A server that has no UI at that moment has nothing to lose, so it stays up. Its parent becomes `systemd --user`, which adopts orphans.
+	- ### What the six survivors show
+		- Read on 2026-12-21, without changing their state:
+			- `nvim_list_uis()` returned `[]` on every one, and `nvim_get_mode()` returned Normal mode, not blocked.
+			- Their parent is `systemd --user` (pid 1318). Each has a session of its own and no controlling terminal, and fds 0–2 point at a deleted pty, a different one for each window.
+			- `v:startreason` is `restart`, and `g:lsg_restarted_from` names the pid of the server it replaced. The process start times (05:45:13–05:45:18) match the journal line `lsg:restart-nvims: restarted /run/user/1000/nvim.ai-lazyvim.<pane>.sock onto lsg's plugin v0.0.156`.
+			- No channels other than their own stdio and the read itself, so no sidekick or `lsg lsp` channel holds them. The language servers (`copilot-language-server`, `lsg lsp`, `lua-language-server`) are their children; they don't keep the server alive.
+		- A seventh orphan has the same signature: codekiln's own Neovim on `nvim.950567.0`, which `lsg:restart-nvims` restarted at 06:00, six minutes before the session closed. Every live server with `v:startreason == "restart"` and no UI is an orphan. The two restarted servers that still have a UI (the encode-manager and dot-manager Neovims) are in sessions that weren't killed.
+	- ### Experiments on a private tmux server
+		- Each ran on its own `tmux -L` server, inside a `systemd-run --user --scope` with `MemoryMax` set, closed with `tmux kill-session`:
+			- **Plain** `tmux new-window nvim`; the launcher's `bash -c 'set -m; …'` wrapper; that wrapper plus its own systemd scope: in every case the server exited with its TUI.
+			- **After `:restart`**, triggered the way `lsg:restart-nvims` does it (scheduled from a `--remote-expr` call), with `--clean` and with codekiln's real LazyVim config, restarted up to six times in a row: the TUI reattached every time, and the server exited at kill-session.
+			- **TUI killed with `SIGKILL`**: the server exited.
+			- **`:detach` first**, in plain tmux with no scope and no `set -m`: the server **survived**, reparented to `systemd --user`, its own session, fd 0 on a deleted pty. That is the survivors' exact signature.
+		- So what keeps a server alive is having no UI attached, not where it runs. The systemd scope only decides which cgroup the orphan is charged to.
+	- ### Still open
+		- Why these six came out of the 05:45 `:restart` with no UI. Every restart of these sockets since 2026-12-20 15:29 also logged `Error in "restart" UI event handler (ns=noice)` in `~/.local/state/nvim/nvim.log`. That's noice.nvim's `lua/noice/ui/init.lua:173` failing to concatenate on an event name with no `_`. The same error came on the 16:01, 17:15, 18:30 and 19:45 restarts, and `lsg:restart-nvims` found a UI attached again each time. A UI handler that throws the same way didn't stop a test TUI from reattaching. The error is a lead, not a proven cause.
+		- 05:45 came right after hibernation, while `systemd-oomd` was killing the worker agents in ghi-1199 and ghi-1301 (05:41). Slow starts under memory pressure might lose the reattach; a test with a slow exit and a slow start did not reproduce it.
+		- Whatever the cause, `lsg:restart-nvims` counts a restart as done when the new server answers `g:lsg_restarted_from`. It never checks that the UI came back. When the UI doesn't come back, the pane drops to the shell that `run_then_shell` starts after Neovim, and the server lives on with nobody using it. The task's own header warns that `:restart` with no UI "leaves a dangling server".
+	- ### The fix
+		- It belongs in the dotfiles:
+			- `lsg:restart-nvims` should check `nvim_list_uis()` on the new server after each restart, and `:qall` it (no unsaved buffers, which the task already checks) when no UI comes back.
+			- `tmux:ai-lazyvim`'s pane wrapper could stop the window's server through its `--listen` socket after the TUI exits, when that server has no UI. That catches an orphan from any cause.
+	- Researched by Claude Opus 5.5 (worker q-nvim-outlives-tmux) on 2026-12-21, from 0.12.6's shipped docs and runtime Lua (`runtime/doc/starting.txt`, `runtime/doc/gui.txt` `:restart`, `runtime/lua/vim/_core/server.lua`), `~/.config/mise/tasks/tmux/ai-lazyvim`, `~/.config/mise/tasks/lsg/restart-nvims`, the user journal and Neovim's log. Neovim's C source isn't cloned locally, so the detach-and-exit rule comes from the experiments, not from reading the code.
