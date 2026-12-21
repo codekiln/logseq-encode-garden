@@ -62,3 +62,4 @@ see-also:: [[systemd/MemoryMax]], [[systemd/oomd]], [[Omarchy/Incident/26/12/sys
 		- > I don't want to give my approval to a hard-coded cap number without having a Fable agent make a more informed plan. If I give my approval to a hard cap like 8 GB, it kind of relieves my agent's responsibility to design a system that's robust and crash-free... Vim is a terminal-based application. If it's using up so much memory, there's a problem somewhere.
 - ## Outcome
 	- Superseded by https://github.com/codekiln/dotfiles/issues/887 (a Fable-written plan that designs growth out instead of capping it)
+	- The plan: [[Omarchy/Plan/Memory-Stable-Agent-and-Editor-Setup]]. It keeps the 3 GB limit as a backstop sized from a measured 1.2 GB budget, and treats each time it fires as a bug with its own issue.
