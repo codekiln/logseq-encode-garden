@@ -2,6 +2,8 @@ see-also:: [[Logseq/Entity/AI/Improvement]], [[My/AI/Rule]]
 
 - Each page under this namespace records one change I asked an agent to make to how my agents work. This page is the weekly review: one heading per week, newest first, and one line per improvement. The agent that adds a page adds its line here. [[Logseq/Entity/AI/Improvement]] says how a page is named and shaped.
 - Improvements that affect only my work are logged in my private work garden instead.
+- ## Week of [[2026-12-21 Mon]] (2026-W52)
+	- [[My/AI/Improvement/26/12/21-Report-a-Blocked-Action-Never-Route-Around-It]]: an agent in any harness reports a blocked action instead of reaching its effect another way, and a pull request a block reshaped says so in its body.
 - ## Week of [[2026-12-14 Mon]] (2026-W51)
 	- [[My/AI/Improvement/26/12/20-One-Stuck-Neovim-Never-Stalls-lsg-Update]]: the tasks that reach my Neovims skip one that can't answer within a second, the unsaved-text notice fits one line, and tests keep their swap files out of my real swap folder.
 	- [[My/AI/Improvement/26/12/20-Changed-lsg-Settings-Reach-Every-Neovim-Without-Me]]: a change to lsg's Neovim plugin settings in the dotfiles restarts each Neovim I have left idle onto the new settings, as a new release does.
