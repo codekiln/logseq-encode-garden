@@ -1,0 +1,34 @@
+logseq-entity:: [[Logseq/Entity/Book]]
+created-by:: [[Person/Robert-Pirsig]]
+
+- # [Zen and the Art of Motorcycle Maintenance: An Inquiry into Values](https://en.wikipedia.org/wiki/Zen_and_the_Art_of_Motorcycle_Maintenance)
+	- ## About
+		- Published in 1974 by William Morrow. The narrator rides from Minnesota toward California with his son Chris and two friends, John and Sylvia Sutherland. Between stretches of road he gives "Chautauquas," talks on how to live, and slowly recovers the thinking of Phaedrus, the man he was before his breakdown and electroconvulsive therapy.
+		- John and Sylvia refuse to learn anything about their BMW and pay a mechanic; the narrator maintains his own motorcycle. That split is the book's first big idea: **classic and romantic understanding**. A romantic sees the motorcycle's surface and how it feels; a classic sees the parts and the laws that make it run. Each finds the other's way of seeing dull or frightening, and the book wants a way of seeing that is prior to both.
+		- Phaedrus finds it in **Quality**. Teaching rhetoric in Montana, he asks students to say what makes writing good, finds they can recognize Quality without defining it, and concludes that Quality is neither in the subject nor in the object but is the event that gives rise to both. Chasing that idea through Plato, Aristotle and the Sophists at the University of Chicago drives him mad. See [[Person/Robert-Pirsig/Metaphysics-of-Quality]].
+		- Smaller themes: gumption, the store of enthusiasm that "gumption traps" such as a stuck screw drain away; caring as the root of good work; and technology as a place the sacred can live, not something to flee.
+	- ## Highlights
+		- codekiln's highlights, from Readwise.
+		- > A classical understanding sees the world primarily as underlying form itself. A romantic understanding sees it primarily in terms of immediate appearance.
+			- [Readwise](https://readwise.io/open/506242510)
+		- > The Buddha, the Godhead, resides quite as comfortably in the circuits of a digital computer or the gears of a cycle transmission as he does at the top of a mountain or in the petals of a flower. To think otherwise is to demean the Buddha—which is to demean oneself.
+			- [Readwise](https://readwise.io/open/506242508)
+		- > But to tear down a factory or to revolt against a government or to avoid repair of a motorcycle because it is a system is to attack effects rather than causes; and as long as the attack is upon effects only, no change is possible.
+			- [Readwise](https://readwise.io/open/506242505)
+		- > When you want to hurry something, that means you no longer care about it and want to get on to other things.
+			- [Readwise](https://readwise.io/open/506242504)
+		- > You are never dedicated to something you have complete confidence in. No one is fanatically shouting that the sun is going to rise tomorrow. They know it's going to rise tomorrow. When people are fanatically dedicated to political or religious faiths or any other kinds of dogmas or goals, it's always because these dogmas or goals are in doubt.
+			- [Readwise](https://readwise.io/open/506242507)
+		- > "You look at where you're going and where you are and it never makes sense, but then you look back at where you've been and a pattern seems to emerge. And if you project forward from that pattern, then sometimes you can come up with something.
+			- [Readwise](https://readwise.io/open/506242503)
+		- > The truth knocks on the door and you say, "Go away, I'm looking for the truth," and so it goes away.
+			- [Readwise](https://readwise.io/open/506242509)
+		- > I argued that physical discomfort is important only when the mood is wrong. Then you fasten on to whatever thing is uncomfortable and call that the cause. But if the mood is right, then physical discomfort doesn't mean much.
+			- [Readwise](https://readwise.io/open/506242506)
+		- > Any effort that has self-glorification as its final endpoint is bound to end in disaster.
+			- [Readwise](https://readwise.io/open/506242511)
+		- > You always suppress momentary anger at something you deeply and permanently hate.
+			- [Readwise](https://readwise.io/open/506242512)
+	- ## Links
+		- [Wikipedia](https://en.wikipedia.org/wiki/Zen_and_the_Art_of_Motorcycle_Maintenance)
+		- Sequel: [[Person/Robert-Pirsig/Book/91/Lila]]

@@ -32,3 +32,4 @@ logseq-entity:: [[Logseq/Entity/Concept]], [[Logseq/Entity/Field of Study]]
 	- ## In this garden
 		- [[shadow of something that does not yet exist]] describes the tight loop between a maker, a tool and its outputs, where each output changes what the maker is aiming at.
 		- [[AI/Concept/Explore/vs/Exploit]] is a regulator's problem: a learner steering its own knowledge between taking in what is new and consolidating what it has.
+		- [[Person/Robert-Pirsig/Metaphysics-of-Quality]] reads as a feedback loop: Dynamic Quality proposes, and static latching keeps what worked as the base for the next step.

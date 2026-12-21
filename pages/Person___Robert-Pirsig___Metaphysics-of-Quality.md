@@ -1,0 +1,45 @@
+logseq-entity:: [[Logseq/Entity/Concept]]
+created-by:: [[Person/Robert-Pirsig]]
+
+- # Metaphysics of Quality
+	- ## Overview
+		- [[Person/Robert-Pirsig]]'s philosophy, begun in [[Person/Robert-Pirsig/Book/74/Zen-and-the-Art-of-Motorcycle-Maintenance]] (1974) and built out in [[Person/Robert-Pirsig/Book/91/Lila]] (1991). Its claim: Quality, or value, is the most basic thing there is. Subjects, objects, minds and matter are patterns of value, not the other way around.
+	- ## Quality comes before subject and object
+		- Western thought since the Greeks starts from subjects and objects and then has to explain where values come from: either they are in the object, and should be measurable, or they are in the subject, and are mere taste. Pirsig's Phaedrus sees that neither works. His rhetoric students could pick out good writing without being able to define what made it good, and agreed on it far too often for it to be taste.
+		- His answer in the first book is that Quality is neither subjective nor objective. It is the event in which a subject and an object meet, and the experience of value comes first; the split into "me" and "it" is drawn afterward, out of that experience.
+		- In Lila he says it plainly: "The reason values seem so woolly-headed to empiricists is that empiricists keep trying to assign them to subjects or objects. You can't do it… They are a separate category all their own" ([Readwise](https://readwise.io/open/506242515)).
+		- Pirsig reads the Greek *aretê*, excellence, as Quality before Plato and Aristotle subordinated it to Truth and split the world into knower and known. He sides with the Sophists, who taught *aretê*, against Plato.
+	- ## Classic and romantic understanding
+		- The first book's division: "A classical understanding sees the world primarily as underlying form itself. A romantic understanding sees it primarily in terms of immediate appearance" ([Readwise](https://readwise.io/open/506242510)).
+		- The romantic sees a motorcycle as an experience, a feeling, a look; the classic sees parts, functions and the laws that make it run. Each mode alone is incomplete. The motorcycle mechanic who cares about the work and the rider who cares about the ride are both responding to Quality, which is the source of the split, not a side of it.
+		- This is the book's case against the 1960s choice between a cold technological world and a romantic flight from it: the Buddha "resides quite as comfortably in the circuits of a digital computer or the gears of a cycle transmission as he does at the top of a mountain" ([Readwise](https://readwise.io/open/506242508)).
+	- ## Dynamic and static Quality
+		- Lila divides Quality itself in two.
+		- **Dynamic Quality** is the undefinable leading edge of experience, the moment of value before any concept forms: "the pre-intellectual cutting edge of reality, the source of all things, completely simple and always new" ([Readwise](https://readwise.io/open/506242520)). Because it can't be defined, following it is the only freedom: "to the extent that one follows Dynamic Quality, which is undefinable, one's behavior is free" ([Readwise](https://readwise.io/open/506242513)).
+		- **static quality** is the patterns that hold what Dynamic Quality finds: habits, laws, species, customs, ideas. Pirsig deliberately writes it lowercase. McWatt notes that Pirsig later wished he had called it "stable" rather than "static," since these patterns change too ([McWatt 2017](https://philosophynow.org/issues/122/Robert_Pirsig_and_His_Metaphysics_of_Quality)).
+		- Each needs the other: "Without Dynamic Quality the organism cannot grow. Without static quality the organism cannot last. Both are needed" ([Readwise](https://readwise.io/open/506242522)).
+	- ## Static latching
+		- A Dynamic advance is fragile. Unless some static pattern catches and holds it, it slips back, the way a climber who doesn't set a hold loses the height just gained. Pirsig calls this catching **static latching**. codekiln's highlights carry the idea, quoted below, though not a sentence with the word itself: the improvement is kept by a new habit, a gene, a law, a custom or a written idea, and the next Dynamic step starts from there instead of from the bottom. It works like a ratchet.
+		- His summary: static patterns "provide a necessary stabilizing force to protect Dynamic progress from degeneration. Although Dynamic Quality, the Quality of freedom, creates this world in which we live, these patterns of static quality, the quality of order, preserve our world. Neither static nor Dynamic Quality can survive without the other" ([Readwise](https://readwise.io/open/506242519)).
+		- The same passage names the failure on the other side: "Static quality patterns are dead when they are exclusive, when they demand blind obedience and suppress Dynamic change." A latch that never releases stops evolution as surely as no latch at all.
+		- Evolution in this picture is not a blind mechanism. It is Dynamic Quality working through living things, and latching is how a gain becomes a species, a society or a tradition that the next gain can stand on. McWatt uses the term for the first book too, which he says gave the hippie movement's ideals "a rational framework (or 'static latch')" ([McWatt 2017](https://philosophynow.org/issues/122/Robert_Pirsig_and_His_Metaphysics_of_Quality)).
+	- ## The four levels of static patterns
+		- Static patterns form four levels, each built on the one below and each with goals of its own that can conflict with the level beneath:
+			- **Inorganic**: physical and chemical patterns, the subject of physics and chemistry.
+			- **Biological**: living things, which use inorganic patterns to stay alive and reproduce.
+			- **Social**: institutions, customs, families, governments, which use biological people.
+			- **Intellectual**: ideas, science, philosophy, which use social structures such as universities and libraries.
+		- A higher level is more Dynamic, freer and more moral than the one below, but it depends on it. An idea can't exist without a society to carry it, nor a society without bodies.
+	- ## Morality
+		- "Quality is morality. Make no mistake about it. They're identical… The world is primarily a moral order" ([Readwise](https://readwise.io/open/506242518)).
+		- Because each level has its own good, there is a moral code between each pair of levels, plus one between Dynamic and static: "there are actually five: inorganic-chaotic, biological-inorganic, social-biological, intellectual-social, and Dynamic-static" ([Readwise](https://readwise.io/open/506242517)).
+		- Rough rule: a higher level has the moral right to override a lower one. Society may restrain biological appetite, and an idea may overrule a custom, but a society that kills a person, or an intellectual movement that dissolves the social order it depends on, has gone wrong. Pirsig reads the Victorians as social patterns smothering intellect, and the twentieth century as intellect tearing down social patterns without a morality to replace them.
+		- The Dynamic-static code says what's good is "freedom from domination by any static pattern, but that freedom doesn't have to be obtained by the destruction of the patterns themselves" ([Readwise](https://readwise.io/open/506242517)).
+	- ## Why it fits engineering
+		- Read with [[cybernetics]] in mind, the system is a feedback loop: Dynamic Quality proposes, experience judges, static latching keeps what worked, and the latched pattern becomes the base for the next proposal. [[Hill-Climbing]] is a mechanical version of the same loop.
+		- [[My/AI/Agent/Design/Log/26/12/21-Mon-thoughts-about-complexity]] maps it onto agents: a correction given in prose is still Dynamic and slips back; a lint rule, type or test latches it.
+	- ## Sources
+		- Primary: [[Person/Robert-Pirsig/Book/74/Zen-and-the-Art-of-Motorcycle-Maintenance]] and [[Person/Robert-Pirsig/Book/91/Lila]]. Quotes above are codekiln's Readwise highlights, each linked.
+		- Anthony McWatt, [Robert Pirsig & His Metaphysics of Quality](https://philosophynow.org/issues/122/Robert_Pirsig_and_His_Metaphysics_of_Quality), *Philosophy Now* 122 (2017). McWatt wrote the first PhD on the Metaphysics of Quality, *A critical analysis of Robert Pirsig's metaphysics of quality* (University of Liverpool, 2004).
+		- [Wikipedia: Metaphysics of Quality](https://en.wikipedia.org/wiki/Metaphysics_of_Quality), which lists the four levels with a citation to Lila (Bantam, 1991).
+		- [moq.org](https://www.moq.org), the Metaphysics of Quality discussion site.

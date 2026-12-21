@@ -1,0 +1,32 @@
+logseq-entity:: [[Logseq/Entity/Book]]
+created-by:: [[Person/Robert-Pirsig]]
+
+- # [Lila: An Inquiry into Morals](https://en.wikipedia.org/wiki/Lila:_An_Inquiry_into_Morals)
+	- ## About
+		- Published in 1991 by Bantam, the sequel to [[Person/Robert-Pirsig/Book/74/Zen-and-the-Art-of-Motorcycle-Maintenance]]. Phaedrus, now the narrator's own name, sails down the Hudson toward New York and takes on Lila Blewitt, a troubled woman he meets in a bar in Kingston. His question is whether she has Quality, and answering it turns Quality into a full metaphysics and a theory of morals.
+		- Where the first book splits Quality into classic and romantic, Lila splits it into **Dynamic Quality**, the undefinable leading edge of experience, and **static quality**, the patterns that hold on to what Dynamic Quality finds. Static patterns come in four levels, inorganic, biological, social and intellectual, each built on the one below and each with its own morality. See [[Person/Robert-Pirsig/Metaphysics-of-Quality]].
+		- Pirsig uses the levels to read history: Victorian society as social patterns resisting intellect, the twentieth century as intellect overturning society without a morality of its own, and anthropology's treatment of Native Americans as a case of subject-object science missing values.
+	- ## Highlights
+		- codekiln's highlights, from Readwise.
+		- > Dynamic Quality is the pre-intellectual cutting edge of reality, the source of all things, completely simple and always new.
+			- [Readwise](https://readwise.io/open/506242520)
+		- > Without Dynamic Quality the organism cannot grow. Without static quality the organism cannot last. Both are needed.
+			- [Readwise](https://readwise.io/open/506242522)
+		- > Static quality patterns are dead when they are exclusive, when they demand blind obedience and suppress Dynamic change. But static patterns, nevertheless, provide a necessary stabilizing force to protect Dynamic progress from degeneration. Although Dynamic Quality, the Quality of freedom, creates this world in which we live, these patterns of static quality, the quality of order, preserve our world. Neither static nor Dynamic Quality can survive without the other.
+			- [Readwise](https://readwise.io/open/506242519)
+		- > The Metaphysics of Quality says there are not just two codes of morals, there are actually five: inorganic-chaotic, biological-inorganic, social-biological, intellectual-social, and Dynamic-static. This last, the Dynamic-static code, says what's good in life isn't defined by society or intellect or biology. What's good is freedom from domination by any static pattern, but that freedom doesn't have to be obtained by the destruction of the patterns themselves.
+			- [Readwise](https://readwise.io/open/506242517)
+		- > Because Quality is morality. Make no mistake about it. They're identical. And if Quality is the primary reality of the world then that means morality is also the primary reality of the world. The world is primarily a moral order. But it's a moral order that neither Rigel nor the posing Victorians had ever, in their wildest dreams, thought about or heard about.
+			- [Readwise](https://readwise.io/open/506242518)
+		- > In the Metaphysics of Quality this dilemma doesn't come up. To the extent that one's behavior is controlled by static patterns of quality it is without choice. But to the extent that one follows Dynamic Quality, which is undefinable, one's behavior is free.
+			- [Readwise](https://readwise.io/open/506242513)
+		- > The reason values seem so woolly-headed to empiricists is that empiricists keep trying to assign them to subjects or objects. You can't do it. You get all mixed up because values don't belong to either group. They are a separate category all their own.
+			- [Readwise](https://readwise.io/open/506242515)
+		- > As Einstein said, common sense—non-weirdness—is just a bundle of prejudices acquired before the age of eighteen. The tests of truth are logical consistency, agreement with experience, and economy of explanation. The Metaphysics of Quality satisfies these.
+			- [Readwise](https://readwise.io/open/506242516)
+		- > "There's this pseudo-science myth that when you're 'objective' you just disappear from the face of the earth and see everything undistorted, as it really is, like God from heaven. But that's rubbish. When a person's objective his attitude is remote. He gets a sort of stony, distant look on his face.
+			- [Readwise](https://readwise.io/open/506242514)
+		- > It was classical nineteenth-century science and its insistence that science is only a method for determining what is true and not a body of beliefs in itself.
+			- [Readwise](https://readwise.io/open/506242521)
+	- ## Links
+		- [Wikipedia](https://en.wikipedia.org/wiki/Lila:_An_Inquiry_into_Morals)
