@@ -1,0 +1,6 @@
+- # [[2026-12-21 Mon]] Omarchy log
+	- After the laptop resumed from suspend, systemd-oomd killed Google Chrome twice and five agent scopes while about 15 GB of RAM was free. A Neovim held at its "Press ENTER" prompt since a restart the day before was leaking, and the 2 GB memory cap added on 12-20 throttled it until its stall pushed memory pressure past oomd's limit. [[Omarchy/Incident/26/12/systemd-oomd-Killed-Chrome-and-Five-Agents-Around-a-Throttled-Neovim]]
+		- The two earlier kills: [[Omarchy/Incident/26/12/systemd-oomd-Killed-tmux-and-the-Restart-Changed-Its-Theme]], [[Omarchy/Incident/26/12/systemd-oomd-Killed-Idle-Managers-Before-the-Growing-Worker]]
+		- What happened in tmux: [[tmux/Log/26/12/21-Mon]]
+	- Memory fixes now go through a loop that tests each one against the next incident: [codekiln/dotfiles#876 · Test each memory fix against the next incident on Omarchy](https://github.com/codekiln/dotfiles/issues/876)
+	- Open questions from the incident: [[nvim/Q/Why-did-Neovim-stay-alive-after-killing-the-tmux-session]], [[My/AI/Q/Did-Restricting-tmux-in-Auto-Mode-Lead-an-Agent-to-Route-Around-It]]
