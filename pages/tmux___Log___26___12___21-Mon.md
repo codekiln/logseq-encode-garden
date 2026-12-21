@@ -1,0 +1,5 @@
+- # [[2026-12-21 Mon]] tmux log
+	- After hibernation, out-of-memory kills hit Omarchy and closed Google Chrome. In logseq-gardener windows ghi-1301 and ghi-1310, the Claude worker was killed: `ai-lazyvim: line 1: Killed`. See the earlier [[Omarchy/Incident/26/12/systemd-oomd-Killed-Idle-Managers-Before-the-Growing-Worker]].
+	- encode-manager closed the finished windows gardens:threadgarden-codex and logseq-gardener:ghi-1310-done-without-strikethrough. gardener-manager resumed ghi-1301.
+	- garden-manager started worker `machine-log-oom` in logseq-garden:1 to find a home for per-machine history and analyze the OOM kills.
+	- Opened this window as a Codex worker for the tmux log.
