@@ -1,0 +1,38 @@
+date:: [[2026-12-21 Mon]]
+see-also:: [[My/Principle/Own-the-System-Around-the-Models]], [[My/AI/Rule/Fix-the-Class-Not-the-Instance]]
+
+- # Thoughts about complexity
+	- Three things I saw this week, about why systems that agents build drift toward complexity and what keeps them simple.
+	- ## The bus with a staircase
+		- [When you ask Astra 6.3 to design a perfect SaaS system](https://x.com/interjc/status/2134283701404192900), posted by Justin (@interjc) on X on [[2026-12-19 Sat]] and viewed 3.1 million times. The video animates a double-decker bus that fits a fold-out staircase, hinge pins and locks into its floor to reach the upper deck. Every part works, and the whole thing is absurd. [[Astra 6.3]] is the model the joke names.
+			- ![An animated bus with a fold-out staircase bolted to its floor, rising from the lower deck to the upper one, its hinge pin glowing yellow beside an arrow](../assets/.remote/logseq-encode-garden/My___AI___Agent___Design___Log___26___12___21-Mon-thoughts-about-complexity___Asset___Screenshot___Astra-SaaS-Bus-Staircase.png)
+			- The frame is [[My/AI/Agent/Design/Log/26/12/21-Mon-thoughts-about-complexity/Asset/Screenshot/Astra-SaaS-Bus-Staircase/png]].
+		- Replies, as X showed them on 2026-12-21. Replies marked as translated are X's translation from Chinese.
+			- > Maybe it's because I'm a software engineer but I can't stop laughing at this and how ingeniously stupid it is, so much like codebases I've had to deal with
+				- @_olocho, the top reply, 1.8K likes
+			- > Every piece fits together perfectly—absolutely exquisite. The best part is that users have no idea it was designed this way and are all wondering where the tokens went
+				- @utopiazh, translated
+			- > I love how he turned the whole thing into something as complex as going to the Moon, but even after all the fixes it would still be incredibly uncomfortable.
+				- @fdondi1
+			- > Figures. Overengineered a problem that doesn't exist.
+				- @brcha
+			- > Every time this happens, I wonder if Ai is pretending to be clueless to make humans let their guard down.
+				- @qianbi04, translated
+			- > No, no, keep the first version. We'll use that new Tesla jet system to launch the upper half of the bus into the air just long enough to clear the bridge.
+				- @KrisSchnee, offering the next layer of the same design
+		- What makes it funny is that each step is locally reasonable. Ask for "perfect" and you get a solution to every problem the design itself created. Nobody stopped to ask whether a staircase belongs on a bus.
+	- ## Turn each correction into something deterministic
+		- [[Person/Lauren-Tan/YouTube/26/11/All-Code-Is-Slop-Except-Mine]], Lauren Tan's talk from SpaceXSI, is the counterweight. Her team ships thousands of agent pull requests a month and keeps the app getting faster, and the way she gets there is to make the codebase itself refuse the complex move.
+			- When she corrects an agent, the correction becomes a lint rule, a type, a directory boundary or a better API, not another line in AGENTS.md. A rule in prose can be argued with; a failing check can't.
+			- Anything that takes nuance to use well, such as React's `useEffect`, gets banned in product code. That problem is gone for good instead of caught in review each time.
+			- Comments and Markdown are where agents write down why the quick fix was fine. Her team banned 99% of comments, since they go stale and can't be enforced.
+			- The codebase is the agent's largest input, so whatever is already there, good or bad, is what the next agent copies.
+		- This is [[My/AI/Rule/Fix-the-Class-Not-the-Instance]] carried one step further: fix the class of mistake, and where possible make the fix a check that runs, not a sentence an agent reads.
+	- ## Compression as a measure of understanding
+		- [[3Blue1Brown/YouTube/26/11/This-algorithm-changed-how-I-think-about-compression]], part 3 of Compression is Intelligence, shows that a good predictor is a good compressor, and that a small model with the same predictive power as a large one counts as better compression. Grant Sanderson ties that to the idea that a clearer understanding uses a few general principles instead of many memorized facts.
+		- Complexity reads to me as the part of a system that won't compress. The bus staircase is a design with a huge description length for what it does. Tan's banned patterns and directory conventions make the next line of code more predictable, for the agent writing it and for me reviewing it.
+		- The video's last point lines up with hers: encoder and decoder stay in step only if every update is deterministic. Prose rules leave room for each agent to read them differently. Checks don't.
+	- ## Open
+		- Which of my own corrections to agents still live only as prose in a rule page, and could become a hook or a lint instead?
+		- When an agent proposes a design, how do I ask it for the shortest description that still does the job, before it adds the staircase?
+	- `-- AI(harness="Claude Code", model="claude-opus-5-5", search="thoughts about complexity log")`
