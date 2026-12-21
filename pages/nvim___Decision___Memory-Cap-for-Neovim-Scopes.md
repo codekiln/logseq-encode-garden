@@ -1,5 +1,5 @@
 logseq-entity:: [[Logseq/Entity/Decision/Human]]
-status:: open
+status:: superseded
 asked-by:: `ghi-880-nvim-memory-cap-decision` in [[Claude Code]]
 date:: [[2026-12-21 Mon]]
 see-also:: [[systemd/MemoryMax]], [[systemd/oomd]], [[Omarchy/Incident/26/12/systemd-oomd-Killed-Chrome-and-Five-Agents-Around-a-Throttled-Neovim]]
@@ -57,7 +57,8 @@ see-also:: [[systemd/MemoryMax]], [[systemd/oomd]], [[Omarchy/Incident/26/12/sys
 	- The leak and the throttle: [[Omarchy/Incident/26/12/systemd-oomd-Killed-Chrome-and-Five-Agents-Around-a-Throttled-Neovim]], and [codekiln/dotfiles#863 · Watchdog: report a Neovim held at a prompt, unresponsive, or over 1 GB](https://github.com/codekiln/dotfiles/issues/863).
 	- The 12-20 swap kill: [[Omarchy/Incident/26/12/systemd-oomd-Killed-Idle-Managers-Before-the-Growing-Worker]].
 - ## My Decision
-	- **Choice:**
-	- **Reason:**
+	- **Choice:** none of the three options.
+	- **Reason:** [[2026-12-21 Mon]] 06:49, codekiln, relayed by garden-manager:
+		- > I don't want to give my approval to a hard-coded cap number without having a Fable agent make a more informed plan. If I give my approval to a hard cap like 8 GB, it kind of relieves my agent's responsibility to design a system that's robust and crash-free... Vim is a terminal-based application. If it's using up so much memory, there's a problem somewhere.
 - ## Outcome
-	-
+	- Superseded by https://github.com/codekiln/dotfiles/issues/887 (a Fable-written plan that designs growth out instead of capping it)
