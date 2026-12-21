@@ -1,7 +1,7 @@
 logseq-entity:: [[Logseq/Entity/ChatGPT/Deep-Research/Report]]
 cgpt-link:: https://chatgpt.com/c/6b27f7a8-bd50-83e9-9853-1f2eca44e12a
 date-created:: [[2026-12-20 Sun]]
-see-also:: [[Rust/Idea/26/12/My-Own-Cross-Platform-Key-Remapper]], [[kanata]], [[keymapper]], [[Key/Escape]]
+see-also:: [[Rust/Idea/26/12/My-Own-Cross-Platform-Key-Remapper]], [[kanata]], [[keymapper]], [[Key/Escape]], [[ESCAPS]], [[ESCAPS/Report/26/12/How-Existing-Key-Remappers-Are-Built]]
 
 - # Cross-Platform, Config-File-Driven Keyboard Remapping: Prior Art and the Case for a New Rust Binary
 	- ## Summary
