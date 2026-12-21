@@ -1,6 +1,7 @@
 tags:: [[Term]]
 alias:: [[Structural Typing]]
 see-also:: [[Programming/Language/Concept/Type/Nominal]], [[Programming/Language/Concept/Interface]]
+logseq-entity:: [[Logseq/Entity/Concept]]
 
 - # Structural typing
 	- **Structural typing** accepts a value wherever a **vehicle-shaped** type is expected **if it has the required methods or fields**, whether or not anyone wrote “implements **Vehicle**.”
