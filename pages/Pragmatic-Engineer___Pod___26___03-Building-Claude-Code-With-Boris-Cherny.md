@@ -1,0 +1,1228 @@
+logseq-entity:: [[Logseq/Entity/Podcast/Episode]], [[Logseq/Entity/YouTube]]
+created-by:: [[Person/Gergely Orosz]]
+date-created:: [[2026/03/04]]
+readwise-link:: https://readwise.io/bookreview/58803372
+snipd-link:: https://share.snipd.com/episode/2f918738-8b6a-40e5-b794-2769af59c6e7
+
+- # [Building Claude Code with Boris Cherny](https://newsletter.pragmaticengineer.com/p/building-claude-code-with-boris-cherny)
+	- [[Person/Gergely Orosz/Podcast]], 2026-03-04, 1 h 37 min. [[Person/Gergely Orosz]] talks with [[Person/Boris Cherny]], creator of [[Claude Code]], about his years on Instagram's developer infrastructure at [[Meta]], how Claude Code began as a terminal chat bot, running agents in parallel, code review, prompt injection and sandboxing, agentic search over RAG, Claude Cowork, agent teams, and which engineering skills still matter.
+	- ## Turning review feedback into lint rules
+		- Cherny describes how he reviewed code before Claude Code: every time he had to leave the same kind of comment, such as a badly named parameter or a bad React pattern, he added a row to a spreadsheet. When a row reached three or four instances, he wrote a lint rule for it, so static analysis made the comment for him. "I've always tried to automate myself away" ((e1cdb062-8f7f-4112-be3e-8f9137e150bf)).
+		- At Anthropic the same loop runs with Claude: Claude runs tests and launches itself to verify a change, does the first pass of review, and writes the lint rule when a reviewer asks it to. Pairing deterministic linters with several agent runs on the same task makes review less of a judgment call. See the snips from "Automate Code Review Feedback Into Lint Rules" through "Make Linting Deterministic with Parallel Agents" below.
+		- codekiln connected this to the agent-correction loop in [[My/AI/Agent/Design/Log/26/12/21-Mon-thoughts-about-complexity]].
+	- ## Sources
+		- [Episode page](https://newsletter.pragmaticengineer.com/p/building-claude-code-with-boris-cherny)
+		- [YouTube recording](https://youtu.be/julbw1JuAz0)
+		- [Snipd episode](https://share.snipd.com/episode/2f918738-8b6a-40e5-b794-2769af59c6e7)
+		- [Readwise highlights](https://readwise.io/bookreview/58803372): 105 Snipd snips, taken 2026-03-07 through 2026-03-10. Several snips cover the same passage, and each is kept. They are in episode order; Snipd gave them no timestamps.
+		- TODO Download the YouTube auto-captions for julbw1JuAz0, add timestamps and group the snips under the episode's chapters
+	- ## People and companies
+		- People: [[Person/Gergely Orosz]], host; [[Person/Boris Cherny]], guest
+		- Companies and projects: [[Anthropic]], [[Meta]], [[Claude Code]]
+	- ## Video
+		- {{video https://youtu.be/julbw1JuAz0}}
+	- ## Snips
+		- #### Engineering Focused On Outcomes Beats Tech First
+			- Snipd: https://share.snipd.com/snip/0ed15405-4c0b-4863-bbb7-68958f86df09
+			- Boris emphasizes outcome-driven engineering: he shadowed doctors, pivoted product-market fit, and shifted target users when tech alone failed.
+			- He contrasts deep specialists (Jared Sumner) with his generalist style of design, engineering, and user research.
+			- [Readwise](https://readwise.io/open/994469623)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- And then we pivoted again. So at that point we were like, okay, so maybe the doctor isn't the target user. Actually, we want it to be used by maybe nurses or x-ray technicians or something like this. At that point, I left because I was like, this is actually pretty far off from kind of what I wanted to do. This is like the most fun thing for me is finding this product market fit because it's always surprising. You can't have one big idea because the idea is probably going to be wrong. So you kind of form hypotheses, you follow it down and you see what's right.
+				- [[Person/Gergely Orosz]]
+					- Also, I find it so interesting how you're telling us this story, because I feel behind a lot of sort of success stories, we hear the success story, we hear the path of how it went. But first of all, a lot of startups are like this. And second of all, what struck me is you were hired as a software engineer, right? And this was back before product engineers or anything was a thing, which we're now talking about. But you just like, you rode your motorbike and you went there and you shadowed the people and you understood how they're using it, why they're not using it, getting ideas. I feel, you know, this is what makes a great software engineer back then and even today, right? You weren't, it doesn't seem to me that you were focused on the technology. You were focused on the outcome, no?
+				- [[Person/Boris Cherny]]
+					- Yeah, I mean, look, there's different kinds of engineers and there's different ways to do it. And, you know, even on our team right now, I look at an engineer like Jared Sumner, and he's just incredible technical mind. He understands systems better than anyone I've met. And, you know, you need people like this. You need people with this kind of depth. For me, engineering has always been a practical thing.
+		- #### How Boris Started Freelancing to Buy a Guitar
+			- Snipd: https://share.snipd.com/snip/4fbdfcd4-919c-4e2e-9ea8-96dcace0b599
+			- Boris began freelancing at 16 to buy an electric guitar, building websites and handling design, accounting, and customer work himself.
+			- His first paycheck paid for the guitar and taught him full-stack practical skills he carried into startups and Facebook.
+			- [Readwise](https://readwise.io/open/994835838)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- My first job I ever had, I was like, I think I was 16. And I just wanted to buy an electric guitar. And so what I did was I started, I just started freelancing. And so I was like, okay, I guess I'll make websites. And I think Fiverr was not a thing back then. So there were some other freelancing websites. So I just started like, I put up a website, I started bidding on stuff. And my first paycheck, I just spent the entire thing on an electric guitar. But it was very practical, right? Because it's like when you're in this kind of setup, you have to do the engineering. Let's you have to do kind of the accounting, you have to do the design, you have to talk to customers. It's just always been like that for me. After a couple of these startups, you ended up at Facebook, now called Meta.
+				- [[Person/Gergely Orosz]]
+					- And there, you spent seven years there. Can you just talk us through what you've worked there what you've learned there you've also had a very remarkable career growth in terms of four promotions over over over seven years
+				- [[Person/Boris Cherny]]
+					- And what do you take away from that that experience yeah so i started on facebook groups that was the first time i worked on uh vlad kolesnikov uh me. I think I think he's still a Facebook. I think he's on some other team now. And it was cool. Actually, there's a big group of people that I worked with that were these kind of early JavaScript people, too. And, you know, like I did a bunch of JavaScript stuff. And it's funny, like I kept crossing paths with these people. And so Vlad, he worked on Bolt JS, which was the software. It was the framework that powered Ads Manager, which later became React.js. I kept crossing paths with these people. And later on, for example, yeah, later on, there was a bunch more people like this. But anyway, so I was working on Facebook groups. I was really excited about it because of this mission of connecting people to their community.
+		- #### Moving To Nara Then Hacking On Instagram's Stack
+			- Snipd: https://share.snipd.com/snip/093d8e30-915b-4f63-9ca8-b3e8a753c106
+			- Boris moved to rural Nara because his wife got an offer, joined a nascent Instagram Tokyo team led by Will Bailey.
+			- While remote in Nara he hacked on Instagram and contrasted its Python/Django stack with Facebook's highly optimized HHVM/GraphQL/React stack.
+			- [Readwise](https://readwise.io/open/994837027)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- And that was also a funny story. My wife got a job offer and she was just really excited about it. And she came to me and was like, hey, like I got this offer, but we're going to have to move. Is that OK And I was like, yeah, that's fine. You know, like I work in tech, we can work remotely anywhere. Where's the job? And she was like, it's a NARA. And I was like, where's that? And NARA is like rural Japan. And this was a- Different time zone as well. Different time zone, yeah. This was 20- 12 hours or something different or something like that. Something like that, yeah. It was like 2021. Wow. And then I tried to kind of find a team that would sponsor me because there were these kind of arcane HR rules about like the time zone you have to be in and the team you have to be co-located With and so on. And so there was a little kind of nascent team for Instagram in Tokyo. And Will Bailey was running this team. He was also the guy that made Instagram stories. And so he was my manager for a while. So we decided to grow that team together and i worked remotely from nara and then most of the team was in tokyo and uh during this time i started hacking on instagram and the stack was just Insane like facebook was the single best web serving stack in the world the the way that everything is optimized, like from the hack language to the HHVM runtime, to GraphQL as the transport Layer, to like the client libraries, like Relay and all the stuff. It was just, and React, it was just amazing. There's no other dev stack in the world that was this good. And it's just fully optimized.
+		- #### Moving To Rural Japan Changed His Workstack Experience
+			- Snipd: https://share.snipd.com/snip/0ac07bb4-571f-4b17-9bc9-af03bf4bc2c4
+			- Boris moved to Nara when his wife got a job and worked remotely while the team was in Tokyo.
+			- He found Instagram's stack far worse than Facebook's, which made him ineffective and pushed him into DevInfra work.
+			- [Readwise](https://readwise.io/open/994839002)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- You know, like I work in tech, we can work remotely anywhere. Where's the job? And she was like, it's a NARA. And I was like, where's that? And NARA is like rural Japan. And this was a- Different time zone as well. Different time zone, yeah. This was 20- 12 hours or something different or something like that. Something like that, yeah. It was like 2021. Wow. And then I tried to kind of find a team that would sponsor me because there were these kind of arcane HR rules about like the time zone you have to be in and the team you have to be co-located With and so on. And so there was a little kind of nascent team for Instagram in Tokyo. And Will Bailey was running this team. He was also the guy that made Instagram stories. And so he was my manager for a while. So we decided to grow that team together and i worked remotely from nara and then most of the team was in tokyo and uh during this time i started hacking on instagram and the stack was just Insane like facebook was the single best web serving stack in the world the the way that everything is optimized, like from the hack language to the HHVM runtime, to GraphQL as the transport Layer, to like the client libraries, like Relay and all the stuff. It was just, and React, it was just amazing. There's no other dev stack in the world that was this good. And it's just fully optimized. And then I went to Instagram and it's like, you know, Python where the type checker didn't work. Click to definition didn't work. And it was this like kind of hack together Django and then like a fork of, you know, the Cython runtime. And just nothing really worked. And so I came to Instagram. I joined the labs team, you know, in Japan. And the idea was to find the next big thing for Instagram.
+		- #### Moving To Nara Led To Fixing Instagram’s Dev Stack
+			- Snipd: https://share.snipd.com/snip/85af1914-a0e7-4e8f-a11a-fafbdc5f31ec
+			- Boris moved to Nara for his wife's job, joined Instagram's nascent Tokyo team, and found the Python/Django stack painfully broken compared to Facebook's stack.
+			- He shifted to DevInfra and led long migrations (Python→monolith, Rust→GraphQL) to make the stack workable.
+			- [Readwise](https://readwise.io/open/994840100)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- There's no other dev stack in the world that was this good. And it's just fully optimized. And then I went to Instagram and it's like, you know, Python where the type checker didn't work. Click to definition didn't work. And it was this like kind of hack together Django and then like a fork of, you know, the Cython runtime. And just nothing really worked. And so I came to Instagram. I joined the labs team, you know, in Japan. And the idea was to find the next big thing for Instagram. We tried some stuff, but what I very quickly realized is that I was just not effective at working on the stack because it was such a terrible stack. And so I just went and started working on DevInfra because we needed to fix it. And there's a few projects that we worked on. So one was migrating from Python to the big Facebook monolith. Another one was migrating from Rust to GraphQL. And these projects, they're actually in progress. You know, like these are things that involve, it takes hundreds of engineers many years to do this. It's a big code base. It's a big migration. Now it's much faster.
+				- [[Person/Gergely Orosz]]
+					- Yeah, with these tools that we have, the AI tools.
+				- [[Person/Boris Cherny]]
+					- And migrations are a pretty good use case for them, though. Yeah, it's like the, it's the perfect use case for it. And then I just started getting kind of deeper into this.
+		- #### How Instagram's Poor Stack Pushed Me Into DevInfra
+			- Snipd: https://share.snipd.com/snip/a2aa9038-b552-4eea-98a2-d202e3d525b8
+			- Boris found Instagram's Python/Django stack so broken he couldn't be effective on product teams.
+			- He shifted to DevInfra, leading large migrations and later ran code quality across all of Meta.
+			- [Readwise](https://readwise.io/open/994841534)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- And just nothing really worked. And so I came to Instagram. I joined the labs team, you know, in Japan. And the idea was to find the next big thing for Instagram. We tried some stuff, but what I very quickly realized is that I was just not effective at working on the stack because it was such a terrible stack. And so I just went and started working on DevInfra because we needed to fix it. And there's a few projects that we worked on. So one was migrating from Python to the big Facebook monolith. Another one was migrating from Rust to GraphQL. And these projects, they're actually in progress. You know, like these are things that involve, it takes hundreds of engineers many years to do this. It's a big code base. It's a big migration. Now it's much faster.
+				- [[Person/Gergely Orosz]]
+					- Yeah, with these tools that we have, the AI tools.
+				- [[Person/Boris Cherny]]
+					- And migrations are a pretty good use case for them, though. Yeah, it's like the, it's the perfect use case for it. And then I just started getting kind of deeper into this. And by the end, by the time I left Instagram, so I was working on this on DevInfra and kind of leading a bunch of these migrations. That's also where I intersected with Fiona Fung, who is now the manager for the quad code team. I just worked with her and she was just such an amazing leader, this incredible depth and kind of history in tech. And I just thought, like, there's no better there's no better manager for this team. And then I also started working on code quality. And so the work on Instagram kind of expanded a bit. And by the time I left, I was leading code quality for all of Meta.
+		- #### AI Tools Make Large Migrations Practical
+			- Snipd: https://share.snipd.com/snip/dabcf110-ddfb-4e85-9a12-e0722186f59c
+			- Boris moved from app work to DevInfra because Instagram's stack was unmanageable, so he led large migrations across languages and frameworks.
+			- He argues migrations and code quality are ideal AI use cases, accelerating multi-year projects.
+			- [Readwise](https://readwise.io/open/994842383)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- And the idea was to find the next big thing for Instagram. We tried some stuff, but what I very quickly realized is that I was just not effective at working on the stack because it was such a terrible stack. And so I just went and started working on DevInfra because we needed to fix it. And there's a few projects that we worked on. So one was migrating from Python to the big Facebook monolith. Another one was migrating from Rust to GraphQL. And these projects, they're actually in progress. You know, like these are things that involve, it takes hundreds of engineers many years to do this. It's a big code base. It's a big migration. Now it's much faster.
+				- [[Person/Gergely Orosz]]
+					- Yeah, with these tools that we have, the AI tools.
+				- [[Person/Boris Cherny]]
+					- And migrations are a pretty good use case for them, though. Yeah, it's like the, it's the perfect use case for it. And then I just started getting kind of deeper into this. And by the end, by the time I left Instagram, so I was working on this on DevInfra and kind of leading a bunch of these migrations. That's also where I intersected with Fiona Fung, who is now the manager for the quad code team. I just worked with her and she was just such an amazing leader, this incredible depth and kind of history in tech. And I just thought, like, there's no better there's no better manager for this team. And then I also started working on code quality. And so the work on Instagram kind of expanded a bit. And by the time I left, I was leading code quality for all of Meta. And so I was responsible for the quality of the code bases across Instagram, Facebook, Messenger, WhatsApp, Reality Labs, kind of all these code bases. At Meta, it was this program called Better Engineering. And the idea was, I think it's sort of like 2016 or 2018 or something. But Zuck mandated that every engineer at the company, 20% of their time has to be spent fixing tech debt. Oh, interesting.
+		- #### AI Tools Make Large Migrations Faster
+			- Snipd: https://share.snipd.com/snip/aff84e69-69be-49bb-a00b-41d6736e54d6
+			- Migrations from one language/runtime to another are long, multi-year efforts but become much faster with modern AI tools.
+			- Boris used AI for DevInfra work at Instagram, leading migrations and later overseeing code quality across Meta.
+			- [Readwise](https://readwise.io/open/994842384)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- And the idea was to find the next big thing for Instagram. We tried some stuff, but what I very quickly realized is that I was just not effective at working on the stack because it was such a terrible stack. And so I just went and started working on DevInfra because we needed to fix it. And there's a few projects that we worked on. So one was migrating from Python to the big Facebook monolith. Another one was migrating from Rust to GraphQL. And these projects, they're actually in progress. You know, like these are things that involve, it takes hundreds of engineers many years to do this. It's a big code base. It's a big migration. Now it's much faster.
+				- [[Person/Gergely Orosz]]
+					- Yeah, with these tools that we have, the AI tools.
+				- [[Person/Boris Cherny]]
+					- And migrations are a pretty good use case for them, though. Yeah, it's like the, it's the perfect use case for it. And then I just started getting kind of deeper into this. And by the end, by the time I left Instagram, so I was working on this on DevInfra and kind of leading a bunch of these migrations. That's also where I intersected with Fiona Fung, who is now the manager for the quad code team. I just worked with her and she was just such an amazing leader, this incredible depth and kind of history in tech. And I just thought, like, there's no better there's no better manager for this team. And then I also started working on code quality. And so the work on Instagram kind of expanded a bit. And by the time I left, I was leading code quality for all of Meta. And so I was responsible for the quality of the code bases across Instagram, Facebook, Messenger, WhatsApp, Reality Labs, kind of all these code bases. At Meta, it was this program called Better Engineering. And the idea was, I think it's sort of like 2016 or 2018 or something. But Zuck mandated that every engineer at the company, 20% of their time has to be spent fixing tech debt.
+		- #### AI Tools Make Large-Scale Migrations Practical
+			- Snipd: https://share.snipd.com/snip/0f993cdc-cb9e-4196-960f-1843c7f06790
+			- Boris argues migrations (language/runtime moves) are an ideal use case for AI tools.
+			- At Facebook scale migrations involve tens of thousands per year and AI accelerates multi-year, multi-hundred-engineer efforts.
+			- [Readwise](https://readwise.io/open/994842819)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- And there's a few projects that we worked on. So one was migrating from Python to the big Facebook monolith. Another one was migrating from Rust to GraphQL. And these projects, they're actually in progress. You know, like these are things that involve, it takes hundreds of engineers many years to do this. It's a big code base. It's a big migration. Now it's much faster.
+				- [[Person/Gergely Orosz]]
+					- Yeah, with these tools that we have, the AI tools.
+				- [[Person/Boris Cherny]]
+					- And migrations are a pretty good use case for them, though. Yeah, it's like the, it's the perfect use case for it. And then I just started getting kind of deeper into this. And by the end, by the time I left Instagram, so I was working on this on DevInfra and kind of leading a bunch of these migrations. That's also where I intersected with Fiona Fung, who is now the manager for the quad code team. I just worked with her and she was just such an amazing leader, this incredible depth and kind of history in tech. And I just thought, like, there's no better there's no better manager for this team. And then I also started working on code quality. And so the work on Instagram kind of expanded a bit. And by the time I left, I was leading code quality for all of Meta. And so I was responsible for the quality of the code bases across Instagram, Facebook, Messenger, WhatsApp, Reality Labs, kind of all these code bases. At Meta, it was this program called Better Engineering. And the idea was, I think it's sort of like 2016 or 2018 or something. But Zuck mandated that every engineer at the company, 20% of their time has to be spent fixing tech debt. Oh, interesting. And we called this Better Engineering. And some of this is kind of bottom
+		- #### Measuring Code Quality Impact With Causal Analysis
+			- Snipd: https://share.snipd.com/snip/ba83e580-0e9c-4558-a5ea-7d8d274f76a1
+			- Code quality had a significant measurable effect on engineering productivity.
+			- Boris used causal analysis/inference to isolate factors and quantify the impact amid many variables.
+			- [Readwise](https://readwise.io/open/994844472)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- There was no goals. No one knew kind of like what the outcomes were. There wasn't any tracking. And so we developed a bunch of stuff. One of the ideas was a centralized way to prioritize the different kind of code quality efforts. The second thing was figuring out the impact of code quality on engineering productivity, which turned out to be significant. How did you measure? What did you find there? There was a bunch of stuff. I think some of this has been published.
+		- #### Code Quality Adds Double Digit Productivity
+			- Snipd: https://share.snipd.com/snip/38559f24-28cf-4554-9a26-e436054b3a28
+			- Boris Cherny found code quality contributes double-digit percentage gains to engineering productivity, even at massive scale.
+			- He measured this with causal analysis and tracking alongside other factors like return-to-office policies.
+			- [Readwise](https://readwise.io/open/994847225)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- How did you measure? What did you find there? There was a bunch of stuff. I think some of this has been published. I don't know if all of it has. But essentially, you try to do like causal analysis and causal inference. This is the methodology. You try to figure out like what are the factors that make it so engineers are more productive? Some of it is code quality. Some of it is outside of code quality. So, for example, meta went back to, you know, return to office instead of work from home. That was partially driven by this because we just found some, you know, fairly strong correlations that we thought were causal about this. But code quality actually contributes like, you know, double digit percent to productivity. It turns out even even at the biggest scale.
+				- [[Person/Gergely Orosz]]
+					- It's kind of comforting to hear because I think it's rare to have a place where you actually measure this.
+		- #### First Pull Request Rejected Led To A Model Wow Moment
+			- Snipd: https://share.snipd.com/snip/ed961387-459a-4352-b2db-349e88dfb47b
+			- Boris's first PR at Anthropic was rejected in favor of using Clyde, a janky predecessor to QuadCode that required flags and setup.
+			- After half a day of learning Clyde, it generated a working PR and gave him his first "Fueled to H.I." wow moment.
+			- [Readwise](https://readwise.io/open/994854787)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- This is the thing that personally I know that I need the most. And also just kind of seeing all this change that's happening. It's important to have some sort of framework to think about this and to think about our role in it. I'm also a really big sci-fi reader. Like that's definitely my genre. I'm a big reader. I have like, you know, a giant bookshelf at home and stuff. And I just know how bad this thing can go. And I just felt like this is a place that has serious thinkers. People are taking this very seriously and thinking about what can we do to make this thing go better. So when I joined Anthropic, I did a bunch of ramp up projects, just various stuff that I was hacking on. And I wrote my first pull request by hand because I thought that's how you write code. That used to be how you write code. That used to be how you write code. But even at the time at Anthropic, there was this thing called Clyde and it was the predecessor to QuadCode. It was super janky. It was like it was Python. You know, it took like 40 seconds to start up. It was research code. It was not agentic. But if you prompt it very carefully and hold the tool just right, it can write code for you. And so Adam rejected my PR and he was like, actually, you should use this Clyde thing for it instead. And I was like, okay, cool. It took me like half a day to figure out how to use this tool because you have to like pass in a bunch of flags and like use it correctly. But then it sped out a working PR. It just one-shotted it. Oh. And this was like 2024. It was like September 2024, August. Something like that. And I think for me, this was my first Fueled to H.I. Moment at Anthropic because I was just, oh my God, like I didn't know the model could do this.
+		- #### How Clyde Replaced My First PR At Anthropic
+			- Snipd: https://share.snipd.com/snip/c79e053a-f112-4b0d-a497-0035733ff39c
+			- Boris's first Anthropic PR was rejected in favor of using Clyde, a janky predecessor to QuadCode that required flags and fiddling.
+			- After half a day learning it, Clyde generated a working PR instantly, one-shotting the manual approach.
+			- [Readwise](https://readwise.io/open/994853377)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- And I wrote my first pull request by hand because I thought that's how you write code. That used to be how you write code. That used to be how you write code. But even at the time at Anthropic, there was this thing called Clyde and it was the predecessor to QuadCode. It was super janky. It was like it was Python. You know, it took like 40 seconds to start up. It was research code. It was not agentic. But if you prompt it very carefully and hold the tool just right, it can write code for you. And so Adam rejected my PR and he was like, actually, you should use this Clyde thing for it instead. And I was like, okay, cool. It took me like half a day to figure out how to use this tool because you have to like pass in a bunch of flags and like use it correctly. But then it sped out a working
+		- #### First PR Rejected Then Claude One-Shotted It
+			- Snipd: https://share.snipd.com/snip/f53ad3c2-f572-4338-8053-e3403e6935d9
+			- Boris's first Anthropic PR was rejected because he wrote the code by hand.
+			- He spent half a day learning Clyde (predecessor to Claude Code) and it produced a working PR one-shot, creating his first big AI wow moment.
+			- [Readwise](https://readwise.io/open/994854295)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- That used to be how you write code. That used to be how you write code. But even at the time at Anthropic, there was this thing called Clyde and it was the predecessor to QuadCode. It was super janky. It was like it was Python. You know, it took like 40 seconds to start up. It was research code. It was not agentic. But if you prompt it very carefully and hold the tool just right, it can write code for you. And so Adam rejected my PR and he was like, actually, you should use this Clyde thing for it instead. And I was like, okay, cool. It took me like half a day to figure out how to use this tool because you have to like pass in a bunch of flags and like use it correctly. But then it sped out a working PR. It just one-shotted it.
+		- #### Understand The Layer Under Your Work
+			- Snipd: https://share.snipd.com/snip/0d12031f-84a2-4397-b075-02b26ea57734
+			- Always understand the layer beneath what you're building to gain depth and extra levers to work with.
+			- Boris recommends learning adjacent layers (e.g., VMs before; now understanding models) as practical engineer advice.
+			- [Readwise](https://readwise.io/open/994860216)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- So, yeah, I started hacking on a bunch of different stuff. I was working on some things in product. I worked on reinforcement learning for a little bit just to kind of understand the layer under the layer at which I was building. This is still advice that I give to a lot of engineers is always understand the layer under. It's really important because that just gives you the depth and you kind of like you have a little bit more levers to work at the layer that you actually work at. This was the advice 10 years ago. It's still the advice today.
+		- #### Understand The Layer Under You
+			- Snipd: https://share.snipd.com/snip/8f4559fe-d170-4795-83f1-e1667890ec2e
+			- Boris recommends engineers learn the layer beneath their work to gain more levers and depth.
+			- Previously that meant VMs and frameworks; today it specifically means understanding the model you build on.
+			- [Readwise](https://readwise.io/open/994860835)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- So, yeah, I started hacking on a bunch of different stuff. I was working on some things in product. I worked on reinforcement learning for a little bit just to kind of understand the layer under the layer at which I was building. This is still advice that I give to a lot of engineers is always understand the layer under. It's really important because that just gives you the depth and you kind of like you have a little bit more levers to work at the layer that you actually work at. This was the advice 10 years ago. It's still the advice today. But the layer under is a little bit different now. You know, before it was like, understand, you know, if you're writing JavaScript, understand the JavaScript VM and frameworks and stuff. Yeah. Now it's like, understand the model.
+		- #### Terminal Hack Grew Into Agentic Code Writer
+			- Snipd: https://share.snipd.com/snip/4c7c0502-c8dd-4c8f-b0f7-67f27ead693e
+			- Early Claude Code began as a terminal chat bot that Boris gave a single bash tool and file-edit capability.
+			- The model surprised him by writing AppleScript to check his music and then evolved to use file and bash tools agentically.
+			- [Readwise](https://readwise.io/open/994863608)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- Something shipped, something didn't ship. And at some point, I just wanted to understand the public Anthropic API because I'd never used it before. And I didn't want to build a UI. I just wanted to, you know, hack something up quite quickly because we didn't have cloud code back then. We're still writing code by hand. And I wrote this little batch tool that all it did was it hit the Anthropic API. And it was essentially like a chat-based application, but just in the terminal because that's what AI used to be. And, you know, I still think about it like engineers are the first adopters. And so when we started to move out of conversational AI to agentic AI, it took a little bit, but engineers understood it pretty quick. And I think now when you ask non-engineers about like, what is AI? They would say it's this conversational AI. It's like a chatbot or something. And that's why I'm actually very excited for, you know, Cowork, this new product that we launched, because it's going to bring the same thing that engineers saw very early to everyone Else. But when I think about, you know, Cowork, I think back to this moment that we're talking about, like very early on. QuadCode originally wasn quad code. It was a chat bot because that's what I thought AI was. But we had to kind of figure out kind of what is the next thing. And so at the time I built this chat bot, it was somewhat useful, but it was just a chat bot. And the next thing that I tried was I wanted it to use tools because tool use just came out and I didn't know what it was. And I was like, let's experiment. And I gave it a single tool, which was the bash tool. And I didn't know what to do with the bash tool. And so I asked it, you know, like I actually didn't know if it could even do this, but I asked it like, what music am I listening to? And it just wrote a little Apple script program using like said or whatever to open up my music player and then like query it to see what music it's listening to. And just one shot at this with Sonnet 3.5. This is actually my second field AGI moment very quickly after the first one. And the model just wants to use tools. That's just what I realized. Like this thing, like if you give it a tool, it will figure out how to use it to get the thing done.
+		- #### How a Terminal Chat Bot Learned To Use Tools
+			- Snipd: https://share.snipd.com/snip/c95123ed-8816-4360-a256-75fd19e7d5e9
+			- Boris built a terminal chat-based tool hitting the Anthropic API as a quick hack before CloudCode existed.
+			- He then gave it a bash tool; it wrote an AppleScript to check what music was playing, proving early tool use works.
+			- [Readwise](https://readwise.io/open/994863342)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- We're still writing code by hand. And I wrote this little batch tool that all it did was it hit the Anthropic API. And it was essentially like a chat-based application, but just in the terminal because that's what AI used to be. And, you know, I still think about it like engineers are the first adopters. And so when we started to move out of conversational AI to agentic AI, it took a little bit, but engineers understood it pretty quick. And I think now when you ask non-engineers about like, what is AI? They would say it's this conversational AI. It's like a chatbot or something. And that's why I'm actually very excited for, you know, Cowork, this new product that we launched, because it's going to bring the same thing that engineers saw very early to everyone Else. But when I think about, you know, Cowork, I think back to this moment that we're talking about, like very early on. QuadCode originally wasn quad code. It was a chat bot because that's what I thought AI was. But we had to kind of figure out kind of what is the next thing. And so at the time I built this chat bot, it was somewhat useful, but it was just a chat bot. And the next thing that I tried was I wanted it to use tools because tool use just came out and I didn't know what it was. And I was like, let's experiment. And I gave it a single tool, which was the bash tool. And I didn't know what to do with the bash tool. And so I asked it, you know, like I actually didn't know if it could even do this, but I asked it like, what music am I listening to?
+		- #### Models Immediately Want To Use Tools
+			- Snipd: https://share.snipd.com/snip/3ebcde22-c046-49ec-a6fe-66cd0d0cbbdc
+			- Boris discovered that when given a tool the model will figure out how to use it to accomplish tasks.
+			- He primed a bash tool and the model wrote an AppleScript to check his music player, showing tool use emerges quickly.
+			- [Readwise](https://readwise.io/open/994863434)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- And I gave it a single tool, which was the bash tool. And I didn't know what to do with the bash tool. And so I asked it, you know, like I actually didn't know if it could even do this, but I asked it like, what music am I listening to? And it just wrote a little Apple script program using like said or whatever to open up my music player and then like query it to see what music it's listening to. And just one shot at this with Sonnet 3.5. This is actually my second field AGI moment very quickly after the first one. And the model just wants to use tools.
+		- #### Let The Model Be Its Own Thing
+			- Snipd: https://share.snipd.com/snip/383221e3-af25-42c7-bf81-0d7e59badb8c
+			- Boris argues you should stop treating models as stubbed modules and instead give them tools, programs, and the ability to run code.
+			- He released early (bash, file edit) so Anthropic could study safety in the wild rather than just in a lab.
+			- [Readwise](https://readwise.io/open/994863776)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- And so this is just not the way to think about the model. The way to think about it is the model is its own thing. You give it tools. You give it programs that it can run. You let it run programs. You let it write programs, but you don't make it a component of this larger system in this way. And I think there's just like, you know, this is a version of the bitter lesson. The bitter lesson is a very specific framing, but there's many corollaries to it. This is one of the corollaries is just let the model do its thing. Don't try to put it in a box. Don't try to force it to behave a particular way.
+				- [[Person/Gergely Orosz]]
+					- One of the first ways you saw it was giving it tools, giving it access to the bash and then later to the file system and then to more tools, right?
+				- [[Person/Boris Cherny]]
+					- That's right. Yeah, we give it bash. Then I say we, it was just me the first three months. But then the team grew. So it was bash. It was file edit. That was the second one.
+				- [[Person/Gergely Orosz]]
+					- And one of the interesting thing we talked about last time for the deep dive is when you built it and it started to actually write code with all the tools that you had, you've had an internal Debate inside Entrofic. Should we just keep it to ourselves? Because it's making, suddenly it spread across engineering and it was making all of you a lot more productive, right? Yeah, that's right.
+				- [[Person/Boris Cherny]]
+					- In the end, the decision was to release so that we can study safety in the wild. Because when you think about safety and, you know, I keep talking about the word safety. The reason Anthropic exists as a lab is safety. This is the reason it was founded. This is the reason it exists. If you ask anyone at Anthropic why they chose it, it's because of safety.
+		- #### Let The Model Be A System Not A Stub
+			- Snipd: https://share.snipd.com/snip/81b949aa-72fb-4a93-821f-8a3a205c1ddb
+			- Treat the model as its own system rather than a stubbed component; give it tools and let it run programs.
+			- Boris frames this as a corollary of the bitter lesson: let the model use tools and do its thing instead of forcing interfaces.
+			- [Readwise](https://readwise.io/open/994863691)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- You give it tools. You give it programs that it can run. You let it run programs. You let it write programs, but you don't make it a component of this larger system in this way. And I think there's just like, you know, this is a version of the bitter lesson. The bitter lesson is a very specific framing, but there's many corollaries to it. This is one of the corollaries is just let the model do its thing. Don't try to put it in a box.
+		- #### Let The Model Use Tools And Study It In The Wild
+			- Snipd: https://share.snipd.com/snip/a2012023-d6da-4226-9359-420d287d9af4
+			- Boris argues the right approach is to give models tools (bash, file edit, etc.) and let them run programs rather than treating them as boxed components.
+			- Anthropic released Claude Code to observe real-world behavior and improve safety from live user data.
+			- [Readwise](https://readwise.io/open/994863827)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Gergely Orosz]]
+					- One of the first ways you saw it was giving it tools, giving it access to the bash and then later to the file system and then to more tools, right?
+				- [[Person/Boris Cherny]]
+					- That's right. Yeah, we give it bash. Then I say we, it was just me the first three months. But then the team grew. So it was bash. It was file edit. That was the second one.
+				- [[Person/Gergely Orosz]]
+					- And one of the interesting thing we talked about last time for the deep dive is when you built it and it started to actually write code with all the tools that you had, you've had an internal Debate inside Entrofic. Should we just keep it to ourselves? Because it's making, suddenly it spread across engineering and it was making all of you a lot more productive, right? Yeah, that's right.
+				- [[Person/Boris Cherny]]
+					- In the end, the decision was to release so that we can study safety in the wild. Because when you think about safety and, you know, I keep talking about the word safety. The reason Anthropic exists as a lab is safety. This is the reason it was founded. This is the reason it exists. If you ask anyone at Anthropic why they chose it, it's because of safety. And so if you think about model safety, you know, there's different layers at which to think about it. There's kind of alignment and mechanistic interpretability. This is at the model layer. Then there's evals. And this is kind of like, it's kind of putting the model in a Petri dish and synthetically studying it in this way. And then you can study it in the wild and you can see how it actually behaves. You can see how users talk about it. You can see like are the risks in the wild, then you actually learn a lot this way. And by doing this, we've been able to make the model much safer.
+		- #### Releasing Claude Code To Study Safety In The Wild
+			- Snipd: https://share.snipd.com/snip/cd7cd714-9470-458e-8553-beb7b4b356be
+			- Anthropic released the tool so they could study model safety with real users, not just in synthetic evals.
+			- Studying behavior in the wild revealed risks and helped make the model materially safer over time.
+			- [Readwise](https://readwise.io/open/994863909)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- There's kind of alignment and mechanistic interpretability. This is at the model layer. Then there's evals. And this is kind of like, it's kind of putting the model in a Petri dish and synthetically studying it in this way. And then you can study it in the wild and you can see how it actually behaves. You can see how users talk about it. You can see like are the risks in the wild, then you actually learn a lot this way. And by doing this, we've been able to make the model much safer. So in hindsight, it was totally the right decision.
+				- [[Person/Gergely Orosz]]
+					- It's amusing to hear about it from your perspective, because from the outside, what I saw and what a lot of engineers saw is like, oh, Antroflik release, Cloud Code. Oh, wow. For the first release with, I believe it was with Sonnet 4 release. Did it come out with Sonnet 4 originally or Sonnet 4.5?
+				- [[Person/Boris Cherny]]
+					- I think it was for, that was the general availability in February, but I think it was research preview before that.
+				- [[Person/Gergely Orosz]]
+					- Yeah, but when it came out, my interpretation was like, oh, this thing can write code pretty well. And over time, it became a lot more capable. So from our perspective, it was like this really capable coding tool that we just started to adopt and use and use for all sorts of increasingly productive parts. And it has become, I believe, one of the fastest growing developer tools. And I'm always surprised to hear the story that it actually comes from research and the goal to understand how people use the model. Because on the other hand, like some startups have been trying to build developer tools deliberately to get adoption. And yet this research tool is getting a lot more adoption. I
+		- #### Let People Vote With Their Feet
+			- Snipd: https://share.snipd.com/snip/ac423755-2631-414c-b60a-717a401be2c2
+			- Anthropic didn't force internal adoption of Claude Code; they released it and let usage grow organically.
+			- Internal charts showed near 100% adoption among engineers and fast uptake across non-technical teams, proving choice drove growth.
+			- [Readwise](https://readwise.io/open/994863999)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- We were looking at the internal adoption chart, which was just vertical. It was just insane. It was, you know, like nowadays, it's 100%, right? Just 100%. Like nowadays, everyone at, every technical employee at Anthropic uses quad code every day is pretty much 100%. For non-technical employees, it's also like, it's actually getting quite close to 100%. It's increasing very quickly. Like, you know, like half the sales team uses quad code. And I think that's increasing. It's just, it's crazy. Dario had this question about like, how did it grow this fast? Are you like forcing people to use it? And I was like, no, we offer this tool.
+		- #### Tool Adoption Grew Organically By Being Useful
+			- Snipd: https://share.snipd.com/snip/90aa25ac-0715-4d2b-bd4d-ce4e73b25da3
+			- Claude Code reached near-universal adoption inside Anthropic by being useful and optional, not forced.
+			- Internal adoption climbed to ~100% of technical staff; Claude writes roughly 80% of Anthropic's code on average.
+			- [Readwise](https://readwise.io/open/994864053)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- It was, you know, like nowadays, it's 100%, right? Just 100%. Like nowadays, everyone at, every technical employee at Anthropic uses quad code every day is pretty much 100%. For non-technical employees, it's also like, it's actually getting quite close to 100%. It's increasing very quickly. Like, you know, like half the sales team uses quad code. And I think that's increasing. It's just, it's crazy. Dario had this question about like, how did it grow this fast? Are you like forcing people to use it? And I was like, no, we offer this tool. People vote with their feet. And, you know, it was just like, let people use the tool that they prefer. And they chose it you don't seem like the person who's active exactly forcing people to use your tool yeah yeah i mean the way we did it we just we launched a thing and then we just like listen To the users and we talked to people we saw how they use it we followed up we made it better and yeah i mean now now we're at the point where quad code writes i think something like 80 percent Of the code at Anthropic on average. And, you know, it writes all of my code for sure.
+		- #### Opus 4.5 Instantly Replaced My IDE
+			- Snipd: https://share.snipd.com/snip/475f5606-0922-406d-9e38-c36b0506269e
+			- Boris says the switch to Opus 4.5 was instant and it was so capable he stopped opening his IDE.
+			- He uninstalled his IDE a month later because he didn't realize he wasn't using it anymore.
+			- [Readwise](https://readwise.io/open/994864195)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- So the switch was instant when we started using Opus 4.5. This was before it came out. You know, we were dogfitting it for a little bit and it was just right away. It's such a more capable model. I just found that I didn't have to open my IDE anymore. I just uninstalled my IDE because I just didn't need it at that point. I actually did that like a month later because I just didn't even realize that I wasn't using it anymore.
+		- #### Opus 4.5 Made Me Uninstall My IDE
+			- Snipd: https://share.snipd.com/snip/01c5c057-5b41-4971-924d-dd1b3d1f9a84
+			- Boris says the switch happened instantly with Opus 4.5 and he stopped needing his IDE because the model was that capable.
+			- While traveling he pushed 10–20 PRs a day and Opus/Claude Code wrote 100% of each without him editing any lines.
+			- [Readwise](https://readwise.io/open/994864266)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- So the switch was instant when we started using Opus 4.5. This was before it came out. You know, we were dogfitting it for a little bit and it was just right away. It's such a more capable model. I just found that I didn't have to open my IDE anymore. I just uninstalled my IDE because I just didn't need it at that point. I actually did that like a month later because I just didn't even realize that I wasn't using it anymore.
+				- [[Person/Gergely Orosz]]
+					- Yeah, a lot of us had similar experiences once Opus 4.5 was out in the public, and especially over the winter break, I had a similar experience. I just realized that this thing, it actually writes, if I'm being honest with myself, as good code as I would have written in the stack that I'm very familiar with and my code base, my side Projects where I know it, and just a lot better than what I could for code base that I'm not as familiar or technologies I'm not as familiar with.
+				- [[Person/Boris Cherny]]
+					- Yeah, I'll be honest, it writes better code than I do.
+				- [[Person/Gergely Orosz]]
+					- I don't want to go there. I still like to keep my pride, but probably true.
+				- [[Person/Boris Cherny]]
+					- Yeah, yeah. I realized this because also in December, I was traveling a little bit. I was like on a, I was on a coding vacation. We were talking about this before, but I went to Europe. We were just in a different time zone, kind of nomading around. And it was so fun because I was just coding all day, every day, which is my favorite thing to do. And I wrote maybe, you know, like 10, 20 pull requests every day, something like that.
+		- #### Coding Vacation Where Models Wrote Everything
+			- Snipd: https://share.snipd.com/snip/0c4502a3-6cf2-42f6-b99a-99daef6f6dab
+			- Boris used Opus 4.5 and Claude Code to write 100% of his pull requests during a coding trip, not editing a single line.
+			- Over a month the model introduced only two bugs versus many more if he’d written the code himself.
+			- [Readwise](https://readwise.io/open/995116516)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- Opus 4.5 and Cloud Code wrote 100% of every single one. I didn't edit a single line manually. And I realized at the end of that month, Opus introduced maybe two bugs. Whereas if I'd written that by hand, that would have been, you know, like 20 bucks or something like that.
+				- [[Person/Gergely Orosz]]
+					- Can we talk about your development workflow? You have written threads about this, which is awesome. It's on social media, on threads, and on X. But can you tell us how you use today Cloud Code in terms of, you know, parallelism and tips and tricks that you and the team have kind of learned and share across the team?
+				- [[Person/Boris Cherny]]
+					- Yeah, I mean, look, there's no one right way to use Cloud Code. So I can share some tips and things, but I think the wrong conclusion to draw would be to just copy these and use it. The way we build Cloud Code is we build it to be hackable because we know every engineer's workflow is different. There's no one way to do things. There's no two engineers that have the same workflow. It's just every engineer is different. Same with Workstation setup, right?
+				- [[Person/Gergely Orosz]]
+					- Like a keyboard's monitor place, but all that has it differently.
+				- [[Person/Boris Cherny]]
+					- Yeah, it's like we're like graphs people, right? Like you choose your tools. Like we care deeply about it. So there's no one right way to do it. So for me, the way that I do it generally is I have five terminal tabs. Each one of them has a checkout of their repository. So it's five parallel checkouts. And usually I'll kind of round robin and start quad code in each one. Almost every time I in plan mode. So that's like shift tab twice in the terminal. And I also overflow as I run out of tabs because there's only so many terminal tabs. I used to use web a lot for this, like quad.ai slash code. That's the place that I overflow to.
+		- #### Run Multiple Agents With Parallel Worktrees
+			- Snipd: https://share.snipd.com/snip/b447067a-b445-4614-8d43-a91b36fd4487
+			- Use parallel checkouts or Git worktrees to run multiple Claude Code agents concurrently.
+			- Boris keeps five terminal tabs (or the desktop app with worktree support) and round-robins agents to maximize throughput.
+			- [Readwise](https://readwise.io/open/995116533)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- So for me, the way that I do it generally is I have five terminal tabs. Each one of them has a checkout of their repository. So it's five parallel checkouts. And usually I'll kind of round robin and start quad code in each one. Almost every time I in plan mode. So that's like shift tab twice in the terminal. And I also overflow as I run out of tabs because there's only so many terminal tabs. I used to use web a lot for this, like quad.ai slash code. That's the place that I overflow to. Nowadays, I actually use the desktop app. It's more convenient. So quad code, you know, it's been in our desktop app for, you know, for many months. It's just the code tab in the quad app. And I actually really like it because it has built-in work tree support. So that's existed for a while. And that's quite nice for parallelism. So you have multiple, you don't need multiple checkouts. You just have one and then we automatically set up Git work trees for you. So you get this kind of environment isolation.
+		- #### Parallel Workflows With Git Worktrees And Quad Code
+			- Snipd: https://share.snipd.com/snip/d145aea5-9fdd-42d7-97ca-25fbd85dd6df
+			- Boris uses Git worktrees via the Quad desktop app to run multiple isolated checkouts without managing separate folders.
+			- He also starts agents from the iOS app and configures environments with a session-start hook for cloud runs.
+			- [Readwise](https://readwise.io/open/995119107)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- And that's quite nice for parallelism. So you have multiple, you don't need multiple checkouts. You just have one and then we automatically set up Git work trees for you. So you get this kind of environment isolation. The reason I do that is I actually just really hate fiddling with Git work trees on the command line because it's kind of fiddly.
+				- [[Person/Gergely Orosz]]
+					- Like you need to know the CD. And the Git work tree, for those who are not as familiar with it, it's when you can check out, instead of having a separate local folder, it's almost like checks out a separate branch, Right? And then you can work on it separately, but not have the conflicts only at like merge time.
+				- [[Person/Boris Cherny]]
+					- That's right. Imagine that you have a folder, but you have maybe like Git makes five copies of that folder in a way that's very cheap and kind of easy to throw away. So you get this kind of isolation. You can work in parallel and the clouds don't interfere.
+				- [[Person/Gergely Orosz]]
+					- Yeah, so you now have support for this, which I think you recently added like native support, but like for your workflow, you just stuck with the old one of checking out all the separate Folders, right?
+				- [[Person/Boris Cherny]]
+					- Yeah, exactly. I actually find that over time, I'm using the desktop app more and more for this. Just because I don't need these separate checkouts. And, you know, I just have a bunch of quads running in parallel and I don't have to think about it. The other surprise hit is the iOS app for me. Every day I start, like I wake up and I just start a few agents on my phone. Oh, the native one, yeah. The native one, yeah. It's just like, it's the quad app, it's the code tab in the quad app and it's the same exact quad code. Except it runs in the cloud, right? It runs in the cloud. Yeah, so you have to kind of configure the environment. Luckily, our environment's pretty simple. So, you know, and we just use hooks for it. So you just use the session start hook and configure it.
+		- #### I Write A Third Of My Code On My Phone
+			- Snipd: https://share.snipd.com/snip/9a848906-4a95-45a0-949c-d6f3bbce3d25
+			- Boris shifted from desktop checkouts to Quad's desktop and iOS apps so he can run parallel quads and Git worktrees without fiddling with the CLI.
+			- He now codes roughly a third of his work on his phone by starting agents each morning and running code in the cloud.
+			- [Readwise](https://readwise.io/open/995119303)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Gergely Orosz]]
+					- Like you need to know the CD. And the Git work tree, for those who are not as familiar with it, it's when you can check out, instead of having a separate local folder, it's almost like checks out a separate branch, Right? And then you can work on it separately, but not have the conflicts only at like merge time.
+				- [[Person/Boris Cherny]]
+					- That's right. Imagine that you have a folder, but you have maybe like Git makes five copies of that folder in a way that's very cheap and kind of easy to throw away. So you get this kind of isolation. You can work in parallel and the clouds don't interfere.
+				- [[Person/Gergely Orosz]]
+					- Yeah, so you now have support for this, which I think you recently added like native support, but like for your workflow, you just stuck with the old one of checking out all the separate Folders, right?
+				- [[Person/Boris Cherny]]
+					- Yeah, exactly. I actually find that over time, I'm using the desktop app more and more for this. Just because I don't need these separate checkouts. And, you know, I just have a bunch of quads running in parallel and I don't have to think about it. The other surprise hit is the iOS app for me. Every day I start, like I wake up and I just start a few agents on my phone. Oh, the native one, yeah. The native one, yeah. It's just like, it's the quad app, it's the code tab in the quad app and it's the same exact quad code. Except it runs in the cloud, right? It runs in the cloud. Yeah, so you have to kind of configure the environment. Luckily, our environment's pretty simple. So, you know, and we just use hooks for it. So you just use the session start hook and configure it. This is kind of one of the benefits of making quad code really hackable is it's very easy to do this kind of configuration. And this is something, honestly, I would never have predicted because, you know, like I code on a computer. If you told me six months ago, I'd be writing, I don't know, a third, I haven't told the data, maybe like a third half, something like this of my code on a phone.
+		- #### Writing Code On Phone With Parallel Agents
+			- Snipd: https://share.snipd.com/snip/68dc8464-3899-4c81-956e-8ac265467446
+			- Boris shifted to the desktop and iOS Quad Code apps, using cloud-backed sessions and hooks to run parallel agents instead of multiple local checkouts.
+			- He now writes a surprising fraction of code on his phone by starting agents each morning and configuring environments via session hooks.
+			- [Readwise](https://readwise.io/open/995120145)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- Right? Yeah, exactly. I actually find that over time, I'm using the desktop app more and more for this. Just because I don't need these separate checkouts. And, you know, I just have a bunch of quads running in parallel and I don't have to think about it. The other surprise hit is the iOS app for me. Every day I start, like I wake up and I just start a few agents on my phone. Oh, the native one, yeah. The native one, yeah. It's just like, it's the quad app, it's the code tab in the quad app and it's the same exact quad code. Except it runs in the cloud, right? It runs in the cloud. Yeah, so you have to kind of configure the environment. Luckily, our environment's pretty simple. So, you know, and we just use hooks for it. So you just use the session start hook and configure it. This is kind of one of the benefits of making quad code really hackable is it's very easy to do this kind of configuration. And this is something, honestly, I would never have predicted because, you know, like I code on a computer. If you told me six months ago, I'd be writing, I don't know, a third, I haven't told the data, maybe like a third half, something like this of my code on a phone. That's crazy. But that's what I'm doing today. And you're using parallel agents.
+				- [[Person/Gergely Orosz]]
+					- At what point did you start using them and how has it changed your work? Because one thing that I noticed on myself, I don't really use that many parallel agents. I may be like two at a time, but I'm someone who, well, I like to be in charge and especially with clod clod is is a tool that you can follow it along it tells you what it's doing it you can also Have for example learn mode which this was shipped a lot earlier where you can actually follow along it gives you tasks i i feel that like staying in one tab and following along the model Is pretty fast as well i can kind of keep in touch.
+		- #### Use Learn Mode Then Switch To Plan Mode
+			- Snipd: https://share.snipd.com/snip/2f0b38cf-851b-4ded-864c-13b17ea9f8f5
+			- Use learn/explanatory mode when new to a codebase to follow and understand what the agent does.
+			- Once familiar, switch to plan mode and start parallel quads to focus on shipping and productivity.
+			- [Readwise](https://readwise.io/open/995120146)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Gergely Orosz]]
+					- Agents. At what point did you start using them and how has it changed your work? Because one thing that I noticed on myself, I don't really use that many parallel agents. I may be like two at a time, but I'm someone who, well, I like to be in charge and especially with clod clod is is a tool that you can follow it along it tells you what it's doing it you can also Have for example learn mode which this was shipped a lot earlier where you can actually follow along it gives you tasks i i feel that like staying in one tab and following along the model Is pretty fast as well i can kind of keep in touch. I'm assuming at some point you must have done this, but then what happened when you changed to parallel? And do you feel you're losing any control or it doesn't really matter that much?
+				- [[Person/Boris Cherny]]
+					- Yeah, I think there's kind of like two modes to think about or kind of like two kind of workflows to think about. So when you're new to a code base, learn mode is awesome. Highly recommend it. For people that are onboarding to the QuadCode team, people that onboard to Anthropic, the thing that we recommend is, so you do, for people that haven't tried it, you do slash config In QuadCode. You pick the output style and you can do learn or explanatory. We usually recommend explanatory because that tends to be better for new code bases that you kind of haven't been in before. For me, once you're familiar with the code base, you just want to be productive, right?
+		- #### Switch From Learn Mode To Plan Mode For Productivity
+			- Snipd: https://share.snipd.com/snip/770a8d47-7376-4654-9102-64a482fa127e
+			- Use learn/explanatory mode when new to a codebase, then switch to plan mode once familiar to maximize shipping speed.
+			- Boris runs multiple Quads in plan mode in parallel, iterating on plans then one-shotting implementations.
+			- [Readwise](https://readwise.io/open/995120147)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- Yeah, I think there's kind of like two modes to think about or kind of like two kind of workflows to think about. So when you're new to a code base, learn mode is awesome. Highly recommend it. For people that are onboarding to the QuadCode team, people that onboard to Anthropic, the thing that we recommend is, so you do, for people that haven't tried it, you do slash config In QuadCode. You pick the output style and you can do learn or explanatory. We usually recommend explanatory because that tends to be better for new code bases that you kind of haven't been in before. For me, once you're familiar with the code base, you just want to be productive, right? Like you just want to ship as much as you can and you want to kind of be effective doing that. So the world really switches. I don't really go deep into tasks anymore. I start a quad in plan mode. I'll have it kick something off. With Opus 4.5, I think it got there. With 4.6, it just really, really does it. Once there is a good plan, it will one-shot the implementation almost every time. So the most important thing is to go back and forth a little bit to get the plan right. So what I do is I start one, I enter plan mode, I give it a prompt. As it's chugging along, I'll go to my second tab and I'll start the second quad, also in plan mode, get it chugging along, then go to the third tab, go to the fourth one then maybe i'll go Back to the first one when i get notified that it's done uh and then i'll kind of do you have notifications on or do you turn them off i actually operate in both modes um sometimes i do like You know focus mode on the mac um so i just have it off but also sometimes i use the system notifications and
+		- #### Switch To Plan Mode Then Parallelize Quads
+			- Snipd: https://share.snipd.com/snip/4f66e2ce-999b-4415-87be-5bcf76d1bf71
+			- For familiar codebases Boris switches from learn/explanatory mode to plan mode and runs multiple quads in parallel to maximize throughput.
+			- He starts each quad in plan mode, tweaks the plan, then lets Opus 4.6 one-shot implementations.
+			- [Readwise](https://readwise.io/open/995120148)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- Yeah, I think there's kind of like two modes to think about or kind of like two kind of workflows to think about. So when you're new to a code base, learn mode is awesome. Highly recommend it. For people that are onboarding to the QuadCode team, people that onboard to Anthropic, the thing that we recommend is, so you do, for people that haven't tried it, you do slash config In QuadCode. You pick the output style and you can do learn or explanatory. We usually recommend explanatory because that tends to be better for new code bases that you kind of haven't been in before. For me, once you're familiar with the code base, you just want to be productive, right? Like you just want to ship as much as you can and you want to kind of be effective doing that. So the world really switches. I don't really go deep into tasks anymore. I start a quad in plan mode. I'll have it kick something off. With Opus 4.5, I think it got there. With 4.6, it just really, really does it. Once there is a good plan, it will one-shot the implementation almost every time. So the most important thing is to go back and forth a little bit to get the plan right. So what I do is I start one, I enter plan mode, I give it a prompt. As it's chugging along, I'll go to my second tab and I'll start the second quad, also in plan mode, get it chugging along, then go to the third tab, go to the fourth one then maybe
+		- #### 1min Snip
+			- Snipd: https://share.snipd.com/snip/131c86f3-e54e-4e63-8575-581ca95c8008
+			- [Readwise](https://readwise.io/open/995120149)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- Yeah, I think there's kind of like two modes to think about or kind of like two kind of workflows to think about. So when you're new to a code base, learn mode is awesome. Highly recommend it. For people that are onboarding to the QuadCode team, people that onboard to Anthropic, the thing that we recommend is, so you do, for people that haven't tried it, you do slash config In QuadCode. You pick the output style and you can do learn or explanatory. We usually recommend explanatory because that tends to be better for new code bases that you kind of haven't been in before. For me, once you're familiar with the code base, you just want to be productive, right? Like you just want to ship as much as you can and you want to kind of be effective doing that. So the world really switches. I don't really go deep into tasks anymore. I start a quad in plan mode. I'll have it kick something off. With Opus 4.5, I think it got there. With 4.6, it just really, really does it. Once there is a good plan, it will one-shot the implementation almost every time. So the most important thing is to go back and forth a little bit to get the plan right. So what I do is I start one, I enter plan mode, I give it a prompt.
+		- #### How Boris Uses Parallel Quads To Stay Productive
+			- Snipd: https://share.snipd.com/snip/f0fece8d-ed19-4a51-bb4c-5262464f9d11
+			- Boris switches from learn/explanatory mode to plan mode once familiar, spinning multiple quads in parallel and cycling back when each finishes to implement one-shot plans.
+			- He runs tabs with plan-mode quads, uses notifications or focus mode, and found Opus 4.6 reliably one-shots implementations.
+			- [Readwise](https://readwise.io/open/995120722)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- I'll kind of do you have notifications on or do you turn them off i actually operate in both modes um sometimes i do like you know focus mode on the mac um so i just have it off but also sometimes I use the system notifications and you're're very, very productive with PRs.
+				- [[Person/Gergely Orosz]]
+					- I mean, I think it was very visible. Even around the holiday breaks on social media, you actually were responding to, I think someone reported a bug or a feature request. I'm not sure which one it was. And then an hour or two later, it was done because you did it. You've also talked about like number of pull requests you've done on a day, not to like show up, but just as context. What does a request typically involve in terms of complexity are these like are some some super trivial or some actually like larger pieces of work as well yeah pull requests each one
+				- [[Person/Boris Cherny]]
+					- Varies a lot um sometimes it's a few lines sometimes it's a few hundred or a few thousand lines they're all just very very different it's changed so much Like back when I was at Instagram, I think I was one of the top two, maybe top three most productive engineers at Instagram just by volume of code written. Oh, wow. So I've always, you know, for me, I've always just coded a lot. Like this is coding is like a way that I can express myself. And it's just like it's a way that my brain thinks also. And so now I just get to do it. But I think with quad code, the kind of code that you write, if you are very productive, it tends to be even it's just the number of
+		- #### AI Changes What High Volume PRs Really Mean
+			- Snipd: https://share.snipd.com/snip/8b5dd68e-8df0-45ad-96fd-198f952194a4
+			- Boris says modern AI lets him ship 20–30 PRs daily where each PR varies wildly in size and purpose.
+			- Many PRs are substantial (dozens to thousands of lines) rather than trivial migrations because AI handles routine migrations.
+			- [Readwise](https://readwise.io/open/995120886)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Gergely Orosz]]
+					- Even around the holiday breaks on social media, you actually were responding to, I think someone reported a bug or a feature request. I'm not sure which one it was. And then an hour or two later, it was done because you did it. You've also talked about like number of pull requests you've done on a day, not to like show up, but just as context. What does a request typically involve in terms of complexity are these like are some some super trivial or some actually like larger pieces of work as well yeah pull requests each one
+				- [[Person/Boris Cherny]]
+					- Varies a lot um sometimes it's a few lines sometimes it's a few hundred or a few thousand lines they're all just very very different it's changed so much Like back when I was at Instagram, I think I was one of the top two, maybe top three most productive engineers at Instagram just by volume of code written. Oh, wow. So I've always, you know, for me, I've always just coded a lot. Like this is coding is like a way that I can express myself. And it's just like it's a way that my brain thinks also. And so now I just get to do it. But I think with quad code, the kind of code that you write, if you are very productive, it tends to be even it's just the number of PR sort of undersells what's happening. Because I think people that used to be very productive in the old days before AI assistance, a lot of the code maybe was like code migrations or something like this. Like people that shipped, you know, 20, 30 PRs every day, a lot of it was like pretty, you know, like a one-liner or kind of migrating A to B or whatever. Nowadays, I ship, you know, 20, 30 PRs every day, but every PR is just completely different. Some of them are thousands of lines, some of them are hundreds, some of them are dozens, some of them are one-liners.
+		- #### AI Changes What Counts As Productive Pull Requests
+			- Snipd: https://share.snipd.com/snip/e9afb775-053b-460e-bdda-a85047c4bae4
+			- Boris Cherny says PR volume still exists but AI shifts PRs from trivial migrations to varied, substantial changes.
+			- Example: he ships 20–30 PRs daily now ranging from one-liners to thousands of lines because Claude handles migrations.
+			- [Readwise](https://readwise.io/open/995121096)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Gergely Orosz]]
+					- What does a request typically involve in terms of complexity are these like are some some super trivial or some actually like larger pieces of work as well yeah pull requests each one
+				- [[Person/Boris Cherny]]
+					- Varies a lot um sometimes it's a few lines sometimes it's a few hundred or a few thousand lines they're all just very very different it's changed so much Like back when I was at Instagram, I think I was one of the top two, maybe top three most productive engineers at Instagram just by volume of code written. Oh, wow. So I've always, you know, for me, I've always just coded a lot. Like this is coding is like a way that I can express myself. And it's just like it's a way that my brain thinks also. And so now I just get to do it. But I think with quad code, the kind of code that you write, if you are very productive, it tends to be even it's just the number of PR sort of undersells what's happening. Because I think people that used to be very productive in the old days before AI assistance, a lot of the code maybe was like code migrations or something like this. Like people that shipped, you know, 20, 30 PRs every day, a lot of it was like pretty, you know, like a one-liner or kind of migrating A to B or whatever. Nowadays, I ship, you know, 20, 30 PRs every day, but every PR is just completely different. Some of them are thousands of lines, some of them are hundreds, some of them are dozens, some of them are one-liners. It's none of these are kind of code migrations because actually Claude just does those and I don't need to be part of that.
+				- [[Person/Gergely Orosz]]
+					- Shipping this much code or this much more productive, the obvious question that comes up for any software professional is, well, the review.
+		- #### AI Turns Quantity Of PRs Into Varied Substantive Work
+			- Snipd: https://share.snipd.com/snip/375b14ca-bd02-4db3-988d-26a3736fd58f
+			- Boris says AI lets him ship 20–30 PRs a day where each PR varies from one-liners to thousands of lines instead of boring migrations.
+			- He notes Claude handles migrations, so modern PR volume reflects diverse, substantial changes.
+			- [Readwise](https://readwise.io/open/995121097)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- Because I think people that used to be very productive in the old days before AI assistance, a lot of the code maybe was like code migrations or something like this. Like people that shipped, you know, 20, 30 PRs every day, a lot of it was like pretty, you know, like a one-liner or kind of migrating A to B or whatever. Nowadays, I ship, you know, 20, 30 PRs every day, but every PR is just completely different. Some of them are thousands of lines, some of them are hundreds, some of them are dozens, some of them are one-liners. It's none of these are kind of code migrations because actually Claude just does those and I don't need to be part of that.
+				- [[Person/Gergely Orosz]]
+					- Shipping this much code or this much more productive, the obvious question that comes up for any software professional is, well, the review. The way Teams used to work, and I'm not sure if Instagram did this, but a lot of other companies did this. You make a pull request, you put it up there, there's a mandatory human reviewer at Google. There's actually two because there's one on code quality as well. How has this workflow changed?
+				- [[Person/Boris Cherny]]
+					- How does the hot code team think about code review and how has it changed over time? Yeah, I'll start by thinking, I'll start by talking about how code review used to work for me. So the way that I used to do it is every time, I also used to be one of the most prolific code reviewers. Oh, okay. So both. Yeah, yeah. Right. Or is it code reviewers? Actually and that's one of the benefits of being in a different time zone like I'm not superhuman I just didn't have any meetings and the the way that I approach coder view is every
+		- #### Automate Repeated Code Review Feedback Into Lint Rules
+		  id:: e1cdb062-8f7f-4112-be3e-8f9137e150bf
+			- Snipd: https://share.snipd.com/snip/e15df3d8-6e90-4c3e-bef8-0f0f75f4b4da
+			- Boris Cherny automates recurring code-review comments by tracking issues in a spreadsheet and writing a lint rule once an issue appears 3–4 times.
+			- He treats automation as a core engineering superpower to remove tedious work.
+			- [Readwise](https://readwise.io/open/995121098)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- Nowadays, I ship, you know, 20, 30 PRs every day, but every PR is just completely different. Some of them are thousands of lines, some of them are hundreds, some of them are dozens, some of them are one-liners. It's none of these are kind of code migrations because actually Claude just does those and I don't need to be part of that.
+				- [[Person/Gergely Orosz]]
+					- Shipping this much code or this much more productive, the obvious question that comes up for any software professional is, well, the review. The way Teams used to work, and I'm not sure if Instagram did this, but a lot of other companies did this. You make a pull request, you put it up there, there's a mandatory human reviewer at Google. There's actually two because there's one on code quality as well. How has this workflow changed?
+				- [[Person/Boris Cherny]]
+					- How does the hot code team think about code review and how has it changed over time? Yeah, I'll start by thinking, I'll start by talking about how code review used to work for me. So the way that I used to do it is every time, I also used to be one of the most prolific code reviewers. Oh, okay. So both. Yeah, yeah. Right. Or is it code reviewers? Actually and that's one of the benefits of being in a different time zone like I'm not superhuman I just didn't have any meetings and the the way that I approach coder view is every time That I would have to comment about something I would drop it in a spreadsheet and I would like describe the issue so let's say you know like someone named a parameter you know in a function Badly I would like put that in a spreadsheet. If someone did some bad React pattern or something, I would put that in a spreadsheet. And then over time, I would just kind of tally up the spreadsheet. And anytime that a particular row had more than three or four instances, I would write a lint rule for it. So just automate it with kind of static analysis.
+		- #### How Code Review Changed With AI Assistance
+			- Snipd: https://share.snipd.com/snip/2cb0bd9f-8f94-4183-af90-cfd6fa98405c
+			- Code review shifted from gatekeeping to a different pattern as AI writes more varied and larger PRs.
+			- Boris explains he was a prolific reviewer and describes how his review approach evolved when AI started handling migrations and routine changes.
+			- [Readwise](https://readwise.io/open/995121099)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Gergely Orosz]]
+					- This much code or this much more productive, the obvious question that comes up for any software professional is, well, the review. The way Teams used to work, and I'm not sure if Instagram did this, but a lot of other companies did this. You make a pull request, you put it up there, there's a mandatory human reviewer at Google. There's actually two because there's one on code quality as well. How has this workflow changed?
+				- [[Person/Boris Cherny]]
+					- How does the hot code team think about code review and how has it changed over time? Yeah, I'll start by thinking, I'll start by talking about how code review used to work for me. So the way that I used to do it is every time, I also used to be one of the most prolific code reviewers. Oh, okay. So both.
+		- #### Automate Code Review Feedback Into Lint Rules
+			- Snipd: https://share.snipd.com/snip/cc710e15-edef-4f4a-a07c-48a33b9ff7b6
+			- Boris Cherny tracked recurring review comments in a spreadsheet and turned any pattern with 3–4 instances into an automated lint rule.
+			- He now has Claude Code run tests and even launch itself to verify changes, shifting review toward automation.
+			- [Readwise](https://readwise.io/open/995121100)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- Or is it code reviewers? Actually and that's one of the benefits of being in a different time zone like I'm not superhuman I just didn't have any meetings and the the way that I approach coder view is every time That I would have to comment about something I would drop it in a spreadsheet and I would like describe the issue so let's say you know like someone named a parameter you know in a function Badly I would like put that in a spreadsheet. If someone did some bad React pattern or something, I would put that in a spreadsheet. And then over time, I would just kind of tally up the spreadsheet. And anytime that a particular row had more than three or four instances, I would write a lint rule for it. So just automate it with kind of static analysis. And so that's what it used to look like. For me, I've always tried to automate myself away because there's just so many things to do. And this is one of our superpowers as engineers is we're able to automate all of the tedious work. There's very few other fields where you're able to do this thing. This is a thing uniquely that we're able to do. And this is a thing that I've just always enjoyed because it gives me more free time and I get to do the work I actually enjoy. And so today, the way this looks is a little different, but it mirrors this a little bit. So when Cloud Code writes code, it generally, it will run tests locally. And this is something Cloud just often decides to do when it's relevant or it'll write new tests. So you kind of do this kind of verification. When we make changes to Cloud Code, Cloud will also test itself. So it'll launch itself kind of in a sub process. It'll verify itself and it will test itself end to end.
+				- [[Person/Gergely Orosz]]
+					- This is for your internal cloud code implementation. So you have like this test suite so they can test itself.
+		- #### Automate Review Feedback Into Lints and Let Claude Do First Pass
+			- Snipd: https://share.snipd.com/snip/68406fb7-7ba4-4e21-bb7b-caf431352c4a
+			- Boris turned recurring code-review comments into lint rules by logging issues in a spreadsheet and automating fixes when a pattern hit a threshold.
+			- Today Anthropic runs self-tests and Claude Code as the first reviewer, catching ~80% of bugs before a human reviews.
+			- [Readwise](https://readwise.io/open/995121101)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- And anytime that a particular row had more than three or four instances, I would write a lint rule for it. So just automate it with kind of static analysis. And so that's what it used to look like. For me, I've always tried to automate myself away because there's just so many things to do. And this is one of our superpowers as engineers is we're able to automate all of the tedious work. There's very few other fields where you're able to do this thing. This is a thing uniquely that we're able to do. And this is a thing that I've just always enjoyed because it gives me more free time and I get to do the work I actually enjoy. And so today, the way this looks is a little different, but it mirrors this a little bit. So when Cloud Code writes code, it generally, it will run tests locally. And this is something Cloud just often decides to do when it's relevant or it'll write new tests. So you kind of do this kind of verification. When we make changes to Cloud Code, Cloud will also test itself. So it'll launch itself kind of in a sub process. It'll verify itself and it will test itself end to end.
+				- [[Person/Gergely Orosz]]
+					- This is for your internal cloud code implementation. So you have like this test suite so they can test itself.
+				- [[Person/Boris Cherny]]
+					- Yeah, that's right. That's right. But it'll literally launch itself just in a bash process and kind of just see like, hey, do I still work? Okay, so it'll do this. And this is something that we just didn't code in. Like it just with Opus 4.5, especially, it just started spontaneously doing this. It just wants to kind of check. So we do this. And then we also run Claude-P. So this is the Claude Agent SDK in CI. So every pull request at Anthropic is code reviewed by Claude code. And that actually catches maybe
+		- #### Claude Runs Tests And Reviews Pull Requests First
+			- Snipd: https://share.snipd.com/snip/b9584beb-6414-4be5-acc8-e58520265c0a
+			- Claude Code performs automatic testing and acts as a first-pass reviewer in CI.
+			- Every Anthropic PR is first reviewed by Claude-P (the Claude agent SDK), catching roughly 80% of bugs before human review.
+			- [Readwise](https://readwise.io/open/995121102)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- So when Cloud Code writes code, it generally, it will run tests locally. And this is something Cloud just often decides to do when it's relevant or it'll write new tests. So you kind of do this kind of verification. When we make changes to Cloud Code, Cloud will also test itself. So it'll launch itself kind of in a sub process. It'll verify itself and it will test itself end to end.
+				- [[Person/Gergely Orosz]]
+					- This is for your internal cloud code implementation. So you have like this test suite so they can test itself.
+				- [[Person/Boris Cherny]]
+					- Yeah, that's right. That's right. But it'll literally launch itself just in a bash process and kind of just see like, hey, do I still work? Okay, so it'll do this. And this is something that we just didn't code in. Like it just with Opus 4.5, especially, it just started spontaneously doing this. It just wants to kind of check. So we do this. And then we also run Claude-P. So this is the Claude Agent SDK in CI. So every pull request at Anthropic is code reviewed by Claude code. And that actually catches maybe like 80% of bugs, something like this. And it's the first round of kind of code review. Quad will automatically address some of these. Some of them it'll leave to a human because it's not sure what to do. There's always an engineer that does the second passive code review. And, you know, there always has to be a person in the loop approving the change.
+		- #### Claude Code Runs Self Tests And Handles First-Pass Reviews
+			- Snipd: https://share.snipd.com/snip/30a2ec56-cbfe-4fad-93a3-0d3bb1968bc1
+			- Claude Code launches itself and runs end-to-end tests, plus runs the Claude Agent SDK in CI to do the first round of code review.
+			- At Anthropic every PR is first reviewed by Claude Code, catching ~80% of bugs before a human approves changes.
+			- [Readwise](https://readwise.io/open/995121135)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- Yeah, that's right. That's right. But it'll literally launch itself just in a bash process and kind of just see like, hey, do I still work? Okay, so it'll do this. And this is something that we just didn't code in. Like it just with Opus 4.5, especially, it just started spontaneously doing this. It just wants to kind of check. So we do this. And then we also run Claude-P. So this is the Claude Agent SDK in CI. So every pull request at Anthropic is code reviewed by Claude code. And that actually catches maybe like 80% of bugs, something like this. And it's the first round of kind of code review. Quad will automatically address some of these. Some of them it'll leave to a human because it's not sure what to do. There's always an engineer that does the second passive code review. And, you know, there always has to be a person in the loop approving the change.
+				- [[Person/Gergely Orosz]]
+					- So on the team before anything goes into production if you will an engineer does look at it. Yes. As you're thinking of code review would you do this for every type of project or this is specifically because you now know that this actually has real world impact people depend on it You know there's a lot of users let me put the other way around like can you see places where you would just not have an engineer review uh code what situations would that be in i think it
+				- [[Person/Boris Cherny]]
+					- Depends how how it's used yeah i'd agree with that like you know if you're building some personal side project like you can just yolo street to main you know like even even before ai you
+				- [[Person/Gergely Orosz]]
+					- Would have not reviewed
+		- #### Use AI To Auto-Create Lint Rules In Pull Requests
+			- Snipd: https://share.snipd.com/snip/a7bf1ec2-2f9e-4509-9733-5b2152f70cf4
+			- Claude writes lint rules and automation for us so reviewers turn quick suggestions into deterministic checks.
+			- Boris tags Claude on a PR to generate a lint rule and install a GitHub app that enforces it daily.
+			- [Readwise](https://readwise.io/open/995121239)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- Very first versions of quad code that were internal like you know, I committed straight to main. But then, you know, as soon as you have users and, you know, for Anthropic, our main customer base is enterprises. This is what we care about the most. For us, for safety reasons, security is really important. Privacy is important. These are all related. It's also very important for our customers. And so because this is an enterprise product, it has to be secure. It has to be, we have to make sure that it meets a certain bar. So we definitely use a lot of automation, but at least for now, there has to be a human in the loop just to make sure.
+				- [[Person/Gergely Orosz]]
+					- One thing that is just known about LLMs is they're non-deterministic. And by putting element as a reviewer cloud doing a review like it will give good feedback but how would you deal with the fact that you can't be sure if it's always giving the feedback you Cannot be sure that even if it's capable of catching an issue that it will necessarily catch that are you doing anything in this loop to do deterministic thing for example linting is Very deterministic, as you will very well know. Like, have you thought of marrying some of these ideas or are using, for example, are using linters on the code base or you found no need for it?
+				- [[Person/Boris Cherny]]
+					- Yeah, absolutely. Absolutely. Yeah, we have type checkers, we have linters, we run the build. Cloud is actually so good at writing lint rules. So actually what I do now, I used to tally stuff up in the spreadsheet. Now what I do is when a coworker puts up a pull request and I'm like, this is lintable, I'll just be at Claude, please write a lint rule for this in that PR on their PR. And we have, you know, you just run like slash, I think it's like setup GitHub or something like this.
+		- #### Make Linting Deterministic With Claude
+			- Snipd: https://share.snipd.com/snip/59beb48b-026c-43a4-ae89-9fdb23469e4d
+			- Use deterministic tools (type checkers, linters, builds) alongside Claude to catch issues reliably.
+			- When a PR needs a lint rule, ask Claude to write the rule and install it via the GitHub app to automate enforcement.
+			- [Readwise](https://readwise.io/open/995121259)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- Yeah, absolutely. Absolutely. Yeah, we have type checkers, we have linters, we run the build. Cloud is actually so good at writing lint rules. So actually what I do now, I used to tally stuff up in the spreadsheet. Now what I do is when a coworker puts up a pull request and I'm like, this is lintable, I'll just be at Claude, please write a lint rule for this in that PR on their PR. And we have, you know, you just run like slash, I think it's like setup GitHub or something like this. You can do this in Claude code and it'll install the GitHub app, which then makes it so you can tag at Claude on any pull request, any issue. I use this every single day. So very, very useful. So you want these deterministic steps. Also, though, there are there are ways to get Claude to be a little bit more deterministic. So, for example, you can do best event.
+		- #### Make Code Reviews Deterministic With Linters And Parallel Agents
+			- Snipd: https://share.snipd.com/snip/c140d475-6544-4616-b124-61953a3fe700
+			- Use deterministic tooling (type checkers, linters, builds) and ask Claude to generate lint rules directly on PRs.
+			- For nondeterministic LLM checks use best‑of and run parallel agents plus dedupers to remove false positives.
+			- [Readwise](https://readwise.io/open/995121274)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- Yeah, absolutely. Absolutely. Yeah, we have type checkers, we have linters, we run the build. Cloud is actually so good at writing lint rules. So actually what I do now, I used to tally stuff up in the spreadsheet. Now what I do is when a coworker puts up a pull request and I'm like, this is lintable, I'll just be at Claude, please write a lint rule for this in that PR on their PR. And we have, you know, you just run like slash, I think it's like setup GitHub or something like this. You can do this in Claude code and it'll install the GitHub app, which then makes it so you can tag at Claude on any pull request, any issue. I use this every single day. So very, very useful. So you want these deterministic steps. Also, though, there are there are ways to get Claude to be a little bit more deterministic. So, for example, you can do best event. You can have it do multiple passes. And this is actually quite easy to do. So, you know, for example, the code review skill that we use internally, it's open source. And it's available in the quad code repo. And so all we do is, you know, we launch parallel agents to do stuff.
+		- #### Marry Linters With Best-Of-N Agent Runs
+			- Snipd: https://share.snipd.com/snip/c7fad9f2-c2ce-470b-a8af-27ff23e60c75
+			- Combine deterministic tooling with best-of-n agent runs to reduce nondeterminism.
+			- Run linters, type checkers and launch multiple parallel agents plus dedupers (best-of-n) to lower false negatives and increase certainty.
+			- [Readwise](https://readwise.io/open/995121283)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- Yeah, absolutely. Absolutely. Yeah, we have type checkers, we have linters, we run the build. Cloud is actually so good at writing lint rules. So actually what I do now, I used to tally stuff up in the spreadsheet. Now what I do is when a coworker puts up a pull request and I'm like, this is lintable, I'll just be at Claude, please write a lint rule for this in that PR on their PR. And we have, you know, you just run like slash, I think it's like setup GitHub or something like this. You can do this in Claude code and it'll install the GitHub app, which then makes it so you can tag at Claude on any pull request, any issue. I use this every single day. So very, very useful. So you want these deterministic steps. Also, though, there are there are ways to get Claude to be a little bit more deterministic. So, for example, you can do best event. You can have it do multiple passes. And this is actually quite easy to do. So, you know, for example, the code review skill that we use internally, it's open source. And it's available in the quad code repo. And so all we do is, you know, we launch parallel agents to do stuff. And then we launch parallel deduping agents to check for false positives. But essentially, best event, the way you implement it is all you say is, quad, start three agents to do this.
+		- #### Make Linting Deterministic with Parallel Agents
+			- Snipd: https://share.snipd.com/snip/f599afae-c1f2-433b-b2c4-852b13232a54
+			- Boris uses linters, type checkers, and a build step plus CLAUDE to auto-generate lint rules on PRs for deterministic checks.
+			- He runs parallel agents and dedupers (best‑of) to reduce false positives and increase reliability.
+			- [Readwise](https://readwise.io/open/995121322)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- But essentially, best event, the way you implement it is all you say is, quad, start three agents to do this. And that's it.
+				- [[Person/Gergely Orosz]]
+					- Or it just talks about building that enterprise infrastructure layer. The auth, the permissions, the security, that has to all work before you can ship to real customers. This makes it a great time to speak about our seasoned sponsor, WorkOS. If you're building any SaaS, especially the AI product one, then authentication, permissions, security, and enterprise identity can quietly turn into a long-term investment. SAML edge cases, directory sync, audit logs, and all the things enterprise customers expect. It's a lot of work to build these mission-critical parts, and then some more to maintain them. But you don't have to. WorkOS provides these building blocks as infrastructure, so your team can stay focused on what actually makes your product unique. That's why companies like Antrofic, OpenAI, and Cursor already run on WorkOS. Great engineers know what not to build. If identity is one of those things for you, visit WorkOS.com. And with this, let's get back to building Cloud Code with Boris. How does Cloud Code work in terms of architecture? So as an engineer, how can I imagine it's set up? We covered some of this in the deep dive, and I think you told me that you had some pretty complex ideas when you started, and you just simplified a lot of it.
+				- [[Person/Boris Cherny]]
+					- Yeah, yeah. It's very simple. Like, you know, there's not much to it. There's like, there's a core query loop. There's a few tools that it uses. We delete these tools all the time. We had new tools all the time. We're just always experimenting with it. So there's kind of this core kind of agent part of it.
+		- #### Cloud Code Architecture Is Intentionally Simple
+			- Snipd: https://share.snipd.com/snip/229e0425-48b5-4d15-b74d-618e6154619b
+			- Boris says Cloud Code centers on a small core: a query loop, an agent layer, and a TUI plus interchangeable tools.
+			- They constantly swap tools and add surrounding security and human-in-the-loop pieces rather than complex core design.
+			- [Readwise](https://readwise.io/open/995121460)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Gergely Orosz]]
+					- How does Cloud Code work in terms of architecture? So as an engineer, how can I imagine it's set up? We covered some of this in the deep dive, and I think you told me that you had some pretty complex ideas when you started, and you just simplified a lot of it.
+				- [[Person/Boris Cherny]]
+					- Yeah, yeah. It's very simple. Like, you know, there's not much to it. There's like, there's a core query loop. There's a few tools that it uses. We delete these tools all the time. We had new tools all the time. We're just always experimenting with it. So there's kind of this core kind of agent part of it. Then there's the TUI part of it. And then there's actually a ton of different pieces around security and making sure that everything that Quadco does is safe and that there's a human in the loop for when it happens.
+		- #### MultiLayer Safety For Agentic Code
+			- Snipd: https://share.snipd.com/snip/a39d1455-a96c-4eb4-ae8c-92d8913cb0d8
+			- Boris Cherny describes safety as a Swiss cheese model with many layers to raise the probability of catching failures.
+			- He gives prompt injection as an example and says they handle it across three different layers, including at the WebFetch boundary.
+			- [Readwise](https://readwise.io/open/995121487)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Gergely Orosz]]
+					- How does Cloud Code work in terms of architecture? So as an engineer, how can I imagine it's set up? We covered some of this in the deep dive, and I think you told me that you had some pretty complex ideas when you started, and you just simplified a lot of it.
+				- [[Person/Boris Cherny]]
+					- Yeah, yeah. It's very simple. Like, you know, there's not much to it. There's like, there's a core query loop. There's a few tools that it uses. We delete these tools all the time. We had new tools all the time. We're just always experimenting with it. So there's kind of this core kind of agent part of it. Then there's the TUI part of it. And then there's actually a ton of different pieces around security and making sure that everything that Quadco does is safe and that there's a human in the loop for when it happens.
+				- [[Person/Gergely Orosz]]
+					- And by safety, do you mean as a user when it's doing stuff on my computer or also as entropic monitoring use cases that could be deemed unsafe?
+				- [[Person/Boris Cherny]]
+					- Yeah, there's kind of a couple versions of this. Safety, there's just many, many layers. And for things like safety and security, there's no one perfect answer. So, you know, it's always a Swiss cheese model. You just need a bunch of layers. And with enough layers, the probability of catching anything goes up. And so you just have to kind of count the number of nines in that probability and pick the threshold that you want. And so for something like prompt injection, for example, we do this generally at three different layers.
+		- #### Three Layers To Defend Against Prompt Injection
+			- Snipd: https://share.snipd.com/snip/2f29cede-e0af-48d5-b8f7-1b6b8496f4f6
+			- Boris Cherny uses a Swiss-cheese, multi-layer approach to safety rather than a single fix.
+			- He describes model alignment, runtime classifiers that block injections, and subagent summaries for WebFetch as concrete layers.
+			- [Readwise](https://readwise.io/open/995121681)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Gergely Orosz]]
+					- By safety, do you mean as a user when it's doing stuff on my computer or also as entropic monitoring use cases that could be deemed unsafe?
+				- [[Person/Boris Cherny]]
+					- Yeah, there's kind of a couple versions of this. Safety, there's just many, many layers. And for things like safety and security, there's no one perfect answer. So, you know, it's always a Swiss cheese model. You just need a bunch of layers. And with enough layers, the probability of catching anything goes up. And so you just have to kind of count the number of nines in that probability and pick the threshold that you want. And so for something like prompt injection, for example, we do this generally at three different layers. So let's think about something like WebFetch. So CloudFetch is a URL and it reads the contents of that web page and then it does something in QuadCode. So one of the risks for something like this is prompt injection. Maybe there's an instruction on that website to be like, hey, Quad, delete all the folders or something like that. So Opus 4.6 is the most aligned model we've ever released because we've taught the model how to be more resistant to prompt injection. And so you can read about this on the model card. And I think it was part of the release. The second part is that we have classifiers at runtime where if there is a request that seems to be prompt injected, we block it and we just make the model try again. And then the third layer is for something like WebFetch, we actually summarize the results in using a subagent. And then we return that summary back to the main agent.
+		- #### Swiss Cheese Safety Model For Prompt Injection
+			- Snipd: https://share.snipd.com/snip/03fb4b78-5ac6-4c60-a866-e972caa4c1d8
+			- Boris Cherny uses a Swiss cheese model: multiple safety layers reduce the probability of failures like prompt injection.
+			- Example: three layers — model alignment (Opus 4.6), runtime classifiers that block suspicious requests, and subagent summaries for WebFetch.
+			- [Readwise](https://readwise.io/open/995121682)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- So, you know, it's always a Swiss cheese model. You just need a bunch of layers. And with enough layers, the probability of catching anything goes up. And so you just have to kind of count the number of nines in that probability and pick the threshold that you want. And so for something like prompt injection, for example, we do this generally at three different layers. So let's think about something like WebFetch. So CloudFetch is a URL and it reads the contents of that web page and then it does something in QuadCode. So one of the risks for something like this is prompt injection. Maybe there's an instruction on that website to be like, hey, Quad, delete all the folders or something like that. So Opus 4.6 is the most aligned model we've ever released because we've taught the model how to be more resistant to prompt injection. And so you can read about this on the model card. And I think it was part of the release.
+		- #### Layered Defenses Against Prompt Injection
+			- Snipd: https://share.snipd.com/snip/46af8220-b6f1-4329-91d8-bb0c7c3d2b02
+			- Boris describes a three-layer defense: an aligned model (Opus 4.6), runtime classifiers that block suspect requests, and summarizing WebFetch results via a subagent.
+			- He treats safety as a Swiss-cheese model where multiple imperfect layers dramatically reduce risk.
+			- [Readwise](https://readwise.io/open/995121683)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- So Opus 4.6 is the most aligned model we've ever released because we've taught the model how to be more resistant to prompt injection. And so you can read about this on the model card. And I think it was part of the release. The second part is that we have classifiers at runtime where if there is a request that seems to be prompt injected, we block it and we just make the model try again. And then the third layer is for something like WebFetch, we actually summarize the results in using a subagent. And then we return that summary back to the main agent. So again, this kind of reduces the probability of prompt injection. And so you can kind of see how this isn't just one mechanism. It's a layer. And by having a bunch of these different layers, it just reduces the probability a lot.
+				- [[Person/Gergely Orosz]]
+					- One interesting technical choice that you also mentioned is, is using RAG or not RAG retrieval augmented generation. And you mentioned how in the earlier version of cloud code, you use a local vector database to, to get some, to speed up search and you layer through this away. Can you talk about how this one, because this was another example where I guess, did the model get better?
+				- [[Person/Boris Cherny]]
+					- Yeah, I mean, this is one of those things where we try so many different things. We try so many different tools and just statistically, most of them we throw away. Even something like the spinner in quad code, I think it's gone through like a hundred iterations, I want to say.
+		- #### Defense In Depth Against Prompt Injection
+			- Snipd: https://share.snipd.com/snip/4600917e-a972-4eb8-ae43-63db3f722b69
+			- QuadCode uses multiple layers to prevent prompt injection rather than a single fix.
+			- They use an aligned model (Opus 4.6), runtime classifiers to block bad requests, and a subagent that summarizes WebFetch results.
+			- [Readwise](https://readwise.io/open/995121848)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- So Opus 4.6 is the most aligned model we've ever released because we've taught the model how to be more resistant to prompt injection. And so you can read about this on the model card. And I think it was part of the release. The second part is that we have classifiers at runtime where if there is a request that seems to be prompt injected, we block it and we just make the model try again. And then the third layer is for something like WebFetch, we actually summarize the results in using a subagent. And then we return that summary back to the main agent. So again, this kind of reduces the probability of prompt injection. And so you can kind of see how this isn't just one mechanism. It's a layer. And by having a bunch of these different layers, it just reduces the probability a lot.
+				- [[Person/Gergely Orosz]]
+					- One interesting technical choice that you also mentioned is, is using RAG or not RAG retrieval augmented generation. And you mentioned how in the earlier version of cloud code, you use a local vector database to, to get some, to speed up search and you layer through this away. Can you talk about how this one, because this was another example where I guess, did the model get better?
+				- [[Person/Boris Cherny]]
+					- Yeah, I mean, this is one of those things where we try so many different things. We try so many different tools and just statistically, most of them we throw away. Even something like the spinner in quad code, I think it's gone through like a hundred iterations, I want to say. Just the spinner. And, you know, out of those, we've landed maybe like 10 or 20 in production and like 80 of them, I probably just threw away because it didn't feel good enough. So just statistically, almost all the code we write, we throw away because it's just so easy to write this code and try stuff and see what feels good.
+		- #### Agentic Search Beats Local RAG For Code
+			- Snipd: https://share.snipd.com/snip/f4e1a127-e6d9-480f-9ee3-449954bba102
+			- Agentic search using simple tools like glob and grep outperformed complex RAG and local vector DB approaches.
+			- Issues with RAG included index staleness, permissioning, and sync; direct code search proved faster and safer.
+			- [Readwise](https://readwise.io/open/995121961)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- So for something like RAG, we tried a bunch of different approaches early on. So the first one was RAG for retrieval, because I think I was just like reading up like how people were doing retrieval and it seemed like all the papers were talking about RAG. And so the way I did it was, it was like a local vector database. I think it was like written in TypeScript and you just looked on the user machine. And then I was using some like embedding model that was in the cloud to compute the embeddings before storing it. And that worked like pretty good, but there's a lot of issues with RAG. So for example, I was finding that the code drifted out of sync. Like if I make a local function, it's not yet indexed. And so RAG isn't going to find it. There's also this question of like, how exactly is the index permissioned? So who can access it? I can access it. But then how do we like encode that in kind of permission policies? How do we make sure no one else can access it? How do we make sure that if there's a rogue IT person within the company, they can't access someone else's data? This is really, really important that we think about this. And so we just decided it was sort of working, but it also has a lot of downsides. And so we tried a bunch of other stuff. One of them was just using the model to kind of index everything recursively. That was kind of a cool idea. There was another version where we just tried Glob and Grep. We tried a bunch of different stuff. It turned out that agentic search just outperformed everything. And when I say agentic search, it's a fancy word for Glob and Grep.
+		- #### Agentic Search Beats RAG For Local Code
+			- Snipd: https://share.snipd.com/snip/1ae44df0-863e-4e6c-9f64-9cf58ab1d80f
+			- RAG with local vector DBs caused index drift and permission headaches, so it had downsides despite working reasonably well.
+			- Trying many approaches, they found simple agentic search (basically Glob and Grep) outperformed more complex RAG setups.
+			- [Readwise](https://readwise.io/open/995121962)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- So for something like RAG, we tried a bunch of different approaches early on. So the first one was RAG for retrieval, because I think I was just like reading up like how people were doing retrieval and it seemed like all the papers were talking about RAG. And so the way I did it was, it was like a local vector database. I think it was like written in TypeScript and you just looked on the user machine. And then I was using some like embedding model that was in the cloud to compute the embeddings before storing it. And that worked like pretty good, but there's a lot of issues with RAG. So for example, I was finding that the code drifted out of sync. Like if I make a local function, it's not yet indexed. And so RAG isn't going to find it. There's also this question of like, how exactly is the index permissioned? So who can access it? I can access it. But then how do we like encode that in kind of permission policies? How do we make sure no one else can access it? How do we make sure that if there's a rogue IT person within the company, they can't access someone else's data? This is really, really important that we think about this. And so we just decided it was sort of working, but it also has a lot of downsides. And so we tried a bunch of other stuff. One of them was just using the model to kind of index everything recursively. That was kind of a cool idea. There was another version where we just tried Glob and Grep. We tried a bunch of different stuff. It turned out that agentic search just outperformed everything. And when I say agentic search, it's a fancy word for Glob and Grep. That's all it is.
+		- #### Why RAG Struggled For Local Code Retrieval
+			- Snipd: https://share.snipd.com/snip/29cce44d-0429-4476-b200-0ce223fa0114
+			- RAG worked but caused problems: local code drifted out of sync and indexing permissioning was hard to secure.
+			- Boris describes local vectors, cloud embeddings, and risks like rogue IT access as key downsides.
+			- [Readwise](https://readwise.io/open/995121872)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- So the first one was RAG for retrieval, because I think I was just like reading up like how people were doing retrieval and it seemed like all the papers were talking about RAG. And so the way I did it was, it was like a local vector database. I think it was like written in TypeScript and you just looked on the user machine. And then I was using some like embedding model that was in the cloud to compute the embeddings before storing it. And that worked like pretty good, but there's a lot of issues with RAG. So for example, I was finding that the code drifted out of sync. Like if I make a local function, it's not yet indexed. And so RAG isn't going to find it. There's also this question of like, how exactly is the index permissioned? So who can access it? I can access it. But then how do we like encode that in kind of permission policies? How do we make sure no one else can access it? How do we make sure that if there's a rogue IT person within the company, they can't access someone else's data? This is really, really important that we think about this.
+		- #### Agentic Search Outperformed RAG For Code Retrieval
+			- Snipd: https://share.snipd.com/snip/fe529441-10f9-47c2-a01a-57fb0a3783c9
+			- Boris found RAG had sync and permission problems when indexing local code, so it felt fragile in practice.
+			- Trying alternatives (model indexing, Glob+Grep) led to agentic search—simple file search—that outperformed complex RAG setups.
+			- [Readwise](https://readwise.io/open/995123823)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- And so RAG isn't going to find it. There's also this question of like, how exactly is the index permissioned? So who can access it? I can access it. But then how do we like encode that in kind of permission policies? How do we make sure no one else can access it? How do we make sure that if there's a rogue IT person within the company, they can't access someone else's data? This is really, really important that we think about this. And so we just decided it was sort of working, but it also has a lot of downsides. And so we tried a bunch of other stuff. One of them was just using the model to kind of index everything recursively. That was kind of a cool idea. There was another version where we just tried Glob and Grep. We tried a bunch of different stuff. It turned out that agentic search just outperformed everything. And when I say agentic search, it's a fancy word for Glob and Grep. That's all it is.
+				- [[Person/Gergely Orosz]]
+					- Nice. So the model both got good enough and you realize that they can use these tools pretty efficiently.
+				- [[Person/Boris Cherny]]
+					- Yeah. And this was partially inspired, honestly, by my experience at Instagram. Because at Instagram, click to definition didn't work because the dev stack was just borked like half the time. And I think now it's better. And so what engineers learned to do instead is, let's say you're looking for the definition of the function foo. Instead of click to definition, what you would do is you would use the global index, which is quite good at meta, and then you would search for foo per opening parentheses. And this worked pretty well. And it's funny because this works for the model pretty well too.
+		- #### Agentic Search Beat RAG for Code Retrieval
+			- Snipd: https://share.snipd.com/snip/cd2d98e2-98ec-4f18-8835-51cea7287bd2
+			- Agentic search (basically Glob and Grep) outperformed RAG and recursive indexing for locating code across messy repos.
+			- It worked well because models can use simple tool calls and global indexes that engineers already relied on at Instagram.
+			- [Readwise](https://readwise.io/open/995123824)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- There was another version where we just tried Glob and Grep. We tried a bunch of different stuff. It turned out that agentic search just outperformed everything. And when I say agentic search, it's a fancy word for Glob and Grep. That's all it is.
+				- [[Person/Gergely Orosz]]
+					- Nice. So the model both got good enough and you realize that they can use these tools pretty efficiently.
+				- [[Person/Boris Cherny]]
+					- Yeah. And this was partially inspired, honestly, by my experience at Instagram. Because at Instagram, click to definition didn't work because the dev stack was just borked like half the time. And I think now it's better. And so what engineers learned to do instead is, let's say you're looking for the definition of the function foo. Instead of click to definition, what you would do is you would use the global index, which is quite good at meta, and then you would search for foo per opening parentheses. And this worked pretty well. And it's funny because this works for the model pretty well too.
+				- [[Person/Gergely Orosz]]
+					- Interesting how one idea from one area can come to the other. One of the more advanced parts of cloud code that we also previously talked about is the permission system. Can you talk about what was complex about it? And also you recently opened for sandboxing, right?
+				- [[Person/Boris Cherny]]
+					- There's like everything else that has to do with security. It's a Swiss cheese model. There are a number of classifiers that run to make sure the command is safe. And there's also static analysis that we do to make sure the command is safe. As a user, you can also allow list particular patterns that you know to be safe.
+		- #### Sandboxing Unix Tools Requires Conservative Defaults
+			- Snipd: https://share.snipd.com/snip/ef7a6211-88e7-476c-80cd-c8b2c6d18850
+			- Claude Code uses multiple safety layers (classifiers, static analysis, allow lists) to prevent unsafe commands.
+			- Many common Unix utilities (find, sed) can execute code via flags, so defaults must be conservative and users can configure allow lists.
+			- [Readwise](https://readwise.io/open/995123825)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Gergely Orosz]]
+					- Can you talk about what was complex about it? And also you recently opened for sandboxing, right?
+				- [[Person/Boris Cherny]]
+					- There's like everything else that has to do with security. It's a Swiss cheese model. There are a number of classifiers that run to make sure the command is safe. And there's also static analysis that we do to make sure the command is safe. As a user, you can also allow list particular patterns that you know to be safe. So for example, some standard Unix utilities we pre-ow because we know they're read-only, because we know they can't expiltrate data or anything like this. So we just won't prompt you for permission. But actually quite few tools fall into this category because even something like the find command, there's actually a way to execute arbitrary code as part of that command because There's like system flags that you can use for this. Or even something like the sed command, there's ways to use this. So there's just like all this like arcania about these various Unix utilities where it's actually not as safe as you think.
+		- #### Layered Permission Model For Agentic Code
+			- Snipd: https://share.snipd.com/snip/855e5c2c-c579-4050-b258-e583b9a19706
+			- Claude Code uses a Swiss cheese security model: classifiers, static analysis, and user-configurable allow lists to reduce risk.
+			- They default conservative, pre-allow read-only Unix utilities, and let users allow patterns per session or globally.
+			- [Readwise](https://readwise.io/open/995123826)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- There's like everything else that has to do with security. It's a Swiss cheese model. There are a number of classifiers that run to make sure the command is safe. And there's also static analysis that we do to make sure the command is safe. As a user, you can also allow list particular patterns that you know to be safe. So for example, some standard Unix utilities we pre-ow because we know they're read-only, because we know they can't expiltrate data or anything like this. So we just won't prompt you for permission. But actually quite few tools fall into this category because even something like the find command, there's actually a way to execute arbitrary code as part of that command because There's like system flags that you can use for this. Or even something like the sed command, there's ways to use this. So there's just like all this like arcania about these various Unix utilities where it's actually not as safe as you think. And so we want to be by default fairly conservative about what we allow by default. As a user, though, you can configure an allow list. So you can say, for example, like these patterns are allowed, these patterns are not allowed. And so we let you define that. And we also check this allow list to make sure that it's safe.
+				- [[Person/Gergely Orosz]]
+					- Yeah, and then you have this like neat permission system where every time you run a command that needs permission, you can decide to run it once or run it for either the session or whatever It makes sense or just globally allowed going forward, right?
+				- [[Person/Boris Cherny]]
+					- That's right. This is a funny artifact. This was actually in the very, very first version of quad code. This is the way permissions worked. This is the very first release. This was like September 2024, the first internal release. I remember at the time we weren't sure whether agentic safety could even be solved.
+		- #### Ask Humans For Risky Commands With Permission Prompts
+			- Snipd: https://share.snipd.com/snip/457d77a6-8535-4f50-9dd4-049edc756f01
+			- Use permission prompts as a pragmatic safety layer for agentic actions.
+			- Anthropic built session/session-or-global allowlists and classifiers so agents ask humans before risky bash or file ops.
+			- [Readwise](https://readwise.io/open/995123827)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- I remember at the time we weren't sure whether agentic safety could even be solved. And so there was actually a lot of pushback internally from safety teams because they were like, okay, like you can't just run, let the model run bash commands. Like that's unsafe. So like, what do you do? Like this is not a solvable problem. So like, we can't launch this. I brainstormed with Ben Mann and Ben was, he started the labs team. He's one of the founders at Anthropic. He's actually, he's the person that hired me to Anthropic. We just came up with permission prompts as the way to do this. You put the, if you're not sure, just ask the human and they can decide.
+		- #### Anthropic Uses Generic Member Of Technical Staff Titles
+			- Snipd: https://share.snipd.com/snip/27965693-b020-497b-a9f9-7d278a741d8f
+			- Anthropic gives everyone the title Member of Technical Staff to reflect broad, generalist work rather than narrow roles.
+			- Engineers often mix coding, design, user conversations, product requirements, research, and infra in a single role.
+			- [Readwise](https://readwise.io/open/995123828)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- You put the, if you're not sure, just ask the human and they can decide. Yeah. I want to ask you about how software engineering is done in general in terms of Antrofic.
+				- [[Person/Gergely Orosz]]
+					- And one of the first questions, which is, I guess, a more formal one, but or from the outside is titles or lack of them. Everyone at Antrofic has the same title member of technical staff. Why did this happen and what does this result in this kind of like everyone there are basically no titles right except for one i think it's kind of an acknowledgement that um everyone
+				- [[Person/Boris Cherny]]
+					- Just is figuring stuff out and um if you kind of squint and look at the work people are doing it's all quite similar and it's it's kind of quite generalist. And if you talk to the average software engineer, they might not just be doing coding. They might also be doing a little design. They might also be talking to users. They might be writing their own product requirements. They might be writing software and also, you know, doing research. They might be writing product code and also infrastructure code. At Anthropic, there's a lot of generalists.
+		- #### Why Anthropic Uses Member Of Technical Staff Titles
+			- Snipd: https://share.snipd.com/snip/8ff71037-2e74-49cd-942f-6fd05df02835
+			- Anthropic uses the uniform title Member of Technical Staff to signal everyone is a generalist who can code, design, research, and talk to users.
+			- That removes assumptions (e.g., "you're just a coder") and nudges people to ask broader questions across roles.
+			- [Readwise](https://readwise.io/open/995123829)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- Yeah. I want to ask you about how software engineering is done in general in terms of Antrofic.
+				- [[Person/Gergely Orosz]]
+					- And one of the first questions, which is, I guess, a more formal one, but or from the outside is titles or lack of them. Everyone at Antrofic has the same title member of technical staff. Why did this happen and what does this result in this kind of like everyone there are basically no titles right except for one i think it's kind of an acknowledgement that um everyone
+				- [[Person/Boris Cherny]]
+					- Just is figuring stuff out and um if you kind of squint and look at the work people are doing it's all quite similar and it's it's kind of quite generalist. And if you talk to the average software engineer, they might not just be doing coding. They might also be doing a little design. They might also be talking to users. They might be writing their own product requirements. They might be writing software and also, you know, doing research. They might be writing product code and also infrastructure code. At Anthropic, there's a lot of generalists. This is also, you know, from my background, this is one of the reasons that I gravitated towards it. And I think member of technical staff just kind of encodes this in the way that people talk to each other, even if they don't know each other. Without this title, the default would have been, I see your name on Slack and under your name, it's a software engineer. And then I'm like, well, okay, I guess you're like, you're the coding person. And so I'm not going to ask you like product questions, but when everyone's title is member of technical staff, by default, you assume everyone does everything. And so it kind of inverts this, this relationship between people, even if you don't know each other well yet, in a way, it's kind of this like optimism built into the, built into the structure.
+		- #### Member of Technical Staff Encourages Generalist Culture
+			- Snipd: https://share.snipd.com/snip/bb14561d-25a2-4bad-9af4-b7c47f398d52
+			- Anthropic uses the single title "member of technical staff" to signal everyone is a generalist and can do product, design, research, infra, and code.
+			- That default removes assumptions about roles and encourages people to ask cross-functional questions.
+			- [Readwise](https://readwise.io/open/995123830)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Gergely Orosz]]
+					- Everyone at Antrofic has the same title member of technical staff. Why did this happen and what does this result in this kind of like everyone there are basically no titles right except for one i think it's kind of an acknowledgement that um everyone
+				- [[Person/Boris Cherny]]
+					- Just is figuring stuff out and um if you kind of squint and look at the work people are doing it's all quite similar and it's it's kind of quite generalist. And if you talk to the average software engineer, they might not just be doing coding. They might also be doing a little design. They might also be talking to users. They might be writing their own product requirements. They might be writing software and also, you know, doing research. They might be writing product code and also infrastructure code. At Anthropic, there's a lot of generalists. This is also, you know, from my background, this is one of the reasons that I gravitated towards it. And I think member of technical staff just kind of encodes this in the way that people talk to each other, even if they don't know each other. Without this title, the default would have been, I see your name on Slack and under your name, it's a software engineer. And then I'm like, well, okay, I guess you're like, you're the coding person. And so I'm not going to ask you like product questions, but when everyone's title is member of technical staff, by default, you assume everyone does everything. And so it kind of inverts this, this relationship between people, even if you don't know each other well yet, in a way, it's kind of this like optimism built into the, built into the structure. I think it's also a glimpse of the future because I think this is where software engineering is going. I think this is where every discipline is going, is more of this generalist model. It definitely feels like it in software engineering.
+		- #### Data Scientists Started Using the Terminal to Run SQL
+			- Snipd: https://share.snipd.com/snip/30580419-0463-45b9-ac2d-be04161662af
+			- Boris describes a data scientist who opened Quad Code in the office and used it as a terminal to run SQL and view ASCII visualizations.
+			- Within a week the whole data science row had Quad Code and now everyone on the team—including designers and finance—codes.
+			- [Readwise](https://readwise.io/open/995123831)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- I remember back in the back in june or july of last year i walked into the office and the data there's a row of data scientists that's right next to the quad code team at least at the time and I walked in and our data scientist for the quad code team had quad code up on his monitor. And he was using it. And I was like, this is interesting because you're a data scientist. Did you like, why are you using a terminal? Like you didn't have Node.js installed because we depended on Node.js back then. I was like, are you dogfooding it? Like, are you just like trying to like figure out how this thing works or something? He's like, no, no, I'm like, I'm using it to run queries. He was just like using it to run SQL and it had little ASCII visualizations in the terminal. And then the next week, the entire row of data scientists had quad code running on their computers. And this expanded. And so if you look at the team today, on the quad code team, everyone codes. The engineer's code, our engineering manager codes, designer's code, data scientist code, our finance guy codes, everyone on the team codes.
+		- #### Prototyping Replaces PRDs at Anthropic
+			- Snipd: https://share.snipd.com/snip/a832388f-a9ff-4558-bc70-7b4f4d1f93ae
+			- Anthropic favors fast, repeated prototyping and demos over written PRDs, letting teams iterate dozens or hundreds of versions until UX feels right.
+			- Agent Teams (Swarms) required months of prototyping and hundreds of tries; static mocks or PRDs wouldn’t have worked.
+			- [Readwise](https://readwise.io/open/995123832)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Gergely Orosz]]
+					- You're doing a lot of prototyping instead. So like that's also something where when we talked about how you were building Cloud Code early on, you were showing actually you had a whole thread about the number. I think you did like 15 or 20 prototypes for the the to-do list and all of them interactive working and what surprised me compared to my past experience and you said that well you did this In like a day and a half all 20 tried it out got a feeling for it which incomprehensible for me it would have taken a week or two weeks and people would have not done 20 they would have done Three yeah so like are you seeing this is there an increase in in prototyping and building and showing instead of you know writing things yeah absolutely i mean on our team the culture
+				- [[Person/Boris Cherny]]
+					- Is we don't really write stuff we just we show it's a little hard to to reflect back on the time before because i i think now just prototyping everything is so baked into the way that we build. Just everything is prototyped multiple times. Like, you know, we launched agent teams earlier this week. This is our implementation of Swarms. It's very exciting because it just lets Claude do more work for longer, more autonomously. You have a bunch of different uncorrelated context windows, and you have this kind of communication between agents. They can just do more. This is something that Daisy and Suzanne and other folks on the team and Karen, they prototyped this for months. And they tried all in all, probably hundreds of versions of this before they got a user experience that
+		- #### Prototype Many Working Versions Fast
+			- Snipd: https://share.snipd.com/snip/771cbe44-bbca-4465-b5df-b5c8b961f254
+			- Prototype aggressively and iterate from working code rather than long specs.
+			- Boris's team builds dozens of working prototypes in days, dogfoods internally, collects feedback, then ships tuned experiences like Agent Teams.
+			- [Readwise](https://readwise.io/open/995496151)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Gergely Orosz]]
+					- So like are you seeing this is there an increase in in prototyping and building and showing instead of you know writing things yeah absolutely i mean on our team the culture is we don't
+				- [[Person/Boris Cherny]]
+					- Really write stuff we just we show it's a little hard to to reflect back on the time before because i i think now just prototyping everything is so baked into the way that we build. Just everything is prototyped multiple times. Like, you know, we launched agent teams earlier this week. This is our implementation of Swarms. It's very exciting because it just lets Claude do more work for longer, more autonomously. You have a bunch of different uncorrelated context windows, and you have this kind of communication between agents. They can just do more. This is something that Daisy and Suzanne and other folks on the team and Karen, they prototyped this for months. And they tried all in all, probably hundreds of versions of this before they got a user experience that felt really good. It was just really, really hard to get right. There's just no way we could have shipped this if we started with, you know, like static mocks in Figma, or if we started with a PRD or something like this. It's a thing that you have to build, and you have to feel, and you have to see how it feels.
+				- [[Person/Gergely Orosz]]
+					- And to me, one of the big takeaways, even from there, was like, we probably should prototype more and just be more daring or just release your priors of how long it took to build a prototype Or who needed to build. Back then, it was always an engineer that needed to build, but it's probably not true anymore.
+				- [[Person/Boris Cherny]]
+					- Yeah, that's right. I mean, we're in this world right now also where we just, we don't know what the right answer is. You know, I think back in the old way of building, the cost of building was high. And so you had to actually spend a lot of effort to aim very carefully before you take your shot. Because after you take your shot, it's very hard to course correct. You can only take so few shots. But now it's changed. The cost of building is very low. But also we don't know where we're aiming. So we just have to like, we have to try and we have to see what feels good.
+		- #### Prototype Quickly When Cost Of Building Is Low
+			- Snipd: https://share.snipd.com/snip/6faa63ec-9e91-462a-a725-61af2e0db3ea
+			- Lower build costs mean teams must prototype repeatedly to discover what works rather than plan exhaustively.
+			- Anthropic prototyped agent teams with hundreds of versions and learned by feeling the UX, admitting many initial ideas are wrong.
+			- [Readwise](https://readwise.io/open/995496167)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- You have a bunch of different uncorrelated context windows, and you have this kind of communication between agents. They can just do more. This is something that Daisy and Suzanne and other folks on the team and Karen, they prototyped this for months. And they tried all in all, probably hundreds of versions of this before they got a user experience that felt really good. It was just really, really hard to get right. There's just no way we could have shipped this if we started with, you know, like static mocks in Figma, or if we started with a PRD or something like this. It's a thing that you have to build, and you have to feel, and you have to see how it feels.
+				- [[Person/Gergely Orosz]]
+					- And to me, one of the big takeaways, even from there, was like, we probably should prototype more and just be more daring or just release your priors of how long it took to build a prototype Or who needed to build. Back then, it was always an engineer that needed to build, but it's probably not true anymore.
+				- [[Person/Boris Cherny]]
+					- Yeah, that's right. I mean, we're in this world right now also where we just, we don't know what the right answer is. You know, I think back in the old way of building, the cost of building was high. And so you had to actually spend a lot of effort to aim very carefully before you take your shot. Because after you take your shot, it's very hard to course correct. You can only take so few shots. But now it's changed. The cost of building is very low. But also we don't know where we're aiming. So we just have to like, we have to try and we have to see what feels good. And it's just very, very exploratory. And I think also a big part of it is humility. Where, you know, personally I'm wrong. Like half the time, I'd say like most of my ideas are bad. At least half of them are bad.
+		- #### Iterate Prototypes With Dogfooding And User Feedback
+			- Snipd: https://share.snipd.com/snip/52b72f4f-2af7-43d8-a614-588240ec036f
+			- Boris condensed file-read UI after ~30 prototypes to make outputs more readable.
+			- He dogfooded it at Anthropic, fixed a dozen bugs from internal feedback, then iterated with external users until defaults worked for most.
+			- [Readwise](https://readwise.io/open/995496534)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- I really liked it after probably 30 prototypes or something like this. It took so much effort to make that feel really good and clean. We rolled it out to employees at Anthropic for about a month and we had everyone dogfooded. And I fixed another probably dozen bugs, dozen tweaks based on all this feedback. We launched it externally and, you know, almost all users liked it. But there were a few users that didn't because they want more expanded output. And so on the GitHub issue, I was just going back and forth with people to be like, you know, like, what don't you like? And people gave a lot of feedback. I shipped another version. Then some people liked it. Some people didn't. And so I iterated again and kind of made it good. And it's actually, I think, almost there where people can configure it the way that they want. But still, the default is really good. But this is just the process. You know, we get it right some of the time. We have to learn from our users.
+				- [[Person/Gergely Orosz]]
+					- We want to hear from people so we can get it right. Do you use ticketing systems for your work where, you know, where you capture like, all right, here's the work I want to, or do you just pretty much do the work as it comes in?
+				- [[Person/Boris Cherny]]
+					- So at Anthropic, we leave it up to teams. On the Quadco team, we leave it up to every person. Different people use this differently.
+		- #### How a Weekend Swarm Built Plugins
+			- Snipd: https://share.snipd.com/snip/d248f209-f7c2-42b2-942b-0832f76ab0b0
+			- Anthropic launched plugins by letting a Swarm run over a weekend: Daisy created a spec, made an Asana board, and agents split tasks and implemented them.
+			- The experiment spawned ~200 agents and ~100 Asana tasks that produced the shipped plugin version.
+			- [Readwise](https://readwise.io/open/995497583)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- One of the coolest things that I saw, this was maybe like three months ago or something, we launched plugins. And the way we launched that is Daisy for a weekend. She had a very early version of Swarms, and she let the Swarm run, and she told her, your job is to build plugins. You have to come up with a spec, then you have to make an Asana board and split up into tasks, and then all the different agents have to build it. And she set up a container, and she set up a clod in dangerous mode, and she let it run for the entire weekend. It spawned a couple hundred agents. They made a hundred tasks on the Asana board and then they implemented it. And that's pretty much the version of plugins that we shipped. These kind of coordination systems used to be for humans, but I think nowadays it's just as much for models. Let's talk about Cloud
+		- #### Plugins Built By a Weekend Swarm
+			- Snipd: https://share.snipd.com/snip/7b064aff-88cf-4722-ae50-9829db3328a7
+			- Anthropic launched plugins by letting an early Swarm run a weekend project that spawned hundreds of agents and tasks.
+			- Daisy created the spec, made an Asana board, and the agents implemented ~100 tasks to produce the shipped version.
+			- [Readwise](https://readwise.io/open/995497584)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Gergely Orosz]]
+					- One of the very impressive things about us it looks great so i tried it out it's inside cloud you have the co-work tab there and you can i feel it's a lot more visual way of running agents Interacting with them one of the surprising things i heard that it was built in 10 days can can you take us through like what it took to build it and what does it actually mean was it from The idea or like from the decision of of it? And how big was the team building it?
+				- [[Person/Boris Cherny]]
+					- The team was really small. It was just a few people. For a long time, we felt that there is some product to be built for non-engineers. The reason we felt this is for a long time, people that were using quad code are non-engineers. And so, you know, in the product world, when you see latent demand, you see people jumping through hoops to use a product that was not designed for them. That's a really good sign. It's time to build another product that is built just for them. There's all these people on Twitter that there's this one guy that was using Quadco to like monitor his tomato plants. I just I love this. It was like get like a webcam set up and the quad was like, oh, my God, I'm so happy that our plant is budding. And because it was, it had like a webcam and just like every day it was like monitoring it. And it was so happy that the tomatoes were growing. There was someone that was using quad code to, you know, recover photos off of a corrupted hard drive. And it was like his wedding photos. Wow. You know, like I said, our entire finance team at Anthropic uses quad code. Our sales team uses quad code. So there's just all these people that are non-engineers that were using it.
+		- #### Cloud Cowork Was Built Fast With Guardrails And A VM
+			- Snipd: https://share.snipd.com/snip/c9aef7bf-7912-4a89-b498-2347e7afc5c3
+			- The team prototyped Cloud Cowork in about 10 days by composing QuadCode and adding safety guardrails.
+			- They shipped it with a virtual machine sandbox so non-engineers can use agents without running raw shell commands.
+			- [Readwise](https://readwise.io/open/995497682)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- And at some point, someone came up with this idea of like, what if we just take quad code, add some guardrails? So for example, co-work ships with a virtual machine. This is one of the many ways that we make sure it's really safe, especially for non-technical users that don't want to read like bash commands to figure out what it's doing. And they were hacking on this, I think it was something like 10 days until end or something. It was just fully built with quad code. And then we shipped it.
+		- #### Safety Is The Hidden Complexity In Nontechnical Apps
+			- Snipd: https://share.snipd.com/snip/169f0f5e-972b-4af1-9909-d8d8eb0f01fb
+			- The desktop UI was straightforward, but safety added most engineering complexity.
+			- Boris built guardrails: backend classifiers, mitigations for prompt injection, and a shipped VM to prevent destructive user actions.
+			- [Readwise](https://readwise.io/open/995497863)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Gergely Orosz]]
+					- And can you give us a sense of like the complexity behind an app like this? And if we can walk through like what parts needed to be built from the outside it's a little bit hard to tell like is this just a nice ui wrapper that's you know like i don't know like a few Hundred lines of code i'm just being obviously i'm i'm provocative here or behind the scenes it's actually a really complex piece of software and the reason i ask is like uber is a great Example where people look at the app it looks really simple i've worked there and i know it's it's really really complex because you don't see a lot of the complexity. There's a lot of regional things. There's a lot of backend things that are all hidden. So from just from looking at it, Cloud Co-Work, it's hard to tell how much of this is additional business logic that needed to be carefully thought out versus it's actually just a nice Little thin wrapper on top of the model.
+				- [[Person/Boris Cherny]]
+					- In some places, I think there's less complexity than you would think. In some places, there's more complexity. So on the product side, it's quite simple because it's just the quad desktop app. So, you know, you download the quad app. It's a single desktop app. It has a tab for coworker, it has a tab for code, it has a tab for chat. So it is just one app and we're able to inherit a lot of that product logic. There's some UI rendering code under the hood. You know, it's just the same quad code running. It's the same quad agent SDK that powers quad code. A lot of the complexity actually is about safety because we know, like I said, we know the user is non-technical. And so we just want to make sure they have a good experience. And so, for example, if someone launches the app and then, you know, like they delete a bunch of family photos, that's really not good. And so we wanted to make sure that we protect against this. So you can't accidentally do that. And so that's where a lot of the guardrails came from. So there's a bunch of classifiers running on the back end.
+		- #### Safety Is The Hard Part Of Nontechnical Agent Apps
+			- Snipd: https://share.snipd.com/snip/70f14854-9d5a-4a14-8d56-0ef3ccb16a64
+			- Building a nontechnical app often reuses product layers but adds heavy safety complexity.
+			- Co-Work shipped a VM, backend classifiers, OS integrations, and permission rework to prevent accidents and prompt-injection risks.
+			- [Readwise](https://readwise.io/open/995497922)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Gergely Orosz]]
+					- And can you give us a sense of like the complexity behind an app like this? And if we can walk through like what parts needed to be built from the outside it's a little bit hard to tell like is this just a nice ui wrapper that's you know like i don't know like a few Hundred lines of code i'm just being obviously i'm i'm provocative here or behind the scenes it's actually a really complex piece of software and the reason i ask is like uber is a great Example where people look at the app it looks really simple i've worked there and i know it's it's really really complex because you don't see a lot of the complexity. There's a lot of regional things. There's a lot of backend things that are all hidden. So from just from looking at it, Cloud Co-Work, it's hard to tell how much of this is additional business logic that needed to be carefully thought out versus it's actually just a nice Little thin wrapper on top of the model.
+				- [[Person/Boris Cherny]]
+					- In some places, I think there's less complexity than you would think. In some places, there's more complexity. So on the product side, it's quite simple because it's just the quad desktop app. So, you know, you download the quad app. It's a single desktop app. It has a tab for coworker, it has a tab for code, it has a tab for chat. So it is just one app and we're able to inherit a lot of that product logic. There's some UI rendering code under the hood. You know, it's just the same quad code running. It's the same quad agent SDK that powers quad code. A lot of the complexity actually is about safety because we know, like I said, we know the user is non-technical. And so we just want to make sure they have a good experience. And so, for example, if someone launches the app and then, you know, like they delete a bunch of family photos, that's really not good. And so we wanted to make sure that we protect against this. So you can't accidentally do that. And so that's where a lot of the guardrails came from. So there's a bunch of classifiers running on the back end. This is for safety and, again, extra mitigations for things like prompt injection and, you know, risks like this around security. On the front end, there's an entire virtual machine that we ship. There's a bunch of operating system, system level integrations to make sure people don't accidentally delete things. So just around safety, there's a lot there.
+		- #### Safety Is The Hard Part Of Non‑Engineer Apps
+			- Snipd: https://share.snipd.com/snip/038b1172-f814-4d3e-8bcb-7758c8f2ac76
+			- The product surface can be simple while most engineering work focuses on safety and integrations.
+			- Boris built classifiers, a shipped VM, OS integrations, and permission rethinks to prevent harms like deleting family photos.
+			- [Readwise](https://readwise.io/open/995497923)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Gergely Orosz]]
+					- And can you give us a sense of like the complexity behind an app like this? And if we can walk through like what parts needed to be built from the outside it's a little bit hard to tell like is this just a nice ui wrapper that's you know like i don't know like a few Hundred lines of code i'm just being obviously i'm i'm provocative here or behind the scenes it's actually a really complex piece of software and the reason i ask is like uber is a great Example where people look at the app it looks really simple i've worked there and i know it's it's really really complex because you don't see a lot of the complexity. There's a lot of regional things. There's a lot of backend things that are all hidden. So from just from looking at it, Cloud Co-Work, it's hard to tell how much of this is additional business logic that needed to be carefully thought out versus it's actually just a nice Little thin wrapper on top of the model.
+				- [[Person/Boris Cherny]]
+					- In some places, I think there's less complexity than you would think. In some places, there's more complexity. So on the product side, it's quite simple because it's just the quad desktop app. So, you know, you download the quad app. It's a single desktop app. It has a tab for coworker, it has a tab for code, it has a tab for chat. So it is just one app and we're able to inherit a lot of that product logic. There's some UI rendering code under the hood. You know, it's just the same quad code running. It's the same quad agent SDK that powers quad code. A lot of the complexity actually is about safety because we know, like I said, we know the user is non-technical. And so we just want to make sure they have a good experience. And so, for example, if someone launches the app and then, you know, like they delete a bunch of family photos, that's really not good. And so we wanted to make sure that we protect against this. So you can't accidentally do that. And so that's where a lot of the guardrails came from. So there's a bunch of classifiers running on the back end. This is for safety and, again, extra mitigations for things like prompt injection and, you know, risks like this around security. On the front end, there's an entire virtual machine that we ship. There's a bunch of operating system, system level integrations
+		- #### Safety Is The Hidden Complexity In Consumer Co-Work Apps
+			- Snipd: https://share.snipd.com/snip/5ac293eb-c153-4b1f-9ab9-3477adb2d825
+			- Much of Co-Work's complexity is safety: classifiers, guardrails, a shipped virtual machine, and OS integrations to prevent destructive actions.
+			- Boris pairs Co-Work with a Chrome extension to access browser tools and uses it weekly to manage a team spreadsheet.
+			- [Readwise](https://readwise.io/open/995504558)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- Some places, I think there's less complexity than you would think. In some places, there's more complexity. So on the product side, it's quite simple because it's just the quad desktop app. So, you know, you download the quad app. It's a single desktop app. It has a tab for coworker, it has a tab for code, it has a tab for chat. So it is just one app and we're able to inherit a lot of that product logic. There's some UI rendering code under the hood. You know, it's just the same quad code running. It's the same quad agent SDK that powers quad code. A lot of the complexity actually is about safety because we know, like I said, we know the user is non-technical. And so we just want to make sure they have a good experience. And so, for example, if someone launches the app and then, you know, like they delete a bunch of family photos, that's really not good. And so we wanted to make sure that we protect against this. So you can't accidentally do that. And so that's where a lot of the guardrails came from. So there's a bunch of classifiers running on the back end. This is for safety and, again, extra mitigations for things like prompt injection and, you know, risks like this around security. On the front end, there's an entire virtual machine that we ship. There's a bunch of operating system, system level integrations to make sure people don't accidentally delete things. So just around safety, there's a lot there. And then we also have to rethink the permission system because we inherit the permission system from quad code. But also for co-work, actually a big part of the value is not just running locally, but it's using all of your tools the way that quad code uses it But the thing is, for non-technical users, Your tools aren't really available with CLIs. Some of them are available over MCP. Many of them are available in a browser. And so Cowork is really, really good when you pair it with a Chrome extension. And this is the way that I usually use it. So, you know, for example, I use it every week to do project management for the team. We have like, we have a spreadsheet that tracks kind of at a really high level what everyone's working on.
+		- #### Safety and Permissions Drive Cowork's Complexity
+			- Snipd: https://share.snipd.com/snip/bb215528-278c-473b-8d87-21e09eddaa3e
+			- Much of Cowork's engineering complexity is safety and permissioning, not just UI or model wrappers.
+			- They run classifiers, ship a VM, integrate OS hooks, and design a Chrome-extension permission model to prevent destructive actions.
+			- [Readwise](https://readwise.io/open/995504559)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- So there's a bunch of classifiers running on the back end. This is for safety and, again, extra mitigations for things like prompt injection and, you know, risks like this around security. On the front end, there's an entire virtual machine that we ship. There's a bunch of operating system, system level integrations to make sure people don't accidentally delete things. So just around safety, there's a lot there. And then we also have to rethink the permission system because we inherit the permission system from quad code. But also for co-work, actually a big part of the value is not just running locally, but it's using all of your tools the way that quad code uses it But the thing is, for non-technical users, Your tools aren't really available with CLIs. Some of them are available over MCP. Many of them are available in a browser. And so Cowork is really, really good when you pair it with a Chrome extension. And this is the way that I usually use it. So, you know, for example, I use it every week to do project management for the team. We have like, we have a spreadsheet that tracks kind of at a really high level what everyone's working on. And this is kind of my personal way of project managing. You know, other people, like I said, use Asana, other people use Notes or whatever. For my own tasks, I don't use anything, but kind of for the team overall, I have the spreadsheet. And I have coworker kind of check in. And I just ask coworker every week, hey, can you look at the rows for any status that has not been filled out? Can you just ping the engineer on Slack? And so it'll open one tab in Chrome for the spreadsheet. It'll open another tab with Slack. And then it'll just start messaging engineers in Slack. And it just one-shots it. There's like one engineer's name for some reason it can't autocomplete. But everything else it just gets.
+		- #### Cowork Uses Electron and Launched On macOS First
+			- Snipd: https://share.snipd.com/snip/a1809c8a-921e-438e-9ea9-fcf97e8a1ba3
+			- Cowork's desktop app is built with Electron and TypeScript, leveraging early Electron engineers for smoother integration.
+			- They launched macOS first to iterate and learn quickly, with Windows support coming soon.
+			- [Readwise](https://readwise.io/open/995504560)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Gergely Orosz]]
+					- And what's the tech side behind this? I assume a lot of it will be similar to the Cloud app, but is it Electron, TypeScript, those kind of things or something else?
+				- [[Person/Boris Cherny]]
+					- Yeah, just Electron and TypeScript. Actually, some of the people working on it are early Electron folks. So Felix, who's, you know, the creator of Cowork, he was a really early engineer on Electron and he helped build it. Oh, amazing. And Cowork launched macOS only.
+				- [[Person/Gergely Orosz]]
+					- What was the reason for both for choosing this platform first and for now only choosing this platform?
+				- [[Person/Boris Cherny]]
+					- Yeah, so Windows coming soon. I think probably by the time this podcast comes out, we will have Windows support.
+		- #### Agent Teams Use Uncorrelated Subagents For Fresh Context
+			- Snipd: https://share.snipd.com/snip/2bf7c038-9d05-4e06-8e19-65c7938070b1
+			- Agent Teams delegate to subagents whose context windows are fresh and unaware of the parent, enabling isolated, parallel work.
+			- Cherny contrasts this with skills/slash commands that see the parent context, highlighting when uncorrelated windows are preferable.
+			- [Readwise](https://readwise.io/open/995504561)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Gergely Orosz]]
+					- One of your new releases, which came out just very recently, it was, I think, yesterday or the day before when we're recording this podcast, was Agent Teams. And as I understand the idea with what Agent Teams, Agent Swarms, instead of single agent, you can have a lead agent and it can delegate to its different teammates. How do you start experimenting with this and how did you decide to ship it now?
+				- [[Person/Boris Cherny]]
+					- We're always doing experiments, right? There's all sorts of ways to get more mileage out of quad code. One way you can do it is by extending context. Another way is auto-compacting context. So it's essentially infinite context. And that's what we have right now. Another way is using sub-agents. So you have multiple agents kind of working together. There's just like a lot of different approaches to get a little bit more mileage out of the context window. There's this one idea called uncorrelated context windows. That's what we call it. And the idea is you have multiple context windows, but they essentially start fresh. So they don't know about each other. And so an example of this is like a correlated context window is if you have one, if you have the model and it does a task, and then you have it just to a second task in that same context window. And in this case, the second task knows about the first one because it's in the same window. But for something like a subagent, it's uncorrelated because the main agent prompts the subagent, but the subagent's context window is fresh.
+		- #### Uncorrelated Context Windows Improve Agent Teams
+			- Snipd: https://share.snipd.com/snip/c25f16dc-6e2d-4280-95b5-e9774ef431cd
+			- Using uncorrelated context windows means subagents start with a fresh context so they don't see the parent's history.
+			- Throwing multiple fresh windows at a task (test-time compute) often yields better results than one huge correlated window.
+			- [Readwise](https://readwise.io/open/995504646)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- We're always doing experiments, right? There's all sorts of ways to get more mileage out of quad code. One way you can do it is by extending context. Another way is auto-compacting context. So it's essentially infinite context. And that's what we have right now. Another way is using sub-agents. So you have multiple agents kind of working together. There's just like a lot of different approaches to get a little bit more mileage out of the context window. There's this one idea called uncorrelated context windows. That's what we call it. And the idea is you have multiple context windows, but they essentially start fresh. So they don't know about each other. And so an example of this is like a correlated context window is if you have one, if you have the model and it does a task, and then you have it just to a second task in that same context window. And in this case, the second task knows about the first one because it's in the same window. But for something like a subagent, it's uncorrelated because the main agent prompts the subagent, but the subagent's context window is fresh. Besides that prompt, it doesn't know what's in the parent context window. And you can see this actually a little bit in, for example, like subagents versus skills. Because when you run a skill, you know, or a slash command, it sees the parent context window versus for a subagent, it doesn't. So it's uncorrelated. There's some cases where you want that context. There's some cases when you don't. And there's this kind of interesting thing where uncorrelated context windows and just throwing more context at the problem and throwing more tokens at it when the windows are uncorrelated Gives you better results. It's actually a form of test time compute to do this.
+		- #### Why Agent Teams Improve Complex Tasks
+			- Snipd: https://share.snipd.com/snip/889c8e4d-1614-4592-83a5-8998e67cf224
+			- Uncorrelated subagent context windows plus more tokens can outperform a single agent for complex tasks.
+			- Teams clicked with Opus 4.6 in internal evaluations, producing much better results though it uses a lot more tokens.
+			- [Readwise](https://readwise.io/open/995504793)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- And in this case, the second task knows about the first one because it's in the same window. But for something like a subagent, it's uncorrelated because the main agent prompts the subagent, but the subagent's context window is fresh. Besides that prompt, it doesn't know what's in the parent context window. And you can see this actually a little bit in, for example, like subagents versus skills. Because when you run a skill, you know, or a slash command, it sees the parent context window versus for a subagent, it doesn't. So it's uncorrelated. There's some cases where you want that context. There's some cases when you don't. And there's this kind of interesting thing where uncorrelated context windows and just throwing more context at the problem and throwing more tokens at it when the windows are uncorrelated Gives you better results. It's actually a form of test time compute to do this. And for something like Teams, we've been experimenting with this for a while i think since maybe like october or september or something like this and it really just felt like with opus 4.6 it clicked where the model figured out really how to use this and sometimes you see these kind of cute exchanges where the agents are talking to each other and they're like discussing Something and it's just very cool to see it's very like humanistic in a way but there's other times where you just get very good results. And so we had a bunch of internal evaluations, for example, where we have Quad build something very, very complex, something more complex than what a single Quad would build. And we saw the results just really, really improve with Opus 4.6 with Teams. And that's why we felt it's the right time to release it. We also wanted to be careful. And the reason you have to opt into it, the reason it's a research preview is it uses a ton of tokens because it's just a bunch of quads that are running.
+		- #### Uncorrelated Context Windows Improve Complex Tasks
+			- Snipd: https://share.snipd.com/snip/ae308c6e-30d5-4f2b-88e7-5cbd479e8f58
+			- Uncorrelated context windows let subagents start fresh, and throwing multiple uncorrelated windows at a problem (test-time compute) often yields better results for complex tasks.
+			- Anthropic saw major improvements with Opus 4.6 and Teams when using quads/subagents, but it costs a lot of tokens and is best for hard problems.
+			- [Readwise](https://readwise.io/open/995504794)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- And so we had a bunch of internal evaluations, for example, where we have Quad build something very, very complex, something more complex than what a single Quad would build. And we saw the results just really, really improve with Opus 4.6 with Teams. And that's why we felt it's the right time to release it. We also wanted to be careful. And the reason you have to opt into it, the reason it's a research preview is it uses a ton of tokens because it's just a bunch of quads that are running. Not everyone wants this all the time. So just excited to see how people use it and to hear the feedback. It's something you want for fairly complex tasks. You don't probably want this for every task. The main quad decides the roles for the sub quads. We don't have a kind of a regimented way to do this. It's context-specific. I wouldn't say there's one right way to do it. I think actually a lot of the magic of this comes out of this idea of uncorrelated context windows. It's less about the specific configuration of the agents, but it's something that people should experiment with.
+				- [[Person/Gergely Orosz]]
+					- I don't think there's a one-size Have you seen use cases, even in, I know it's still reserved, but have you seen use cases where it looks promising, this approach, this swarm approach?
+				- [[Person/Boris Cherny]]
+					- Well, you know, like I said before, plugins were fully built with swarms. There's a bunch of other features since that were built in this way. So yeah, I think for anything where you see a single clod struggling, swarms can help.
+				- [[Person/Gergely Orosz]]
+					- It's interesting to look at. Talking about change and in general with under carpet that you had a really interesting exchange back in december where when he posted that he's never
+		- #### Adopt a Beginner Mindset as Models Rapidly Change
+			- Snipd: https://share.snipd.com/snip/0521c272-4bb8-4cd8-ab81-c1fecad5bd26
+			- Models improve so fast that techniques that worked before may stop working, and vice versa.
+			- Boris says this forces a new skill: regularly relearning and keeping a beginner mindset toward tooling and workflows.
+			- [Readwise](https://readwise.io/open/995504883)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Gergely Orosz]]
+					- And in the holiday break, I started to feel that things have ever really shifted. How did you, I guess, come to terms with this or start to embrace this change?
+				- [[Person/Boris Cherny]]
+					- This is something I really struggle with. The model is improving so quickly that the ideas that worked with the old model might not work with the new model. The things that didn't work with the new model might work or with the old model might work with the new model.
+		- #### Keep a Beginner Mindset As Models Rapidly Improve
+			- Snipd: https://share.snipd.com/snip/b16f84e2-3721-4731-8495-83a040a44b01
+			- Boris Cherny says the pace of model improvement means past failures can become viable again and old tricks may stop working.
+			- He practices intellectual humility: re-try ideas frequently and learn from newer engineers who sometimes do better.
+			- [Readwise](https://readwise.io/open/995505036)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Gergely Orosz]]
+					- How did you, I guess, come to terms with this or start to embrace this change?
+				- [[Person/Boris Cherny]]
+					- This is something I really struggle with. The model is improving so quickly that the ideas that worked with the old model might not work with the new model. The things that didn't work with the new model might work or with the old model might work with the new model. And it's weird because there's just not a lot of other technologies like this. So I just don't really have a lot of experience to draw on to figure out how I should approach this. And it's been this new skill that I've had to learn. In a way, it's like you just always have to bring this beginner mindset. Honestly, I'm using the word humility a lot, but you always just have to bring this kind of intellectual humility because just all of these ideas that were bad before are now good and The inverse. I think that's honestly it. It's something I constantly have to remind myself about. And it's funny, back in the old world, when someone tries an idea again and we've tried it in the past and it didn't work, usually the feedback is like, why are you doing this again? Yeah, yeah.
+				- [[Person/Gergely Orosz]]
+					- You should learn. I mean, we used to call it a bit of a gatekeeping, but it was somewhat valid where, I know with architecture, someone came and said, like, why don't we do microservice? And someone said, we tried it and it didn't work. And if you tried it a year or two or three years ago, it was kind of valid, right? Because not much has changed.
+				- [[Person/Boris Cherny]]
+					- Yeah, that's right. That's right. And something like Microsoft is funny because it's like every 10 years, it goes in and out of style. But yeah, now it's, I think, the first time ever where it's actually not crazy to just try the same idea every few months because the model improves and it just works.
+		- #### Constant Beginner Mindset For Fast Improving Models
+			- Snipd: https://share.snipd.com/snip/81d67fbf-7297-44b2-beb1-eb7090fc800f
+			- Boris says rapid model improvements mean ideas that failed before can succeed now, so engineers must stay humble and re-evaluate past decisions.
+			- He watches newer engineers and adapts expectations when they solve problems in better ways.
+			- [Readwise](https://readwise.io/open/995505037)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- And it's weird because there's just not a lot of other technologies like this. So I just don't really have a lot of experience to draw on to figure out how I should approach this. And it's been this new skill that I've had to learn. In a way, it's like you just always have to bring this beginner mindset. Honestly, I'm using the word humility a lot, but you always just have to bring this kind of intellectual humility because just all of these ideas that were bad before are now good and The inverse. I think that's honestly it. It's something I constantly have to remind myself about. And it's funny, back in the old world, when someone tries an idea again and we've tried it in the past and it didn't work, usually the feedback is like, why are you doing this again? Yeah, yeah.
+				- [[Person/Gergely Orosz]]
+					- You should learn. I mean, we used to call it a bit of a gatekeeping, but it was somewhat valid where, I know with architecture, someone came and said, like, why don't we do microservice? And someone said, we tried it and it didn't work. And if you tried it a year or two or three years ago, it was kind of valid, right? Because not much has changed.
+				- [[Person/Boris Cherny]]
+					- Yeah, that's right. That's right. And something like Microsoft is funny because it's like every 10 years, it goes in and out of style. But yeah, now it's, I think, the first time ever where it's actually not crazy to just try the same idea every few months because the model improves and it just works. And I actually see this with engineers on the team, like people that are newer to the team, people that are newer to engineering, sometimes do things in a better way than I do. And I just have to like look at them and I have to learn and I have to adjust my expectations.
+		- #### Always Relearn What Works As Models Improve
+			- Snipd: https://share.snipd.com/snip/8e602123-7f6a-4c8c-bbb2-8571cd6cdd08
+			- Boris Cherny says rapid model improvements flip what techniques work, forcing a perpetual beginner mindset and intellectual humility.
+			- He gives a concrete example: a junior engineer automated launch videos with code generation that Boris wouldn't have tried but that just worked.
+			- [Readwise](https://readwise.io/open/995505077)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- I think that's honestly it. It's something I constantly have to remind myself about. And it's funny, back in the old world, when someone tries an idea again and we've tried it in the past and it didn't work, usually the feedback is like, why are you doing this again? Yeah, yeah.
+				- [[Person/Gergely Orosz]]
+					- You should learn. I mean, we used to call it a bit of a gatekeeping, but it was somewhat valid where, I know with architecture, someone came and said, like, why don't we do microservice? And someone said, we tried it and it didn't work. And if you tried it a year or two or three years ago, it was kind of valid, right? Because not much has changed.
+				- [[Person/Boris Cherny]]
+					- Yeah, that's right. That's right. And something like Microsoft is funny because it's like every 10 years, it goes in and out of style. But yeah, now it's, I think, the first time ever where it's actually not crazy to just try the same idea every few months because the model improves and it just works. And I actually see this with engineers on the team, like people that are newer to the team, people that are newer to engineering, sometimes do things in a better way than I do. And I just have to like look at them and I have to learn and I have to adjust my expectations. You know, like an example of this is, you know, when we release features, sometimes I'll like screenshot myself using them on, you know, on X or on threads or whatever, just to kind of Talk about it. But recently, Tariq, our, you know, our dev role guy, he actually codes a lot. He's amazing. And he just started automating this. So he's having like quad code generate its own videos for its launches and he just started doing this. And, you know, this is something like I thought would be, you know, maybe it's possible.
+		- #### Models Change Who Codes And How We Value Coding
+			- Snipd: https://share.snipd.com/snip/8c855016-9086-4f48-a5d3-e46a160a626d
+			- AI models are making coding easier, shifting who produces working solutions and diminishing coding as a status tied to identity.
+			- Boris notes junior engineers and dev-ops like Tariq automate release videos and generate code that just works, forcing seniors to relearn and adapt.
+			- [Readwise](https://readwise.io/open/995505194)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- He's amazing. And he just started automating this. So he's having like quad code generate its own videos for its launches and he just started doing this. And, you know, this is something like I thought would be, you know, maybe it's possible. It's not something I would have tried because I wouldn't have thought the model was ready, but he just did it and it just kind of worked.
+				- [[Person/Gergely Orosz]]
+					- One thing that I felt like just a bit like odd about, and I think a lot of developers kind of relate, is I've come to terms with this starting from opus 4.5 the and and also similar models Like i think gpt 5.2 gave me similar vibes as well the models have been just really good at writing code and i i realized that i don't think i will hand write the code when i'm i want to get Stuff done if i actually want to you know get the pleasure of writing, I can still do it. But one thing I reflected on is it's just been so much effort to get good at coding. I remember when I was learning, when I started from like kind of hacking around to go into university to learning C and C++, and it was just bloody hard. And actually, you know, going through my first few jobs where I started to become better at it, I became better at debugging. And there's a point where a lot of my identity was tied to being good at coding. That's how we used to get jobs or higher paying jobs. When I was an engineering manager, when we designed the interview loop at Uber, we had talked with managers of what we need to screen for. And we talked like, well, what do developers do most of their time? About 50% of the they code therefore we place about 50 percent of the signal was all about coding so
+		- #### Finding My TypeScript Book In A Tiny Japanese Town
+			- Snipd: https://share.snipd.com/snip/6f5de90f-966a-4e8d-9346-42ffc0ee8d62
+			- Boris loved coding enough to write a programming language book and start the largest TypeScript meetup in SF.
+			- He remembers the thrill of finding his book translated in a small Japanese bookstore, despite not coding TypeScript then.
+			- [Readwise](https://readwise.io/open/995505409)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Gergely Orosz]]
+					- How did you think about it? Because again, you're an example of, you wrote so much code at at facebook also outside of it i know it was just a tool of doing it but not many people could do what you did and now the models
+				- [[Person/Boris Cherny]]
+					- Can also work as good as you have or if not better that's the challenge yeah i think it's it's something that used to be a thing that we do as software engineers it's becoming a thing that Everyone is able to do. There was a moment, you know, like when I started coding, it was a very practical thing and it was a way to get things done. And at some point I just fell in love with the art of coding and like languages and kind of the tools themselves. And at some point I kind of fell down this rabbit hole. I wrote this, like, I wrote, I wrote a book about, you know, a programming language.
+				- [[Person/Gergely Orosz]]
+					- TypeScript. You were the first ever TypeScript book with O'Reilly. Yeah, yeah, yeah. That's right.
+				- [[Person/Boris Cherny]]
+					- It was funny, actually. There was this, like, there was this amazing moment for me in my little town in Japan. I went to the bookstore and I found that book translated in Japanese.
+		- #### From Loving the Art of Code to TypeScript Fame
+			- Snipd: https://share.snipd.com/snip/6f81a134-7e3c-40a3-b68f-11918d29d64b
+			- Boris describes falling in love with coding, writing a book, and diving deep into language tools.
+			- He recalls finding his TypeScript book in a tiny Japanese town and later starting the largest TypeScript meetup in SF.
+			- [Readwise](https://readwise.io/open/995505479)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Gergely Orosz]]
+					- How did you think about it? Because again, you're an example of, you wrote so much code at at facebook also outside of it i know it was just a tool of doing it but not many people could do what you did and now the models
+				- [[Person/Boris Cherny]]
+					- Can also work as good as you have or if not better that's the challenge yeah i think it's it's something that used to be a thing that we do as software engineers it's becoming a thing that Everyone is able to do. There was a moment, you know, like when I started coding, it was a very practical thing and it was a way to get things done. And at some point I just fell in love with the art of coding and like languages and kind of the tools themselves. And at some point I kind of fell down this rabbit hole. I wrote this, like, I wrote, I wrote a book about, you know, a programming language.
+				- [[Person/Gergely Orosz]]
+					- TypeScript. You were the first ever TypeScript book with O'Reilly. Yeah, yeah, yeah. That's right.
+				- [[Person/Boris Cherny]]
+					- It was funny, actually. There was this, like, there was this amazing moment for me in my little town in Japan. I went to the bookstore and I found that book translated in Japanese. No. In this tiny town. That was just, like, the coolest moment. And then I actually realized I don't remember TypeScript at all because I was only writing Python for a couple of years at that point. Yeah. And like at some point I started the first, the biggest TypeScript meetup in the world. That was in SF. And I got to meet kind of a lot of my heroes. There was like Chris Colwell who wrote like general theory of reactivity. There was Ryan Dahl, the guy that made Node. One of the first times that I went really deep into this community and just the language itself and the tools themselves.
+		- #### Finding My TypeScript Book In A Tiny Japanese Town
+			- Snipd: https://share.snipd.com/snip/6e72e0dd-1aa0-4686-a621-53d1397f13d4
+			- Boris describes the surreal moment he found his TypeScript book translated in a small Japanese town and realized he no longer remembered TypeScript after switching to Python.
+			- He later founded the largest TypeScript meetup in SF and dove deep into the language community and its advanced type system ideas.
+			- [Readwise](https://readwise.io/open/995505518)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Gergely Orosz]]
+					- TypeScript. You were the first ever TypeScript book with O'Reilly. Yeah, yeah, yeah. That's right.
+				- [[Person/Boris Cherny]]
+					- It was funny, actually. There was this, like, there was this amazing moment for me in my little town in Japan. I went to the bookstore and I found that book translated in Japanese. No. In this tiny town. That was just, like, the coolest moment. And then I actually realized I don't remember TypeScript at all because I was only writing Python for a couple of years at that point. Yeah. And like at some point I started the first, the biggest TypeScript meetup in the world. That was in SF. And I got to meet kind of a lot of my heroes. There was like Chris Colwell who wrote like general theory of reactivity. There was Ryan Dahl, the guy that made Node. One of the first times that I went really deep into this community and just the language itself and the tools themselves. And for something like TypeScript, there's this beauty in the type system because Heilsberg is just brilliant. The idea of conditional types and just anything can be a literal type. And there's these very deep ideas that even the most hardcore functional languages do not have.
+		- #### Finding My TypeScript Book In A Tiny Japanese Town
+			- Snipd: https://share.snipd.com/snip/47426ad6-2e92-48e9-b438-2ddfe9d7f803
+			- Boris Cherny recalls seeing his TypeScript book translated in a tiny Japanese town and realizing he'd been coding in Python so long he barely remembered TypeScript.
+			- He describes falling into language communities (TypeScript meetups in SF) and how type systems shaped his thinking.
+			- [Readwise](https://readwise.io/open/995505554)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- That was just, like, the coolest moment. And then I actually realized I don't remember TypeScript at all because I was only writing Python for a couple of years at that point. Yeah. And like at some point I started the first, the biggest TypeScript meetup in the world. That was in SF. And I got to meet kind of a lot of my heroes. There was like Chris Colwell who wrote like general theory of reactivity. There was Ryan Dahl, the guy that made Node. One of the first times that I went really deep into this community and just the language itself and the tools themselves. And for something like TypeScript, there's this beauty in the type system because Heilsberg is just brilliant. The idea of conditional types and just anything can be a literal type. And there's these very deep ideas that even the most hardcore functional languages do not have. Like even in something like Haskell, like it doesn't go this far. And Anders just took it and he pushed it much further than it had been pushed. And, you know, like Joe Pamer and a bunch of other folks kind of explored a lot of these ideas and thought of this. And I think for them it was also very practical, right? Because they had these large untyped JavaScript code bases. How do you gradually migrate it to something typed? And you have to come up with these very beautiful ideas to do this. For me, Scala was another kind of rabbit hole that I fell into in kind of like this functional programming world. And still, when I write code and when the model writes code, I always think in the types first. That's what matters is what is the type signature that matters more than the code itself and getting that right.
+		- #### Think In Types Before Code
+			- Snipd: https://share.snipd.com/snip/ebf36171-2659-4821-b189-28a57d7067c7
+			- Boris prioritizes type signatures over code, saying types determine what matters when he or models write code.
+			- He compares today's coding shift to the printing press, where tooling made creation accessible beyond a small elite.
+			- [Readwise](https://readwise.io/open/995505644)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- That's what matters is what is the type signature that matters more than the code itself and getting that right. So there is this beauty to it. There's an art to it for sure. But in the end, it's a practical thing. And in the end, this is a thing that we use to build things. And, you know, it's a means. It's a means to an end. It's not an end to itself. I think one metaphor I have for kind of this moment in time that we're in is the printing press in, you know, like the 1400s or whatever. Because at that moment, it was actually quite similar, right? Like there was a group of scribes that, you know, knew how to write.
+				- [[Person/Gergely Orosz]]
+					- And it was, as I understand, of course, we never lived it. But as I imagine, it was a hard process to learn. You needed to learn. You needed to get the equipment. You probably needed some sponsorship or being selected.
+		- #### AI Is Like The Printing Press For Software
+			- Snipd: https://share.snipd.com/snip/0bd5fa25-326b-4383-9181-bc734c5c215f
+			- Boris compares AI's disruption to the printing press: complex craft becomes widely accessible and spawns new roles.
+			- Scribes didn't vanish; new authors and vastly larger markets emerged over decades, suggesting software roles will evolve similarly.
+			- [Readwise](https://readwise.io/open/995505793)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- I think one metaphor I have for kind of this moment in time that we're in is the printing press in, you know, like the 1400s or whatever. Because at that moment, it was actually quite similar, right? Like there was a group of scribes that, you know, knew how to write.
+				- [[Person/Gergely Orosz]]
+					- And it was, as I understand, of course, we never lived it. But as I imagine, it was a hard process to learn. You needed to learn. You needed to get the equipment. You probably needed some sponsorship or being selected. Yeah, yeah. Practicing because you needed to produce the same thing over and over again. And few people could do that. And I assume it was either high prestige or highly paid or who knows. Let's assume it was within the printed press came along.
+				- [[Person/Boris Cherny]]
+					- Yeah. Yeah. And at least in Europe, like you have to like a lord or a king or something had to employ you. And then you had to go through, you know, years of training. And there was this class of scribes that knew how to write. They were employed by someone like this. Often the king themselves, like, or, you know, the queen was not literate. So it was this very, very niche skill, and it was like less than 1% of the population was literate in Europe back then. And then the printing press came out, and what happened? So the cost of printed material went down something like 100x over the next, I think, 30 years, 50 years or something. The quantity of printed materials went up like 10,000x in the next 50,000 years. This was the first effect. Literacy, it took a little while for it to catch up. So I think global literacy, it went up to something like 70%, but that took like another 200 years, 300 years. Because learning to read is just very hard. Learning to write is hard. It takes a lot of effort. It takes education system. It takes, you know, infrastructure to have paper and ink and the free time to do this instead of working on a farm. So it kind of it took early stage of industrialization to actually get there. But I think this effect of making it so this thing that was locked away in ivory tower and now it's accessible to everyone. This is just, you know, like none of the things around us would exist today without this. Like if we weren't literate, if the people that built, you know, this microphone weren't literate, it would have just been very hard to have a modern economy. None of these things would exist. And I just kind of think about back then, if people had to predict what would happen when the printing press came out, no one would have predicted that the microphone would become a thing. So I just feel like this is the best analog for the moment that we're in right now. And
+		- #### Methodical, Hypothesis Driven Work Still Wins
+			- Snipd: https://share.snipd.com/snip/68c73a2f-b491-4454-84a0-fdf4528c269f
+			- Being methodical and hypothesis-driven remains crucial as AI changes how code is written.
+			- Boris contrasts this with fading debates about languages or frameworks, since models can rewrite code to any style.
+			- [Readwise](https://readwise.io/open/995506747)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Gergely Orosz]]
+					- A belief that changed from last year to this year? Something that, you know, like you either believed or or a conviction that you had that you've either revised or completed through away?
+				- [[Person/Boris Cherny]]
+					- I think one thing I wasn't sure about is how big a problem is safety, to be totally honest. I joined Anthropic because, like I said, I read a lot of sci-fi and I know how bad this thing can go if it goes bad. It wasn't something I was sure about. But seeing it from the inside and then seeing how the new risks that have arisen in the last year, it just makes me much, much more worried about it. So I think it was kind of an important thing for me. Now it's just the most important thing for me is how do we make sure this thing goes well?
+				- [[Person/Gergely Orosz]]
+					- I think it's safe to say you were a really great software engineer even before all the AI things started and you seem to be a very productive engineer of course part of a team as well but But also individually what are some skills of like you know before being a software engineer that are still as valuable or maybe even more valuable than before and what are ones that
+				- [[Person/Boris Cherny]]
+					- Are maybe just not as much and and they're left behind probably okay so the stuff that's left behind is, best left behind is maybe like very strong opinions about like code style and languages And things like this. Like I can't wait to get past like these endless language debates and framework debates and all this stuff. Because the model can just like, you know, use whatever language and framework. And if you don't like it, it can just rewrite it for you. So it just doesn't matter anymore. I think something that still matters a lot today is it's being methodical and hypothesis-driven.
+		- #### Double Down On Methodical Curiosity And Adaptability
+			- Snipd: https://share.snipd.com/snip/7a83cbcd-70bc-4129-a405-5ba8e687eb7e
+			- Focus on being methodical, hypothesis-driven, and multidisciplinary.
+			- Boris says value shifts to curiosity, cross-discipline skills, adaptability, and quick prototyping rather than rigid language or style debates.
+			- [Readwise](https://readwise.io/open/995506805)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- Okay so the stuff that's left behind is, best left behind is maybe like very strong opinions about like code style and languages and things like this. Like I can't wait to get past like these endless language debates and framework debates and all this stuff. Because the model can just like, you know, use whatever language and framework. And if you don't like it, it can just rewrite it for you. So it just doesn't matter anymore. I think something that still matters a lot today is it's being methodical and hypothesis-driven. This matters both in product design in this world where everything is being disrupted and we need to figure out what to build next. And this is something everyone is thinking about. But it also matters for engineering day-to you know, like something like debugging. You just have to be very methodical about it. And the model can do this and it can help a lot. But I think still we're in this transition point where you still need to have the skill. I don't know if you're still going to need to have it in six months. Other skills that I think are more valuable are being curious and being open to doing things beyond your swim lane.
+		- #### Generalists Win as Models Change Which Skills Matter
+			- Snipd: https://share.snipd.com/snip/c3ab32c1-64e4-4676-9816-674fa876e558
+			- Multidisciplinary curiosity and being methodical remain valuable as models take over syntax and frameworks.
+			- Boris predicts the year of the generalist: one person crossing engineering, product, design, and business can create the next big company.
+			- [Readwise](https://readwise.io/open/995506843)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- Like I can't wait to get past like these endless language debates and framework debates and all this stuff. Because the model can just like, you know, use whatever language and framework. And if you don't like it, it can just rewrite it for you. So it just doesn't matter anymore. I think something that still matters a lot today is it's being methodical and hypothesis-driven. This matters both in product design in this world where everything is being disrupted and we need to figure out what to build next. And this is something everyone is thinking about. But it also matters for engineering day-to you know, like something like debugging. You just have to be very methodical about it. And the model can do this and it can help a lot. But I think still we're in this transition point where you still need to have the skill. I don't know if you're still going to need to have it in six months. Other skills that I think are more valuable are being curious and being open to doing things beyond your swim lane. So, you know, if you're working on engineering, but you really understand the business side, you can just build really awesome products. And I think the next, you know, billion dollar product, you know, like after quad code, whatever the next startup is that, you know, becomes the next trillion dollar startup. It might just be like one person that has some cool idea and their brain just is able to think across, you know, engineering and product and business or, you know, like design and finance And something else like it's people are going to become more and more multidiscipline and this will become more and more rewarded. So in some ways, I think this will be the year of the generalist. I think the other skill that's actually been rewarded a bit is
+		- #### This Year Rewards Generalists And Fast Context Switching
+			- Snipd: https://share.snipd.com/snip/da3cbbd6-761c-4c26-8099-8d70f69bcc44
+			- Multidisciplinary curiosity will be highly rewarded as one person who spans engineering, product, and business can create the next big startup.
+			- Short attention spans and rapid context switching beat deep work this year; managing multiple clods is the new skill.
+			- [Readwise](https://readwise.io/open/995506989)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- You just have to be very methodical about it. And the model can do this and it can help a lot. But I think still we're in this transition point where you still need to have the skill. I don't know if you're still going to need to have it in six months. Other skills that I think are more valuable are being curious and being open to doing things beyond your swim lane. So, you know, if you're working on engineering, but you really understand the business side, you can just build really awesome products. And I think the next, you know, billion dollar product, you know, like after quad code, whatever the next startup is that, you know, becomes the next trillion dollar startup. It might just be like one person that has some cool idea and their brain just is able to think across, you know, engineering and product and business or, you know, like design and finance And something else like it's people are going to become more and more multidiscipline and this will become more and more rewarded. So in some ways, I think this will be the year of the generalist. I think the other skill that's actually been rewarded a bit is having a short attention span. I was being rewarded now. Oh, yeah. It's, you know, like people, you know, like teenagers are using, you know, like like TikTok and all this stuff. And I think in some ways it's kind of dangerous for society because like you want people that can think deeply and can contemplate ideas and aren't just moving on to the next idea very Quick. But in some ways, I think this year is kind of the year that is going to reward. It's like the year of ADHD because the work for me has become jumping between clods. It's become managing clods. And so it's not so much about deep work.
+		- #### Generalists and Adaptability Win in the Model Era
+			- Snipd: https://share.snipd.com/snip/80e4b9a2-d0a1-442c-a0eb-a9e5f7aab87b
+			- Multidisciplinary generalists who bridge engineering, product, design, and business will be highly rewarded as models change what's valuable.
+			- Adaptability and fast context switching beat pure deep focus right now; be ready to change your working style when the next model arrives.
+			- [Readwise](https://readwise.io/open/995507296)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- It might just be like one person that has some cool idea and their brain just is able to think across, you know, engineering and product and business or, you know, like design and finance And something else like it's people are going to become more and more multidiscipline and this will become more and more rewarded. So in some ways, I think this will be the year of the generalist. I think the other skill that's actually been rewarded a bit is having a short attention span. I was being rewarded now. Oh, yeah. It's, you know, like people, you know, like teenagers are using, you know, like like TikTok and all this stuff. And I think in some ways it's kind of dangerous for society because like you want people that can think deeply and can contemplate ideas and aren't just moving on to the next idea very Quick. But in some ways, I think this year is kind of the year that is going to reward. It's like the year of ADHD because the work for me has become jumping between clods. It's become managing clods. And so it's not so much about deep work. It's about how good am I about context switching and, you know, jumping across multiple different contexts very quickly.
+				- [[Person/Gergely Orosz]]
+					- Could I add that from what I understand, what all you said, maybe we could add one thing, which is adaptability, because you're saying, of course, that ADHD and you can jump across. But of course, earlier, you were very good at focusing deeply on one thing as well. And what strikes me about you, and maybe this is true for other people as well, you're just kind of very open to adapting your working style and seeing what works well for this stage, especially When things are changing. I think the one certain thing we can be sure is whenever the next model comes out, it'll change again.
+		- #### Accelerando Predicts The Next 50 Years Of AI
+			- Snipd: https://share.snipd.com/snip/21e6c773-dec4-40ed-8415-4c760687eb5e
+			- Accelerando maps a plausible product roadmap for the next 50 years of AI, from takeoff to a posthuman future.
+			- Boris Cherny recommends it as essential sci‑fi, describing group lobster consciousnesses orbiting Jupiter as an endpoint.
+			- [Readwise](https://readwise.io/open/995507350)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- Gone down a si shin lu rabbit hole um so he's the three-body problem guy but he actually has like a lot of other really great books i really love his uh short stories um he has a couple books Of short stories i'm a big fan for people that are new to sci-fi and you want like a little bit like harder sci-fi um i really love Accelerando by Strauss. This is a book I would totally recommend. It's like essentially the product roadmap for the next 50 years. It starts with takeoff kind of starting to happen and kind of AI singularity.
+		- #### Books That Shape How Boris Thinks About AI And Code
+			- Snipd: https://share.snipd.com/snip/df1f654b-7f84-43df-98d5-b6212513352d
+			- Boris recommends sci‑fi (Xi's short stories, Accelerando) to grasp the accelerating pace toward AI futures.
+			- For technical rigor he advises Functional Programming in Scala and doing all the exercises to learn thinking in types.
+			- [Readwise](https://readwise.io/open/995507395)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- Gone down a si shin lu rabbit hole um so he's the three-body problem guy but he actually has like a lot of other really great books i really love his uh short stories um he has a couple books Of short stories i'm a big fan for people that are new to sci-fi and you want like a little bit like harder sci-fi um i really love Accelerando by Strauss. This is a book I would totally recommend. It's like essentially the product roadmap for the next 50 years. It starts with takeoff kind of starting to happen and kind of AI singularity. And then it ends up with like these kind of like group lobster consciousnesses orbiting Jupiter. And it's just like amazing. And the thing that I think it really captures is just the pace, this like quickening, quickening, quickening pace of how this feels. It really matches the feeling right now. And then on the technical side, I would strongly recommend functional programming in Scala, even if language choice just doesn't matter as much anymore. I think there is this art to functional programming that just teaches you how to code better. And it'll just teach you how to think in types.
+		- #### Books That Shape How Boris Thinks About AI And Code
+			- Snipd: https://share.snipd.com/snip/15bcd572-f214-44a2-9c4b-e383ded4f654
+			- Recommend reading Accelerando for its depiction of accelerating AI-driven change and feeling of quickening.
+			- Read Functional Programming in Scala and do the exercises to internalize thinking in types, which Boris says reshapes your coding.
+			- [Readwise](https://readwise.io/open/995556010)
+			- Transcript
+			  collapsed:: true
+				- [[Person/Boris Cherny]]
+					- It starts with takeoff kind of starting to happen and kind of AI singularity. And then it ends up with like these kind of like group lobster consciousnesses orbiting Jupiter. And it's just like amazing. And the thing that I think it really captures is just the pace, this like quickening, quickening, quickening pace of how this feels. It really matches the feeling right now. And then on the technical side, I would strongly recommend functional programming in Scala, even if language choice just doesn't matter as much anymore. I think there is this art to functional programming that just teaches you how to code better. And it'll just teach you how to think in types. If you read this book, I think what's really important is to do the exercises also. And I've gone through and I've done all of them probably like three times over. And it's just amazing. It really just like knocks this idea of functional types into your head. And it's just a thing you can't stop thinking about. Bruce, thank you so much. This was awesome. Yeah. Thanks, Gergay.
+				- [[Person/Gergely Orosz]]
+					- This was a really interesting conversation. And the thing that I keep coming back to is to Boris's printing press analogy. The idea that medieval scribes were this tiny elite who could write, employed by kinks who themselves were often illiterate, and that we soft rangers might be in a similar position Today. We are the scribes. We spent years mastering this craft. And now the printer press is arriving. But what Boris told me is that the scribes did not disappear. They became writers and authors, and the entire market for written work expanded beyond anything anyone could have predicted. I do find this hopeful and also appreciate that Boris didn't sugarcoat it. The other thing that struck with me is just how differently the Cloud Code team built software.

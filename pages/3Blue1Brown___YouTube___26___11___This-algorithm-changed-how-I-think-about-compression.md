@@ -4,7 +4,7 @@ logseq-created-time-year:: [[20/2/6]]
 readwise-link:: https://read.readwise.io/read/01m8180p14088y5a6qmb6vdrx5
 
 - # [This algorithm changed how I think about compression — 3Blue1Brown](https://www.youtube.com/watch?v=qbsb9DpdZ6s)
-	- Part 3 of the trilogy Grant Sanderson titles Compression is Intelligence; YouTube lists it as "Information theory, part 3". It shows how arithmetic coding turns a language model's predictions into a compressor that gets under one bit per character, and argues that compression and prediction are two sides of the same coin.
+	- Part 3 of the trilogy [[Person/Grant-Sanderson]] titles Compression is Intelligence; YouTube lists it as "Information theory, part 3". It shows how arithmetic coding turns a language model's predictions into a compressor that gets under one bit per character, and argues that compression and prediction are two sides of the same coin.
 	- ## [[Video]]
 		- {{video https://www.youtube.com/watch?v=qbsb9DpdZ6s}}
 			- ### Highlights
