@@ -1,0 +1,27 @@
+see-also:: [[My/AI/Rule/Main-Manager-Wakes-the-Fleet]], [[AI/Coding/Idea/26/12/A-tmux-Tree-Ordered-by-Priority]]
+
+- Every managing agent keeps its [[tmux/session]] in priority order, with no gaps: window 0 is the manager, window 1 its highest-priority worker, and so on down. The computer's main manager also keeps the sessions in priority order, its own first. The lower the number, the higher the priority, so the tree view ([[tmux/Prefix]] `s`) reads top to bottom as what matters most.
+- [[My/AI/Rule/Tmux/Keep-Sessions-and-Windows-in-Priority-Order/Discussion]] records why each choice below was made and what was turned down.
+- # When
+	- Right after finished workers close. The timer that runs `tmux:reap-workers --apply` runs the tidy next, in the same run, and a manager that closes workers by hand tidies right after.
+- # Where priority comes from
+	- The order in tmux is the only record. A window's index is its priority, and a session's place in the tree is its priority. No option, file or page holds a second copy.
+	- A new worker starts last, at the lowest priority, as `tmux:ai-lazyvim` already places it. A new session also starts last.
+	- A session's manager ranks its own workers: first a worker waiting on my decision, then the work I asked for most recently, then the rest in the order they started. A manager parked by `tmux:switch-harness` goes last.
+	- The main manager ranks the sessions: its own first, then the sessions I'm working in most, then the rest. Its session is the one `AGENTS_WAKE_MAIN_SESSION` names, `work` on my work Mac and `gardens` on Omarchy.
+	- When I swap windows myself, with `S-Up` and `S-Down` in tree mode, that order is the new ranking. The tidy only closes gaps and moves the windows a manager names, so it never undoes mine.
+- # What the tidy does
+	- No gaps: tmux's `renumber-windows` is on, so a closing window never leaves a hole. For a session that already has gaps, `move-window -r` renumbers it once.
+	- Windows: each named window moves to its rank, and the rest keep their relative order after it. A move keeps the window's id (`@12`), its panes' ids (`%34`) and the programs running in them.
+	- Sessions: tmux can't change a session's id, and the tree sorts sessions by it (`choose-tree -Zs -O index`). So to move a session down, the tidy moves it to the end: a new session takes every window, the session's environment and its user options, and then the old session's name once the old one closes. A client showing the old session switches to the same window in the new one first, so nobody is detached. Doing this for each session in rank order leaves the sessions in that order.
+- # Address windows by name or id, never by number
+	- Write `'=dotfiles:reaper-closes-finished-workers'`, a window id such as `@12`, or a pane id such as `%34`. The `=` makes tmux match the session name exactly.
+	- A window's number changes at every close and every tidy. `=session:0` stays right for a session's manager, since window 0 is always the manager.
+	- A location printed for me or a log leads with the name, as in `dotfiles:reaper-closes-finished-workers (window 5)`.
+- # Never while I'm using tmux
+	- The tidy leaves a session alone while any client showing it had keyboard input in the last 60 seconds, per `#{client_activity}` in `tmux list-clients`, and tries again on the next run. Otherwise the window I reach for with [[tmux/Prefix]] and a number could change under me.
+	- A move sends no keys to any pane, so what I've typed in an agent's prompt or in [[nvim]] stays where it is.
+- # Every platform
+	- The tidy uses only tmux and a POSIX shell, so it runs the same on macOS and Omarchy; launchd runs it on the Mac and a systemd user timer on Omarchy, beside the reaper.
+- # How agents do it
+	- `mise run tmux:tidy` in my dotfiles, a dry run unless `--apply`, with `--rank <session> <window-name>...` for a manager's ranking and `--rank-sessions <session>...` for the main manager's. Until it lands, managers address windows by name and leave the order alone.
