@@ -20,7 +20,7 @@ see-also:: [[Logseq/Entity/Proxy/Downstream]], [[Logseq/Entity/Proxy/Downstream/
 	- ## Inputs and outputs
 		- With no page, each page that has no `proxy-source-commit`, and whose source has no commit since the page's `proxy-last-sync-date`, gets the source's newest commit. Its date stays, since nothing was read. A page whose source did change is left for a reader.
 		- With pages, each named page gets the source's newest commit and today's date. A page whose source is missing, or that carries no `proxy-for`, is named and the task exits 1.
-		- Either way a page with no `proxy-update-guide` gains one.
+		- With no page, every page that carries `proxy-for` and has no `proxy-update-guide` gains one, and so does each page named.
 	- ## Side effects
 		- Changes only those property lines, in place, in the property form the page already uses. The body and every other property stay byte for byte. Nothing is committed.
 	- ## Dependencies and access

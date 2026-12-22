@@ -14,8 +14,9 @@ With pages: each named page gets proxy-source-commit set to the source's newest 
 and proxy-last-sync-date set to today. Run it after reading the source's diff and
 bringing the page in line, so the commit is never typed by hand.
 
-Either way, a page with no proxy-update-guide gains one, so whoever opens the page
-next finds how it gets its updates.
+With no page, every page that follows another and has no proxy-update-guide gains
+one, and so does each page named, so whoever opens the page next finds how it gets
+its updates.
 
 Exit 0 when every write was made, 1 when the garden cannot be read or a named page
 cannot be pinned.
@@ -73,6 +74,9 @@ def main() -> int:
         for name, page in found.items():
             if page["state"] == "unpinned" and page["last_sync"] and page["commits"] == 0:
                 write(name, page, {"proxy-source-commit": page["head"]})
+            elif not page["guide"]:
+                set_keys(garden / name, {"proxy-update-guide": GUIDE})
+                print(f"guide\t{name}")
     return 1 if failed else 0
 
 
