@@ -1,4 +1,5 @@
 logseq-entity:: [[Logseq/Entity/Question]]
+see-also:: [[tuicr/Q/What-are-the-modes-of-tuicr-and-how-do-I-switch-between-them]]
 
 - # What is PR mode in [[tuicr]]?
 	- Context: I ran `tuicr -r main..HEAD --stdout`, left comments, typed `:submit`, and got ":submit only applies in PR mode".
