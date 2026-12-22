@@ -2,6 +2,41 @@ tags:: [[Markdown/Tool]], [[Evaluation]], [[Report]]
 date-created:: [[2025-12-11 Wed]]
 
 - # Evaluation of Markdown Linters and Auto-Formatters for Table Alignment and Fenced Code Block Handling
+	- ## Tested on this garden, December 2026
+		- [[Markdown/Tool/Report/26/12/Markdown-Table-Alignment-for-Logseq-Obsidian-and-Neovim-Without-Touching-Anything-Else]] found no tool that aligns Logseq tables safely and ranked [[rumdl]] MD060 and [[mdtf]] as the two to test. Both were run, with [[dprint]], this page's earlier pick, on copies of garden pages on [[2026-12-21 Mon]]: a ragged table inside bullets, fenced code holding pipes, a `~~~markdown` fence nested in a bullet holding a table and a backtick fence, an unclosed fence, and cells with `\|`, a wikilink alias, inline code with a pipe, CJK and emoji. Times are from a copy of the whole garden, 11,369 pages and journals, on a 20-thread Linux machine.
+		- | Tool                    | Logseq tables                              | Fenced code                                    | Other damage                                  | Whole garden | One file |
+		  | ----------------------- | ------------------------------------------ | ---------------------------------------------- | --------------------------------------------- | ------------ | -------- |
+		  | rumdl 0.4.2, MD060      | Finds none                                 | Untouched                                      | None with `flavor = "obsidian"`               | 0.12 s       | 4 ms     |
+		  | dprint 0.67.2, markdown | Aligned, with every tab turned into spaces | Rewrites `~~~` and formats the Markdown inside | Splits a wikilink alias; changes 10,709 files | 4 s          | 3 ms     |
+		  | mdtf at c07b78c         | Skips the 173 ragged ones                  | Aligns a table inside a `- ~~~` fence          | Deletes cells after an unescaped pipe         | 1.7 s        | 2 ms     |
+		  | 150-line Python sketch  | All 201 found, 173 aligned                 | Untouched, unclosed fence too                  | None                                          | 0.27 s       | 14 ms    |
+		- ### [[rumdl]] MD060
+			- Safe and fast, and blind to Logseq. With `[MD060] enabled = true` and `style = "aligned"`, `rumdl fmt` changed nothing on the Logseq pages and aligned the CommonMark tables, including one in a space-indented list item.
+			- Under the default `standard` flavor it split `[[Page|alias]]` into two cells. Under `flavor = "obsidian"` it kept the alias in one cell and treated a pipe inside inline code as part of the cell.
+			- It padded a cell holding CJK and an emoji one column too wide.
+			- Installed already through [[mise]], with GitHub build attestations on its releases.
+		- ### [[dprint]] with its Markdown plugin
+			- It reformats the whole page, which is likely the breakage that ended the earlier trial. It turned every tab of the outline into spaces, rewrote a `~~~markdown` fence as a four-backtick fence, and formatted the Markdown table inside that fence, adding a blank line.
+			- It would change 10,709 of the garden's 11,369 files.
+			- The 0.67.2 release carries a GitHub build attestation that `gh attestation verify` accepted; the Markdown plugin is a [[WebAssembly]] module dprint downloads from plugins.dprint.dev.
+		- ### [[mdtf]]
+			- Logseq bullet tables don't match its row grammar, so it skipped all 173 ragged ones and aligned only the tables, in nine files, whose rows all start with `|`.
+			- Its fence check strips leading whitespace but not a bullet, so a fence that opens on a bullet line, `- ~~~markdown`, doesn't count as a fence, and it aligned the example table inside it.
+			- A row with more cells than the header loses the extra cells: `[[Page|alias]]` and `` `a | b` `` each split in two, and the last cell of those rows was deleted.
+			- A 0-star repository with five commits and no releases; it builds with Go 1.27 from source.
+		- ### The Python sketch
+			- About 150 lines: it tracks fences, including ones that open on a bullet line, finds a table whose first row is on a `- ` bullet and whose later rows share its indent plus two spaces, splits cells while respecting `\|`, inline code and `[[…]]`, and pads by display width. A second run changes nothing.
+			- It shows the scope of a tool of our own; it is not in the garden.
+	- ## Recommendation, December 2026
+		- Roll our own, inside [[Person/codekiln/GitHub/logseq-gardener]], and use rumdl MD060 for Markdown that isn't Logseq.
+		- **Why build:** no tool aligns Logseq tables, and the two that touch them, dprint and mdtf, damage fenced code. lsg already parses Logseq pages in Rust, including fences that open on a bullet line, which is exactly the part every other tool gets wrong. Its language server offers no formatter today because a Markdown formatter breaks the outline's tab indentation; a formatter that rewrites only table rows doesn't.
+		- **Scope:** a command that aligns tables and nothing else, with `--check` for pre-commit and stdin to stdout for Neovim. It pads cells by display width, keeps `\|`, inline code and wikilink aliases in one cell, and leaves a table alone when a row has a different cell count or anything else is ambiguous. The fixture list in the December 2026 report is its test suite.
+		- **Why not wait for a rumdl Logseq flavor:** the report ranks it first, but MD060 runs only on tables rumdl's CommonMark parser has already found, so a Logseq flavor needs a new scanner in someone else's project, and rumdl's other rules would still misread Logseq's tabs and properties. lsg already has that scanner.
+		- **Markdown that isn't Logseq:** turn on MD060 with `style = "aligned"` and `flavor = "obsidian"` in the rumdl config of an Obsidian vault or a repository. rumdl is already installed through mise, so this adds no tool.
+		- **Wiring:**
+			- Pre-commit: a [[lefthook]] command on `*.md` that runs the table command on `{staged_files}` with `stage_fixed: true`.
+			- Neovim on save: the dotfiles turn format-on-save off for all Markdown, so that spec changes to allow this one formatter: a [[nvim/Plugin/conform.nvim]] formatter for Markdown that runs only the table command.
+		- **Not recommended:** dprint, mdtf, [[Prettier]], [[mdformat]], [[Obsidian/Plugin/Advanced-Tables]] and [[nvim/Plugin/vim-table-mode]] as an automatic formatter, for the reasons above and in the report.
 	- ## Overview
 		- Modern workflows that involve AI-generated or collaboratively edited Markdown often encounter issues with table alignment and the integrity of fenced code blocks—especially when code blocks embed Markdown. To address these consistently, the ideal solution is a fast, established CLI tool (preferably Rust-based) capable of robustly formatting Markdown for both human and machine readability, easy integration into pre-commit hooks, and seamless operation in CI/CD environments. This report evaluates leading tools, compares their strengths for the stated requirements, and provides practical configuration examples.
 	- ## Requirements Breakdown
@@ -121,17 +156,18 @@ date-created:: [[2025-12-11 Wed]]
 			- **Weaknesses:** Table formatting less advanced, limited options for Markdown-specific formatting quirks.
 			- **References:** [Prettier Docs] [^8], [Prettier GitHub] [^9]
 	- ## Comparative Summary Table
-		- | Feature          | dprint (Rust)         | mdformat (Python)      | Prettier (JS/TS)         |
-		  |------------------|----------------------|------------------------|--------------------------|
-		  | **Popularity**   | 3,699+ stars         | 678 stars              | 51,281+ stars            |
-		  | **Speed**        | Very Fast (Rust)     | Fast, but slower       | Fast                     |
-		  | **Table Support**| Best-in-class        | Excellent              | Good                     |
-		  | **Code Blocks**  | Robust/nested OK     | Robust/nested OK       | Good                     |
-		  | **Pre-commit/CI**| Excellent/support    | Excellent/support      | Excellent/support        |
-		  | **Configurability**| High (JSON/TOML)   | High (YAML/plugins)    | Good (JSON/YAML)         |
-		  | **Plugin System**| Yes                  | Yes                    | Yes                      |
-		  | **Dependencies** | Standalone binary    | Python 3               | Node.js                  |
+		- | Feature             | dprint (Rust)     | mdformat (Python)   | Prettier (JS/TS)  |
+		  | ------------------- | ----------------- | ------------------- | ----------------- |
+		  | **Popularity**      | 3,699+ stars      | 678 stars           | 51,281+ stars     |
+		  | **Speed**           | Very Fast (Rust)  | Fast, but slower    | Fast              |
+		  | **Table Support**   | Best-in-class     | Excellent           | Good              |
+		  | **Code Blocks**     | Robust/nested OK  | Robust/nested OK    | Good              |
+		  | **Pre-commit/CI**   | Excellent/support | Excellent/support   | Excellent/support |
+		  | **Configurability** | High (JSON/TOML)  | High (YAML/plugins) | Good (JSON/YAML)  |
+		  | **Plugin System**   | Yes               | Yes                 | Yes               |
+		  | **Dependencies**    | Standalone binary | Python 3            | Node.js           |
 	- ## Practical Recommendations
+		- Superseded by the December 2026 test at the top of this page: dprint rewrites Logseq pages and the code inside their fences.
 		- **If Rust-based, high-speed CLI, robust table/code block formatting, and ease of integration are top priorities:**
 			- **dprint** is the clear choice ([Docs] [^1], [GitHub] [^2]). It provides superior table alignment, best handling of nested code blocks, and is easy to automate with both pre-commit and GitHub Actions. It is also future-proof for large, polyglot monorepos.
 		- **If Python ecosystem integration or advanced documentation features are required (e.g., for scientific/technical docs):**
