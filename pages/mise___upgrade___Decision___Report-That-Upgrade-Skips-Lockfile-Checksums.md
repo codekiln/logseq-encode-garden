@@ -89,6 +89,8 @@ see-also:: [[mise/upgrade]], [[mise/Lockfile]], [[mise/Backend/vfox]], [[mise/Ba
 	- jdx/mise security policy, `SECURITY.md`: "We may close speculative, duplicate, or bulk reports that don't establish an impact on mise."
 - ## My Decision
 	- **Choice:**
+		- no. don't file.
 	- **Reason:**
+		- this is a waste of my time. it sounds potentially relevant, but i have better uses of my time.  the amount of time it would take for me to validate this and word it in a way i'm comfortable with is out of sync with the value it would bring to the project or the amount of pain i feel. in general, i'm not going to submit bug reports to open source projects unless i'm already feeling enough pain because i've forked their repo to get around something.
 - ## Outcome
 	-
