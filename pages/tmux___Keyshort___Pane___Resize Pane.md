@@ -13,6 +13,7 @@
 			- `<prefix> Alt-Right` resize pane right
 		- Description: Adjusts the current pane size incrementally in the arrow direction.
 		- [[My Notes]]
+			- works on [[Omarchy]]
 			- on [[macOS]] with [[Ghostty]], `<prefix> Alt-Left` and `<prefix> Alt-Right` do not work
 				- [[Ghostty]]'s built-in defaults bind `alt+arrow_left=esc:b` and `alt+arrow_right=esc:f` (readline word-jump). These ship regardless of `macos-option-as-alt` and take priority over Option-as-Meta. tmux's `M-Left`/`M-Right` expect xterm sequences `\033[1;3D`/`\033[1;3C` — not `ESC b`/`ESC f` — so they never fire.
 				- `Alt-Up` and `Alt-Down` still work because Ghostty has no built-in default for those directions, so they fall through as proper xterm modifier sequences (`\033[1;3A`/`\033[1;3B`).
