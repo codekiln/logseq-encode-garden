@@ -34,3 +34,4 @@ see-also:: [[My/Principle/Referential-Transparency]], [[My/Pref/Dev/Naming/Devel
 - # Related
 	- [[My/AI/Rule/How to Communicate Effectively With Me/A pointer carries a link, an id with a slug, and a reason]] asks for an id with a slug in every reference. This page makes the id with a slug the name itself.
 	- [[My/Principle/Dispel Ambiguity]], [[My/Pref/Dev/Tool/git/Worktree]], [[My/AI/Rule/Tmux/Window/Name-After-the-Work-Item]]
+	- [[My/Pref/Naming/Machine-and-Account-Names-Carry-No-Personal-Identifiers]] covers the names of machines and the accounts on them.
