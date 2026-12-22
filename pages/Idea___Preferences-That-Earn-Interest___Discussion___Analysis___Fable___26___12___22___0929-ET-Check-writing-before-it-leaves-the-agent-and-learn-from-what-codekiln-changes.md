@@ -6,7 +6,7 @@ see-also:: [[Idea/Preferences-That-Earn-Interest]], [[Idea/Preferences-That-Earn
 	- ## Why the review skill was retired
 		- codekiln gave two reasons. The skill put CI and a pull request's comment threads in the middle of a job that one agent should finish, perhaps with a second agent reading against it. It also used far too much context.
 		- The skill's files show the second cost. Every reviewer started by reading codekiln's rule and preference pages, the skill's checks and its examples: about 40,000 words, counted with `wc -w` at dotfiles commit `9f6a7053`. A pull request could start three reviewers and two writers.
-		- The skill left a record worth keeping. A GitHub search on [[2026-12-22 Tue]] for its comment prefix found 257 pull requests: 214 in codekiln's own repositories, most of them public, and 43 at work. [codekiln/dotfiles#1013 Retire the codekiln-review skill](https://github.com/codekiln/dotfiles/issues/1013) removes the skill only after an inventory of those pull requests is saved.
+		- The skill left a record worth keeping. On [[2026-12-22 Tue]], 249 pull requests carried a comment with the skill's prefix: 214 in codekiln's own repositories, most of them public, and 35 at work. [codekiln/dotfiles#1013 Retire the codekiln-review skill](https://github.com/codekiln/dotfiles/issues/1013) removes the skill only after an inventory of those pull requests is saved.
 	- ## The agent that writes the text checks it before anyone else sees it
 		- The check runs inside the session that wrote the text, at the moment the text is about to leave: a page before its commit, a pull request's title and body before `gh pr create`, a comment before it is posted, a message draft or a Decision page before the agent opens it for codekiln. Nothing is posted to GitHub while the check runs, and CI plays no part.
 		- ~~~
@@ -63,7 +63,7 @@ see-also:: [[Idea/Preferences-That-Earn-Interest]], [[Idea/Preferences-That-Earn
 		- **The reader runs where the writer runs.** It is a subagent of the AI engine already working in that repository, so text from an area reaches only a provider that area already uses.
 		- **What every area reads.** The program, the skill, the reader's brief built from public records, and codekiln's public rule and preference pages reach every machine. A reader at work also gets examples from the work records, and a reader at home gets examples from the home records.
 		- **What crosses.** Every area reads public material. No record is copied between work and home. A lesson leaves a private area in one form only: the anonymized lesson below.
-		- Most lessons need no crossing. Four of every five pull requests in the retired skill's history are in codekiln's own repositories, and codekiln said on 2026-09-13 that most comments they give agents at work are the kind they give at home. A model that writes a sentence whose subject cannot act does so in public too, and the public records learn the fault there.
+		- Most lessons need no crossing. Six of every seven pull requests in the retired skill's history are in codekiln's own repositories, and codekiln said on 2026-09-13 that most comments they give agents at work are the kind they give at home. A model that writes a sentence whose subject cannot act does so in public too, and the public records learn the fault there.
 	- ## A lesson leaves a private area only as an invented example
 		- A script proposes a lesson for publication when a private area's records show a fault several times and the public records hold no case of it.
 		- ### What the lesson keeps

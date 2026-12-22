@@ -1,6 +1,6 @@
 logseq-entity:: [[Logseq/Entity/Decision/Human]]
 status:: open
-datetime-last-updated-by-ai:: 2026-12-22 09:30 EST
+datetime-last-updated-by-ai:: 2026-12-22 09:44 EST
 asked-by:: `writing-feedback-design`, for `aise-manager`
 requesting-agent-signature:: `AI(harness="Claude Code", model="claude-fable-5-2", search="Approve-Each-Private-Lesson-Before-It-Is-Published")`
 date:: [[2026-12-22 Tue]]
@@ -8,7 +8,7 @@ see-also:: [[Idea/Preferences-That-Earn-Interest]], [[Idea/Preferences-That-Earn
 
 - # Should codekiln approve each writing lesson from work before it is published in this garden?
 - ## Situation
-	- A GitHub search on [[2026-12-22 Tue]] found 257 pull requests carrying the retired `codekiln-review` skill's comments: 214 in codekiln's own repositories and 43 at work. The search was `"AI (codekiln-review)" in:comments is:pr`, run once for each owner.
+	- On [[2026-12-22 Tue]], 249 pull requests carried a comment with the retired `codekiln-review` skill's prefix, `AI (codekiln-review): `: 214 in codekiln's own repositories and 35 at work. The count comes from the inventory saved when the skill was retired, plus one pull request the skill reviewed later that day.
 	- [[Idea/Preferences-That-Earn-Interest/Discussion/Analysis/Fable/26/12/22/0929-ET-Check-writing-before-it-leaves-the-agent-and-learn-from-what-codekiln-changes]] designs the writing skill that replaces it. That design is proposed; nothing in it is built yet.
 	- In the design, every correction codekiln makes at work stays in the work garden and improves writing at work. A lesson leaves work for this public garden only as a **lesson**: the class of fault in plain words, an invented weak and good sentence on an unrelated subject, and codekiln's own words about the fault with each name replaced by a bracketed kind. The sentence codekiln corrected never leaves.
 	- Two checks run at work before any lesson is copied out, and both are proposed:
@@ -24,7 +24,7 @@ see-also:: [[Idea/Preferences-That-Earn-Interest]], [[Idea/Preferences-That-Earn
 - ## Recommendation
 	- codekiln approves each lesson, with one word, at the moment they make the correction. When codekiln corrects a fault at work that the work records already show several times and the public records lack, the agent in that session shows the lesson's exact text and asks for one word. A lesson codekiln skips stays at work and is never offered again, so no backlog forms.
 	- The reason: the two checks are untested, and a miss can't be undone. Each approval is also a measurement. Once twenty lessons have been approved with no edit by codekiln, the agent that runs the lesson script brings this question back with that record, and `automatic` becomes a fair choice.
-	- Lessons should be rare. Four of every five pull requests in the retired skill's history are in codekiln's own repositories, where a correction is already public or stays in the private home garden.
+	- Lessons should be rare. Six of every seven pull requests in the retired skill's history are in codekiln's own repositories, where a correction is already public or stays in the private home garden.
 - ## Options
 	- ### codekiln approves each lesson's exact text
 		- What codekiln would see in the work session, built here from an example already on [[My/AI/Rule/How to Communicate Effectively With Me/Never make the reader resolve a reference]]:
