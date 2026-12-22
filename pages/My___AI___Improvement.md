@@ -3,6 +3,7 @@ see-also:: [[Logseq/Entity/AI/Improvement]], [[My/AI/Rule]]
 - Each page under this namespace records one change I asked an agent to make to how my agents work. This page is the weekly review: one heading per week, newest first, and one line per improvement. The agent that adds a page adds its line here. [[Logseq/Entity/AI/Improvement]] says how a page is named and shaped.
 - Improvements that affect only my work are logged in my private work garden instead.
 - ## Week of [[2026-12-21 Mon]] (2026-W52)
+	- [[My/AI/Improvement/26/12/22-Managers-Keep-tmux-in-Priority-Order]]: right after finished workers close, managers renumber tmux windows with no gaps and put sessions and windows in priority order, manager first, and agents address windows by name.
 	- [[My/AI/Improvement/26/12/22-Proxy-Pages-Follow-Their-Source-Page]]: a page that follows a page another garden owns records the source commit it reflects and where its update guide is, two tasks that travel with the entity definition list the pages behind, and one how-to page serves any two gardens.
 	- [[My/AI/Improvement/26/12/22-One-Home-for-the-Human-Decision-Definition]]: the Human Decision definition lives in this garden, and the work garden's copy translates it and records the upstream commit it matches.
 	- [[My/AI/Improvement/26/12/22-Workers-Build-and-Try-on-a-Paved-Path]]: a worker builds and tries its change with its repository's paved commands, which stay inside its worktree, runs the repository's diagnostic when unsure or blocked, and adds a lesson when a try surprises it.

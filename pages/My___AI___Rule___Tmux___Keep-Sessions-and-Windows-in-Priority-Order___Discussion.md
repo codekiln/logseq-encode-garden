@@ -1,0 +1,27 @@
+see-also:: [[tmux/session/Picker/Q/What-do-the-numbers-to-the-left-of-the-colons-in-the-tmux-tree-view-mean]], [[My/AI/Rule/Escalate-Only-Decisions-at-My-Level]]
+
+- # The order in tmux is the only record of priority
+	- I said "The lower the window index, the higher the priority", which makes the index the priority, not a picture of a priority kept somewhere else.
+	- A second record, such as a `@priority` window option or a ranking file, could disagree with the tree I see, and then every tool would have to decide which one wins.
+	- Any later front end, a tmux wrapper, a [[Person/codekiln/GitHub/logseq-gardener]] view or a [[nvim]] plugin, reads the ranking with `tmux list-windows -a` and needs no other source.
+	- Cost: a manager expresses a new ranking as moves, and a ranking survives only as long as the tmux server, or a restore that keeps window indexes.
+- # Managers rank, and my own swaps win
+	- Which worker matters most is a call a manager can make from what I asked and what waits on me, so it's not a decision at my level, per [[My/AI/Rule/Escalate-Only-Decisions-at-My-Level]].
+	- Because the order is the record, a swap I make in tree mode is the ranking from then on. The tidy moves only the windows a manager names in `--rank`, so it can't fight me.
+- # `renumber-windows on` closes gaps, instead of the tidy alone
+	- It is tmux's own option, so gaps never appear between tidy runs, per [[My/Principle/Simplify/Prefer Standards and Defaults]].
+	- Cost: every later window's number shifts when a window closes. Addressing by name makes that harmless.
+- # Sessions move to the end, because their ids can't change
+	- tmux numbers sessions `$0`, `$1`, … in creation order, and nothing renumbers them; [[tmux/Prefix]] `s` runs `choose-tree -Zs -O index`, which sorts by that id. `-O` also offers `name` and `activity`, and neither holds a ranking.
+	- Turned down: renaming sessions with a sortable prefix such as `0-work` and sorting by name. Every script, message and agent that addresses `=work` would break, and the names would no longer match the work they hold, per [[My/Pref/Dev/Naming/Development-Asset]].
+	- Turned down: replacing the tree with a menu sorted by a session option. It gives up tree mode's preview, search and swap keys, and building a better picker is one of the later paths the idea leaves open.
+	- Chosen: move a session to the end by moving its windows into a new session. `move-window` keeps every window id, pane id and running program, so agents and Neovims don't notice. Repeating it in rank order gives any order.
+	- Cost: the session's id changes, and for the one command between the old session closing and the rename, `=<name>` matches nothing; a script that fails then retries. No script in `~/.config` or the skills holds a session id such as `$45`.
+	- The main manager's session is usually created first, so most runs move no session at all.
+	- A `tmux-resurrect` restore recreates sessions in name order. The next tidy puts the main manager's session first; the others stay in restore order until the main manager ranks them again.
+- # Guarding my attention, not a prompt
+	- Existing guards protect text I've typed into a pane: `tmux:switch-harness` reads the agent's composer before it moves a manager, `tmux:reap-workers` reads Claude Code's prompt before it closes a window, and `mise run nvim:idle` checks a Neovim before a file changes under it. They exist because those tasks type into or close a pane.
+	- The tidy types nothing and closes nothing, so a half-written prompt is safe whatever happens. What it can disturb is my place: the window I meant to reach with [[tmux/Prefix]] `3` moving a second before I press it. `#{client_activity}`, the time of a client's last input, covers that on every platform with one `tmux list-clients` call.
+- # Moving addresses from numbers to names
+	- A search of `~/.config/mise/tasks`, `~/.claude/skills` and `~/.agents/skills` on [[2026-12-22 Tue]] found the tmux tasks already target windows and panes by id. The numbers left are `=<session>:0` for the manager, which stays right, and locations printed as `<session>:<index>` by `tmux:ai-lazyvim` and `tmux:switch-harness`, which change to lead with the window name.
+	- Work logs that record an old number are history and stay as written; each line also names the window.

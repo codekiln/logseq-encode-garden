@@ -31,6 +31,7 @@ see-also:: [[My/AI/Agent/Fleet]], [[My/AI/Rule/Dev/Workflow/tmux-AI-LazyVim]], [
 		- Idle means the conversation stayed the same; Claude Code's input box and the status lines under it change on their own and don't count.
 		- A worker also counts as finished, whatever its screen does, once the GitHub issue its window names is closed, its pull requests merged with none open, and its worktree is gone. Its window closes 10 minutes after the later of the issue's closing and the last merge. [[Example]] [[2026-12-21 Mon]]: eight finished workers in `gardens` stayed open because their screens kept changing, until encode-manager closed them by hand and freed about 5.5 GB.
 		- Window 0, any manager, a prompt where I typed something, and a Neovim with unsaved changes are never closed. Claude Code's dim prompt suggestion doesn't count as my text.
+	- Right after the reaper closes windows, the same run tidies tmux: no gaps in window numbers, and sessions and windows in priority order, per [[My/AI/Rule/Tmux/Keep-Sessions-and-Windows-in-Priority-Order]].
 	- When gardener-manager sits idle with no worker windows, it gets a message to pick the next best logseq-gardener improvement under `priorities.md`. This runs hourly from 07:00 to 23:00, and skips while its usage is limited or the laptop is about to suspend.
 	- Once awake, the main manager checks that both timers ran, with `systemctl --user list-timers`, and tells me in one line about a window the reaper left with a failure in its log.
 - # How agents do it
