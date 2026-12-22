@@ -1,4 +1,4 @@
-logseq-entity:: [[Logseq/Entity/Company]]
+logseq-entity:: [[Logseq/Entity/Media/Streaming-Service]]
 date-created:: [[2006-09-07 Thu]]
 
 - # [Prime Video](https://www.primevideo.com/)

@@ -1,3 +1,6 @@
+logseq-entity:: [[Logseq/Entity/Media/Franchise]]
+date-created:: [[1968]]
+
 - # [Blade Runner](https://en.wikipedia.org/wiki/Blade_Runner_(franchise))
 	- ## About
 		- A science fiction media franchise that began with Philip K. Dick's 1968 novel *Do Androids Dream of Electric Sheep?*. Alcon Entertainment has owned it in all media since 2011.

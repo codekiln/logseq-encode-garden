@@ -1,3 +1,4 @@
+logseq-entity:: [[Logseq/Entity/TV/Show]]
 date-created:: [[2026-11-25 Wed]]
 part-of:: [[Blade-Runner]]
 

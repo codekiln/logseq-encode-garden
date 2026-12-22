@@ -1,2 +1,3 @@
 - # Decision
 	- Pages for a call only [[Person/codekiln]] can make are [[Logseq/Entity/Decision/Human]] pages.
+	- Pages that ask [[Person/codekiln]] to review work an agent has already done are [[Logseq/Entity/Feedback/Human]] pages.

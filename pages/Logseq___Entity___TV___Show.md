@@ -1,0 +1,32 @@
+logseq-entity:: [[Logseq/Entity/Definition]]
+see-also:: [[Logseq/Entity/Media/Discussion]]
+
+- # TV Show
+	- In this garden, **TV Show** pages model one television show: a titled run of episodes made for broadcast or streaming.
+	- ## What counts as a TV Show
+		- A show with its own title, whether it ran for many seasons, one season, or as a limited series released all at once. Live action and animation both count, and so does a show made for a streaming service that never aired on a broadcast channel.
+		- Other entities cover the neighbors: a feature or short film is a [[Logseq/Entity/Movie]], a show published as an audio feed is a [[Logseq/Entity/Podcast]], and a run of videos on a YouTube channel is a [[Logseq/Entity/YouTube/Playlist]].
+	- ## Naming
+		- `TV/Show/<YY>/<Title>`, where `<YY>` is the two-digit year the first episode was released and `<Title>` is the show's published title with hyphens in place of spaces, per [[My/Principle/Referential-Transparency]]: [[TV/Show/26/Blade-Runner-2099]].
+		- A reboot or remake with the same title is a different show, told apart by its year.
+		- The word `Show` names the whole run. [[Logseq/Entity/Series]] already means an ordered sequence of any entity, so a TV show's path leaves `Series` out.
+	- ## Seasons and episodes
+		- The show page holds what is true of the whole show. Notes on one episode go on a page beneath the show: `<Show>/S<season>/E<episode>-<Episode-Title>`, as in `TV/Show/26/Blade-Runner-2099/S1/E3-<Episode-Title>`. A limited series has one season and still uses `S1`.
+		- A season has a page only when there are notes about the season as a whole, at `<Show>/S<season>`.
+		- Season and episode numbers are the ones the show publishes, padded per [[Logseq/Entity/Series]] when a season reaches ten episodes.
+		- An episode page is filed only when there is something to say about that episode. The garden holds no episode page yet, so episodes have no entity definition of their own.
+	- ## Frontmatter
+		- Mark each instance with `logseq-entity:: [[Logseq/Entity/TV/Show]]`.
+		- `date-created::` is the date the first episode was released, following [[Logseq/Date]].
+		- `created-by::` links the creator or showrunner only when that person has a page in the garden.
+		- `part-of::` links the [[Logseq/Entity/Media/Franchise]] page the show belongs to, when it belongs to one.
+		- Shared frontmatter conventions live on [[Logseq/Frontmatter]].
+	- ## Page shape
+		- An H1 linking the show's title to an official or archival page.
+		- `## About`: what the show is, who made it and who leads the cast, each stated only when a source supports it.
+		- `## Release`: when it was released and where, linking the [[Logseq/Entity/Media/Streaming-Service]] page of the service that carries it. Those links are the service's list of shows.
+		- `## Sources`, citing the primary source where one can be reached.
+	- ## Finding and deduplicating
+		- Search the title with spaces and with hyphens, the `TV/Show/` namespace, and the franchise page's list of works.
+	- ## Examples
+		- [[TV/Show/26/Blade-Runner-2099]]
