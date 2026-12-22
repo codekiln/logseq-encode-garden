@@ -18,6 +18,11 @@ see-also:: [[Logseq/Entity/Decision/Human/Discussion]], [[My/AI/Rule/Bring-Me-a-
 	- ## Frontmatter
 		- On new pages, include `logseq-entity:: [[Logseq/Entity/Decision/Human]]` so this type page indexes instances.
 		- `status::` `open` while it waits for codekiln, `decided` once they have recorded the call and the agent has acted on it, or `superseded` when a later decision replaces it.
+		- `datetime-last-updated-by-ai::` the time an agent last wrote to the page, as `2026-12-22 08:46 EST`: the output of `date "+%Y-%m-%d %H:%M %Z"` on the agent's computer, in that computer's timezone, never estimated. On 2026-12-22 codekiln asked for it because "i don't know how fresh that is at a glance."
+			- It goes right after `status::`, so the page's state and the age of the agent's part of it are read together.
+			- The agent sets it on every write to the page, from creating it to closing it with `status:: decided`. codekiln's own edits leave it alone, since it says when an agent last wrote, not when anyone did.
+			- A page decided before 2026-12-22 gets it only when an agent next writes to it.
+			- `mise run logseq:entity:decision:human:check` runs as a commit-msg hook and refuses a commit with an AI trailer, such as `Co-Authored-By: Claude`, that adds or changes a Human Decision page without a new value. A garden that follows this definition copies the file unedited; it reads Logseq properties and YAML frontmatter alike.
 		- `asked-by::` the session that asks, in backticks, and its harness, as `` `dot-manager` in [[Claude Code]] ``.
 		- `date::` the journal page of the day it was asked, as `[[2026-12-18 Fri]]`.
 		- Optional: `decided::` the journal page of the day codekiln decided, and `see-also::` the work log of the agent that asked.

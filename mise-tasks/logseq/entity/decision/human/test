@@ -1,0 +1,86 @@
+#!/usr/bin/env bash
+#MISE description="Test the Human Decision check against pages it must refuse and pages it must pass"
+set -euo pipefail
+
+# Exercises the check beside this file in a scratch repository, with Logseq and YAML
+# pages, agent and human commit messages. See [[Logseq/Entity/Decision/Human]].
+
+check="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/check"
+# The check runs git on the scratch repository; a hook's GIT_ variables would name this one.
+while IFS= read -r v; do unset "$v"; done < <(compgen -e GIT_)
+
+# Under ~/.cache, since /tmp is RAM on codekiln's Linux machines.
+mkdir -p "${XDG_CACHE_HOME:-$HOME/.cache}"
+repo=$(mktemp -d "${XDG_CACHE_HOME:-$HOME/.cache}/decision-check-test.XXXXXX")
+trap 'rm -rf "$repo"' EXIT
+cd "$repo"
+git init -q -b main
+g() { git -c user.name=t -c user.email=t@example.com "$@"; }
+
+agent_msg="$repo/.agent-msg"
+human_msg="$repo/.human-msg"
+printf 'docs: update\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n' > "$agent_msg"
+printf 'docs: my own edit\n' > "$human_msg"
+
+logseq() { # logseq <file> [stamp]
+  { echo 'logseq-entity:: [[Logseq/Entity/Decision/Human]]'
+    echo 'status:: open'
+    [[ -n "${2:-}" ]] && echo "datetime-last-updated-by-ai:: $2"
+    echo '- # A call'
+    echo "	- $RANDOM"; } > "$1"
+}
+yaml() { # yaml <file> [stamp]
+  { echo '---'
+    echo 'entities: ["[[Meta/Entities/Decision/Human]]"]'
+    echo 'status: open'
+    [[ -n "${2:-}" ]] && echo "datetime-last-updated-by-ai: $2"
+    echo '---'
+    echo "# A call $RANDOM"; } > "$1"
+}
+
+failures=0
+expect() { # expect <pass|fail> <message file> <label>
+  local got=pass
+  python3 "$check" "$2" 2>/dev/null || got=fail
+  if [[ "$got" == "$1" ]]; then echo "ok   $3"; else echo "FAIL $3 (expected $1, got $got)"; failures=$((failures + 1)); fi
+}
+
+mkdir pages vault
+logseq pages/L.md '2026-12-20 09:00 EST'
+yaml "vault/Decision - Y.md" '2026-12-20 09:00 EST'
+printf 'logseq-entity:: [[Logseq/Entity/Definition]]\n- # Human Decision\n' > pages/Def.md
+g add -A && g commit -qm base
+
+logseq pages/L.md '2026-12-20 09:00 EST'; g add pages/L.md
+expect fail "$agent_msg" "an agent's change keeps the old stamp"
+expect pass "$human_msg" "codekiln's change keeps the old stamp"
+logseq pages/L.md '2026-12-22 08:46 EST'; g add pages/L.md
+expect pass "$agent_msg" "an agent's change updates the stamp"
+logseq pages/L.md; g add pages/L.md
+expect fail "$agent_msg" "an agent's change drops the stamp"
+logseq pages/L.md 'Dec 22 2026'; g add pages/L.md
+expect fail "$agent_msg" "an agent's stamp in another format"
+g reset -q --hard
+
+yaml "vault/Decision - Y.md" '2026-12-20 09:00 EST'; g add -A
+expect fail "$agent_msg" "an agent's change to a YAML page keeps the old stamp"
+yaml "vault/Decision - Y.md" '2026-12-22 08:46 EST'; g add -A
+expect pass "$agent_msg" "an agent's change to a YAML page updates the stamp"
+g reset -q --hard
+
+yaml "vault/Decision - New.md"; g add -A
+expect fail "$agent_msg" "an agent's new page without a stamp"
+yaml "vault/Decision - New.md" '2026-12-22 08:46 EST'; g add -A
+expect pass "$agent_msg" "an agent's new page with a stamp"
+g reset -q --hard; rm -f "vault/Decision - New.md"
+
+printf 'logseq-entity:: [[Logseq/Entity/Definition]]\n- # Human Decision, changed\n' > pages/Def.md; g add -A
+expect pass "$agent_msg" "the definition page is not an instance"
+g reset -q --hard
+
+printf 'docs: update\n\nClaude-Session: https://claude.ai/code/session_x\n' > "$agent_msg"
+logseq pages/L.md '2026-12-20 09:00 EST'; g add pages/L.md
+expect fail "$agent_msg" "a session trailer marks an agent's commit"
+
+if ((failures)); then echo "$failures case(s) failed"; exit 1; fi
+echo "all cases passed"

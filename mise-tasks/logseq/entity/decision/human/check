@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+#MISE description="Refuse an AI-authored commit that changes a Human Decision page without updating its datetime-last-updated-by-ai"
+#USAGE arg "<message_file>" help="The commit message file, as git passes it to a commit-msg hook"
+"""Task reference: [[Logseq/Entity/Decision/Human]], under its Frontmatter section.
+
+A Human Decision page carries `datetime-last-updated-by-ai`, the time an agent last
+wrote to it, as `YYYY-MM-DD HH:MM TZ` from `date "+%Y-%m-%d %H:%M %Z"`, so codekiln can
+tell at a glance how fresh the agent's part of the page is.
+
+Run as a commit-msg hook. A commit whose message carries an AI trailer, such as
+`Co-Authored-By: Claude ...` or `Claude-Session:`, is an agent's commit. Each Human
+Decision page it adds or changes must carry the property in that format, with a value
+other than the one the page had in HEAD. A commit without an AI trailer is codekiln's,
+and passes: their own edits don't change when an agent last wrote.
+
+The same file runs in every garden that keeps Human Decision pages, whether it writes
+properties as Logseq `key:: value` lines or as YAML frontmatter, so a garden that follows
+the definition copies this file unedited.
+
+Exit 0 when every page passes, 1 when one fails.
+"""
+import re
+import subprocess
+import sys
+
+PROPERTY = "datetime-last-updated-by-ai"
+VALUE = re.compile(rf"^{PROPERTY}::?[ \t]+(.*?)[ \t]*$", re.MULTILINE)
+FORMAT = re.compile(r"^\d{4}-\d{2}-\d{2} \d{2}:\d{2} [A-Za-z][A-Za-z0-9+\-]*$")
+AI_TRAILER = re.compile(
+    r"^(co-authored-by:.*\b(claude|anthropic|codex|openai|copilot|gemini|gpt)\b"
+    r"|claude-session:|codex-session:)",
+    re.IGNORECASE | re.MULTILINE,
+)
+# A page is a Human Decision when its entity property names the definition. The
+# definition itself and its Discussion name Logseq/Entity/Definition instead.
+LOGSEQ_ENTITY = re.compile(r"^logseq-entity::.*Entity/Decision/Human\]\]", re.MULTILINE)
+YAML_ENTITY = re.compile(r"Meta/Entities/Decision/Human\]\]")
+
+
+def git(*args: str) -> str | None:
+    done = subprocess.run(["git", *args], capture_output=True, text=True)
+    return done.stdout if done.returncode == 0 else None
+
+
+def properties(text: str) -> str:
+    """The page's property block: YAML frontmatter, or Logseq's leading key:: lines."""
+    if text.startswith("---\n"):
+        end = text.find("\n---", 4)
+        return text[4:end] if end != -1 else ""
+    lines = []
+    for line in text.splitlines():
+        if not re.match(r"^[A-Za-z][\w-]*::", line):
+            break
+        lines.append(line)
+    return "\n".join(lines)
+
+
+def is_human_decision(props: str) -> bool:
+    return bool(LOGSEQ_ENTITY.search(props) or YAML_ENTITY.search(props))
+
+
+def stamp(props: str) -> str | None:
+    found = VALUE.search(props)
+    return found.group(1) if found else None
+
+
+def staged_pages() -> list[tuple[str, str | None]]:
+    """(staged path, path in HEAD or None) for each added, changed or renamed .md file."""
+    out = git("diff", "--cached", "--name-status", "-M", "-z", "--diff-filter=AMR") or ""
+    fields = [f for f in out.split("\0") if f]
+    pages, i = [], 0
+    while i < len(fields):
+        status = fields[i]
+        if status.startswith("R"):
+            old, new = fields[i + 1], fields[i + 2]
+            i += 3
+        else:
+            new = fields[i + 1]
+            old = None if status == "A" else new
+            i += 2
+        if new.endswith(".md"):
+            pages.append((new, old))
+    return pages
+
+
+def main(argv: list[str]) -> int:
+    if len(argv) != 1:
+        print("usage: check <commit message file>", file=sys.stderr)
+        return 1
+    with open(argv[0], encoding="utf-8", errors="replace") as f:
+        message = "\n".join(line for line in f.read().splitlines() if not line.startswith("#"))
+    if not AI_TRAILER.search(message):
+        return 0
+    failed = False
+    for new, old in staged_pages():
+        text = git("show", f":{new}")
+        if text is None:
+            continue
+        props = properties(text)
+        if not is_human_decision(props):
+            continue
+        value = stamp(props)
+        before = git("show", f"HEAD:{old}") if old else None
+        previous = stamp(properties(before)) if before is not None else None
+        if value is None:
+            problem = f"has no {PROPERTY}"
+        elif not FORMAT.match(value):
+            problem = f"has {PROPERTY} '{value}', not YYYY-MM-DD HH:MM TZ"
+        elif value == previous:
+            problem = f"still has {PROPERTY} '{value}' from before this change"
+        else:
+            continue
+        failed = True
+        print(
+            f"{new}: this agent's commit changes a Human Decision page that {problem}. "
+            f'Set it to the output of `date "+%Y-%m-%d %H:%M %Z"`.',
+            file=sys.stderr,
+        )
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
