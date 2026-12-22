@@ -25,18 +25,18 @@ see-also:: [[Omarchy/Hypothesis]], [[nvim/Decision/Memory-Cap-for-Neovim-Scopes]
 	  | Claude Code process | 100–154 MB each, across 13 | 400 MB |
 	  | Agent scope, counting program memory and its files in `/tmp` | 86–161 MB; 100–400 MB across 18 windows on 12-20 | 1 GB |
 	  | `nvim` process | 34–63 MB across 17, at 06:42 | 200 MB |
-	  | `copilot-language-server` | 181–262 MB each | 400 MB |
+	  | `copilot-language-server` | 170–175 MB private each, at 19:30; 181–262 MB resident | 300 MB |
 	  | `lsg lsp` on logseq-encode-garden | 435–455 MB each; 58–67 MB on logseq-garden | 500 MB each, and 150 MB once [codekiln/logseq-gardener#1419](https://github.com/codekiln/logseq-gardener/issues/1419) is fixed |
 	  | `lua-language-server` | 395–469 MB | 600 MB |
 	  | Neovim scope I'm typing in | 220–710 MB, highest ever 1.0 GB | 1.2 GB |
 	  | Neovim scope I haven't touched | 620–660 MB today | 200 MB |
 	  | tmux server scope, program memory | 387 MB | 800 MB |
-	  | `mise run msg:wait`, one per agent | about 10 MB of `mise`'s own memory and 0.4 MB for the script, at 19:05 | 10 MB |
+	  | `mise run msg:wait`, one per agent | about 10 MB of `mise`'s own memory and 0.4 MB for the script, at 19:05 | 20 MB, while listeners started before [codekiln/dotfiles#949](https://github.com/codekiln/dotfiles/pull/949) keep their `mise` parent |
 	  | Chrome | 754 MB with 13 processes, a quiet moment | 6 GB, provisional |
 	  | `/tmp` | 674 MB | 2 GB |
 	  | The whole fleet: every tmux scope's program memory | 4.7 GB | 12 GB |
 	  | Memory available on the machine | 18.4 of 31.2 GB | alert below 6 GB |
-	- The scope figures are **measured** from each scope's `memory.stat` under `app.slice`. The process figures are **measured** from `/proc/<pid>/smaps_rollup`. The 06:42 figures are on [[nvim/Decision/Memory-Cap-for-Neovim-Scopes]].
+	- The scope figures are **measured** from each scope's `memory.stat` under `app.slice`. The process figures are **measured** from `/proc/<pid>/smaps_rollup`. A budget counts a process's private memory, `Private_Clean` plus `Private_Dirty`, never its resident size, which counts a binary's shared pages again in every process that maps it. The table lives in the dotfiles as `chezmoi/dot_config/memory-metrics/budgets.tsv`, from [codekiln/dotfiles#950 · alert on a component over its memory budget](https://github.com/codekiln/dotfiles/pull/950), which is the source when the two differ. The 06:42 figures are on [[nvim/Decision/Memory-Cap-for-Neovim-Scopes]].
 	- A scope's page cache is left out of its budget. A build fills it and the kernel takes it back without stalling anyone. Files in `/tmp` are counted, because `/tmp` is RAM and nothing takes them back.
 	- Chrome's budget is **assumed**. One quiet evening is too little to set it from. It should be set from a week of samples.
 	- ## The alert
@@ -102,7 +102,7 @@ see-also:: [[Omarchy/Hypothesis]], [[nvim/Decision/Memory-Cap-for-Neovim-Scopes]
 - # Work items
 	- | Item | Where | Issue |
 	  | --- | --- | --- |
-	  | Budgets file, alert and issue from `memory:sample` | dotfiles | [#938](https://github.com/codekiln/dotfiles/issues/938) |
+	  | Budgets file, alert and issue from `memory:sample` | dotfiles | [#938](https://github.com/codekiln/dotfiles/issues/938), merged in [#950](https://github.com/codekiln/dotfiles/pull/950) |
 	  | Open an issue at each kernel or oomd kill | dotfiles | [#939](https://github.com/codekiln/dotfiles/issues/939) |
 	  | Language servers on first use | dotfiles | [#881](https://github.com/codekiln/dotfiles/issues/881), PR open |
 	  | Stop language servers after 30 minutes without focus | dotfiles | [#940](https://github.com/codekiln/dotfiles/issues/940) |
