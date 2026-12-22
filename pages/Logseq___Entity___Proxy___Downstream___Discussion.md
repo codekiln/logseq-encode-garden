@@ -1,0 +1,46 @@
+logseq-entity:: [[Logseq/Entity/Discussion]], [[Logseq/Entity/Diataxis/Explanation]]
+see-also:: [[Logseq/Entity/Proxy/Downstream]], [[Logseq/Entity/Proxy/Page]], [[Logseq/Entity/Definition/Discussion]], [[My/Principle/Simplify/Don't Repeat Yourself DRY]]
+
+- # Downstream Proxy Discussion
+	- How a page in one garden follows the page it stands in for in another garden: which garden is in charge, what counts as the source page's version, who does the translating, what the downstream garden keeps as its own, how the page says where its updates come from, and how the tasks reach a garden.
+	- ## The problem
+		- One piece of knowledge often belongs in more than one garden. My general-purpose entity definitions, such as [[Logseq/Entity/Decision/Human]], live in this garden, and my Obsidian work garden models the same things in its own format: YAML frontmatter where this garden has `key:: value` properties, folders where this garden has namespaces. A colleague with two gardens has the same problem, and so does anyone who wants to use one of my definitions.
+		- Two hand-kept copies break [[My/Principle/Simplify/Don't Repeat Yourself DRY]]: an improvement made in one stays unknown in the other until someone notices.
+		- [[Logseq/Entity/Proxy/Page]] already solves this between two Logseq gardens by copying the page. A copy does not work across formats, and a converter would need a rule for every Logseq construct and every convention of the other garden. I ruled that out on [[2026-12-22 Tue]]: I want more determinism than a page that drifts, and I accept some difference between the two versions when it saves me from specifying a thousand translation layers.
+	- ## One garden is in charge of each page
+		- For each page, one garden is upstream and the rest are downstream. The relation belongs to the page, so a garden can be upstream for some pages and downstream for others, and nothing in the method names a particular garden, tool or owner.
+		- Weighed: declaring one garden upstream of another as a whole. Two gardens rarely stand in that relation for everything, and a per-page relation needs no registry of gardens: the downstream page's `proxy-for` is the whole declaration, per [[My/Principle/Declarative over Imperative]].
+	- ## The version of a source page is its git commit
+		- The downstream page records the last commit to the source file that it reflects, in `proxy-source-commit`. The page is behind when the source file has a commit after that one, and `git diff` between the two commits is what changed.
+		- Nothing is written on the source page. Every page in a git repository already has a version, so any page can be followed without its owner doing anything, and no edit can forget to raise a number.
+		- Weighed: a `version::` number on each entity definition. It would be a second record of what git already knows. It needs a bump on every edit and a check for a missed one, it says that something changed without saying what, and it asks the upstream owner to adopt a convention before anyone can follow them. Its one advantage is that a typo fix would not count as a new version. With the commit, a typo fix costs one short diff to read, after which the new commit is recorded and the page left as it was.
+		- Weighed: the date alone. A day is too coarse to tell an edit made before the read from one made after it on the same day. `proxy-last-sync-date` stays as the record of when the source was last read, and it is how a page written before the commit was recorded gets its first one.
+	- ## Tasks find what changed; a reader with a checklist translates it
+		- The deterministic part is cheap, so tasks do it: [[Logseq/Entity/Proxy/Downstream/mise/Task/behind]] lists the pages behind their source with the diff command for each, and [[Logseq/Entity/Proxy/Downstream/mise/Task/pin]] writes the commit.
+		- The translation is judgment, so a person or an AI agent does it, with the steps on [[Logseq/Entity/Proxy/Downstream/How-To/Follow-a-Page-From-Another-Garden]] as the checklist: read the diff, say what the source now tells a reader that it did not before, change the downstream page to say that in its own garden's format, leave the sections the page marks as its own, and record the new commit.
+		- The tolerance: the two versions may differ in wording and layout. They may not differ in what they tell a reader to do.
+		- Weighed: a converter between Logseq pages and Obsidian pages. That is the thousand translation layers, and it would overwrite what the downstream garden adds for itself.
+	- ## What the downstream page keeps as its own
+		- A translated definition has sections the source never changes, such as *Translation for this garden*, which maps the source's property names and namespaces to the downstream garden's frontmatter and folders, and *Local additions*. Catching up leaves them. When a change upstream contradicts one, the local section stays and the contradiction is reported to the garden's owner.
+		- A page is a Downstream Proxy because it carries `proxy-for`, whatever kind of page it is otherwise. A one-paragraph summary with a link and a full translated definition are found, compared and recorded the same way, per [[My/Principle/Simplify/Create Uniform Interfaces]].
+	- ## The downstream page says how it gets its updates
+		- `proxy-update-guide` on the page holds the address of [[Logseq/Entity/Proxy/Downstream/How-To/Follow-a-Page-From-Another-Garden]]. An agent that opens that one page, knowing nothing of either garden or of my setup, finds the source, the version the page reflects and the steps to catch it up.
+		- The cost is one more line on every such page. The pin task writes it, so nobody types it.
+		- Weighed: putting the command itself in the property. A command says what to run and nothing about what to do with the result, and the tasks may be renamed; the guide can change without touching the pages.
+	- ## The tasks travel with the entity definition
+		- The two tasks live in this garden's `mise-tasks/`, named by `entity-tasks::` on [[Logseq/Entity/Proxy/Downstream]], the way [[Logseq/Entity/Podcast/Episode/GitP/A]] names the tasks that work on its instances. A Logseq garden that proxies the definition receives them through [[Logseq/Entity/Proxy/Page/mise/Task/sync]], as my podcast's repository receives its tasks. Any other garden copies three files.
+		- This garden is public, so a colleague needs nothing of mine that is private. The tasks use only git and Python, find a source's clone through [[ghq]] where a machine has it, and keep their own clone in a cache where it does not.
+		- Weighed: keeping the tasks in my dotfiles as global tasks, which was the first draft. They would have reached every one of my machines and nobody else's.
+	- ## Learning that a page has fallen behind
+		- [[Logseq/Entity/Proxy/Downstream/mise/Task/behind]] exits 2 when a page needs attention, so anything can run it: an agent at the start of a session, a scheduled job, continuous integration. The method asks for no particular scheduler.
+		- On my machines, a garden joins a weekday check by committing a `.garden-proxies` file at its root that names its managing agent. The check runs the garden's own copy of the task and messages that agent once when a page falls behind, and the agent hands the work to a worker I can watch, per [[My/AI/Rule/Dev/Workflow/Visible-and-Steerable-Workers]]. It starts no agent, so a day with nothing behind costs a few git commands.
+		- Weighed: a headless agent on a timer. Catching up ends in a pull request and a merge, and I want to be able to see and steer the agent doing that.
+	- ## Where it lives
+		- [[Logseq/Entity/Proxy/Downstream]] defines the page and its properties; [[Logseq/Entity/Proxy/Downstream/How-To/Follow-a-Page-From-Another-Garden]] is the page to hand to a colleague or their AI agent.
+		- [codekiln/dotfiles#988 proxy pages follow their source page](https://github.com/codekiln/dotfiles/pull/988) holds my own weekday check and the skill that points my agents at the how-to.
+	- ## History
+		- [[2026-12-22 Tue]]: I asked for a way to tend my work garden so that pages descending from this garden's pages receive updates, and suggested a version number for entity definitions. The design chose the git commit over a number, for the reasons above. [[Logseq/Entity/Decision/Human]] was the first definition followed this way.
+		- [[2026-12-22 Tue]]: I asked that it not be a relationship between two particular gardens: any garden upstream, any downstream, the downstream page carrying the way to get its own updates, the tasks accompanying an entity definition as my podcast's tasks do, and one page I can hand to a colleague. The tasks moved from my dotfiles into this garden, and the entity definition, `proxy-update-guide` and the how-to were added.
+	- ## Open questions
+		- How a garden that copied the three task files learns that the files themselves changed here. A Logseq garden gets this from the sync task's records; a copied file has no record yet.
+		- Whether a [[Logseq/Entity/Proxy/Page]] should record its source commit the same way, so that one task lists both kinds.
