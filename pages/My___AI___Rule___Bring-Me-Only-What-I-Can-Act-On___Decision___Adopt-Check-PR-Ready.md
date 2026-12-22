@@ -1,6 +1,6 @@
 logseq-entity:: [[Logseq/Entity/Decision/Human]]
 status:: open
-datetime-last-updated-by-ai:: 2026-12-22 09:19 EST
+datetime-last-updated-by-ai:: 2026-12-22 09:20 EST
 asked-by:: `test-pane-env-leak` in [[Claude Code]]
 date:: [[2026-12-22 Tue]]
 
@@ -27,6 +27,7 @@ date:: [[2026-12-22 Tue]]
 		- `nvim-lsp-on-use` and `nvim-messages-never-wait`: "Neovim did not start" in a test's tmux pane. This may be the pane-environment leak [codekiln/dotfiles#923 Tests' tmux panes drop the sandbox's environment](https://github.com/codekiln/dotfiles/issues/923) fixes; I haven't verified it.
 		- `nvim-dictate`: "no text arrived". Not yet traced.
 	- So adopting the gate means **no dotfiles pull request can be named to you until all eight pass**, [codekiln/dotfiles#907 run every test at commit and fix its macOS failures](https://github.com/codekiln/dotfiles/pull/907) included, since its head still fails the three not in its scope.
+	- Those eight failures are agent work, not yours: `ghi-902` is checking which ones its pull request fixes and tracing the rest. Once the suite is green on `main`, the "blocks every pull request" cost goes away; this page asks only whether this is the right bar.
 - ## Question
 	- Merge [codekiln/dotfiles#1003 check-pr-ready before naming a PR to codekiln](https://github.com/codekiln/dotfiles/pull/1003) and [codekiln/logseq-encode-garden#970 bring codekiln only a pull request that is ready](https://github.com/codekiln/logseq-encode-garden/pull/970), making this the bar?
 - ## Recommendation
