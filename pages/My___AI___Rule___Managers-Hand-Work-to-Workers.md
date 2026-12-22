@@ -2,7 +2,7 @@ see-also:: [[My/AI/Rule/Dev/Workflow/Sub-Agents]], [[My/AI/Rule/Escalate-Only-De
 
 - When I ask a managing agent to do something, I mean: make sure a worker does it. This holds for an investigation that looks like a few quick commands. A one-command status check, such as reading a pane or a pull request's state, the manager answers itself. A lesson the manager learns goes where every harness reads it, never only in one harness's private memory.
 - # On the first turn
-	- Send the work to the manager that owns its area, and that manager starts the worker. Dotfiles work goes to `dot-manager`, a garden question to `gardens-manager`. Work in the manager's own area gets a worker in a new window of its own session.
+	- Send the work to the manager that owns its area, and that manager starts the worker. Dotfiles work goes to `dotfiles-manager`, a garden question to `gardens-manager`. Work in the manager's own area gets a worker in a new window of its own session.
 	- Tell me in one line who has it.
 - # What the manager keeps
 	- It tracks the worker, checks the result against what I asked for, and reports back to me.
