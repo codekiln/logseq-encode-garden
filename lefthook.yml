@@ -39,3 +39,12 @@ pre-commit:
     ableton-project:
       glob: "assets/Ableton/Project/**"
       run: mise run ableton:filter:check --staged
+
+commit-msg:
+  commands:
+    # An agent's commit that changes a Human Decision page must update its
+    # datetime-last-updated-by-ai, so codekiln sees how fresh the page is.
+    # Commits without an AI trailer pass. See [[Logseq/Entity/Decision/Human]].
+    human-decision-last-updated-by-ai:
+      glob: "*.md"
+      run: mise run logseq:entity:decision:human:check {1}

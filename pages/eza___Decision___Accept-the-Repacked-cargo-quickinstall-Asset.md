@@ -1,5 +1,6 @@
 logseq-entity:: [[Logseq/Entity/Decision]]
 status:: open
+datetime-last-updated-by-ai:: 2026-12-19 16:57 EST
 asked-by:: `ghi-597-snowflake-cli-resolvable` in [[Claude Code]], for `dot-manager`
 date:: [[2026-12-19 Sat]]
 

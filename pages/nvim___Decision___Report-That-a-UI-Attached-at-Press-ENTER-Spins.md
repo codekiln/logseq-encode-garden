@@ -1,5 +1,6 @@
 logseq-entity:: [[Logseq/Entity/Decision/Human]]
 status:: open
+datetime-last-updated-by-ai:: 2026-12-21 20:58 EST
 asked-by:: `ghi-962-noice-held-prompt-test` in [[Claude Code]], for `dot-manager`
 date:: [[2026-12-21 Mon]]
 see-also:: [[nvim]], [[nvim/Plugin/noice.nvim]], [[LazyVim]], [[Omarchy/Hypothesis/What-Makes-a-Held-Prompt-Grow]]
