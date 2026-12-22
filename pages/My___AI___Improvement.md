@@ -3,6 +3,7 @@ see-also:: [[Logseq/Entity/AI/Improvement]], [[My/AI/Rule]]
 - Each page under this namespace records one change I asked an agent to make to how my agents work. This page is the weekly review: one heading per week, newest first, and one line per improvement. The agent that adds a page adds its line here. [[Logseq/Entity/AI/Improvement]] says how a page is named and shaped.
 - Improvements that affect only my work are logged in my private work garden instead.
 - ## Week of [[2026-12-21 Mon]] (2026-W52)
+	- [[My/AI/Improvement/26/12/22-Browser-Agents-Confirm-Store-Pickup-on-the-Product-Page]]: a browser agent confirms a retailer's in-store pickup by reading the named store off the product page, with [[Best-Buy]]'s item-code URL and ZIP pickup panel as the worked method.
 	- [[My/AI/Improvement/26/12/22-Agents-Stop-Running-codekiln-review]]: no harness offers the `codekiln-review` skill and no rule sends an agent to a review round after CI; a writing skill that runs before CI is recorded as an idea in progress.
 	- [[My/AI/Improvement/26/12/22-Decision-Pages-Sign-With-the-Asking-Agent]]: a Human Decision page loses `## Why it's mine`, whose "mine" read as the agent's, and the asking agent signs it with my AI disclosure line in `requesting-agent-signature::`.
 	- [[My/AI/Improvement/26/12/22-Bring-Me-Only-What-I-Can-Act-On]]: in every repository, an agent brings me a pull request only when its CI is green, its threads are resolved, it has no conflict and it meets the repository's conventions, which `check-pr-ready` checks.
