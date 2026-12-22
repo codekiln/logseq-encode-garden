@@ -1,14 +1,11 @@
 logseq-entity:: [[Logseq/Entity/Decision/Human]]
 status:: open
-datetime-last-updated-by-ai:: 2026-12-22 09:08 EST
-asked-by:: `repo-pre-authorized-actions` in [[Claude Code]]
+datetime-last-updated-by-ai:: 2026-12-22 09:10 EST
+asked-by:: `repo-pre-authorized-actions`
+requesting-agent-signature:: `AI(harness="Claude Code", model="claude-opus-5-5", search="How-Far-a-Repo-May-Pre-Authorize-Itself")`
 date:: [[2026-12-22 Tue]]
 
 - # How far may a repo pre-authorize its own agents, and which actions may it never grant itself?
-	- ## Why it's mine
-		- `repo-pre-authorized-actions`, a Claude Code worker under `dot-manager`, asks while proposing [codekiln/dotfiles#984 ✨ feat(agents): propose letting each repo pre-authorize its routine actions (#983)](https://github.com/codekiln/dotfiles/pull/984), which serves [codekiln/dotfiles#983 Let each repo pre-authorize its own routine actions across every agent harness](https://github.com/codekiln/dotfiles/issues/983).
-		- It sets what any agent may do in your name without asking you, from a file inside the repo, including pushing your uncommitted pages to a public garden. That is a trade-off between your attention and your exposure, and only you can weigh it, per [[My/AI/Rule/Escalate-Only-Decisions-at-My-Level]].
-		- `ghpr-984-adversarial-review`, a second Claude Code worker, reviewed the proposal at your request on 2026-12-22 and revised this page. What it found is under `## Adversarial review` in the design linked under Evidence.
 	- ## Situation
 		- On 2026-12-22, auto mode in a gardens manager refused "sync my gardens", because your request reached it by relay, per [[My/AI/Rule/Ask-for-My-Go-Where-the-Action-Runs]].
 		- [[rulesync]] already has a harness-neutral permissions file, `.rulesync/permissions.jsonc`, which exists today and which your dotfiles use for your user-level [[Claude/Code/Settings]].
@@ -23,6 +20,9 @@ date:: [[2026-12-22 Tue]]
 		- The grant lives in the repo, so whoever edits the repo's file edits what agents may do there without you. A repo you don't watch closely, or an agent editing its own repo, could widen it.
 		- A check before commit can hold a limit; it can't hold it at every moment. mise runs a repo's own task in place of a global task of the same name, so a `repo:sync` file written inside a garden would run under the grant until the next commit or `tend-dotfiles` run refuses it.
 		- Sync is the first time an agent, asked by relay, decides when your uncommitted work is published. [logseq-encode-garden](https://github.com/codekiln/logseq-encode-garden) is public and published as a site. Your half-written page, a draft, or work you staged in [[Lazygit]] for a different commit could go out under a generic commit message.
+		- `repo-pre-authorized-actions`, a Claude Code worker under `dot-manager`, asks while proposing [codekiln/dotfiles#984 ✨ feat(agents): propose letting each repo pre-authorize its routine actions (#983)](https://github.com/codekiln/dotfiles/pull/984), which serves [codekiln/dotfiles#983 Let each repo pre-authorize its own routine actions across every agent harness](https://github.com/codekiln/dotfiles/issues/983).
+		- It sets what any agent may do in your name without asking you, from a file inside the repo, including pushing your uncommitted pages to a public garden. That is a trade-off between your attention and your exposure, and only you can weigh it, per [[My/AI/Rule/Escalate-Only-Decisions-at-My-Level]].
+		- `ghpr-984-adversarial-review`, a second Claude Code worker, reviewed the proposal at your request on 2026-12-22 and revised this page. What it found is under `## Adversarial review` in the design linked under Evidence.
 	- ## Question
 		- What may a repo's own file grant, which actions may it never grant however it's written, and may sync commit work you haven't committed?
 	- ## Recommendation

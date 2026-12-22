@@ -1,13 +1,11 @@
 logseq-entity:: [[Logseq/Entity/Decision]]
 status:: open
-datetime-last-updated-by-ai:: 2026-12-19 16:57 EST
-asked-by:: `ghi-597-snowflake-cli-resolvable` in [[Claude Code]], for `dot-manager`
+datetime-last-updated-by-ai:: 2026-12-22 09:10 EST
+asked-by:: `ghi-597-snowflake-cli-resolvable`, for `dot-manager`
+requesting-agent-signature:: `AI(harness="Claude Code", model="claude-opus-5-5", search="Accept-the-Repacked-cargo-quickinstall-Asset")`
 date:: [[2026-12-19 Sat]]
 
 - # Should mise accept the repacked [[eza]] 0.23.5 tarball that [[cargo-quickinstall]] republished with a new checksum?
-	- ## Why it's mine
-		- `ghi-597-snowflake-cli-resolvable`, a Claude Code worker under `dot-manager`, asks. Auto mode blocked it from changing the checksum in `~/.config/mise/mise.lock`, because that means trusting a binary that differs from the one I locked.
-		- A checksum mismatch can be a supply-chain attack. Only I can accept that risk for my machine.
 	- ## Situation
 		- `~/.config/mise/mise.lock` pins `eza-0.23.5-aarch64-apple-darwin.tar.gz` from cargo-quickinstall at `sha256:c351f9506f6e30a8efb61701afc2313986004b8813c466c0f8b947db1ae891e9`.
 		- eza is not installed right now. On 2026-12-18 a `mise install --force` by this worker removed it, and the reinstall failed: "Checksum mismatch".
@@ -16,6 +14,8 @@ date:: [[2026-12-19 Sat]]
 		- While eza is missing, any mise run that auto-installs yazi deadlocks: yazi's postinstall runs `mise run yazi:plugins`, which tries to install eza while its parent mise holds the lock. That has stopped three commit hooks. [codekiln/dotfiles#597](https://github.com/codekiln/dotfiles/issues/597) removes that nested run, but until eza is back, yazi stays uninstalled too.
 		- I could not verify the minisign `.sig`. No minisign tool is installed, and cargo-quickinstall's README gives no public key.
 		- The old tarball is gone. It is not in mise's cache or downloads folder, and the Wayback Machine is offline, so the old and new binaries cannot be compared byte for byte.
+		- `ghi-597-snowflake-cli-resolvable`, a Claude Code worker under `dot-manager`, asks. Auto mode blocked it from changing the checksum in `~/.config/mise/mise.lock`, because that means trusting a binary that differs from the one I locked.
+		- A checksum mismatch can be a supply-chain attack. Only I can accept that risk for my machine.
 	- ## Question
 		- Accept the new checksum, build eza from source, or leave eza out until the signature is checked?
 	- ## Answer

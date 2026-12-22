@@ -23,17 +23,21 @@ see-also:: [[Logseq/Entity/Decision/Human/Discussion]], [[My/AI/Rule/Bring-Me-a-
 			- The agent sets it on every write to the page, from creating it to closing it with `status:: decided`. codekiln's own edits leave it alone, since it says when an agent last wrote, not when anyone did.
 			- A page decided before 2026-12-22 gets it only when an agent next writes to it.
 			- `mise run logseq:entity:decision:human:check` runs as a commit-msg hook and refuses a commit with an AI trailer, such as `Co-Authored-By: Claude`, that adds or changes a Human Decision page without a new value. A garden that follows this definition copies the file unedited; it reads Logseq properties and YAML frontmatter alike.
-		- `asked-by::` the session that asks, in backticks, and its harness, as `` `dot-manager` in [[Claude Code]] ``.
+		- `asked-by::` the name of the session that asks, in backticks, as `` `dot-manager` ``: the name an agent or codekiln messages to reach it. A worker adds its manager, as `` `ghi-640-browser-sign-in`, for `dot-manager` ``.
+		- `requesting-agent-signature::` codekiln's AI disclosure for the agent that asks, without the leading `-- `, in backticks, as `` `AI(harness="Claude Code", model="claude-opus-5-5", search="Install-in-Chrome-Default-Profile")` ``. Its fields follow [[My/AI/Rule/End-what-you-draft-for-me-with-my-AI-disclosure]]: the harness, the model ID and effort when the harness exposes them, and a `search` phrase that finds the asking conversation, which is the page's title segment unless the harness has named the thread.
+			- It goes right after `asked-by::`. On 2026-12-22 codekiln asked for it in place of the `## Why it's mine` section: "Ambiguous pronouns. does mine mean codekiln … or does mine mean the agent or ... ? let's just remove this section, but add a `requesting-agent-signature` frontmatter item that's equivalent to the standard ai attribution phrase."
+			- `asked-by::` stays because the signature doesn't carry the session's name, and the name is how anyone reaches the agent that asked. The harness moved from `asked-by::` into the signature, so it is written once.
+			- An agent that can't establish its own model leaves out `model`, as the disclosure rule says, and never guesses. On a page that predates the property, an agent adds it only when the commit that created the page names the harness and model, such as a `Co-Authored-By: Claude Opus 5.5` trailer.
 		- `date::` the journal page of the day it was asked, as `[[2026-12-18 Fri]]`.
 		- Optional: `decided::` the journal page of the day codekiln decided, and `see-also::` the work log of the agent that asked.
 	- ## Page shape
-		- An H1 with the question, then these H2 blocks in order, each with child bullets:
-			- `## Why it's mine`: who is asking, and why the call is codekiln's rather than the agent's.
+		- An H1 with the question, then these H2 blocks in order, each with child bullets. Who asks is in the properties, not in a section.
 			- `## Situation`, `## Complication`, `## Question` and `## Recommendation`: the SCQA. Situation is what is true now, Complication is what changed or what is in the way, Question is the call to make, and Recommendation is what the agent recommends, with its reason. It is the agent's recommendation, not the decision; codekiln decides under `## My Decision`.
 				- When a measurement exists, `## Situation` opens with it: the number, its time window and its sample size, such as "the median build over the last 30 days took 4.2 minutes across 118 runs".
+				- When the Question doesn't make plain why the call is codekiln's rather than the agent's, `## Complication` says what makes it theirs, such as a grant of access on their machine or a message in their name, and names codekiln rather than writing "mine" or "yours".
 			- `## Options`: each option with its trade-offs, recommended first, each ending with the one word codekiln can reply to choose it.
 			- `## Evidence`: the links, quoted lines and settings the call rests on. A URL is a Markdown link that `gx` opens; a garden page is a wikilink.
-			- `## My Decision`: two child bullets codekiln fills, one starting `**Choice:**` and one `**Reason:**`: the option they picked and why. The agent never writes its own words here.
+			- `## My Decision`: two child bullets codekiln fills, one starting `**Choice:**` and one `**Reason:**`: the option they picked and why. The agent never writes its own words here. It is the one section codekiln writes, so its "My" is codekiln's voice, as in every `My/` page of this garden.
 			- `## Outcome`: one empty child bullet, filled after the decision has played out: what happened, and whether codekiln would decide the same way again.
 	- ## Creating and closing an instance
 		- The agent that will act on the answer creates the page, opens it in the LazyVim pane of its tmux window with `mise run tmux:show-page <file>` from codekiln's dotfiles, and says one line in chat naming the page and the one-word replies, per [[My/AI/Rule/Bring-Me-a-Decision-With-Zero-Hoops]].

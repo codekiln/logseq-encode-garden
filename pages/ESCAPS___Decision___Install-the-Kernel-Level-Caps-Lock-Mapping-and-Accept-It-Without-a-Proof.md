@@ -1,13 +1,10 @@
 logseq-entity:: [[Logseq/Entity/Decision/Human]]
 status:: open
-datetime-last-updated-by-ai:: 2026-12-21 05:47 EST
+datetime-last-updated-by-ai:: 2026-12-22 09:10 EST
 asked-by:: `escaps-proposal` in [[Claude Code]]
 date:: [[2026-12-21 Mon]]
 
 - # Should I install ESCAPS's kernel-level Caps Lock mapping on Omarchy, and does "no program runs" meet my formal-verification requirement?
-	- ## Why it's mine
-		- `escaps-proposal`, a Claude Code worker under `encode-manager`, asks. It wrote the [[ESCAPS]] proposal I requested on [[Rust/Idea/26/12/My-Own-Cross-Platform-Key-Remapper]] and left these two questions under `## Open Questions` in [propose-escaps design.md](https://github.com/codekiln/escaps/blob/main/openspec/changes/propose-escaps/design.md).
-		- The first changes what a key under my fingers does and needs my `sudo` password. The second sets aside a requirement I stated in my own words, "as long as it's got formal verification", and only I can say whether what replaces it is what I meant.
 	- ## Situation
 		- I asked for ESCAPS: [[Key/Caps-Lock]] sends [[Key/Escape]] and nothing else, on [[Omarchy]] and macOS, with security first, formal verification and as few dependencies as possible.
 		- Today on Omarchy my dotfiles map the key with an [[XKB]] option, `dotfiles:caps_escape_shift_compose`. It works inside [[Hyprland]] only, a held key sends one Escape, and [[⇧]] + Caps Lock stays Omarchy's [[Key/Compose]] key. macOS has no mapping yet.
@@ -17,6 +14,8 @@ date:: [[2026-12-21 Mon]]
 		- Once the kernel reports Escape, nothing above it can tell the key was Caps Lock. XKB can no longer bind [[⇧]] + Caps Lock by name, so Compose stops working there unless it moves.
 		- I asked for formal verification, and this design has none, because formal verification proves things about a program and ESCAPS has no program where keys pass.
 		- The mapping has never run on a live keyboard. Installing it needs root, which the worker doesn't use. The macOS file has never run on a Mac.
+		- `escaps-proposal`, a Claude Code worker under `encode-manager`, asks. It wrote the [[ESCAPS]] proposal I requested on [[Rust/Idea/26/12/My-Own-Cross-Platform-Key-Remapper]] and left these two questions under `## Open Questions` in [propose-escaps design.md](https://github.com/codekiln/escaps/blob/main/openspec/changes/propose-escaps/design.md).
+		- The first changes what a key under my fingers does and needs my `sudo` password. The second sets aside a requirement I stated in my own words, "as long as it's got formal verification", and only I can say whether what replaces it is what I meant.
 	- ## Question
 		- **Compose:** when Caps Lock is Escape in the kernel on Omarchy, where does Compose go, or do I keep today's XKB option and leave ESCAPS off Omarchy?
 		- **Proof:** do I accept "no ESCAPS code runs, so there is nothing to prove" in place of formal verification?
