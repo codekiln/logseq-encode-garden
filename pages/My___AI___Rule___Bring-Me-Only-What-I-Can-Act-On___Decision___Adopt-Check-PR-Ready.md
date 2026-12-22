@@ -1,6 +1,6 @@
 logseq-entity:: [[Logseq/Entity/Decision/Human]]
 status:: open
-datetime-last-updated-by-ai:: 2026-12-22 09:20 EST
+datetime-last-updated-by-ai:: 2026-12-22 09:29 EST
 asked-by:: `test-pane-env-leak` in [[Claude Code]]
 date:: [[2026-12-22 Tue]]
 
@@ -22,19 +22,14 @@ date:: [[2026-12-22 Tue]]
 		- **No CI counted as green.** A head with zero checks passed (a). Now: zero checks fails unless the base branch declares a local gate.
 		- **The output read as a report an agent could narrate past.** Now it's a to-do list (below).
 	- The dotfiles have no CI, so they need a local gate. This pull request declares one, `lefthook run pre-commit --all-files`: the hooks a commit runs, over every file. That matches your rule for the dotfiles, that a change may land when its hooks pass. Until you merge it, no dotfiles pull request can pass (a).
-	- **The gate, run on this pull request's own head (`8c762918`) today: 91 of 99 hooks passed and 8 failed, in 15 minutes.** None of the eight touch a file this pull request changes:
-		- `agents-upkeep`, `agents-wake`, `ai-config-provenance`, `nvim-copilot-one-server`, `nvim-recover-unsaved`: macOS failures that `ghi-902` says [codekiln/dotfiles#907 run every test at commit and fix its macOS failures](https://github.com/codekiln/dotfiles/pull/907) fixes.
-		- `nvim-lsp-on-use` and `nvim-messages-never-wait`: "Neovim did not start" in a test's tmux pane. This may be the pane-environment leak [codekiln/dotfiles#923 Tests' tmux panes drop the sandbox's environment](https://github.com/codekiln/dotfiles/issues/923) fixes; I haven't verified it.
-		- `nvim-dictate`: "no text arrived". Not yet traced.
-	- So adopting the gate means **no dotfiles pull request can be named to you until all eight pass**, [codekiln/dotfiles#907 run every test at commit and fix its macOS failures](https://github.com/codekiln/dotfiles/pull/907) included, since its head still fails the three not in its scope.
-	- Those eight failures are agent work, not yours: `ghi-902` is checking which ones its pull request fixes and tracing the rest. Once the suite is green on `main`, the "blocks every pull request" cost goes away; this page asks only whether this is the right bar.
+	- **The gate, run on this pull request's own head (`8c762918`) today: 91 of 99 hooks passed and 8 failed, in 15 minutes.** None of the eight touch a file this pull request changes, and all eight are macOS test failures that [codekiln/dotfiles#907 run every test at commit and fix its macOS failures](https://github.com/codekiln/dotfiles/pull/907) fixes: `ghi-902` ran the eight on `main` plus that pull request, and all eight passed. Two of them, `nvim-lsp-on-use` and `nvim-messages-never-wait`, failed here on the untrusted-config error that pull request fixes in `test/lib/pin-mise-dirs.sh`.
+	- So the all-files gate should be green once that pull request merges. Until then, no dotfiles pull request passes it. Those failures are agent work, not yours; this page asks only whether this is the right bar.
 - ## Question
 	- Merge [codekiln/dotfiles#1003 check-pr-ready before naming a PR to codekiln](https://github.com/codekiln/dotfiles/pull/1003) and [codekiln/logseq-encode-garden#970 bring codekiln only a pull request that is ready](https://github.com/codekiln/logseq-encode-garden/pull/970), making this the bar?
 - ## Recommendation
-	- **merge.** It's the bar you asked for, and every exit you named is closed and covered by a test. The dotfiles gate is honest: today it says the suite is red on macOS, which is true. The eight failures become to-dos for the workers who own them, `ghi-902` and me, and no dotfiles pull request reaches you until they're fixed.
+	- **merge.** It's the bar you asked for, and every exit you named is closed and covered by a test. The dotfiles gate is honest: today it says the suite is red on macOS, which is true, and it turns green with the fix already waiting.
 - ## Options
 	- **Merge both.** The bar holds in every repository from the next `chezmoi apply`. Cost: about 15 minutes the first time a dotfiles pull request is checked, then instant for the same head. Pull requests that are open now, such as [codekiln/dotfiles#907 run every test at commit and fix its macOS failures](https://github.com/codekiln/dotfiles/pull/907), must pass it before an agent names them to you again. Reply `merge`.
-	- **Merge, but gate the dotfiles on only the hooks a pull request's own files fire** (`lefthook run pre-commit` over the changed files, as a commit does) until the suite is green. Dotfiles pull requests can reach you again sooner, but a change can pass while a test it never fires is broken. Reply `narrow`.
 	- **Change something first.** Say what, in your words; I change it and bring this page back. Reply with the change.
 	- **Don't adopt it.** I close both pull requests, and agents keep bringing pull requests without a check. Reply `close`.
 - ## Evidence
