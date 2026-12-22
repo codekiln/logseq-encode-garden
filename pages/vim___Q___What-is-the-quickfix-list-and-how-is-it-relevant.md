@@ -1,5 +1,5 @@
 logseq-entity:: [[Logseq/Entity/Question]]
-see-also:: [[nvim/Plugin/snacks.nvim/Picker/Q/How-can-I-grep-only-a-contiguous-range-of-files-such-as-one-Logseq-namespace]], [[LazyVim/Q/Does LazyVim integrate with rg?]]
+see-also:: [[LV4AD/Ch/10-Programming-Language-Support]], [[nvim/Plugin/snacks.nvim/Picker/Q/How-can-I-grep-only-a-contiguous-range-of-files-such-as-one-Logseq-namespace]], [[LazyVim/Q/Does LazyVim integrate with rg?]]
 
 - # In [[vim]], `:cclose` is for the quickfix menu. What is the quickfix menu and how is it relevant?
 	- ## [[AI Answer]]
@@ -57,6 +57,8 @@ see-also:: [[nvim/Plugin/snacks.nvim/Picker/Q/How-can-I-grep-only-a-contiguous-r
 				- `:Lsg unlinked`, or `<localleader>u`, puts the current page's unlinked references in the quickfix list, titled "Unlinked references", and opens the window.
 				- lsg's diagnostics, such as a link to a missing asset, appear in `<leader>xx` and in the Diagnostics picker; `<c-q>` from the picker makes them a quickfix list.
 				- lsg's references, through `gr`, arrive in a picker; `<c-q>` makes them a quickfix list.
+		- **In the book**
+			- [[LV4AD/Ch/10-Programming-Language-Support]], sections [10.4.1 Trouble and Quick Fix](https://lazyvim-ambitious-devs.phillips.codes/course/chapter-10/#_trouble_and_quick_fix) and [10.4.2 Trouble and Quick Fix from pickers](https://lazyvim-ambitious-devs.phillips.codes/course/chapter-10/#_trouble_and_quick_fix_from_pickers), introduce the quickfix window, Trouble, `]q` / `[q`, and `<c-q>` and `<a-t>` in pickers. Cards: [[LV4AD/Ch/10-Programming-Language-Support/01-Trouble-and-Quick-Fix]], [[LV4AD/Ch/10-Programming-Language-Support/02-Trouble-and-Quick-Fix-from-Pickers]].
 		- **Sources and test**
 			- `:help quickfix`, `:help :cclose`, `:help location-list`, `:help :cdo` in `quickfix.txt`, and `:help vim.lsp.buf.references()` in `lsp.txt`, from Neovim 0.13.0's runtime docs.
 			- [LazyVim `lua/lazyvim/config/keymaps.lua`](https://github.com/LazyVim/LazyVim/blob/855de226/lua/lazyvim/config/keymaps.lua) defines `<leader>xq`, `<leader>xl`, `]q` and `[q`; [`plugins/editor.lua`](https://github.com/LazyVim/LazyVim/blob/855de226/lua/lazyvim/plugins/editor.lua) the Trouble keys; [`extras/editor/snacks_picker.lua`](https://github.com/LazyVim/LazyVim/blob/855de226/lua/lazyvim/plugins/extras/editor/snacks_picker.lua) `<leader>sq`, `<leader>sl`, `gr` and `<a-t>`.

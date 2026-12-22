@@ -1,0 +1,3 @@
+- [10.4.2 Trouble and Quick Fix from pickers](https://lazyvim-ambitious-devs.phillips.codes/course/chapter-10/#_trouble_and_quick_fix_from_pickers)
+	- Moving through a picker's results before sending them on: [[nvim/Plugin/snacks.nvim/Picker/Keyshort/Move-Through-Results]]
+	- {{embed [[LV4AD/Ch/10-Programming-Language-Support/02-Trouble-and-Quick-Fix-from-Pickers/Send-Picker-Results-to-Quickfix-or-Trouble]]}}
