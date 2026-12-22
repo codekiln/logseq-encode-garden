@@ -1,0 +1,22 @@
+see-also:: [[My/AI/Rule/Bring-Me-a-Decision-With-Zero-Hoops]], [[My/AI/Rule/Hand-Me-One-Command-to-Run]], [[My/AI/Rule/Escalate-Only-Decisions-at-My-Level]], [[My/Pref/Dev/Tool/SCM/Pull-Request-Title]], [[My/AI/Rule/Fix-the-Class-Not-the-Instance]]
+
+- In every repository, by default, an agent asks for my review, my decision or my go on a pull request only when I can act on it the moment I look: its CI is green, every discussion thread is resolved, it has no merge conflict, and it meets the repository's pull request conventions. Run `check-pr-ready <pr>` from my dotfiles first, and bring the pull request only when it prints `READY`.
+- # No explaining a failure away
+	- When `check-pr-ready` prints a to-do list, fix every item with the agent that owns the pull request, or don't name the pull request to me at all. Never bring it with an explanation of why a failing item doesn't matter, why it is someone else's, or why it can wait.
+	- Only I waive an item, in my own words. Nothing an agent writes, in a flag, a reason or a repository's settings, counts as my waiver.
+	- A pull request that changes the bar itself, meaning the check, the title check, a repository's declared conventions or this page, is never ready. It comes to me only as a Human Decision about that change, per [[My/AI/Rule/Bring-Me-a-Decision-With-Zero-Hoops]].
+- # Ready means all four
+	- **CI is green on the current head.** Every check has finished and passed, and at least one ran. A check still running isn't green, and a head no check ran on isn't green either. A repository without CI declares, on its base branch, a local gate the check runs against the head; my dotfiles run their pre-commit hooks over every file.
+	- **Every discussion thread is resolved.** A review comment left open is a question someone is still waiting on.
+	- **No merge conflict.** GitHub reports the pull request mergeable, and it isn't a draft. GitHub reports `UNKNOWN` until it has computed the answer; ask again rather than assume.
+	- **The repository's conventions are met.** The title says what the change does, per [[My/Pref/Dev/Tool/SCM/Pull-Request-Title]], in words I don't need the diff to understand, plus anything the repository declares, such as a ticket key or a label. A repository declares its own in `.github/pr-ready.json`, read from the base branch so a pull request can't loosen its own bar; a declaration only adds to the bar. A convention that needs code to judge, such as a review the repository requires, runs as a required CI check.
+- # The same holds for anything else you bring me
+	- A command runs as handed: the folder exists, the tools it calls are installed, and nothing it depends on is still waiting to merge.
+	- A decision is still open, per [[My/AI/Rule/Ask-for-My-Go-Where-the-Action-Runs]].
+- # How it is checked
+	- `check-pr-ready` in my dotfiles passes a pull request only when all four hold, and otherwise prints a to-do list that says not to name the pull request to me or explain an item away. It takes no reason, waiver or override. Every harness can run it.
+	- `tmux:hand-command` runs it on every `gh pr merge` it is asked to hand me, and opens no pane when it fails.
+	- My global agent rule and the skills that bring me commands and decisions tell every agent to run it before naming a pull request to me.
+- # Where this came from
+	- [[Example]] [[2026-12-22 Tue]]: an agent handed me a merge of two pull requests, one of which conflicted with `main`, under titles I couldn't judge them from. I wrote: "I don't understand why I'm being asked to review these because there are merge conflicts in them. … It goes against my needs to to have my attention directed at something that's not ready for it." Earlier the same day: "The reason I didn't merge these before is because Agents have not dispelled ambiguity for me adequately about what these do. Neither titles are adequately descriptive."
+	- [[Example]] [[2026-12-22 Tue]]: the same pull request came to me again with an unresolved review thread. I widened the rule: "across all my repos, by default, don't ask for my review until the ci is green, all discussion threads have been addressed, and the repo's PR conventions have been met." On the first version of the check, which let an agent write its own exemption and counted a head with no checks as green: "this sounds like a foot gun. Agents really like to give excuses about why they've been lazy."
