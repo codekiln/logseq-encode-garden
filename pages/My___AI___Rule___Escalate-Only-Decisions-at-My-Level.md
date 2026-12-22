@@ -6,6 +6,7 @@ see-also:: [[My/AI/Rule/Bring-Me-a-Decision-With-Zero-Hoops]], [[My/AI/Agent/Chi
 	- Production systems.
 	- Go or no-go on a release, a merge outside the flow I've set up, or work I haven't asked for.
 	- Outward actions in my name: a message, a comment, a post, an access request.
+		- A bug report, issue or pull request to a project I don't own reaches me only when I keep a fork of it for the problem, per [[My/AI/Rule/Report-Upstream-Only-From-a-Fork]]. Otherwise the agent records the finding where the workaround lives and asks nothing.
 	- A real trade-off only I can weigh, such as cost against time, or one of my principles against another.
 - # Decisions that stay with the agent
 	- An inherited setting nobody can trace is the agent's to decide. Read the git history and the issues, decide whether the setting stays, record the reason where the setting lives, and tell me what was decided in one line.
