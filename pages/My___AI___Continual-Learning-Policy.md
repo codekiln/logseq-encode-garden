@@ -14,7 +14,7 @@ see-also:: [[My/Principle/Own-the-System-Around-the-Models]], [[Idea/Preferences
 		  |---|---|---|
 		  | Incident pages, such as [[Omarchy/Incident/26/12/Dotfiles-Handle-Omarchy-Configs-Six-Ways]] | A fault codekiln found | Each fix names its reach, cost and check, but nothing requires an incident to end in a regression case |
 		  | [[My/AI/Improvement]] and the `log-agent-improvement` skill | A change codekiln asked for | Each page has a "How it is checked" section. Of the fourteen pages dated [[2026-12-18 Fri]], four say there is no mechanical check |
-		  | The `codekiln-review` skill's learning step | Review comments codekiln wrote by hand | Last run on 2026-09-24, four runs in all, per [dotfiles issue 85, run the codekiln-review learning step on a schedule](https://github.com/codekiln/dotfiles/issues/85) |
+		  | The `codekiln-review` skill's learning step | Review comments codekiln wrote by hand | Retired with the skill on [[2026-12-22 Tue]], per [dotfiles issue 1013, retire the codekiln-review skill](https://github.com/codekiln/dotfiles/issues/1013). Its comments and codekiln's reactions to them are kept in private inventories. A writing skill that runs before CI is the idea in progress on [[Idea/Preferences-That-Earn-Interest]] |
 		  | `tend-dotfiles` triage | Failed checks and warnings from `mise run update` | It classes findings against the spec, so it learns nothing about agent behaviour |
 		  | `evals/` in [[My/Dotfiles]] | Two scripted agent tasks | `decisions-on-a-page` runs Claude Code only. `merge-into-open-nvim-buffer` runs Claude Code and Codex, with and without the rule. [Dotfiles issue 699, eval the Omarchy incident on three harnesses](https://github.com/codekiln/dotfiles/issues/699) adds a harness argument |
 		- The pieces exist. No policy says that every signal ends in one of them, and nothing grades questions.
@@ -142,7 +142,6 @@ see-also:: [[My/Principle/Own-the-System-Around-the-Models]], [[Idea/Preferences
 		  |---|---|
 		  | The worker that sees the signal | Writes the case and the fix in one pull request, and says where the fix lives, what it costs codekiln and how it is checked |
 		  | The manager | Checks the worker's report has the case and its before and after result. Ranks questions from its workers and passes on at most two |
-		  | The reviewer, `codekiln-review` | Refuses a fix that has no case and no stated reason. Runs its own learning step during the weekly tend run |
 		  | The tend run | Runs the tests on every run. Weekly: `find-unlogged.sh`, the question count and grades, and the numbers below |
 		  | codekiln | Reacts when something is wrong, in their own words, at the moment they notice. Replies `yours` when a question wasn't theirs. Reads the week's numbers on [[My/AI/Improvement]], the page they already review |
 		- No step asks codekiln to judge or approve a rule. [[Idea/Preferences-That-Earn-Interest]] calls that a slog.

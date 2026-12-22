@@ -3,6 +3,7 @@ see-also:: [[Logseq/Entity/AI/Improvement]], [[My/AI/Rule]]
 - Each page under this namespace records one change I asked an agent to make to how my agents work. This page is the weekly review: one heading per week, newest first, and one line per improvement. The agent that adds a page adds its line here. [[Logseq/Entity/AI/Improvement]] says how a page is named and shaped.
 - Improvements that affect only my work are logged in my private work garden instead.
 - ## Week of [[2026-12-21 Mon]] (2026-W52)
+	- [[My/AI/Improvement/26/12/22-Agents-Stop-Running-codekiln-review]]: no harness offers the `codekiln-review` skill and no rule sends an agent to a review round after CI; a writing skill that runs before CI is recorded as an idea in progress.
 	- [[My/AI/Improvement/26/12/22-Decision-Pages-Sign-With-the-Asking-Agent]]: a Human Decision page loses `## Why it's mine`, whose "mine" read as the agent's, and the asking agent signs it with my AI disclosure line in `requesting-agent-signature::`.
 	- [[My/AI/Improvement/26/12/22-Decision-Pages-Show-When-an-Agent-Last-Updated-Them]]: every Human Decision page shows, right after its status, when an agent last wrote to it, in the agent computer's timezone, and a commit-msg hook refuses an agent's change to a page that doesn't update it.
 	- [[My/AI/Improvement/26/12/22-Report-Upstream-Only-From-a-Fork]]: an agent drafts or proposes a report to a project I don't own only when I keep a fork of it for the problem; otherwise it records the finding beside the workaround and asks me nothing.
