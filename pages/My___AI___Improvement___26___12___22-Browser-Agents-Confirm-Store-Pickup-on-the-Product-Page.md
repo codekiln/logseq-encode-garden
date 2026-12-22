@@ -9,6 +9,6 @@ week:: 2026-W52
 - ## Where it lives
 	- [[Best-Buy]] — carries the "How a browser agent checks stock and pickup" section: the item-code product URL, the ZIP pickup panel, and the Aluratek ACKWS10F worked example.
 	- [[My/AI/Agent/Fleet/Browser]] — the browser-route hub points to the Best Buy method as a site-specific worked example.
-	- [codekiln/logseq-encode-garden#PR-PENDING Record the Best Buy browser-agent stock-and-pickup method](PR-URL-PENDING) — the pull request that adds both pages.
+	- [codekiln/logseq-encode-garden#983 Record the Best Buy browser-agent stock-and-pickup method](https://github.com/codekiln/logseq-encode-garden/pull/983) — the pull request that adds both pages.
 - ## How it is checked
 	- No mechanical check yet: the retailer page documenting the method is the mechanism, and a browser agent following it reaches the named stores. The Aluratek ACKWS10F example on [[Best-Buy]] records the item-code URL loading where the numeric-SKU URL did not.
