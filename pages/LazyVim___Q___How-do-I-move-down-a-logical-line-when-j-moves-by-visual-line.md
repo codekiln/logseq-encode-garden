@@ -3,6 +3,9 @@ see-also:: [[vim/Keyshort/Move by Line Number]], [[vim/Q/How can I configure (ne
 
 - # In [[LazyVim]], `j` moves down a visual line like `gj`. How do I move down a logical line?
 	- Asked [[2026-12-21 Mon]]: "in lazyvim, j is mapped to something like gj, right where it goes down a visual line? how can I go down a logical line?"
+	- ## Cards
+		- [[LazyVim/Keyshort/Move-by-Display-Line]]: a bare `j` or `k` moves one screen row.
+		- [[vim/Keyshort/Move-by-Logical-Line]]: `<C-n>`, `1j`, `+` and `<CR>` go down a buffer line; `<C-p>`, `1k` and `-` go up.
 	- ## [[AI Answer]]
 		- **Short answer:** yes, but only when you give no count. Any count makes `j` logical, so `1j` goes down one buffer line and `5j` five. Unmapped keys that always move by logical line are `+` or `<CR>` (down, to the first non-blank) and `<C-n>` (down, keeping the column); `-` and `<C-p>` go up.
 		- ## What LazyVim maps
