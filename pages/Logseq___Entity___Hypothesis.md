@@ -15,7 +15,7 @@ see-also:: [[Omarchy/Hypothesis]], [[Logseq/Entity/Question]]
 		- The page `<Topic>/Hypothesis` is the register: it lists every hypothesis for that topic by status and holds the procedure that scores them, as [[Omarchy/Hypothesis]] does.
 		- A claim that turns out wrong keeps its name. A narrower claim that replaces it gets its own page, linked from the old one.
 	- ## Frontmatter
-		- `logseq-entity:: [[Logseq/Entity/Hypothesis]]`
+		- Each hypothesis page carries `logseq-entity:: [[Logseq/Entity/Hypothesis]]` so this page indexes it.
 		- `status::` one of `open`, `supported` or `refuted`.
 			- `open`: no incident or measurement has tested it yet, or the tests so far disagree.
 			- `supported`: at least one incident or experiment could have shown it wrong and didn't. Supported is never proven; a later incident can still refute it.
