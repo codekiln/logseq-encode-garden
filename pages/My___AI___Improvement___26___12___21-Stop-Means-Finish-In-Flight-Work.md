@@ -9,6 +9,6 @@ week:: 2026-W52
 	- That night garden-manager and encode-manager both worded the wind-down as "start no new work", and workers left in-flight pull requests unwritten.
 - ## Where it lives
 	- [[My/AI/Rule/Stop-Means-Finish-In-Flight-Work]] holds the rule, linked from [[My/AI/Rule/Main-Manager-Wakes-the-Fleet]].
-	- PR_PLACEHOLDER
+	- [logseq-encode-garden#955 Stop requests mean finishing in-flight work before stopping](https://github.com/codekiln/logseq-encode-garden/pull/955) adds the rule and this page.
 - ## How it is checked
 	- No mechanical check yet. The worker reaper keeps a worker's window open while any of its pull requests is open, so an unfinished one stays visible.
