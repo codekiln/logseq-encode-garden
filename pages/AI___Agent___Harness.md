@@ -5,7 +5,12 @@ see-also:: [[AI/Agent]], [[AI/Agent/Framework]], [[AI/Agent/Skill]], [[GitHub/Co
 
 - # AI agent harness
 	- ## Overview
-		- An **agent harness** is the surrounding software that turns a raw [[AI/LLM]] into a working [[AI/Agent]]: the loop that sends prompts, parses responses, invokes tools, feeds results back, and decides when to stop.
+		- An **agent harness** is the software that makes [[API/Call]]s to [[AI/LLM]] into a working [[AI/Agent]] or [[Agent/System]]. It's a loop that: 
+			- sends an initial prompt to the LLM
+			- parses a response from an LLM
+			- invokes [[AI/Tool/Calling]] on behalf of the LLM 
+			- feeds results of the tool calls back to the LLM
+			- decides when to stop
 		- The model supplies reasoning; the harness supplies **structure**—context assembly, tool-calling protocol, memory/state across turns, permissions, and the interface a human or system uses to drive the agent.
 		- It matters because two agents built on the same underlying model can behave very differently depending on harness design: how it manages context, what tools it exposes, and how it recovers from errors.
 	- ## Context
