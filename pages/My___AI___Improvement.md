@@ -3,6 +3,7 @@ see-also:: [[Logseq/Entity/AI/Improvement]], [[My/AI/Rule]]
 - Each page under this namespace records one change I asked an agent to make to how my agents work. This page is the weekly review: one heading per week, newest first, and one line per improvement. The agent that adds a page adds its line here. [[Logseq/Entity/AI/Improvement]] says how a page is named and shaped.
 - Improvements that affect only my work are logged in my private work garden instead.
 - ## Week of [[2026-12-21 Mon]] (2026-W52)
+	- [[My/AI/Improvement/26/12/22-Workers-Build-and-Try-on-a-Paved-Path]]: a worker builds and tries its change with its repository's paved commands, which stay inside its worktree, runs the repository's diagnostic when unsure or blocked, and adds a lesson when a try surprises it.
 	- [[My/AI/Improvement/26/12/21-Stop-Means-Finish-In-Flight-Work]]: a stop request, for the night, while I'm away, before a suspend or a usage limit, means agents finish every started piece of work to merged or saved, and only unstarted work waits.
 	- [[My/AI/Improvement/26/12/21-Reaper-Closes-a-Done-Worker-Whatever-Its-Screen-Does]]: `tmux:reap-workers` closes a worker 10 minutes after its issue closed and its pull requests merged, once its worktree is gone, whatever its screen does.
 	- [[My/AI/Improvement/26/12/21-Agents-Write-Temporary-Files-to-Disk]]: where `/tmp` is RAM, each agent the launcher starts writes its temporary files to its own folder under `~/.cache/agent-tmp/`, removed with its window.
