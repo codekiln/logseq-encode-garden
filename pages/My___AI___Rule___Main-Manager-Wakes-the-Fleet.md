@@ -1,4 +1,4 @@
-see-also:: [[My/AI/Agent/Fleet]], [[My/AI/Rule/Dev/Workflow/tmux-AI-LazyVim]], [[My/AI/Rule/Managers-Hand-Work-to-Workers]], [[My/AI/Rule/Check-My-Harness-Usage-Yourself]]
+see-also:: [[My/AI/Agent/Fleet]], [[My/AI/Rule/Dev/Workflow/tmux-AI-LazyVim]], [[My/AI/Rule/Managers-Hand-Work-to-Workers]], [[My/AI/Rule/Check-My-Harness-Usage-Yourself]], [[My/AI/Rule/Stop-Means-Finish-In-Flight-Work]]
 
 - Each computer I run agents on has one main manager: the manager of the computer's primary garden. On my Omarchy laptop it is the gardens manager, in window 0 of the `gardens` [[tmux/session]]. One of its jobs is to wake the other managing agents, and their workers, when my usage comes back after a limit.
 - [[My Note]] [[2026-12-19 Sat]]
