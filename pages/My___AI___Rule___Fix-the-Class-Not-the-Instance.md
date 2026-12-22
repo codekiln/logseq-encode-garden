@@ -10,9 +10,8 @@ see-also:: [[My/Principle/Own-the-System-Around-the-Models]], [[My/AI/Rule/Sugge
 	- An instance can live as data that a general rule reads, such as an entry in a list of senders or a tool's own config, never as a rule of its own.
 - # How it is checked
 	- The `log-agent-improvement` skill in my dotfiles asks, before a page is written: does this rule, skill, hook or memory name a single instance? The page's `What changed` names the class it fixes, per [[Logseq/Entity/AI/Improvement]].
-	- The `codekiln-review` reviewer asks the same of every rule, skill, hook or memory a pull request adds, and comments with the class when one names an instance.
 - # What it costs me
-	- Nothing now beyond reading this page. Later, each fix reaches me already general, so the same class of mistake doesn't come back as a new instance for me to correct. The review comments go to the writer agent, not to me.
+	- Nothing now beyond reading this page. Later, each fix reaches me already general, so the same class of mistake doesn't come back as a new instance for me to correct.
 - # Why
 	- [[2026-12-21 Mon]], 08:11: an agent left room for a rule about one vendor's email. The class was a sender I have no relationship with treated as if it mattered. I said:
 		- > That's silly. You were gonna make a rule specific to [that vendor]? I don't want a rule specific to [that vendor]. That goes deeply against my principles, to have one-off rules. In fact, if that's not clear, then in the spirit of AI sovereignty and hill climbing, I need you to make a process improvement to make sure that one-off fixes are almost always a sign of an agent doing something that goes against my principles. My principle is to make general purpose fixes.
