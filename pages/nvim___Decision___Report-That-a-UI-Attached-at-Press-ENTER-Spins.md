@@ -1,9 +1,10 @@
 logseq-entity:: [[Logseq/Entity/Decision/Human]]
-status:: open
-datetime-last-updated-by-ai:: 2026-12-22 09:10 EST
+status:: decided
+datetime-last-updated-by-ai:: 2026-12-22 09:39 EST
 asked-by:: `ghi-962-noice-held-prompt-test`, for `dot-manager`
 requesting-agent-signature:: `AI(harness="Claude Code", model="claude-opus-5-5", search="Report-That-a-UI-Attached-at-Press-ENTER-Spins")`
 date:: [[2026-12-21 Mon]]
+decided:: [[2026-12-22 Tue]]
 see-also:: [[nvim]], [[nvim/Plugin/noice.nvim]], [[LazyVim]], [[Omarchy/Hypothesis/What-Makes-a-Held-Prompt-Grow]]
 
 - # Should we report to neovim/neovim that a held Press ENTER prompt spins once noice attaches, and how?
@@ -71,4 +72,5 @@ see-also:: [[nvim]], [[nvim/Plugin/noice.nvim]], [[LazyVim]], [[Omarchy/Hypothes
 	- **Reason:**
 		- this is not likely to be a good use of my human attention. Submitting issues and making them relevant to the repository owner and making it clear that it's a high quality issue that deserves there time is only something I do if I'm feeling pain - usually if I've already forked their repo and am actively relying upon my fork until they update it.
 - ## Outcome
-	-
+	- Not reported. The rule this decision set, [[My/AI/Rule/Report-Upstream-Only-From-a-Fork]], says to record the finding beside the workaround instead. The workaround is `messagesopt=wait:3000` in [options.lua](https://github.com/codekiln/dotfiles/blob/main/chezmoi/dot_config/nvim/lua/config/options.lua), and its comment now holds the 0.13 spin from this page: the cause in `wait_return()`, the 1.7 GB measurement, a pointer to the plugin-free repro, and what a Neovim fix would remove. [codekiln/dotfiles#1017 · options.lua: record the noice hit-enter spin beside messagesopt](https://github.com/codekiln/dotfiles/issues/1017) tracks it. The draft in `docs/upstream/` is marked not posted and stays as the repro's home.
+	- A Neovim fix would end only the growth. The startup hold stays a reason for `messagesopt`, so the setting stays either way.
