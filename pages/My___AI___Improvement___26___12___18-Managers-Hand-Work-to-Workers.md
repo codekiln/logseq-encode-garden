@@ -12,5 +12,6 @@ week:: 2026-W51
 	- [[My/AI/Rule/Managers-Hand-Work-to-Workers]] holds the rule, linked from [[My/AI/Rule/Dev/Workflow/Sub-Agents]], [[My/AI/Rule/Escalate-Only-Decisions-at-My-Level]], [[My/AI/Rule/Ask-for-My-Go-Where-the-Action-Runs]], [[My/AI/Rule/Store memory where every agent can read it]] and [[My/AI/Rule/Suggest-Fixes-That-Reach-Every-Agent]].
 	- [logseq-encode-garden#768 docs(rule): a managing agent hands codekiln's requests to workers](https://github.com/codekiln/logseq-encode-garden/pull/768) added the rule.
 	- [dotfiles#665](https://github.com/codekiln/dotfiles/issues/665) adds a pointer to the rule in the global rules every harness reads.
+	- [dotfiles#669 point managers to the hand-work-to-workers rule](https://github.com/codekiln/dotfiles/pull/669) is the pull request that closed the issue above.
 - ## How it is checked
 	- No mechanical check yet. Nothing lints what a manager does in its own pane, and no check watches `~/.claude/projects/*/memory/` for new files, which would cover only the private-memory half and only in Claude Code.

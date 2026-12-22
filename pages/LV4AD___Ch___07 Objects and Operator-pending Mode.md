@@ -1,5 +1,6 @@
 readwise-link:: https://read.readwise.io/read/01m2f8pkvz6fkq61dkcep0z0fd
 prev:: [[LV4AD/Ch/06 Basic Editing]]
+next:: [[LV4AD/Ch/10-Programming-Language-Support]]
 
 - # [Chapter 7: Objects and Operator-pending Mode - LazyVim for Ambitious Developers](https://lazyvim-ambitious-devs.phillips.codes/course/chapter-7/)
 	- > A sentence is defined in [[vim]] as anything that ends with a `.`, `?`, or `!` followed by whitespace.

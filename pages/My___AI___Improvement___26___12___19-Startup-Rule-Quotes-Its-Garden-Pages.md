@@ -10,6 +10,7 @@ week:: 2026-W51
 - ## Where it lives
 	- [dotfiles#748 Generate overview.md's garden-rule sections from their pages](https://github.com/codekiln/dotfiles/pull/748) adds `scripts/overview-garden-sections`, the `rules:garden-sections` mise task and a regenerate step in `tend-dotfiles-update`, for [dotfiles#728 Generate overview.md's garden-rule sections from the garden pages they name](https://github.com/codekiln/dotfiles/issues/728).
 	- [logseq-encode-garden#807 Lead four rule pages with the whole rule](https://github.com/codekiln/logseq-encode-garden/pull/807) changed the first bullets of four pages; this page's pull request changes the fifth.
+	- [logseq-encode-garden#808 Lead the Managers page with where a lesson goes](https://github.com/codekiln/logseq-encode-garden/pull/808) is this page's pull request: it changes the fifth first bullet, on [[My/AI/Rule/Managers-Hand-Work-to-Workers]].
 - ## How it is checked
 	- A pre-commit job in the dotfiles runs `scripts/overview-garden-sections --check` when the startup rule or the script changes, and fails when a section differs from its page's first bullet on this garden's `origin/main`.
 	- `test/overview-garden-sections.sh` checks the generator against a fixture garden.

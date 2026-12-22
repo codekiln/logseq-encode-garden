@@ -10,5 +10,6 @@ week:: 2026-W51
 - ## Where it lives
 	- [dotfiles#830 tmux:reap-workers: keep a worker while any of its pull requests is open](https://github.com/codekiln/dotfiles/pull/830) changes `tmux:reap-workers` and its OpenSpec spec `tmux-reap-workers`.
 	- [[My/AI/Rule/Main-Manager-Wakes-the-Fleet]] now says a finished worker's window closes once every pull request it opened has merged or closed.
+	- [logseq-encode-garden#874 Log the reaper keeping workers with an open pull request](https://github.com/codekiln/logseq-encode-garden/pull/874) updates the closing condition on [[My/AI/Rule/Main-Manager-Wakes-the-Fleet]] and adds this page.
 - ## How it is checked
 	- `test/tmux-reap-workers.sh` in the dotfiles, run by lefthook, keeps a worker whose own pull request merged while another branch's pull request is open, keeps one whose work log names an open pull request, and checks that a failed worktree removal logs no removal.

@@ -10,6 +10,7 @@ week:: 2026-W51
 - ## Where it lives
 	- [[My/AI/Rule/Reload-My-Neovim-After-You-Change-a-File]] states the rule; [[My/AI/Rule/Tmux/Window/Max-One-Neovim]], [[My/AI/Rule/Merge-Into-My-Uncommitted-Work-Never-Set-It-Aside]] and step 7 of [[My/AI/Rule/Dev/Workflow/Knowledge-Garden-Change-End-to-End]] link to it, and the `ghost-gardener` skill runs the task after each journal edit.
 	- [dotfiles#812 Reload a changed file in codekiln's Neovims with nvim:reload](https://github.com/codekiln/dotfiles/pull/812) adds the task, a section of my global startup rule quoting the rule page, and the reload step in the `knowledge-garden-change-end-to-end` skill, for [dotfiles#811](https://github.com/codekiln/dotfiles/issues/811).
+	- [logseq-encode-garden#860 Reload a changed file in codekiln's Neovims instead of asking them to](https://github.com/codekiln/logseq-encode-garden/pull/860) adds the rule, the `ghost-gardener` step and this page.
 - ## How it is checked
 	- `test/nvim-reload.sh` in the dotfiles, run by lefthook, starts a headless Neovim and checks that a clean buffer reloads, a buffer with unsaved edits keeps them, and a file no Neovim has open prints nothing.
 	- The dotfiles' `overview-garden-sections` pre-commit check fails when the startup rule's section differs from the rule page's first bullet.

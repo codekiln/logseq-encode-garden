@@ -16,6 +16,7 @@ week:: 2026-W51
 	- [gardens-manager's first question, logseq-encode-garden#750](https://github.com/codekiln/logseq-encode-garden/pull/750), is an example of a manager's answer landing in this garden.
 	- [dotfiles#624 window 0 holds each session's managing agent, in any harness](https://github.com/codekiln/dotfiles/pull/624) adds `--manager` and `--agent` to `tmux:ai-lazyvim` and the `tmux:check-managers` task, and updates the `tmux-ai-lazyvim` skill.
 	- [dotfiles#604 declare the day's tmux sessions in a file](https://github.com/codekiln/dotfiles/issues/604) stays open for the rest of the pattern; #624 is its first step.
+	- [logseq-encode-garden#802 where the tmux standard and the learning loop live, and a PARA session decision](https://github.com/codekiln/logseq-encode-garden/pull/802) made this layout the default for every agent in tmux, a manager in window 0 included, in [[My/AI/Rule/Dev/Workflow/tmux-AI-LazyVim]], which until then applied only when I named the workflow.
 - ## How it is checked
 	- `mise run tmux:check-managers` exits 1 and names each session whose window 0 holds no agent. `test/tmux-ai-lazyvim-manager-window.sh` in my dotfiles checks that `--manager` puts the agent in window 0.
 	- No check yet compares the sessions against the day's priorities; dotfiles#604 would.

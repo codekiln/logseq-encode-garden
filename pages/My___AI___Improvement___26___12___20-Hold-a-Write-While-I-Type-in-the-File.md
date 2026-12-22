@@ -12,6 +12,7 @@ week:: 2026-W51
 	- [[My/AI/Rule/Reload-My-Neovim-After-You-Change-a-File]] adds the check before the write; step 7 of [[My/AI/Rule/Dev/Workflow/Knowledge-Garden-Change-End-to-End]] runs it before the fast-forward, and the `ghost-gardener` skill before each journal edit.
 	- [dotfiles#815 Hold an agent's write while codekiln types in the file](https://github.com/codekiln/dotfiles/pull/815) adds the `nvim:idle` task, the `b:codekiln_active_at` autocommand in my LazyVim config, and the rule's updated quote in my global startup rule, for [dotfiles#813 nvim:idle guard before agent writes](https://github.com/codekiln/dotfiles/issues/813).
 	- The file merge request is the follow-up: [dotfiles#814 File merge request](https://github.com/codekiln/dotfiles/issues/814).
+	- [logseq-encode-garden#864 Hold an agent's write while codekiln types in the file](https://github.com/codekiln/logseq-encode-garden/pull/864) adds the `nvim:idle` step to the reload rule, step 7 and `ghost-gardener`, and this page.
 - ## How it is checked
 	- `test/nvim-idle.sh` in the dotfiles, run by lefthook, starts a headless Neovim and checks that an untouched file counts as idle, that a just-saved edit and Insert mode count as busy with a single notice, and that `--wait` returns once I leave Insert mode.
 	- No check yet makes sure an agent runs the task before it writes. The rule and the skills are the only guard.

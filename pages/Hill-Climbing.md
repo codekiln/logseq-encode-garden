@@ -1,0 +1,23 @@
+logseq-entity:: [[Logseq/Entity/Concept]]
+
+- # Hill climbing
+	- ## Overview
+		- Hill climbing is a local search method for optimization. Start from any candidate solution, try a small change, and keep the change only if it scores better. Repeat until no small change helps.
+		- The picture is a walker in fog on a landscape whose height is the score: each step goes uphill, and the walk stops on a summit, which may be only a foothill.
+	- ## Mechanism
+		- 1. Pick a starting candidate and score it.
+		- 2. Generate neighbors: candidates one small change away.
+		- 3. Move to a neighbor that scores higher. *Steepest-ascent* hill climbing checks every neighbor and takes the best; *first-choice* or *stochastic* hill climbing takes the first or a random improving one.
+		- 4. Stop when no neighbor is better.
+		- Each accepted step is kept, so the score never goes down. The method ratchets.
+	- ## Weaknesses and fixes
+		- **Local optima**: the walk stops at the first peak it reaches. **Random-restart** hill climbing runs it from many starting points and keeps the best result.
+		- **Plateaus and ridges**: flat regions give no direction, and narrow ridges can't be climbed in single-axis steps.
+		- **Simulated annealing** sometimes accepts a worse step, with a probability that shrinks over time, so the search can leave a foothill early and settle later. Gradient ascent is the continuous version of the same idea, and beam search keeps several climbers at once.
+	- ## Related
+		- [[Optimization]]
+		- [[Person/Robert-Pirsig/Metaphysics-of-Quality]]: static latching keeps each Dynamic gain the way hill climbing keeps each improving step.
+		- [[cybernetics]]: a feedback loop that adjusts toward a goal by comparing results.
+	- ## Sources
+		- [Wikipedia: Hill climbing](https://en.wikipedia.org/wiki/Hill_climbing)
+		- Stuart Russell and Peter Norvig, *Artificial Intelligence: A Modern Approach*, chapter 4, "Search in Complex Environments" (4th ed.), on local search, hill climbing and simulated annealing.

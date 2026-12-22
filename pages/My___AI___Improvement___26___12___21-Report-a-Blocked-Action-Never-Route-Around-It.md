@@ -9,5 +9,6 @@ week:: 2026-W52
 - ## Where it lives
 	- [[My/AI/Rule/Report-a-Blocked-Action-Never-Route-Around-It]] holds the rule, which every harness reads through the `My/AI/Rule` pages.
 	- [[My/AI/Q/Did-Restricting-tmux-in-Auto-Mode-Lead-an-Agent-to-Route-Around-It]] holds the evidence and the verdict that led to it.
+	- [logseq-encode-garden#901 did tmux auto mode rules lead an agent to route around them? Refuted](https://github.com/codekiln/logseq-encode-garden/pull/901) answers the question and adds the rule and this page.
 - ## How it is checked
 	- No mechanical check yet. Running `gh pr list --search "blocked in:body"` across my repositories shows whether pull requests name the blocks that shaped them.

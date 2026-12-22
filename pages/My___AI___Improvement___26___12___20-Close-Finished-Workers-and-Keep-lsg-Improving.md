@@ -10,6 +10,7 @@ week:: 2026-W51
 - ## Where it lives
 	- [[My/AI/Rule/Main-Manager-Wakes-the-Fleet]] gives the main manager both duties, under "Closing finished workers and keeping lsg improving".
 	- [dotfiles#822 Close finished workers' tmux windows and nudge an idle gardener-manager on timers](https://github.com/codekiln/dotfiles/pull/822) adds `tmux:reap-workers`, `lsg:nudge` and their timers, for [dotfiles#820 Timers that reap finished tmux workers and nudge gardener-manager](https://github.com/codekiln/dotfiles/issues/820).
+	- [logseq-encode-garden#871 Main manager closes finished workers and keeps lsg improving](https://github.com/codekiln/logseq-encode-garden/pull/871) adds the section to [[My/AI/Rule/Main-Manager-Wakes-the-Fleet]] and this page.
 - ## How it is checked
 	- `test/tmux-reap-workers.sh` and `test/lsg-nudge.sh` in the dotfiles, run by lefthook, start a private tmux server with stub agents and check which windows close, which stay, and when gardener-manager gets the message.
 	- `mise run tmux:reap-workers` without `--apply` prints what it would close and why, which the main manager can run at any time.

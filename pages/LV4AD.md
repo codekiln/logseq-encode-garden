@@ -11,4 +11,5 @@ date-created:: [[2024]]
 	- [[LV4AD/Ch/05 Plugin Basics]]
 	- [[LV4AD/Ch/06 Basic Editing]]
 	- [[LV4AD/Ch/07 Objects and Operator-pending Mode]]
+	- [[LV4AD/Ch/10-Programming-Language-Support]]
 	-

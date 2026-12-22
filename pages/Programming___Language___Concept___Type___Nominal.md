@@ -1,6 +1,7 @@
 tags:: [[Term]]
 alias:: [[Nominal Typing]]
 see-also:: [[Programming/Language/Concept/Type/Structural]], [[Programming/Language/Concept/Interface]]
+logseq-entity:: [[Logseq/Entity/Concept]]
 
 - # Nominal typing
 	- **Nominal typing** assigns a type to a value because the type **was declared** to implement **Vehicle**, not merely because it has `wheelCount` and `honk`.

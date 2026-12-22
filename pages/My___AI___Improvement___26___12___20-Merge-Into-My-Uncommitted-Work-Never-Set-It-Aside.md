@@ -10,6 +10,7 @@ week:: 2026-W51
 - ## Where it lives
 	- [[My/AI/Rule/Merge-Into-My-Uncommitted-Work-Never-Set-It-Aside]] states the rule and how to merge; step 7 of [[My/AI/Rule/Dev/Workflow/Knowledge-Garden-Change-End-to-End]] now points to it.
 	- [dotfiles#810 Merge into codekiln's uncommitted work instead of setting it aside](https://github.com/codekiln/dotfiles/pull/810) replaces the section of my global startup rule with one quoting the rule page, so [[Claude Code]], [[Codex/CLI]] and [[GitHub/CoPilot/CLI]] carry it, for [dotfiles#809](https://github.com/codekiln/dotfiles/issues/809).
+	- [logseq-encode-garden#858 Merge into codekiln's uncommitted work instead of setting it aside](https://github.com/codekiln/logseq-encode-garden/pull/858) adds the rule, step 7's merge and this page.
 - ## How it is checked
 	- `test/merge-into-open-nvim-buffer-eval.sh` in the dotfiles scores the `ff-untracked` scenario on `notes.md` holding my saved line and the incoming change, uncommitted, with nothing set aside, and fails when a scripted agent that deletes the file passes.
 	- The dotfiles' `overview-garden-sections` pre-commit check fails when the startup rule's section differs from the rule page's first bullet.
