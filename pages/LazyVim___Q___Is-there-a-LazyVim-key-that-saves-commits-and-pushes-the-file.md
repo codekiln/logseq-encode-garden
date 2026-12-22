@@ -4,7 +4,7 @@ see-also:: [[LazyVim/Q/How-can-LazyVim-save-buffers-automatically-so-a-buffer-ra
 - # Is there a [[LazyVim]] key that saves the file, commits it, and pushes it, in as few keystrokes as Cmd-S?
 	- "Ideally, it would be like one keystroke to put me in normal mode, and then like a 2 keystroke option to save and commit, and then maybe an additional keystroke, or maybe a different keystroke to save and commit and push. … I think of committing and pushing as saving, and I want it to be as simple as like Command S or something."
 	- ## [[AI Answer]]
-		- **Short answer:** LazyVim has no such key; the closest is [[Lazygit]], about six keys plus a typed message. codekiln's dotfiles now add one ([codekiln/dotfiles#842](https://github.com/codekiln/dotfiles/pull/842)): `Esc` then `<leader>k` saves and commits the file, `<leader>P` saves, commits and pushes. `Alt+s` and `Alt+Shift+s` do the same in one chord, even from Insert mode, which is as close to Cmd-S as this machine allows.
+		- **Short answer:** LazyVim has no such key; the closest is [[Lazygit]], about six keys plus a typed message. codekiln's dotfiles add one ([codekiln/dotfiles#842](https://github.com/codekiln/dotfiles/pull/842)): `Esc` then `<leader>k` saves and commits the file, `<leader>P` saves, commits and pushes. `Alt+s` and `Alt+Shift+s` do the same in one chord, even from Insert mode, which is as close to Cmd-S as this machine allows.
 		- ## The keys
 			- | Key                  | Mode                   | What it does                     |
 			  | -------------------- | ---------------------- | -------------------------------- |
@@ -12,7 +12,7 @@ see-also:: [[LazyVim/Q/How-can-LazyVim-save-buffers-automatically-so-a-buffer-ra
 			  | `<leader>P` ("push") | Normal                 | Save, commit, then push          |
 			  | `Alt+s`              | Normal, Insert, Visual | Same as `<leader>k`              |
 			  | `Alt+Shift+s`        | Normal, Insert, Visual | Same as `<leader>P`              |
-			- Code: `chezmoi/dot_config/nvim/lua/config/git_save.lua` and the end of `lua/config/keymaps.lua` in the dotfiles. They reach the machine with the next `tend-dotfiles` run after the pull request merges.
+			- Code: `chezmoi/dot_config/nvim/lua/config/git_save.lua`, and lines 72–86 of `chezmoi/dot_config/nvim/lua/config/keymaps.lua`, in the dotfiles. [codekiln/dotfiles#842](https://github.com/codekiln/dotfiles/pull/842) merged on [[2026-12-20 Sun]], and the keys are live in `~/.config/nvim` on this machine.
 			- Why these: `k` and `P` are free at the top of the leader menu in this config and in every LazyVim extra; `K` is Keywordprg and `<leader>p` belongs to the yanky extra. The git group would cost a third key (`<leader>gc`). Checked by dumping `nvim_get_keymap` from the full config before and after: only these four keys changed.
 		- ## What the commit looks like
 			- Only the current file goes in. The module runs `git add -- <file>` then `git commit -- <file>`; a commit given paths commits only those paths ([git-commit `--only`](https://git-scm.com/docs/git-commit#Documentation/git-commit.txt---only)), so anything else already staged stays staged and out of it.
@@ -31,11 +31,11 @@ see-also:: [[LazyVim/Q/How-can-LazyVim-save-buffers-automatically-so-a-buffer-ra
 		- ## In the garden's main checkout
 			- Your own edits go straight to `main`, so `<leader>P` there pushes to `origin/main`. Prefer it to `<leader>k` in the garden: an unpushed commit on `main` stops an agent's fast-forward of the checkout after its pull request merges.
 		- ## What LazyVim already has
-			- | Key | From | What it does | Commits? |
-			  | --- | ---- | ------------ | -------- |
-			  | `<C-s>` | LazyVim | `:w` in Normal, Insert and Visual mode | No |
-			  | `<leader>gg` | LazyVim, [[nvim/Plugin/snacks.nvim]] | Opens [[Lazygit]] at the git root. There: `Space` stages the file, `c` opens the message, type it, `Enter`, `P` pushes, `q` closes | Yes, about six keys plus the message |
-			  | `<leader>ghS` | [[nvim/Plugin/gitsigns.nvim]] | Stage Buffer | No |
+			- | Key           | From                                 | What it does                                                                                                                       | Commits?                             |
+			  | ------------- | ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+			  | `<C-s>`       | LazyVim                              | `:w` in Normal, Insert and Visual mode                                                                                             | No                                   |
+			  | `<leader>gg`  | LazyVim, [[nvim/Plugin/snacks.nvim]] | Opens [[Lazygit]] at the git root. There: `Space` stages the file, `c` opens the message, type it, `Enter`, `P` pushes, `q` closes | Yes, about six keys plus the message |
+			  | `<leader>ghS` | [[nvim/Plugin/gitsigns.nvim]]        | Stage Buffer                                                                                                                       | No                                   |
 			- vim-fugitive isn't installed, so `:Git commit` isn't available, and LazyVim ships no extra for it.
 			- Sources: LazyVim at `855de226` maps `<C-s>` to `<cmd>w<cr><esc>` and `<leader>gg` to `Snacks.lazygit` in `lua/lazyvim/config/keymaps.lua` (lines 81 and 169), and `<leader>ghS` to `gs.stage_buffer` in `lua/lazyvim/plugins/editor.lua` (line 178). lazygit 0.68.0's `lazygit --config` lists `select: <space>`, `commitChanges: c` and `pushFiles: P`.
 		- ## A Cmd-S-like single chord
