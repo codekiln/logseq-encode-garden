@@ -17,3 +17,4 @@ fix:: [codekiln/dotfiles PR 857 · lsg pickup: skip a Neovim that can't answer, 
 - # History
 	- [[2026-12-20 Sun]]: a held Neovim grew with no reads at all. Contradicted.
 	- [[Omarchy/Log/26/12/21-Mon]]: the heap held copies of the Press ENTER prompt, not requests, and 35,033 requests in 120 s added 0.5 MB once. Refuted. The day page's first account of the incident rested on this claim.
+	- [[Omarchy/Log/26/12/21-Mon]]: the prompt copies are Neovim showing the prompt again, each sent to a UI that draws messages: [[Omarchy/Hypothesis/A-Messages-UI-Attached-at-Press-ENTER-Spins-Neovim-0-13]]. Refuted still.

@@ -11,6 +11,7 @@
 		- [[Omarchy/Hypothesis/Queued-RPC-Requests-Fill-a-Held-Neovim]]: refuted. No requests in the heap, and 35,033 requests in a repro added 0.5 MB once.
 		- [[Omarchy/Hypothesis/lsg-or-Neovim-0-13-Causes-the-Growth]]: refuted. Turning off lsg, Copilot or sidekick changed nothing in a held repro.
 		- [[Omarchy/Hypothesis/What-Makes-a-Held-Prompt-Grow]]: open. RPC, checktime, focus, resize, mouse, a `ps` timer and a Neovim started by `:restart` all ruled out in held repros; only a live held Neovim, logged as it grows, can settle it.
+		- [[Omarchy/Hypothesis/A-Messages-UI-Attached-at-Press-ENTER-Spins-Neovim-0-13]]: supported. A Neovim held at Press ENTER on 0.13.0 spun to 1.7 GB in 25 s once noice attached; flat without noice, with noice loaded first, with the 3 s setting, and on 0.12.6.
 		- [[Omarchy/Hypothesis/A-Long-Startup-Notice-Holds-a-Restarted-Neovim]]: supported. The held Neovim stopped at the unsaved-text notice after the 2026-12-20 15:29 restart.
 		- [[Omarchy/Hypothesis/A-Failed-Restart-Goes-Unnoticed]]: supported. 20 unanswered probes over 14 hours, and nothing reported them.
 		- [[Omarchy/Hypothesis/MemoryHigh-Contains-a-Runaway]]: refuted. The box held at its 2 GB soft ceiling waited 60–67% of the time and pushed `app.slice` to 61–75%.

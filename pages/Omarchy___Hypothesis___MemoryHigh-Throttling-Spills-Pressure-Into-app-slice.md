@@ -16,3 +16,4 @@ fix:: [codekiln/dotfiles PR 867 · tmux scopes: no scope held at MemoryHigh whil
 	- Each scope's `memory.high`, `memory.events` and `memory.pressure` in the capture; the daily peak of `app.slice` pressure.
 - # History
 	- [[Omarchy/Log/26/12/21-Mon]]: the incident and the [codekiln/dotfiles#862 · MemoryHigh with avoid makes oomd kill siblings](https://github.com/codekiln/dotfiles/issues/862) repro (held scope 56–61%, hard-ceiling-only 0%). Supported.
+	- [[Omarchy/Log/26/12/21-Mon]]: at 18:44, a 150 MB test program held at a 100 MB soft ceiling in a throwaway slice read 55–86% full pressure in its own slice for 40 s, while `app.slice` beside it read 0.00% and nothing was ended. The waiting adds up into the parent slice, not into siblings. Supported.
