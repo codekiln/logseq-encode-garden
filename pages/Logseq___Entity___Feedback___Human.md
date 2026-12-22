@@ -1,0 +1,40 @@
+logseq-entity:: [[Logseq/Entity/Definition]]
+see-also:: [[Logseq/Entity/Feedback/Human/Discussion]], [[Logseq/Entity/Decision/Human]], [[My/AI/Rule/How to Communicate Effectively With Me]]
+
+- # Human Feedback
+	- In this garden, **Human Feedback** pages model one request for [[Person/codekiln]]'s review of something an agent designed or made on their behalf: what to look at, the questions to answer, a place for their feedback, and later what came of it.
+	- The agent has already made its choices and the work stands as built. Each question states what the agent chose, and that choice holds until codekiln says otherwise.
+	- ## What counts as an instance
+		- A review of finished or prototyped work that was the agent's to design, such as a set of entity definitions, a page layout, a skill or a workflow.
+		- A call only codekiln can make, which the agent waits on before it acts, is a [[Logseq/Entity/Decision/Human]]. When a review turns up such a call, the agent brings it on its own Human Decision page and links it from the feedback page.
+		- Something codekiln wants to understand is a [[Logseq/Entity/Question]].
+		- A design in a repository that uses [[OpenSpec]] keeps its open questions in the change's `design.md`, per [[My/Pref/Dev/AI/OpenSpec/Change/Design/Questions]].
+	- ## Naming
+		- `<Topic>/Feedback/<YY>/<MM>/<DD>-<Title>`, under the page for the thing the work is about, as Human Decision pages sit under `<Topic>/Decision/`. The date is the day of the request, so a second round of review on the same work gets its own page. The title names the work in Title Case words joined by hyphens, per [[My/Principle/Referential-Transparency]].
+		- [[Example]] [[Logseq/Entity/Media/Feedback/26/12/22-Media-Entities-and-Human-Feedback]].
+	- ## Frontmatter
+		- `logseq-entity:: [[Logseq/Entity/Feedback/Human]]`.
+		- `status::` `open` while it waits for codekiln, `closed` once the agent has acted on their feedback and written the outcome, or `superseded` when a later request replaces it.
+		- `asked-by::` the session that asks, in backticks, and its harness, as `` `encode-manager` in [[Claude Code]] ``.
+		- `date::` the journal page of the day it was asked, as `[[2026-12-22 Tue]]`.
+	- ## Page shape
+		- An H1 naming what is up for review, then these H2 blocks in order:
+			- `## Situation`, `## Complication` and `## Question`: what codekiln asked for or what was true, what made the work need their eyes, and the one thing the agent most needs to learn from the review.
+			- `## What I made`: the agent's answer to the complication, in a few bullets. It says what now exists and where.
+			- `## Review these`: each thing to look at, as a link with a sentence saying what it is and what to check in it. A garden page is a wikilink; a URL is a Markdown link that `gx` opens. Most important first.
+			- `## Questions`: one `###` heading per question, written to stand alone per [[My/AI/Rule/A-Question-Names-What-Each-Code-Part-Is-and-Whether-It-Exists]]. Under it, the agent says what it chose, why, and what a different answer would change. The last child is a bullet holding only the [[codekiln]] link, where codekiln writes their answer.
+			- `## My Feedback`: one bullet holding only the [[codekiln]] link, for anything the questions didn't ask.
+			- `## Outcome`: one empty bullet, filled by the agent once it has acted: what changed because of the feedback, with links, and what was left as it was.
+		- The page asks five questions at most. Work that raises more is split into separate requests, or the agent settles the smaller questions itself.
+		- The page fits on about one screen above `## My Feedback`. Reasoning longer than that goes on a [[Logseq/Entity/Discussion]] page that the feedback page links.
+	- ## Replies
+		- codekiln answers in place, in the [[codekiln]] bullet under a question or under `## My Feedback`. An unanswered question means the agent's choice stands.
+		- The agent replies in a child bullet under codekiln's, starting with [[AI/Response]], and says what it changed or why it left the thing alone. A further reply from codekiln nests under that.
+		- The agent writes only in its own bullets. It may copy codekiln's chat reply into a [[codekiln]] bullet with the time, in their words only.
+	- ## Creating and closing an instance
+		- The agent that did the work creates the page once the work is merged or otherwise visible, opens it beside its chat, and says one line in chat naming the page.
+		- It links the page from the work log or journal the work is recorded in.
+		- When codekiln says they have reviewed it, the agent acts on each answer, replies under it, fills `## Outcome` and sets `status:: closed`.
+	- ## Relationship to other entities
+		- [[Logseq/Entity/Decision/Human]]: a Human Decision is asked before the agent acts and has options with one-word replies. A Human Feedback page is asked after the agent has acted, and its questions are open.
+		- [[Logseq/Entity/Discussion]]: holds the reasoning behind the work under review, so the feedback page can stay short.

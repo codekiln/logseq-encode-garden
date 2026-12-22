@@ -1,0 +1,33 @@
+logseq-entity:: [[Logseq/Entity/Discussion]], [[Logseq/Entity/Diataxis/Explanation]]
+see-also:: [[Logseq/Entity/Movie]], [[Logseq/Entity/TV/Show]], [[Logseq/Entity/Media/Franchise]], [[Logseq/Entity/Media/Streaming-Service]]
+
+- # Media Entity Discussion
+	- Why a film is a Movie, why a TV show is one page with its episodes beneath it, why a streaming service is separate from the company that owns it, and why a body of works that share a world is called a media franchise.
+	- ## A film is a Movie
+		- [[Logseq/Entity/Movie]] stays as it is, with pages at `Movie/<YY>/<Title>`.
+		- "Film" has more than one meaning: the medium, the physical stock, and one work. "Movie" means only one work, which is what a page models. The word people use for the makers is still "filmmaker", so [[Film/Maker]] keeps its name.
+		- Renaming `Movie` to `Film` would change every existing movie page and gain nothing a reader acts on.
+	- ## A TV show is one page, and its episodes sit beneath it
+		- [[Logseq/Entity/TV/Show]] models the whole show. [[Logseq/Entity/Podcast]] already works this way: the show is the thing subscribed to, and an episode is a part of it filed in the show's namespace.
+		- The word is `Show`. The usual word is "series", and in this garden [[Logseq/Entity/Series]] already means an ordered sequence of any kind of entity, such as the books of a trilogy. A page at `TV/Series/…` would read as a Series hub.
+		- `TV` stays in the path although a streaming show is never broadcast. The industry and the reference works still call these television series, and a bare `Show/` namespace would also fit podcasts, stage shows and trade shows.
+		- Seasons and episodes get pages only when there are notes about them, and they have no entity definitions yet. [[Logseq/Entity/Collection]] says a definition is created when there is a real instance to file under it, and the garden holds no episode page.
+		- The alternative weighed was a page per season with episodes as bullets, the way an album page under [[Logseq/Entity/Music/Recording]] lists its tracks. An album is released and reviewed as one thing. A season of a show is mostly a number, and notes attach to the show or to one episode.
+	- ## A streaming service is separate from its company
+		- [[Logseq/Entity/Media/Streaming-Service]] models the service a show is released on. The precedent is [[Logseq/Entity/Music/Label]]: the label named on a release has its own page, separate from the studio and the distributor, and the releases link to it.
+		- [[Logseq/Entity/Company]] was the alternative, since it covers brands. It fits Netflix, which is a company and a service under one name, and it misfits Prime Video, which is one of Amazon's products. A show is released on the service, and a note about the company's business is a different note.
+		- A show page links its service in the body, under `## Release`. A frontmatter property such as `released-on::` was the alternative. A show often moves between services or runs on several, so the link is a statement about a release at a time, and a sentence holds that better than a property does.
+	- ## A body of works that share a world is a media franchise
+		- [[Logseq/Entity/Media/Franchise]] is the entity, and its instance pages carry the franchise's bare name, such as [[Blade-Runner]].
+		- The terms compared:
+			- **Franchise**, in business, is a license: a company lets independent operators trade under its brand and methods, as McDonald's does with its restaurants. The media sense grew from the same idea, since one owner licenses a story and its characters to studios, publishers and toy makers. The bare word covers both, so the entity definition says `Media/Franchise`.
+			- **Media franchise** is the set of works made from one original work, in any form, under one owner's rights. It is the reference works' term for Blade Runner and Star Wars, and it is what "the Blade Runner franchise" means in ordinary speech.
+			- **Series** is one ordered run of works of the same kind. A franchise holds series and also holds works outside any series. Star Wars has a main series of numbered films, other films that stand apart from it, and TV shows. [[Logseq/Entity/Series]] already models the run, so a series inside a franchise is a Series hub that links the franchise.
+			- **Universe** names the fictional world the stories happen in. It describes the stories from the inside, and a franchise can hold more than one version of its world. A franchise page describes its world under `## About`, and things from that world nest under the franchise page.
+		- Works link their franchise with `part-of::`, which [[Logseq/Entity/Music/Work]] already uses to link a movement to its larger work. The alternative was nesting every work under the franchise page, as `Blade-Runner/Movie/82/Blade-Runner`. Most films and shows belong to no franchise, so the garden would have two naming schemes for the same kind of work, and a page would be renamed the day its franchise got a page.
+		- The franchise page is a short top-level name, the way [[Logseq/Entity/Identity]] pages are: the published name is the page title and the frontmatter says what kind of thing it is.
+	- ## History
+		- [[2026-12-22 Tue]] — codekiln wrote about "the blade runner show that recently launched on amazon video" and "the longer lineage of the blade runner franchise" on [[AI/App/Idea/Threadgarden/Problem/Garden-First-Agent-Conversation]], and asked whether "franchise" was the right word. [[Anthropic/Model/Claude/5/2/Fable]] filed [[TV/Show/26/Blade-Runner-2099]], [[Prime-Video]] and [[Blade-Runner]], then wrote the three entity definitions this page explains. [[Logseq/Entity/Media/Feedback/26/12/22-Media-Entities-and-Human-Feedback]] asks codekiln to review them.
+	- ## Sources
+		- Secondary: [Media franchise](https://en.wikipedia.org/wiki/Media_franchise), Wikipedia, for the definition "a collection of related media in which several derivative works have been produced from an original creative work of fiction".
+		- Secondary: [Blade Runner (franchise)](https://en.wikipedia.org/wiki/Blade_Runner_(franchise)), Wikipedia, which calls Blade Runner "an American cyberpunk media franchise".
