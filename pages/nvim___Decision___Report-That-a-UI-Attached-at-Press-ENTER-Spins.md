@@ -67,6 +67,8 @@ see-also:: [[nvim]], [[nvim/Plugin/noice.nvim]], [[LazyVim]], [[Omarchy/Hypothes
 		  ~~~
 - ## My Decision
 	- **Choice:**
+		- No. 
 	- **Reason:**
+		- this is not likely to be a good use of my human attention. Submitting issues and making them relevant to the repository owner and making it clear that it's a high quality issue that deserves there time is only something I do if I'm feeling pain - usually if I've already forked their repo and am actively relying upon my fork until they update it.
 - ## Outcome
 	-
