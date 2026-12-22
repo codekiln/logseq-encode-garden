@@ -36,3 +36,5 @@ see-also:: [[My/AI/Agent/Fleet]], [[My/AI/Agent/Fleet/Bed Down]], [[My/AI/Agent/
 	- ## Working in someone else's live window
 		- One browser-driven task at a time across the whole fleet, and the seat taking it says so.
 		- The window is in use. Tabs that an agent did not open stay open, accounts stay signed in, and a tab he is working in is not navigated.
+	- ## Site-specific stock checks
+		- A retailer's stock-and-pickup check carries its own working URL form and on-page steps. [[Best-Buy]] records how a browser agent reads stock and in-store pickup off the product page: the item-code URL, the ZIP pickup panel, and the named stores.
