@@ -13,7 +13,7 @@ see-also:: [[Logseq/Entity/Feedback/Human/Discussion]], [[Logseq/Entity/Decision
 		- `<Topic>/Feedback/<YY>/<MM>/<DD>-<Title>`, under the page for the thing the work is about, as Human Decision pages sit under `<Topic>/Decision/`. The date is the day of the request, so a second round of review on the same work gets its own page. The title names the work in Title Case words joined by hyphens, per [[My/Principle/Referential-Transparency]].
 		- [[Example]] [[Logseq/Entity/Media/Feedback/26/12/22-Media-Entities-and-Human-Feedback]].
 	- ## Frontmatter
-		- `logseq-entity:: [[Logseq/Entity/Feedback/Human]]`.
+		- On new pages, include `logseq-entity:: [[Logseq/Entity/Feedback/Human]]` so this type page indexes instances.
 		- `status::` `open` while it waits for codekiln, `closed` once the agent has acted on their feedback and written the outcome, or `superseded` when a later request replaces it.
 		- `asked-by::` the session that asks, in backticks, and its harness, as `` `encode-manager` in [[Claude Code]] ``.
 		- `date::` the journal page of the day it was asked, as `[[2026-12-22 Tue]]`.
