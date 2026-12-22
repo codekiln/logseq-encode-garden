@@ -1,7 +1,8 @@
 logseq-entity:: [[Logseq/Entity/Decision/Human]]
-status:: open
+status:: decided
 asked-by:: `mise-upstream-report-decision` in [[Claude Code]], for `dot-manager`
 date:: [[2026-12-21 Mon]]
+decided:: [[2026-12-22 Tue]]
 see-also:: [[mise/upgrade]], [[mise/Lockfile]], [[mise/Backend/vfox]], [[mise/Backend/http]], [[eza/Decision/Accept-the-Repacked-cargo-quickinstall-Asset]]
 
 - # Should we tell jdx/mise that `mise upgrade` installs downloads that don't match mise.lock, and how?
@@ -93,4 +94,4 @@ see-also:: [[mise/upgrade]], [[mise/Lockfile]], [[mise/Backend/vfox]], [[mise/Ba
 	- **Reason:**
 		- this is a waste of my time. it sounds potentially relevant, but i have better uses of my time.  the amount of time it would take for me to validate this and word it in a way i'm comfortable with is out of sync with the value it would bring to the project or the amount of pain i feel. in general, i'm not going to submit bug reports to open source projects unless i'm already feeling enough pain because i've forked their repo to get around something.
 - ## Outcome
-	-
+	- Not filed. The draft in the dotfiles is marked not filed, and the general rule this decision set is [[My/AI/Rule/Report-Upstream-Only-From-a-Fork]]: an agent brings an upstream report only when codekiln keeps a fork for the problem. [codekiln/dotfiles#1005 · agents bring an upstream report only when codekiln keeps a fork](https://github.com/codekiln/dotfiles/issues/1005) carries it out.
