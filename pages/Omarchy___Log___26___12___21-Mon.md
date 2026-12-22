@@ -25,3 +25,23 @@
 		- [[Omarchy/Hypothesis/Tmux-Server-in-a-Terminal-Scope-Dies-With-It]]: not tested. Every box ended was one worker or one Chrome.
 		- [[Omarchy/Hypothesis/Tests-in-tmp-Fill-RAM]]: not tested. `/tmp` was not measured.
 		- [[Omarchy/Hypothesis/Swap-Files-Recover-a-Killed-Neovims-Edits]]: not tested. No Neovim with unsaved edits was ended.
+		- ### From the daily numbers
+			- Scored on [[2026-12-22 Tue]] from the day's summary: 62 five-minute samples, none in the 10 minutes after the 05:35:31 resume, with 5 kernel kills and 13 oomd pressure kills. No capture landed, and no status changed.
+			- [[Omarchy/Hypothesis/A-Neovim-Held-at-Press-ENTER-Grows]]: supported. Longest sampled hold 0 s and largest Neovim 216 MB, under the 10 minutes and 500 MB it predicts.
+			- [[Omarchy/Hypothesis/A-Messages-UI-Attached-at-Press-ENTER-Spins-Neovim-0-13]]: not tested. The summary doesn't record a UI attaching.
+			- [[Omarchy/Hypothesis/A-Long-Startup-Notice-Holds-a-Restarted-Neovim]]: not tested. No post-restart check ran: 0 passed, 0 failed.
+			- [[Omarchy/Hypothesis/A-Failed-Restart-Goes-Unnoticed]]: not tested. No post-restart check ran and no hold was sampled.
+			- [[Omarchy/Hypothesis/MemoryHigh-Throttling-Spills-Pressure-Into-app-slice]]: not tested. No pressure kill was captured, and sampled `app.slice` pressure peaked at 0%.
+			- [[Omarchy/Hypothesis/MemoryMax-Ends-a-Runaway-Inside-Its-Own-Box]]: not tested. The kernel did end the held manager's Neovim at 2.9 GB inside its own scope at 06:14:44, but oomd ended a neighbour 79 s earlier while that scope was still at its soft ceiling, and the summary has no kill times to show oomd ended nothing after. The other 4 kernel kills were in test scopes.
+			- [[Omarchy/Hypothesis/Tests-in-tmp-Fill-RAM]]: supported. `/tmp` peaked at 0.7 GB, under 2 GB.
+			- [[Omarchy/Hypothesis/Tmux-Server-in-a-Terminal-Scope-Dies-With-It]]: supported. None of the 13 oomd kills named a terminal's scope or the tmux server, and each of the 7 in tmux named one window's scope.
+			- [[Omarchy/Hypothesis/oomd-Ends-the-Most-Swapped-Box-First]]: not tested. Every oomd kill was by the pressure rule, and swap peaked at 1.6 GB.
+			- [[Omarchy/Hypothesis/avoid-Keeps-Managers-Alive]]: not tested. No manager's agent was among the oomd kills, which are the incident already scored above.
+			- [[Omarchy/Hypothesis/Timers-Bunched-at-Resume-Tip-It-Over]]: not tested. No sample fell in the 10 minutes after the resume.
+			- [[Omarchy/Hypothesis/Swap-Files-Recover-a-Killed-Neovims-Edits]]: not tested. The summary doesn't say whether the Neovim the kernel ended held unsaved edits.
+			- [[Omarchy/Hypothesis/What-Makes-a-Held-Prompt-Grow]]: not tested. No held Neovim was sampled.
+			- [[Omarchy/Hypothesis/No-Backstop-Fires-in-a-Week]]: not tested. The day's 18 kills came before the plan's fixes and [codekiln/dotfiles#939 · open an issue at each kernel or oomd kill](https://github.com/codekiln/dotfiles/issues/939) were in place.
+			- [[Omarchy/Hypothesis/No-Neovim-Waits-at-a-Prompt-Over-10-Minutes]]: not tested. The longest sampled hold was 0 s, but the samples began after the morning's held Neovim was ended, and two of the fixes it rests on are still open.
+			- [[Omarchy/Hypothesis/An-Idle-Fleet-of-12-Stays-Under-3-GB]]: not tested. The summary has no fleet total.
+			- [[Omarchy/Hypothesis/A-Fleet-Slice-Keeps-oomd-Off-Chrome-and-Terminals]]: not tested. [codekiln/dotfiles#946 · fleet.slice with its own oomd rules](https://github.com/codekiln/dotfiles/issues/946) is open, so every kill came before the move.
+			- Not explained by any hypothesis: oomd's pressure rule fired 29 times on the unfinished-log task's slice, and no capture recorded it. That needs a capture, not a guess, so no new hypothesis yet. Next: check that the [codekiln/dotfiles#873 · capture memory evidence at each kill](https://github.com/codekiln/dotfiles/issues/873) capture fires for kills in that slice.
