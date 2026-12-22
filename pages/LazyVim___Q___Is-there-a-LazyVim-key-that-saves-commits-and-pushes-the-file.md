@@ -6,12 +6,12 @@ see-also:: [[LazyVim/Q/How-can-LazyVim-save-buffers-automatically-so-a-buffer-ra
 	- ## [[AI Answer]]
 		- **Short answer:** LazyVim has no such key; the closest is [[Lazygit]], about six keys plus a typed message. codekiln's dotfiles now add one ([codekiln/dotfiles#842](https://github.com/codekiln/dotfiles/pull/842)): `Esc` then `<leader>k` saves and commits the file, `<leader>P` saves, commits and pushes. `Alt+s` and `Alt+Shift+s` do the same in one chord, even from Insert mode, which is as close to Cmd-S as this machine allows.
 		- ## The keys
-			- | Key | Mode | What it does |
-			  | --- | ---- | ------------ |
-			  | `<leader>k` ("keep") | Normal | Save, then commit only this file |
-			  | `<leader>P` ("push") | Normal | Save, commit, then push |
-			  | `Alt+s` | Normal, Insert, Visual | Same as `<leader>k` |
-			  | `Alt+Shift+s` | Normal, Insert, Visual | Same as `<leader>P` |
+			- | Key                  | Mode                   | What it does                     |
+			  | -------------------- | ---------------------- | -------------------------------- |
+			  | `<leader>k` ("keep") | Normal                 | Save, then commit only this file |
+			  | `<leader>P` ("push") | Normal                 | Save, commit, then push          |
+			  | `Alt+s`              | Normal, Insert, Visual | Same as `<leader>k`              |
+			  | `Alt+Shift+s`        | Normal, Insert, Visual | Same as `<leader>P`              |
 			- Code: `chezmoi/dot_config/nvim/lua/config/git_save.lua` and the end of `lua/config/keymaps.lua` in the dotfiles. They reach the machine with the next `tend-dotfiles` run after the pull request merges.
 			- Why these: `k` and `P` are free at the top of the leader menu in this config and in every LazyVim extra; `K` is Keywordprg and `<leader>p` belongs to the yanky extra. The git group would cost a third key (`<leader>gc`). Checked by dumping `nvim_get_keymap` from the full config before and after: only these four keys changed.
 		- ## What the commit looks like
