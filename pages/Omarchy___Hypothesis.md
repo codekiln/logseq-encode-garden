@@ -1,0 +1,35 @@
+see-also:: [[Logseq/Entity/Hypothesis]], [[systemd/oomd]]
+
+- Every claim about why [[Omarchy]] on my desktop runs out of memory, and every promise a memory fix makes, as a [[Logseq/Entity/Hypothesis]] page with a prediction a later incident or the daily numbers can prove wrong. Each incident scores them on its day log, such as [[Omarchy/Log/26/12/21-Mon]], so a fix that rests on a wrong claim shows up as wrong instead of being forgotten.
+- The incidents so far: [[Omarchy/Incident/26/12/systemd-oomd-Killed-tmux-and-the-Restart-Changed-Its-Theme]], [[Omarchy/Incident/26/12/systemd-oomd-Killed-Idle-Managers-Before-the-Growing-Worker]] and [[Omarchy/Incident/26/12/systemd-oomd-Killed-Chrome-and-Five-Agents-Around-a-Throttled-Neovim]].
+- # Open
+	- {{query (and (namespace "Omarchy/Hypothesis") (page-property :status "open"))}}
+- # Supported
+	- {{query (and (namespace "Omarchy/Hypothesis") (page-property :status "supported"))}}
+- # Refuted
+	- {{query (and (namespace "Omarchy/Hypothesis") (page-property :status "refuted"))}}
+- # How the evidence arrives
+	- The dotfiles collect it, so no incident depends on someone catching the live process: [codekiln/dotfiles#876 · test each memory fix against the next incident on Omarchy](https://github.com/codekiln/dotfiles/issues/876).
+	- ## A capture at each kill
+		- When [[systemd/oomd]] ends a scope, when the kernel's own out-of-memory killer ends a process, or when `app.slice` waits on memory more than 40% of the time for 20 seconds, a capture records the machine's memory state: [codekiln/dotfiles#873 · capture memory evidence at each kill](https://github.com/codekiln/dotfiles/issues/873).
+			- The 40% mark sits below oomd's 60%, so the capture usually lands before the first kill and sees the box at fault while it still exists.
+		- What it records:
+			- For every scope: current and peak memory, its soft and hard ceilings, swap, memory events, memory pressure, and whether oomd is told to avoid it.
+			- `app.slice`'s and the whole machine's memory pressure.
+			- The 15 largest processes by resident memory, with the scope each sits in.
+			- Every Neovim: its scope and tmux pane, its resident memory, whether it answered within a second and in what mode, and how many modified buffers it holds.
+			- The timers that fired in the last 30 minutes.
+			- Memory, zram, swap and `/tmp` use.
+			- Uptime, the last suspend and resume, and the oomd and kernel log lines around the trigger.
+		- A capture is text and small, and old ones are removed after 90 days. It stays on the machine; these pages quote only its numbers.
+	- ## Daily numbers between incidents
+		- Every 5 minutes a sampler reads the kernel's counters only, sending nothing to any Neovim: `app.slice` pressure, oomd and kernel kills, the count of Neovims held at a prompt, the largest Neovim's memory, `/tmp` and swap use, memory available, and failed checks after an automatic Neovim restart: [codekiln/dotfiles#874 · sample memory leading indicators every 5 minutes](https://github.com/codekiln/dotfiles/issues/874).
+		- Each day rolls up into one summary: the day's peak and 95th-percentile pressure, the peak in the 10 minutes after each resume, kills by rule and scope, the longest a Neovim stayed held, the largest Neovim, and the `/tmp` and swap peaks.
+- # How the hypotheses are scored
+	- After each capture, and each morning from the day before's summary, a headless agent on a dotfiles timer scores every `open` and `supported` hypothesis on this page, in a worktree of this garden: [codekiln/dotfiles#875 · score the memory hypotheses after each capture and each morning](https://github.com/codekiln/dotfiles/issues/875).
+		- 1. Read the new captures and the summary.
+		- 2. For each hypothesis, compare the evidence with its `## If right` and `## If wrong` predictions and score it `supported`, `refuted` or `not tested`.
+		- 3. On an incident day, or a day when a number crossed a hypothesis's threshold, write the scores under `## Hypotheses` on that day's Omarchy log, one line each with its evidence. A quiet day writes nothing.
+		- 4. When a score changes a status, update that hypothesis page's `status::`, `since::` and `# History`.
+		- 5. When a merged fix rests on a refuted hypothesis, or the evidence fits none of them, write a new hypothesis page and propose the next fix or experiment on the day log.
+	- It tells the main manager by message only when a status changed or a new hypothesis appeared. The manager hands a proposed fix to the dotfiles. A call that is mine goes on a decision page; nothing else reaches me.

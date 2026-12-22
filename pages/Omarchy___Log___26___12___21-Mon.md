@@ -3,4 +3,24 @@
 		- The two earlier kills: [[Omarchy/Incident/26/12/systemd-oomd-Killed-tmux-and-the-Restart-Changed-Its-Theme]], [[Omarchy/Incident/26/12/systemd-oomd-Killed-Idle-Managers-Before-the-Growing-Worker]]
 		- What happened in tmux: [[tmux/Log/26/12/21-Mon]]
 	- Memory fixes now go through a loop that tests each one against the next incident: [codekiln/dotfiles#876 · Test each memory fix against the next incident on Omarchy](https://github.com/codekiln/dotfiles/issues/876)
+		- The claims each fix rests on, with what the next incident should show: [[Omarchy/Hypothesis]]
 	- Open questions from the incident: [[nvim/Q/Why-did-Neovim-stay-alive-after-killing-the-tmux-session]], [[My/AI/Q/Did-Restricting-tmux-in-Auto-Mode-Lead-an-Agent-to-Route-Around-It]]
+	- ## Hypotheses
+		- Scored against the register at [[Omarchy/Hypothesis]].
+		- [[Omarchy/Hypothesis/A-Neovim-Held-at-Press-ENTER-Grows]]: supported. The 2 GB heap was Neovim's own Press ENTER prompt, repeated.
+		- [[Omarchy/Hypothesis/Queued-RPC-Requests-Fill-a-Held-Neovim]]: refuted. No requests in the heap, and 35,033 requests in a repro added 0.5 MB once.
+		- [[Omarchy/Hypothesis/lsg-or-Neovim-0-13-Causes-the-Growth]]: refuted. Turning off lsg, Copilot or sidekick changed nothing in a held repro.
+		- [[Omarchy/Hypothesis/What-Makes-a-Held-Prompt-Grow]]: open. RPC, checktime, focus, resize, mouse, a `ps` timer and a Neovim started by `:restart` all ruled out in held repros; only a live held Neovim, logged as it grows, can settle it.
+		- [[Omarchy/Hypothesis/A-Long-Startup-Notice-Holds-a-Restarted-Neovim]]: supported. The held Neovim stopped at the unsaved-text notice after the 2026-12-20 15:29 restart.
+		- [[Omarchy/Hypothesis/A-Failed-Restart-Goes-Unnoticed]]: supported. 20 unanswered probes over 14 hours, and nothing reported them.
+		- [[Omarchy/Hypothesis/MemoryHigh-Contains-a-Runaway]]: refuted. The box held at its 2 GB soft ceiling waited 60–67% of the time and pushed `app.slice` to 61–75%.
+		- [[Omarchy/Hypothesis/MemoryHigh-Throttling-Spills-Pressure-Into-app-slice]]: supported. The same numbers, matched by a repro at 56–61% against 0% with a hard ceiling only.
+		- [[Omarchy/Hypothesis/Kills-Need-a-Memory-Shortage]]: refuted. 15 of 31 GiB was free and swap was at 1.8 of 8 GiB.
+		- [[Omarchy/Hypothesis/avoid-Keeps-Managers-Alive]]: not tested. Managers survived, but `avoid` on their Neovim is what turned oomd on the neighbours.
+		- [[Omarchy/Hypothesis/Timers-Bunched-at-Resume-Tip-It-Over]]: not tested. Six timers fired within a second of the 05:35:31 resume and the first kill came four minutes later; consistent, not decisive.
+		- [[Omarchy/Hypothesis/Hibernation-Caused-It]]: refuted. The machine suspends to RAM and swap is zram.
+		- [[Omarchy/Hypothesis/MemoryMax-Ends-a-Runaway-Inside-Its-Own-Box]]: not tested. No box reached its hard ceiling.
+		- [[Omarchy/Hypothesis/oomd-Ends-the-Most-Swapped-Box-First]]: not tested. The pressure rule fired, not the swap rule.
+		- [[Omarchy/Hypothesis/Tmux-Server-in-a-Terminal-Scope-Dies-With-It]]: not tested. Every box ended was one worker or one Chrome.
+		- [[Omarchy/Hypothesis/Tests-in-tmp-Fill-RAM]]: not tested. `/tmp` was not measured.
+		- [[Omarchy/Hypothesis/Swap-Files-Recover-a-Killed-Neovims-Edits]]: not tested. No Neovim with unsaved edits was ended.
