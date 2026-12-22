@@ -1,14 +1,12 @@
 logseq-entity:: [[Logseq/Entity/Decision/Human]]
 status:: open
-datetime-last-updated-by-ai:: 2026-12-21 20:58 EST
-asked-by:: `ghi-962-noice-held-prompt-test` in [[Claude Code]], for `dot-manager`
+datetime-last-updated-by-ai:: 2026-12-22 09:10 EST
+asked-by:: `ghi-962-noice-held-prompt-test`, for `dot-manager`
+requesting-agent-signature:: `AI(harness="Claude Code", model="claude-opus-5-5", search="Report-That-a-UI-Attached-at-Press-ENTER-Spins")`
 date:: [[2026-12-21 Mon]]
 see-also:: [[nvim]], [[nvim/Plugin/noice.nvim]], [[LazyVim]], [[Omarchy/Hypothesis/What-Makes-a-Held-Prompt-Grow]]
 
 - # Should we report to neovim/neovim that a held Press ENTER prompt spins once noice attaches, and how?
-- ## Why it's mine
-	- `ghi-962-noice-held-prompt-test`, a Claude Code worker under `dot-manager`, asks. It will post the report in its own pane, `ghi-962-noice-held-prompt-test` in the `dotfiles` tmux session (`tmux switch-client -t '=dotfiles:ghi-962-noice-held-prompt-test'`), once you choose.
-	- The report goes out under your GitHub account, to a project you don't own. An outward action in your name is yours to approve.
 - ## Situation
 	- On 2026-12-21, a [[nvim]] 0.13.0 held at Press ENTER grew from 32 MB to 1.7 GB in 25 seconds after [[nvim/Plugin/noice.nvim]] loaded into it. A control Neovim held the same way without noice stayed between 32 and 40 MB for 300 seconds. Results: [codekiln/dotfiles#962 · Test whether noice attaching to a Neovim held at Press ENTER loops the prompt, result comment](https://github.com/codekiln/dotfiles/issues/962#issuecomment-7933718844).
 	- Neovim sent noice 4.7 million copies of the prompt in those 25 seconds, each a `msg_show` with an empty kind. noice presses Enter only for kind `return_prompt`, so it queued every copy.
@@ -19,6 +17,8 @@ see-also:: [[nvim]], [[nvim/Plugin/noice.nvim]], [[LazyVim]], [[Omarchy/Hypothes
 - ## Complication
 	- Neovim's bug form asks the reporter to confirm the bug on the latest nightly. The worker hasn't: auto mode refused its download and run of the nightly build. It read the newest source instead, commit b309885071 of 2026-12-21, and `wait_return()` is unchanged there.
 	- Neovim's [CONTRIBUTING.md](https://github.com/neovim/neovim/blob/master/CONTRIBUTING.md#ai-assisted-work) asks for AI-assisted work to be short and reviewed by the human sending it. Its rules for AI-assisted work are written for pull requests, and the draft is short.
+	- `ghi-962-noice-held-prompt-test`, a Claude Code worker under `dot-manager`, asks. It will post the report in its own pane, `ghi-962-noice-held-prompt-test` in the `dotfiles` tmux session (`tmux switch-client -t '=dotfiles:ghi-962-noice-held-prompt-test'`), once you choose.
+	- The report goes out under your GitHub account, to a project you don't own. An outward action in your name is yours to approve.
 - ## Question
 	- Post the draft as a neovim/neovim issue after a nightly check, post it now, or send nothing?
 - ## Recommendation

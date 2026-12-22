@@ -1,16 +1,14 @@
 logseq-entity:: [[Logseq/Entity/Decision/Human]]
 status:: open
-datetime-last-updated-by-ai:: 2026-12-19 16:57 EST
-asked-by:: `tcc-other-apps-data-prompt` in [[Claude Code]]
+datetime-last-updated-by-ai:: 2026-12-22 09:10 EST
+asked-by:: `tcc-other-apps-data-prompt`
+requesting-agent-signature:: `AI(harness="Claude Code", model="claude-opus-5-5", search="Let-Claude-Code-Reach-Other-Apps-Data")`
 date:: [[2026-12-18 Fri]]
 
 - # Should Claude Code keep "Don't Allow" for reaching other apps' data?
 	- ## Recommendation
 		- Keep **Don't Allow**. Reply `deny`.
 		- No agent step needs another app's data. The one program that asked, the [[1Password/Dev/CLI]] `op`, was started by my own shell startup only to rebuild Tab completion, and the dotfiles fix moves that to the first time I press Tab after `op`. Allowing would give every Claude Code session, and every command it runs, quiet access to every app's private files.
-	- ## Why it's mine
-		- `tcc-other-apps-data-prompt`, a Claude Code worker under `dot-manager`, asks. It found what raised the prompt and is fixing the cause in my dotfiles.
-		- The answer is a macOS privacy grant for every Claude Code session on this Mac. An agent may not change Privacy & Security settings, and only I can weigh that access.
 	- ## Situation
 		- At 15:33 on [[2026-12-18 Fri]], macOS asked: *"claude" would like to access data from other apps. Claude Code asks for this when it, or a command or plugin it runs, reaches another app's files.* No agent warned me first.
 		- I clicked **Don't Allow** at 15:34:12. The [[MacOS/TCC]] log records it as `authValue=0` (denied) for `com.anthropic.claude-code`.
@@ -25,6 +23,8 @@ date:: [[2026-12-18 Fri]]
 			  ```
 		- The completion file was rewritten at 15:34:12, the second I answered: `op` waited on the prompt.
 		- The task's own command was harmless: `cd` into a repository, then `git status` and `git pull`.
+		- `tcc-other-apps-data-prompt`, a Claude Code worker under `dot-manager`, asks. It found what raised the prompt and is fixing the cause in my dotfiles.
+		- The answer is a macOS privacy grant for every Claude Code session on this Mac. An agent may not change Privacy & Security settings, and only I can weigh that access.
 	- ## Question
 		- Keep the denial, or open Privacy & Security and allow Claude Code to reach other apps' data?
 	- ## Options

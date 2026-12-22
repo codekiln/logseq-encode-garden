@@ -1,19 +1,19 @@
 logseq-entity:: [[Logseq/Entity/Decision/Human]]
 status:: open
-datetime-last-updated-by-ai:: 2026-12-19 16:57 EST
-asked-by:: `ghi-640-browser-sign-in` in [[Claude Code]]
+datetime-last-updated-by-ai:: 2026-12-22 09:10 EST
+asked-by:: `ghi-640-browser-sign-in`
+requesting-agent-signature:: `AI(harness="Claude Code", model="claude-opus-5-5", search="Install-in-Chrome-Default-Profile")`
 date:: [[2026-12-18 Fri]]
 
 - # Should I install the Playwright Extension in Chrome's `Default` profile, so Codex and Copilot workers can reach my signed-in sites?
-	- ## Why it's mine
-		- `ghi-640-browser-sign-in`, a Claude Code worker under `dot-manager`, asked while fixing [codekiln/dotfiles#640 terminal-browser skill: say what to do when a site needs a 1Password sign-in](https://github.com/codekiln/dotfiles/issues/640). It left the question under `## Open Questions` in [the archived `terminal-browser-sign-in` design](https://github.com/codekiln/dotfiles/blob/main/openspec/changes/archive/2026-12-18-terminal-browser-sign-in/design.md).
-		- It grants a permission over the browser that holds my sign-ins, and only I can weigh switching agents freely against that exposure. Installing an extension in my Chrome also takes my hands.
 	- ## Situation
 		- A Claude worker reaches a signed-in site through Claude in Chrome, which works in my `Default` profile where 1Password and my sessions are. That's the first route in [[My/AI/Agent/Fleet/Browser]].
 		- A Codex worker has no such route today. Codex's own Chrome route answers "The browser access host is unavailable" ([openai/codex#57641](https://github.com/openai/codex/issues/57641)), and a fresh [[Playwright/CLI]] browser lands on the sign-in page, with no 1Password and no cookies.
 	- ## Complication
 		- The one signed-in route left for Codex or Copilot is `playwright-cli attach --extension=chrome`, which drives my own Chrome through Microsoft's [[Playwright/Extension]]. It isn't installed: `ghi-640-browser-sign-in` checked at 13:57.
 		- The extension asks for `debugger` and `<all_urls>`. A connected agent can click, type, read and run scripts in its tabs on any site, signed in as me, and read browser-wide data such as cookies.
+		- `ghi-640-browser-sign-in`, a Claude Code worker under `dot-manager`, asked while fixing [codekiln/dotfiles#640 terminal-browser skill: say what to do when a site needs a 1Password sign-in](https://github.com/codekiln/dotfiles/issues/640). It left the question under `## Open Questions` in [the archived `terminal-browser-sign-in` design](https://github.com/codekiln/dotfiles/blob/main/openspec/changes/archive/2026-12-18-terminal-browser-sign-in/design.md).
+		- It grants a permission over the browser that holds my sign-ins, and only I can weigh switching agents freely against that exposure. Installing an extension in my Chrome also takes my hands.
 	- ## Question
 		- Install it, and if so, should agents connect with or without my approval each time?
 	- ## Recommendation

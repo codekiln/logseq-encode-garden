@@ -1,13 +1,11 @@
 logseq-entity:: [[Logseq/Entity/Decision/Human]]
 status:: open
-datetime-last-updated-by-ai:: 2026-12-19 16:57 EST
-asked-by:: `garden-is-the-system-of-record` in [[Claude Code]], a worker under `encode-manager-26-12-19-sun`
+datetime-last-updated-by-ai:: 2026-12-22 09:10 EST
+asked-by:: `garden-is-the-system-of-record`, a worker under `encode-manager-26-12-19-sun`
+requesting-agent-signature:: `AI(harness="Claude Code", model="claude-fable-5-2", search="Garden-Is-the-System-of-Record-for-Agent-Standards")`
 date:: [[2026-12-19 Sat]]
 
 - # Should the garden be the only place a rule for agents is written by hand, and where does wording for one model live?
-	- ## Why it's mine
-		- `garden-is-the-system-of-record` asks, after writing "The garden is the system of record" into [[My/AI/Continual-Learning-Policy]] at your request.
-		- The policy is a design you haven't adopted, and turning part of it into a rule is yours. The choice also weighs two things you both asked for on [[2026-12-19 Sat]]: a garden you read and vet, and agents that work well on every model with less of your attention.
 	- ## Situation
 		- You said on [[2026-12-19 Sat]]: "I would prefer for the system of record to be logseq. The reason why I would prefer the system of record for my tmux and neovim and other rules to be logseq is that I want to be expected to read it and vet it and have it be cross-linked with other things in my garden."
 		- You also said: "it is more important to me that my system is efficient and compatible across harnesses", and "Part of the problem here is that different models need to be prompted differently."
@@ -15,6 +13,8 @@ date:: [[2026-12-19 Sat]]
 	- ## Complication
 		- A garden page is written for you. A model may follow the rule only when it is worded another way, placed in another file, or cut to one sentence. That wording is tuned by running eval cases, and it changes when a model changes.
 		- If that wording lives in the garden, you are expected to read and vet text written for a model. If it lives in the dotfiles, some text that steers your agents is outside the garden you read.
+		- `garden-is-the-system-of-record` asks, after writing "The garden is the system of record" into [[My/AI/Continual-Learning-Policy]] at your request.
+		- The policy is a design you haven't adopted, and turning part of it into a rule is yours. The choice also weighs two things you both asked for on [[2026-12-19 Sat]]: a garden you read and vet, and agents that work well on every model with less of your attention.
 	- ## Question
 		- Do you adopt "the garden page is the only hand-written statement of a rule" as a rule under [[My/AI/Rule]], and where is wording for one model kept?
 	- ## Recommendation

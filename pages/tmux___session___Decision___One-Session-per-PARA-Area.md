@@ -1,13 +1,11 @@
 logseq-entity:: [[Logseq/Entity/Decision/Human]]
 status:: open
-datetime-last-updated-by-ai:: 2026-12-19 16:57 EST
-asked-by:: `tmux-standard-one-home` in [[Claude Code]], a worker under `encode-manager-26-12-19-sun`
+datetime-last-updated-by-ai:: 2026-12-22 09:10 EST
+asked-by:: `tmux-standard-one-home`, a worker under `encode-manager-26-12-19-sun`
+requesting-agent-signature:: `AI(harness="Claude Code", model="claude-opus-5-5", search="One-Session-per-PARA-Area")`
 date:: [[2026-12-19 Sat]]
 
 - # Should each tmux session be one PARA area, declared in one file that a task makes real?
-	- ## Why it's mine
-		- `tmux-standard-one-home` asks while working out one home for the tmux agent standard, in [[My/AI/Agent/Fleet/Explanation/Where-the-Tmux-Standard-and-the-Learning-Loop-Live]].
-		- How the day's work is bucketed is how you see and steer all of it. It weighs your own way of organizing your life, [[Person/Tiago Forte/PARA]], against simplicity, and only you can weigh that.
 	- ## Situation
 		- Sessions today are `dotfiles`, `gardens` and `logseq-gardener`, each with a manager in window 0 and a window per job. Earlier work sessions were named for projects, such as `gs-genai-services` and `ca-course-agent`.
 		- [[My/AI/Rule/Dev/Workflow/Git Worktree PR/Tmux]] says a session names "an area of responsibility - either a full repository or an area of responsibility within a particular repository". [[My/Pref/Dev/Naming/Development-Asset]] names windows, branches and worktrees, and leaves sessions open.
@@ -17,6 +15,8 @@ date:: [[2026-12-19 Sat]]
 		- No rule says what a session is named for, and no file lists the sessions. Each manager picks, so the picker shows whatever names the day's agents chose.
 		- [[Person/Tiago Forte/Blog/23/02/The PARA Method]] has four buckets, and only two describe live work: a **project** has a goal and an end, an **area** needs ongoing attention. Resources and archives are reference and history, which live in the gardens and in merged pull requests.
 		- Work areas are private, and this garden and the dotfiles are public.
+		- `tmux-standard-one-home` asks while working out one home for the tmux agent standard, in [[My/AI/Agent/Fleet/Explanation/Where-the-Tmux-Standard-and-the-Learning-Loop-Live]].
+		- How the day's work is bucketed is how you see and steer all of it. It weighs your own way of organizing your life, [[Person/Tiago Forte/PARA]], against simplicity, and only you can weigh that.
 	- ## Question
 		- What is a tmux session named for, and where are the sessions declared?
 	- ## Recommendation

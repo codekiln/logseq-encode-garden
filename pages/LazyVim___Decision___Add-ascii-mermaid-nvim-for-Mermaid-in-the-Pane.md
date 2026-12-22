@@ -1,13 +1,11 @@
 logseq-entity:: [[Logseq/Entity/Decision/Human]]
 status:: open
-datetime-last-updated-by-ai:: 2026-12-19 16:55 EST
-asked-by:: `lazyvim-mermaid-research` in [[Claude Code]]
+datetime-last-updated-by-ai:: 2026-12-22 09:10 EST
+asked-by:: `lazyvim-mermaid-research`
+requesting-agent-signature:: `AI(harness="Claude Code", model="claude-opus-5-5", search="Add-ascii-mermaid-nvim-for-Mermaid-in-the-Pane")`
 date:: [[2026-12-18 Fri]]
 
 - # Should I add [[nvim/Plugin/ascii-mermaid.nvim]] to my Neovim config, so Mermaid diagrams show as text in the LazyVim pane?
-	- ## Why it's mine
-		- `lazyvim-mermaid-research`, a Claude Code worker under `gardens-manager`, asks. It answered [[LazyVim/Q/Does-LazyVim-Have-Any-Option-for-Displaying-Mermaid-Diagrams]] and was told to change no [[nvim]] config.
-		- It adds a plugin and a tool to every machine my dotfiles reach, and it changes what I see while I read. Only I can say whether text drawings are good enough to be worth that.
 	- ## Situation
 		- I read architecture notes in [[LazyVim]] in a [[tmux]] pane in [[Ghostty]], and their ```` ```mermaid ```` blocks show as code.
 		- `<leader>cp` already opens a browser preview with the diagrams drawn. LazyVim's markdown extra installs it: [[nvim/Plugin/markdown-preview.nvim]]. Its [[Mermaid]] is version 10.2.3, from 2023.
@@ -15,6 +13,8 @@ date:: [[2026-12-18 Fri]]
 		- The browser takes my eyes out of the terminal, and that's the slow part.
 		- Drawing real images in the pane means [[nvim/Plugin/snacks.nvim]] plus [[Mermaid/mmdc]], which runs a headless [[Chrome/ium]] through [[Puppeteer]] for every new diagram, with images passed through [[tmux]].
 		- [[mermaid-ascii]] avoids both: it draws diagrams as box text. But that means a new plugin with two commits and one star, and a drawing that is rougher than [[Mermaid]]'s.
+		- `lazyvim-mermaid-research`, a Claude Code worker under `gardens-manager`, asks. It answered [[LazyVim/Q/Does-LazyVim-Have-Any-Option-for-Displaying-Mermaid-Diagrams]] and was told to change no [[nvim]] config.
+		- It adds a plugin and a tool to every machine my dotfiles reach, and it changes what I see while I read. Only I can say whether text drawings are good enough to be worth that.
 	- ## Question
 		- Add [[nvim/Plugin/ascii-mermaid.nvim]] and [[mermaid-ascii]] to my dotfiles now, try `<leader>cp` first, go straight to images, or open the page in its garden app?
 	- ## Recommendation

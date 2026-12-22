@@ -16,6 +16,11 @@ see-also:: [[Logseq/Entity/Decision/Human]], [[Logseq/Entity/Feedback/Human/Disc
 			- Situation, Complication, Question and Recommendation give codekiln the context in the order they need it. When a number exists, the Situation opens with it, with its time window and sample size. Of a page that did, codekiln said: "in the decision, having a metric like this really shapes the opening paragraph of the decision."
 		- ### One-word replies
 			- Each option ends with the one word that chooses it, so codekiln can answer from the chat without opening anything else.
+		- ### Who asks is a signature, not a section
+			- Until 2026-12-22 each page opened with `## Why it's mine`: who asks, and why the call is codekiln's. codekiln couldn't tell whose "mine" it was: "does mine mean codekiln … or does mine mean the agent or ... ? let's just remove this section". The agent wrote the heading, so "mine" read as the agent's, while the section meant codekiln's.
+			- Who asks became two properties: `asked-by::`, the session's name, which is how anyone reaches it, and `requesting-agent-signature::`, codekiln's AI disclosure for that agent, which says what wrote the page in the form every draft already ends with.
+			- Why the call is codekiln's needs no section of its own. The Question usually shows it; when it doesn't, the Complication says what makes it theirs and names codekiln.
+			- `## My Decision` keeps its name. It is the one section codekiln writes, so "My" is their voice there, as in the garden's `My/` pages; the trouble with "mine" was a pronoun in text the agent wrote.
 		- ### Named under its topic
 			- A decision sits under the thing it is about, as `<Topic>/Decision/<Title>`, the way a Question sits under `<Topic>/Q/`. The topic page explains the technical thing, so codekiln can learn what it is by following one link.
 	- ## One home for every garden
@@ -30,3 +35,4 @@ see-also:: [[Logseq/Entity/Decision/Human]], [[Logseq/Entity/Feedback/Human/Disc
 		- [[2026-12-18 Fri]] — [codekiln/logseq-encode-garden#770](https://github.com/codekiln/logseq-encode-garden/pull/770) added the Decision entity, and the work garden added a separate one.
 		- [[2026-12-19 Sat]] — [codekiln/logseq-encode-garden#777](https://github.com/codekiln/logseq-encode-garden/pull/777) made it Human Decision, with `## Recommendation`, `## My Decision` and `## Outcome`; the work garden did the same the next day.
 		- [[2026-12-22 Tue]] — this page made [[Logseq/Entity/Decision/Human]] the home of the definition, and the work garden's copy became its translation.
+		- [[2026-12-22 Tue]] — `## Why it's mine` gave way to `requesting-agent-signature::`, and `asked-by::` kept only the session's name.
