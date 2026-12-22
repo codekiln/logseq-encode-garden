@@ -17,3 +17,4 @@ fix:: [codekiln/dotfiles PR 858 · show a long message for 3 s instead of holdin
 - # History
 	- [[2026-12-20 Sun]]: three Neovims held at the same startup notice; one grew about 8 KB/s with nothing reading from it, while Neovims not at a prompt stayed flat ([codekiln/dotfiles#856 · two Neovims on Neovim 0.13 and lsg grew to 1.9 GB and stopped answering RPC](https://github.com/codekiln/dotfiles/issues/856)). Supported.
 	- [[Omarchy/Log/26/12/21-Mon]]: the 2 GB heap of a manager's Neovim held about 5.24 million 368-byte records, each a copy of the Press ENTER prompt, allocated by Neovim itself. Supported.
+	- [[Omarchy/Log/26/12/21-Mon]]: one mechanism found, on Neovim 0.13: [[Omarchy/Hypothesis/A-Messages-UI-Attached-at-Press-ENTER-Spins-Neovim-0-13]]. The 3 s setting kept the repro from holding at all. Supported.
