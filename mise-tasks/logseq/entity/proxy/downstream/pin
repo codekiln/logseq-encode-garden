@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+#MISE description="Record on a garden's pages that follow a page in another garden the source commit they reflect: every page whose source has not changed since it was last read, or the pages named"
+#MISE tools={python="3.13.16"}
+#USAGE flag "--garden <dir>" help="The garden's checkout or worktree; defaults to the repository of the current directory"
+#USAGE flag "--no-fetch" help="Compare against the source clone as it is, without git fetch"
+#USAGE arg "[page]..." help="Pages, relative to the garden's root, that have just been brought in line with their source"
+"""Task reference: [[Logseq/Entity/Proxy/Downstream/mise/Task/pin]].
+
+With no page: each unpinned page whose source has no commit since the page's
+proxy-last-sync-date gets proxy-source-commit set to the source's newest commit.
+Nothing was read, so its date stays. This is the part of a tend that needs no reading.
+
+With pages: each named page gets proxy-source-commit set to the source's newest commit
+and proxy-last-sync-date set to today. Run it after reading the source's diff and
+bringing the page in line, so the commit is never typed by hand.
+
+Either way, a page with no proxy-update-guide gains one, so whoever opens the page
+next finds how it gets its updates.
+
+Exit 0 when every write was made, 1 when the garden cannot be read or a named page
+cannot be pinned.
+"""
+import argparse
+import sys
+from datetime import date
+from pathlib import Path
+
+# mise reads every file under a tasks folder as a task and stops on a binary one, so the
+# shared module must leave no __pycache__ beside these tasks.
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
+from proxies import DATE, GUIDE, GardenError, garden_root, proxies, set_keys  # noqa: E402
+
+TASK = "logseq:entity:proxy:downstream:pin"
+
+
+def today_like(old: str) -> str:
+    """Today's date, written the way the page wrote its last one, such as a Logseq [[date link]]."""
+    today = date.today().isoformat()
+    return DATE.sub(today, old, count=1) if DATE.search(old) and "[[" in old and len(old) <= 14 else today
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(prog=TASK, description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--garden")
+    parser.add_argument("--no-fetch", action="store_true")
+    parser.add_argument("pages", nargs="*")
+    args = parser.parse_args()
+    try:
+        garden = garden_root(args.garden)
+        found = {page["page"]: page for page in proxies(garden, fetch=not args.no_fetch, warn=lambda text: print(f"{TASK}: {text}", file=sys.stderr))}
+    except GardenError as error:
+        print(f"{TASK}: {error}", file=sys.stderr)
+        return 1
+
+    def write(name: str, page: dict, values: dict[str, str]) -> None:
+        if not page["guide"]:
+            values["proxy-update-guide"] = GUIDE
+        set_keys(garden / name, values)
+        print(f"pinned\t{name}\t{page['head']}")
+
+    failed = 0
+    if args.pages:
+        for name in args.pages:
+            page = found.get(name)
+            if page is None or not page.get("head") or page["state"] == "source-missing":
+                reason = "it carries no proxy-for" if page is None else f"its state is {page['state']}"
+                print(f"{TASK}: cannot pin {name}: {reason}", file=sys.stderr)
+                failed += 1
+                continue
+            write(name, page, {"proxy-last-sync-date": today_like(page["last_sync"]), "proxy-source-commit": page["head"]})
+    else:
+        for name, page in found.items():
+            if page["state"] == "unpinned" and page["last_sync"] and page["commits"] == 0:
+                write(name, page, {"proxy-source-commit": page["head"]})
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+#MISE description="List a garden's pages that follow a page in another garden, and say which are behind their source"
+#MISE tools={python="3.13.16"}
+#USAGE flag "--garden <dir>" help="The garden's checkout; defaults to the repository of the current directory"
+#USAGE flag "--no-fetch" help="Compare against the source clone as it is, without git fetch"
+#USAGE flag "--json" help="Print every such page as JSON, with the command that shows what its source changed"
+"""Task reference: [[Logseq/Entity/Proxy/Downstream/mise/Task/behind]].
+
+Each page that carries `proxy-for` gets one state:
+  current         the source file has no commit after the page's proxy-source-commit
+  behind          it has; the line gives the count and the command that shows the diff
+  unpinned        the page has no proxy-source-commit yet; the line counts the source's
+                  commits since the page's proxy-last-sync-date
+  pin-unknown     the pin is not a commit on the source's branch
+  source-missing  the source file is gone from the branch
+  not-cloned      this machine keeps its clones in ghq and has none of the source
+  not-versioned   proxy-for is not a file address on a code forge
+
+Exit 0 when no page needs a tend, 2 when one is behind, unpinned, pin-unknown or
+source-missing, 1 when the garden cannot be read.
+"""
+import argparse
+import json
+import sys
+from pathlib import Path
+
+# mise reads every file under a tasks folder as a task and stops on a binary one, so the
+# shared module must leave no __pycache__ beside these tasks.
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
+from proxies import NEEDS_TEND, GardenError, garden_root, line_for, proxies  # noqa: E402
+
+TASK = "logseq:entity:proxy:downstream:behind"
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(prog=TASK, description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--garden")
+    parser.add_argument("--no-fetch", action="store_true")
+    parser.add_argument("--json", action="store_true")
+    args = parser.parse_args()
+    try:
+        garden = garden_root(args.garden)
+        pages = proxies(garden, fetch=not args.no_fetch, warn=lambda text: print(f"{TASK}: {text}", file=sys.stderr))
+    except GardenError as error:
+        print(f"{TASK}: {error}", file=sys.stderr)
+        return 1
+    needs = [page for page in pages if page["state"] in NEEDS_TEND]
+    if args.json:
+        print(json.dumps({"garden": str(garden), "pages": pages}, indent=2))
+    else:
+        for page in pages:
+            if page["state"] != "current":
+                print(line_for(page))
+        print(f"{TASK}: {len(pages)} page(s) in {garden} follow a page elsewhere, {len(needs)} to tend")
+    return 2 if needs else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

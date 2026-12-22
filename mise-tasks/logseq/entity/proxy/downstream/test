@@ -1,0 +1,171 @@
+#!/usr/bin/env bash
+#MISE description="Test the behind and pin tasks against a throwaway source repository and garden"
+set -euo pipefail
+
+# Exercises the behind and pin tasks beside this file against a scratch source repository
+# with a bare remote and a scratch garden, with `ghq` stubbed, so the test never reaches a
+# code forge or a real garden. See [[Logseq/Entity/Proxy/Downstream]].
+
+tasks=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+# The tasks run git on the scratch repositories; a hook's GIT_ variables would name this one.
+while IFS= read -r v; do unset "$v"; done < <(compgen -e GIT_)
+python=$(python3 -c 'import sys; print(sys.executable)')
+
+# Under ~/.cache, since /tmp is RAM on codekiln's Linux machines.
+mkdir -p "${XDG_CACHE_HOME:-$HOME/.cache}"
+temp_dir=$(mktemp -d "${XDG_CACHE_HOME:-$HOME/.cache}/garden-proxies-test.XXXXXX")
+trap 'rm -rf "$temp_dir"' EXIT
+fake_bin="$temp_dir/bin"
+source_repo="$temp_dir/ghq/github.com/me/source"
+remote="$temp_dir/remote.git"
+garden="$temp_dir/ghq/github.com/me/garden"
+mkdir -p "$fake_bin" "$source_repo/pages" "$garden/vault"
+
+g() { git -C "$1" -c user.name=t -c user.email=t@example.com "${@:2}"; }
+# Commits get dates days apart, so --since comparisons are exact.
+commit() { GIT_AUTHOR_DATE="$2T12:00:00" GIT_COMMITTER_DATE="$2T12:00:00" g "$1" commit -qm "$3"; }
+
+git init -q --bare "$remote"
+git -C "$source_repo" init -q -b main
+git -C "$source_repo" remote add origin "$remote"
+for name in Changed Same Unread Quiet "Has Space" Gone; do printf -- '- # %s\n' "$name" > "$source_repo/pages/$name.md"; done
+g "$source_repo" add -A && commit "$source_repo" 2026-01-01 first
+git -C "$source_repo" push -q origin main
+git -C "$source_repo" fetch -q origin
+first=$(git -C "$source_repo" rev-parse HEAD)
+
+page() { # page <file> <source file or URL> [extra frontmatter line]...
+  local file="$garden/vault/$1" url="$2"
+  case "$url" in http*) ;; *) url="https://github.com/me/source/blob/main/pages/$url" ;; esac
+  shift 2
+  {
+    printf -- '---\nentities:\n  - "[[Meta/Entities/Proxy]]"\nproxy-for: %s\n' "$url"
+    printf '%s\n' "$@"
+    printf -- '---\n\nBody.\n'
+  } > "$file"
+}
+git -C "$garden" init -q -b main
+page changed.md Changed.md "proxy-last-sync-date: 2026-01-01" "proxy-source-commit: $first"
+page same.md Same.md "proxy-last-sync-date: 2026-01-01" "proxy-source-commit: $first"
+# A commit on the day of the last read counts as unread, so unread.md is dated the day after the first.
+page unread.md Unread.md "proxy-last-sync-date: 2026-01-02"
+page quiet.md Quiet.md "proxy-last-sync-date: 2026-01-05"
+page space.md "Has%20Space.md" "proxy-last-sync-date: 2026-01-01" "proxy-source-commit: $first"
+page gone.md Gone.md "proxy-last-sync-date: 2026-01-01" "proxy-source-commit: $first"
+page badpin.md Same.md "proxy-last-sync-date: 2026-01-01" "proxy-source-commit: 0000000000000000000000000000000000000000"
+page elsewhere.md https://github.com/me/absent/blob/main/pages/X.md "proxy-last-sync-date: 2026-01-01"
+page wiki.md https://example.com/wiki/Page "proxy-last-sync-date: 2026-01-01"
+# A Logseq page keeps the same keys in its property block.
+printf 'logseq-entity:: [[Logseq/Entity/Concept]]\nproxy-for:: https://github.com/me/source/blob/main/pages/Changed.md\nproxy-last-sync-date:: [[2026-01-01]]\nproxy-source-commit:: %s\n- # Changed\n\t- Body.\n' "$first" > "$garden/vault/logseq.md"
+printf -- '---\nentities: []\n---\n\nproxy-for: https://github.com/me/source/blob/main/pages/Same.md\n' > "$garden/vault/plain.md"
+g "$garden" add -A && commit "$garden" 2026-01-01 garden
+
+# The source moves on after the garden read it: three pages change and one is deleted.
+# Only the bare remote has the commit until the task fetches.
+ahead="$temp_dir/ahead"
+git clone -q "$remote" "$ahead"
+printf -- '- # Changed\n\t- a new rule\n' > "$ahead/pages/Changed.md"
+printf -- '- # Unread\n\t- more\n' > "$ahead/pages/Unread.md"
+printf -- '- # Has Space\n\t- more\n' > "$ahead/pages/Has Space.md"
+git -C "$ahead" rm -q pages/Gone.md
+g "$ahead" add -A && commit "$ahead" 2026-01-03 second
+git -C "$ahead" push -q origin HEAD:main
+second=$(git -C "$ahead" rev-parse HEAD)
+
+# ghq list --full-path [--exact <address>]
+printf '#!/bin/sh\nif [ "$3" = --exact ]; then [ -d "%s/$4" ] && echo "%s/$4"; else find "%s" -mindepth 3 -maxdepth 3 -type d | sort; fi\nexit 0\n' "$temp_dir/ghq" "$temp_dir/ghq" "$temp_dir/ghq" > "$fake_bin/ghq"
+chmod +x "$fake_bin"/*
+
+out="" code=0
+fail() {
+  echo "not ok: $*" >&2
+  echo "--- output (exit $code) ---" >&2
+  printf '%s\n' "$out" >&2
+  exit 1
+}
+contains() { case "$out" in *"$1"*) ;; *) fail "$2: output lacks '$1'" ;; esac; }
+lacks() { case "$out" in *"$1"*) fail "$2: output has '$1'" ;; esac; }
+run() { # run <task> [args]...; sets $out and $code
+  set +e
+  out=$(PATH="$fake_bin:$PATH" "$python" "$tasks/$1" "${@:2}" 2>&1)
+  code=$?
+  set -e
+}
+key() { sed -n "s/^$2: //p" "$garden/vault/$1"; }
+
+# --- behind: without a fetch the clone still shows the first commit ----------
+run behind --garden "$garden" --no-fetch
+[ "$code" -eq 2 ] || fail "--no-fetch still lists the unpinned pages"
+lacks $'behind\tvault/changed.md' "--no-fetch compares against the clone as it is"
+
+# --- behind: each state -------------------------------------------------------
+run behind --garden "$garden"
+[ "$code" -eq 2 ] || fail "pages to tend exit 2"
+contains $'behind\tvault/changed.md\t1 commit(s) to read: git -C' "a pinned page whose source changed is behind"
+contains "diff $first..$second -- 'pages/Changed.md'" "the line gives the diff command"
+contains $'behind\tvault/logseq.md\t1 commit(s) to read' "a Logseq property block is read like YAML frontmatter"
+contains $'behind\tvault/space.md' "a %20 in proxy-for: is a space in the path"
+contains $'unpinned\tvault/unread.md\t1 source commit(s) since 2026-01-02' "an unpinned page counts commits since its last read"
+contains $'unpinned\tvault/quiet.md\t0 source commit(s) since 2026-01-05' "an unpinned page with a quiet source"
+contains $'source-missing\tvault/gone.md' "a deleted source"
+contains $'pin-unknown\tvault/badpin.md' "a pin that is no commit on the branch"
+contains $'not-cloned\tvault/elsewhere.md' "a source repository ghq does not have"
+contains $'not-versioned\tvault/wiki.md' "a source that is not a GitHub file"
+lacks "vault/same.md" "a current page is not listed"
+lacks "vault/plain.md" "proxy-for: in a page's body is not frontmatter"
+contains "10 page(s)" "the summary counts every page that follows another"
+contains "7 to tend" "the summary counts the pages to tend"
+
+run behind --garden "$garden" --json
+printf '%s' "$out" | "$python" -c 'import json,sys; pages={p["page"]: p for p in json.load(sys.stdin)["pages"]}; assert pages["vault/same.md"]["state"] == "current" and pages["vault/changed.md"]["commits"] == 1' ||
+  fail "--json lists every proxy page with its state"
+
+# --- pin: what needs no reading -----------------------------------------------
+run pin --garden "$garden"
+[ "$code" -eq 0 ] || fail "pin with no page exits 0"
+contains $'pinned\tvault/quiet.md' "a quiet unpinned page is pinned"
+lacks "unread.md" "an unpinned page whose source changed waits for an agent"
+[ "$(key quiet.md proxy-source-commit)" = "$(git -C "$source_repo" log -1 --format=%H origin/main -- pages/Quiet.md)" ] || fail "quiet.md pins its source's newest commit"
+[ "$(key quiet.md proxy-last-sync-date)" = 2026-01-05 ] || fail "nothing was read, so quiet.md keeps its date"
+grep -q '^Body\.$' "$garden/vault/quiet.md" || fail "the body of quiet.md is untouched"
+[ "$(key quiet.md proxy-update-guide)" = "https://github.com/codekiln/logseq-encode-garden/blob/main/pages/Logseq___Entity___Proxy___Downstream___How-To___Follow-a-Page-From-Another-Garden.md" ] || fail "a pinned page says where its update guide is"
+
+# --- pin: pages an agent brought in line --------------------------------------
+run pin --garden "$garden" vault/changed.md vault/unread.md vault/logseq.md
+[ "$code" -eq 0 ] || fail "pin of named pages exits 0"
+[ "$(key changed.md proxy-source-commit)" = "$second" ] || fail "changed.md pins the new commit"
+[ "$(key changed.md proxy-last-sync-date)" = "$(date +%F)" ] || fail "changed.md is dated today"
+[ "$(key unread.md proxy-source-commit)" = "$second" ] || fail "unread.md gains its pin"
+[ "$(grep -c '^proxy-source-commit:' "$garden/vault/changed.md")" -eq 1 ] || fail "the pin is replaced, not repeated"
+grep -qx "proxy-source-commit:: $second" "$garden/vault/logseq.md" || fail "a Logseq page's pin keeps the :: form"
+grep -qx "proxy-last-sync-date:: \[\[$(date +%F)\]\]" "$garden/vault/logseq.md" || fail "a Logseq page's date stays a date link"
+grep -qx $'\t- Body.' "$garden/vault/logseq.md" || fail "the body of logseq.md is untouched"
+run pin --garden "$garden" vault/gone.md vault/plain.md
+[ "$code" -eq 1 ] || fail "a page that cannot be pinned exits 1"
+contains "cannot pin vault/gone.md" "a missing source is not pinned"
+contains "cannot pin vault/plain.md" "a page with no proxy-for: is not pinned"
+
+run behind --garden "$garden"
+lacks "vault/changed.md" "a pinned page is current"
+lacks "vault/unread.md" "a newly pinned page is current"
+
+# --- a machine without ghq reads the source from a clone it keeps in its cache ---
+# Only python, git and the system folders are on PATH, and the forge address is
+# rewritten to the scratch remote, so the clone needs no network.
+bare_bin="$temp_dir/bare-bin"
+mkdir -p "$bare_bin" "$temp_dir/remotes/me"
+ln -s "$python" "$bare_bin/python3"
+ln -s "$(command -v git)" "$bare_bin/git"
+ln -s "$remote" "$temp_dir/remotes/me/source.git"
+set +e
+out=$(PATH="$bare_bin:/usr/bin:/bin" XDG_CACHE_HOME="$temp_dir/cache" GIT_CONFIG_COUNT=1 \
+  GIT_CONFIG_KEY_0="url.file://$temp_dir/remotes/.insteadOf" GIT_CONFIG_VALUE_0="https://github.com/" \
+  "$python" "$tasks/behind" --garden "$garden" 2>&1)
+code=$?
+set -e
+contains "cloning https://github.com/me/source into $temp_dir/cache/garden-proxies/github.com/me/source" "without ghq the source is cloned into the cache"
+contains $'source-missing\tvault/gone.md' "the cache clone gives the same states"
+lacks "vault/changed.md" "the cache clone sees the pinned commit"
+lacks $'not-cloned\tvault/space.md' "a source the cache holds is not reported as not cloned"
+
+echo "logseq:entity:proxy:downstream:test: ok"

@@ -37,7 +37,7 @@ entity-proxy-destination-properties:: public
 	- ## Relationship to other entity types
 		- **Any entity type** can be proxied; this marker never replaces the primary one, it accompanies it.
 		- **[[Logseq/Entity/Definition]]** — entity definition pages proxy like anything else, which is how two gardens can share one set of modeling rules.
-		- **A garden in another format**, such as an Obsidian garden, cannot take a copy. Its page translates the source and records the source commit it reflects in `proxy-source-commit:`; [[Knowledge/Proxy/Discussion]] says how such a page follows its source.
+		- **A garden in another format**, such as an Obsidian garden, cannot take a copy. Its page translates the source and is a [[Logseq/Entity/Proxy/Downstream]], which records the source commit it reflects.
 	- ## Locating the source
 		- **With a code forge URL:** the host, owner and repository in [[Logseq/Entity/Proxy/Page/Frontmatter/logseq-proxy-codeforge-url]] form a `ghq` address, and `ghq list --full-path --exact <address>` gives the local clone. One path is the clone; no path means the repository is not cloned here, and cloning waits for the human; several paths wait for the human to pick one. The part of the URL between the branch and `pages/` is the graph's folder inside the clone, empty when the graph sits at the repository root.
 		- **Without one:** the graph name in [[Logseq/Entity/Proxy/Page/Frontmatter/logseq-proxy-url]] resolves through Logseq desktop's own graph list, `~/.logseq/graphs/`, which holds one file per graph with the graph's path in the file name. The graph is the one whose folder carries that name. This resolves only on a machine where Logseq has the graph.
