@@ -11,6 +11,7 @@ see-also:: [[nvim/Plugin/snacks.nvim/Notifier]]
 	- ## Pages that discuss it
 		- [[LazyVim/Q/How-do-I-see-the-message-log]]
 		- [[LazyVim/Q/How-can-I-see-recent-messages-in-LazyVim-without-the-path-getting-cut-off-like-with-pwd]]
+		- [[nvim/Plugin/snacks.nvim/Picker/Q/How-can-I-scroll-right-in-a-snacks-picker-list-with-keyboard-shortcuts]]
 		- [[LazyVim/Tutorial/Search-for-a-Phrase-Across-Files/Q/Why-does-cd-pages-show-a-Messages-notification-but-pwd-shows-nothing-visible]]
 		- [[nvim/Q/What-is-the-Noice-user-command-in-vim-or-neovim]]
 		- [[nvim/Q/How-do-I-count-how-many-times-my-visual-selection-occurs]]
