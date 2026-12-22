@@ -25,7 +25,7 @@
 		- 2. **Flags** — show noteworthy option states. They appear beside the title only when their configured state is active.
 		- 3. **Input** — type the file-name pattern, search expression, or Explorer filter here.
 		- 4. **Count** — `12/4915` means that 12 displayed candidates remain from 4,915 candidates supplied by the source.
-		- 5. **Results list** — move the selection with `<C-j>` and `<C-k>` or the arrow keys; Enter performs the source's default action.
+		- 5. **Results list** — move the selection with `<C-n>` and `<C-p>`, `<C-j>` and `<C-k>`, or the arrow keys, per [[nvim/Plugin/snacks.nvim/Picker/Keyshort/Move-Through-Results]]; Enter performs the source's default action.
 		- 6. **Preview** — shows the selected item when the current source and layout enable it. It is optional.
 	- ## Why `R` Appears in `Grep`
 		- The `Grep` source starts with `regex = true`. In that default state, no `R` appears.
@@ -44,6 +44,7 @@
 		- Treat the title as the answer to **“what am I choosing?”** and the input as **“how am I narrowing it?”** The shared shape stays familiar while each source changes the candidates and Enter action.
 		- Press `?` in normal mode while focused on a picker window to see the actions available in that context.
 	- ## Related
+		- [[nvim/Plugin/snacks.nvim/Picker/Keyshort/Move-Through-Results]] has the cards for moving through results from the input.
 		- [[LazyVim/Keyshort/Search]] documents the search keymaps that use the picker.
 		- [[LazyVim/Keyshort/Explorer]] documents this setup's Explorer keymaps.
 	- ## Sources

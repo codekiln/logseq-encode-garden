@@ -1,5 +1,5 @@
 logseq-entity:: [[Logseq/Entity/Keyshort]], [[Logseq/Entity/Card]]
-see-also:: [[vim/Keyshort/Move by Display Line]], [[vim/Keyshort/Move by Line Number]], [[LazyVim/Q/How-do-I-move-down-a-logical-line-when-j-moves-by-visual-line]]
+see-also:: [[vim/Keyshort/Move by Display Line]], [[vim/Keyshort/Move by Line Number]], [[LazyVim/Q/How-do-I-move-down-a-logical-line-when-j-moves-by-visual-line]], [[nvim/Plugin/snacks.nvim/Picker/Keyshort/Move-Through-Results]]
 
 - [[Keyshort]] [[vim]] [[vim/Keyshort]]
 	- **Move down one logical (buffer) line, keeping the column** [[Card]]
@@ -19,3 +19,4 @@ see-also:: [[vim/Keyshort/Move by Display Line]], [[vim/Keyshort/Move by Line Nu
 		- Description: The upward pair of `+`, per `:help -`.
 	- [[My Note]]
 		- In [[LazyVim]] a bare `j` and `k` move by display line: [[LazyVim/Keyshort/Move-by-Display-Line]]. None of these keys is remapped there, so they stay logical.
+		- In a [[nvim/Plugin/snacks.nvim/Picker]], such as Grep, `<C-n>` and `<C-p>` move the selection through the results instead: [[nvim/Plugin/snacks.nvim/Picker/Keyshort/Move-Through-Results]].
