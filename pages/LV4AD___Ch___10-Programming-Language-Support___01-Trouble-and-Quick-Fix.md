@@ -1,0 +1,6 @@
+- [10.4.1 Trouble and Quick Fix](https://lazyvim-ambitious-devs.phillips.codes/course/chapter-10/#_trouble_and_quick_fix)
+	- [[nvim/Plugin/trouble.nvim]] shows the quickfix list, diagnostics and to-dos in one window; [[vim/Q/What-is-the-quickfix-list-and-how-is-it-relevant]] explains the quickfix list itself.
+	- {{embed [[LV4AD/Ch/10-Programming-Language-Support/01-Trouble-and-Quick-Fix/Quickfix-List-Window-Keyshorts]]}}
+	- {{embed [[LV4AD/Ch/10-Programming-Language-Support/01-Trouble-and-Quick-Fix/Todo-Comments-in-Trouble]]}}
+	- {{embed [[LV4AD/Ch/10-Programming-Language-Support/01-Trouble-and-Quick-Fix/Step-Through-Quickfix-or-Trouble-Items]]}}
+	- {{embed [[LV4AD/Ch/10-Programming-Language-Support/01-Trouble-and-Quick-Fix/Trouble-Diagnostics-Keyshorts]]}}
