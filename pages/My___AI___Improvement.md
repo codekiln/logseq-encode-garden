@@ -3,6 +3,7 @@ see-also:: [[Logseq/Entity/AI/Improvement]], [[My/AI/Rule]]
 - Each page under this namespace records one change I asked an agent to make to how my agents work. This page is the weekly review: one heading per week, newest first, and one line per improvement. The agent that adds a page adds its line here. [[Logseq/Entity/AI/Improvement]] says how a page is named and shaped.
 - Improvements that affect only my work are logged in my private work garden instead.
 - ## Week of [[2026-12-21 Mon]] (2026-W52)
+	- [[My/AI/Improvement/26/12/21-Reaper-Closes-a-Done-Worker-Whatever-Its-Screen-Does]]: `tmux:reap-workers` closes a worker 10 minutes after its issue closed and its pull requests merged, once its worktree is gone, whatever its screen does.
 	- [[My/AI/Improvement/26/12/21-Agents-Write-Temporary-Files-to-Disk]]: where `/tmp` is RAM, each agent the launcher starts writes its temporary files to its own folder under `~/.cache/agent-tmp/`, removed with its window.
 	- [[My/AI/Improvement/26/12/21-Memory-Hypotheses-Scored-After-Each-Incident]]: on Omarchy, a headless agent scores the garden's memory hypotheses against each new memory capture and each morning's rollup, editing only the hypothesis pages, the day's log and the journal.
 	- [[My/AI/Improvement/26/12/21-Record-Who-Changed-Each-AI-Config]]: each change to an AI config file is recorded with its time, source and reason, and a change made outside the dotfiles reaches one update report.
