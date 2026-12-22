@@ -1,6 +1,6 @@
 logseq-entity:: [[Logseq/Entity/Decision/Human]]
 status:: open
-datetime-last-updated-by-ai:: 2026-12-22 07:30 EST
+datetime-last-updated-by-ai:: 2026-12-22 09:08 EST
 asked-by:: `repo-pre-authorized-actions` in [[Claude Code]]
 date:: [[2026-12-22 Tue]]
 
@@ -64,6 +64,7 @@ date:: [[2026-12-22 Tue]]
 		- Your shared library for bringing a change into your checkout already leaves staged work alone: [`chezmoi/dot_config/mise/tasks/logseq/_ship.sh`](https://github.com/codekiln/dotfiles/blob/main/chezmoi/dot_config/mise/tasks/logseq/_ship.sh), "Staged work is codekiln's lazygit staging".
 		- Your words that started it, relayed by work-manager: "I would like to have an ability to have each garden or actually each repo make it so that it can pre-authorize itself." And: "There's nothing really special about Knowledge Garden repositories, but there are a whole class of repositories that are not like regular source code repositories that have rigid ci."
 	- ## My Decision
+		- Answer here, on this page: write your option word under Choice and your reason under Reason. The worker that asked has been closed so it isn't holding a window open while it waits. `dot-manager` checks this page before each dotfiles update and starts a worker to carry out your answer.
 		- **Choice:**
 		- **Reason:**
 	- ## Outcome
