@@ -1,5 +1,5 @@
 logseq-entity:: [[Logseq/Entity/Question]]
-see-also:: [[LazyVim/Keyshort/Explorer]], [[LazyVim/Tutorial/Search for a Phrase Across Files/Q/Are cd and pwd built-in vim commands that do something different than the shell version of cd and pwd?]]
+see-also:: [[LazyVim/Keyshort/Explorer]], [[LazyVim/Tutorial/Search-for-a-Phrase-Across-Files/Q/Are-cd-and-pwd-built-in-vim-commands-that-do-something-different-than-the-shell-version-of-cd-and-pwd]]
 
 - # In [[LazyVim]], how do I quickly change [[Neovim]]'s directory to the [[My/Repo/GitHub/codekiln/logseq-encode-garden]] so the explorer shows it?
 	- [[My Note]] [[2026-12-18 Fri]]

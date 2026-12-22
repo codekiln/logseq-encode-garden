@@ -1,5 +1,5 @@
 logseq-entity:: [[Logseq/Entity/Question]]
-see-also:: [[LazyVim/Q/What is the keyshort to see the error log after a notification message disappears?]], [[LazyVim/Tutorial/Search for a Phrase Across Files/Q/Why does cd pages show a Messages notification but pwd shows nothing visible?]]
+see-also:: [[LazyVim/Q/What is the keyshort to see the error log after a notification message disappears?]], [[LazyVim/Tutorial/Search-for-a-Phrase-Across-Files/Q/Why-does-cd-pages-show-a-Messages-notification-but-pwd-shows-nothing-visible]]
 - # How can I see recent messages in LazyVim without the path getting cut off, like with `:pwd`?
 	- ## [[AI Answer]]
 		- [[Answer/Official]] from [LazyVim Keymaps](https://www.lazyvim.org/keymaps)
