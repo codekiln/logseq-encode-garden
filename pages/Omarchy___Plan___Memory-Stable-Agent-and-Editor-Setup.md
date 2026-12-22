@@ -31,7 +31,7 @@ see-also:: [[Omarchy/Hypothesis]], [[nvim/Decision/Memory-Cap-for-Neovim-Scopes]
 	  | Neovim scope I'm typing in | 220–710 MB, highest ever 1.0 GB | 1.2 GB |
 	  | Neovim scope I haven't touched | 620–660 MB today | 200 MB |
 	  | tmux server scope, program memory | 387 MB | 800 MB |
-	  | `mise run msg:wait`, one per agent | 63 MB for `mise` and 4 MB for the script | 10 MB |
+	  | `mise run msg:wait`, one per agent | about 10 MB of `mise`'s own memory and 0.4 MB for the script, at 19:05 | 10 MB |
 	  | Chrome | 754 MB with 13 processes, a quiet moment | 6 GB, provisional |
 	  | `/tmp` | 674 MB | 2 GB |
 	  | The whole fleet: every tmux scope's program memory | 4.7 GB | 12 GB |
@@ -52,9 +52,9 @@ see-also:: [[Omarchy/Hypothesis]], [[nvim/Decision/Memory-Cap-for-Neovim-Scopes]
 	- ## One `lsg lsp` for each garden
 		- Each Neovim in logseq-encode-garden or one of its worktrees starts its own `lsg lsp`, and each holds 435–455 MB for about 54 MB of Markdown. **measured**, in [codekiln/logseq-gardener#1419 · lsg lsp holds about 440 MB per Neovim on logseq-encode-garden](https://github.com/codekiln/logseq-gardener/issues/1419).
 		- One server for each garden, shared by every Neovim and worktree of it, turns four copies into one. A smaller index turns 440 MB into something near the size of the text. Both belong to logseq-gardener. **assumed** until that issue's heap profile says what the 440 MB holds.
-	- ## Waiting for a message costs 4 MB
-		- Each agent waits for messages with `mise run msg:wait`. `mise` stays alive as the parent of the waiting script and holds 63 MB; the script holds 4 MB. With 15 agents that was 0.94 GB. **measured** with `ps` at 18:40.
-		- Starting the script directly, as `~/.config/mise/tasks/msg/wait <name>`, releases the 63 MB. **assumed** to behave the same; the test is one agent receiving a message that way.
+	- ## Waiting for a message costs under 1 MB
+		- Each agent waited for messages with `mise run msg:wait`. `mise` stays alive as the parent of the waiting script and holds about 10 MB of its own memory; the script holds 0.4 MB. With 15 agents that is about 150 MB. **measured** from `/proc/<pid>/smaps_rollup` at 19:05 across 11 listeners, in [codekiln/dotfiles#949 · agents wait for messages with no mise parent](https://github.com/codekiln/dotfiles/pull/949). `ps` at 18:40 had shown 63 MB for each `mise` and 0.94 GB across 15, but that is resident size: about 55 MB of it is the `mise` binary's file pages, which every `mise` process shares. A budget counts a process's private memory, never its resident size.
+		- Starting the script directly, as `~/.config/mise/tasks/msg/wait <name>`, releases the 10 MB. **tested** in [codekiln/dotfiles#949](https://github.com/codekiln/dotfiles/pull/949): a listener started that way, with no `mise` above it, received a message and exited with it.
 	- ## A Neovim without a screen quits
 		- At 06:51 on 2026-12-21, 9 of 22 Neovim servers had lost their screen after a restart and still held 938 MB of language servers. **measured**, in [codekiln/logseq-gardener#1419](https://github.com/codekiln/logseq-gardener/issues/1419) and [[nvim/Q/Why-did-Neovim-stay-alive-after-killing-the-tmux-session]].
 		- [codekiln/dotfiles#878 · lsg:restart-nvims: catch a restarted Neovim held at a prompt](https://github.com/codekiln/dotfiles/issues/878) covers it: after a restart, a server with no screen and no unsaved text quits, and the launcher stops one left behind when its pane closes.
