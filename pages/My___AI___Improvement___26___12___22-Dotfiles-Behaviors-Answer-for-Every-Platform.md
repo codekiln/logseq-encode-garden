@@ -9,6 +9,7 @@ week:: 2026-W52
 	- The rule is [[My/AI/Rule/Build-Dotfiles-Behaviors-for-Every-Platform]].
 - ## Where it lives
 	- [codekiln/dotfiles#998 check that each behavior says how it works on every platform](https://github.com/codekiln/dotfiles/pull/998) adds the platforms list, the check, its baseline, the backfill of the 26 platform-guarded specs, the `specs` rule in `openspec/config.yaml` and a path-scoped RuleSync rule.
+	- [codekiln/dotfiles#1000 run the proxy check on Omarchy too](https://github.com/codekiln/dotfiles/pull/1000) counts every LaunchAgent plist and systemd unit as a platform guard, after a macOS-only schedule slipped past the first version, and adds the Omarchy timer for that schedule.
 	- [[My/AI/Rule/Build-Dotfiles-Behaviors-for-Every-Platform]] holds the rule every harness reads.
 	- Behaviors still missing on a platform are tracked in [codekiln/dotfiles#992](https://github.com/codekiln/dotfiles/issues/992) and #993 to #997.
 - ## How it is checked
