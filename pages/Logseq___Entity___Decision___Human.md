@@ -1,9 +1,11 @@
 logseq-entity:: [[Logseq/Entity/Definition]]
-see-also:: [[My/AI/Rule/Bring-Me-a-Decision-With-Zero-Hoops]], [[Architecture/Decision/Record]]
+see-also:: [[Logseq/Entity/Decision/Human/Discussion]], [[My/AI/Rule/Bring-Me-a-Decision-With-Zero-Hoops]], [[Architecture/Decision/Record]]
 
 - # Human Decision
 	- In this garden, **Human Decision** pages model one call that only [[Person/codekiln]] can make, brought by the agent that will act on it, with everything they need to make it, a place where they record what they decided and why, and later what came of it.
 	- The agent's part is the `## Recommendation`. The decision is codekiln's, under `## My Decision`. A page where the agent has already decided, or where the call has already been made, is not a Human Decision.
+	- Each call that is codekiln's gets its own page, never a question in chat or a picker, per [[My/AI/Rule/Bring-Me-a-Decision-With-Zero-Hoops]].
+	- This page is the home of the definition for every garden codekiln keeps. Another garden carries a translation of it, which links here and holds only what that garden's format and work need; see [[Logseq/Entity/Decision/Human/Discussion]]. Improve the definition here first, then carry the change to the translations.
 	- ## What counts as an instance
 		- A call that is codekiln's to make, per [[My/AI/Rule/Escalate-Only-Decisions-at-My-Level]], such as installing a browser extension, a go on production, or an outward action in their name.
 		- Not an instance: a call the agent makes itself, a call already made, a knowledge question, which goes on a [[Logseq/Entity/Question]] page, or a decision made without codekiln.
@@ -18,6 +20,7 @@ see-also:: [[My/AI/Rule/Bring-Me-a-Decision-With-Zero-Hoops]], [[Architecture/De
 		- `status::` `open` while it waits for codekiln, `decided` once they have recorded the call and the agent has acted on it, or `superseded` when a later decision replaces it.
 		- `asked-by::` the session that asks, in backticks, and its harness, as `` `dot-manager` in [[Claude Code]] ``.
 		- `date::` the journal page of the day it was asked, as `[[2026-12-18 Fri]]`.
+		- Optional: `decided::` the journal page of the day codekiln decided, and `see-also::` the work log of the agent that asked.
 	- ## Page shape
 		- An H1 with the question, then these H2 blocks in order, each with child bullets:
 			- `## Why it's mine`: who is asking, and why the call is codekiln's rather than the agent's.
@@ -37,4 +40,5 @@ see-also:: [[My/AI/Rule/Bring-Me-a-Decision-With-Zero-Hoops]], [[Architecture/De
 	- ## Relationship to other entities
 		- [[Logseq/Entity/Feedback/Human]]: a Human Feedback page asks codekiln to review work the agent has already designed or made. A Human Decision page asks for a call before the agent acts.
 		- [[Logseq/Entity/Question]]: a Question page records something codekiln wants to understand; a Human Decision page records something they must choose. A Human Decision may link Question pages as evidence.
+		- A draft page holds text codekiln will send to someone. A Human Decision about whether to send it sits beside the draft and links it.
 		- [[Architecture/Decision/Record]]: an ADR records an architectural decision for a codebase's future readers, in the codebase. A Human Decision page is codekiln's personal call, laid out so they can make it. A Human Decision that sets a codebase's architecture may lead to an ADR in that repository, which links back to it.

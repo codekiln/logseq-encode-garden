@@ -1,0 +1,32 @@
+logseq-entity:: [[Logseq/Entity/Discussion]], [[Logseq/Entity/Diataxis/Explanation]]
+see-also:: [[Logseq/Entity/Decision/Human]], [[Logseq/Entity/Feedback/Human/Discussion]], [[My/AI/Rule/Escalate-Only-Decisions-at-My-Level]], [[My/AI/Rule/Bring-Me-a-Decision-With-Zero-Hoops]]
+
+- # Human Decision Discussion
+	- What a Human Decision page is for, why it is shaped the way it is, and how one definition here serves every garden that holds Human Decision pages.
+	- ## What it is for
+		- An agent working for [[Person/codekiln]] meets calls that are not its to make: a go on production, a message in codekiln's name, a trade-off only they can weigh. [[My/AI/Rule/Escalate-Only-Decisions-at-My-Level]] says which calls those are. Asked in chat or in a picker, such a call reaches codekiln without its context, scrolls away, and leaves no record of what they chose or why.
+		- A Human Decision page puts the call, its evidence and the agent's recommendation on one page, open beside the chat, per [[My/AI/Rule/Bring-Me-a-Decision-With-Zero-Hoops]]. codekiln answers on the page or with one word in chat, and the page keeps the answer.
+		- The page then keeps going after the call. `## Outcome` records what came of it and whether codekiln would decide the same way again. Decided pages with an Outcome are the material for improving codekiln's own decisions over time, which [codekiln/dotfiles#678 Review codekiln's decided Human Decision pages for patterns](https://github.com/codekiln/dotfiles/issues/678) will read.
+	- ## Why it is shaped this way
+		- ### The agent recommends, codekiln decides
+			- The first Decision pages, from [codekiln/logseq-encode-garden#770 Bring each decision to codekiln on a Decision page, never in chat](https://github.com/codekiln/logseq-encode-garden/pull/770), ended the SCQA with `## Answer`. On a page about a prompt the agent had already settled, codekiln asked on 2026-12-18 why it was a decision at all, since the agent seemed to have made it.
+			- So the entity became Human Decision in [codekiln/logseq-encode-garden#777 mise prompt page becomes a Question; entity becomes Logseq/Entity/Decision/Human](https://github.com/codekiln/logseq-encode-garden/pull/777). The agent's part is `## Recommendation`; codekiln's is `## My Decision`, with a choice and a reason in their own words. A call the agent has already made goes on a [[Logseq/Entity/Question]] page instead.
+			- The name keeps the human in it, so [[Logseq/Entity/Decision/Human]] and [[Logseq/Entity/Feedback/Human]] read as the two things an agent brings codekiln: a call to make before it acts, and a review of what it already made. [[Logseq/Entity/Feedback/Human/Discussion]] explains why they are two entities.
+		- ### SCQA, opened by a measurement
+			- Situation, Complication, Question and Recommendation give codekiln the context in the order they need it. When a number exists, the Situation opens with it, with its time window and sample size. Of a page that did, codekiln said: "in the decision, having a metric like this really shapes the opening paragraph of the decision."
+		- ### One-word replies
+			- Each option ends with the one word that chooses it, so codekiln can answer from the chat without opening anything else.
+		- ### Named under its topic
+			- A decision sits under the thing it is about, as `<Topic>/Decision/<Title>`, the way a Question sits under `<Topic>/Q/`. The topic page explains the technical thing, so codekiln can learn what it is by following one link.
+	- ## One home for every garden
+		- Human Decision pages are written in more than one garden. The `bring-codekiln-a-decision` skill in codekiln's dotfiles puts a decision in the garden the work belongs to: codekiln's work garden for work, and logseq-encode-garden otherwise. logseq-garden holds some too, about codekiln's machines and repositories.
+		- The workflow is the same in each, and it is not about any one job, so its definition lives here, on [[Logseq/Entity/Decision/Human]]. A Logseq garden uses this page directly: logseq-garden's Decision pages carry `logseq-entity::` with a link to it.
+		- A garden in another format carries a translation. The work garden's `Meta/Entities/Decision/Human` is an Obsidian page that links here with `proxy-for:` and records the upstream commit it last matched. It holds only two kinds of text of its own:
+			- the translation into that garden's format: YAML frontmatter keys such as `asked:` for `date::`, file names such as `Decision - <Title>.md`, and placing a page beside the ticket or project page it is about;
+			- additions that only apply to work, marked as such.
+		- Everything else follows this page. An improvement to the workflow is made here first and then carried to each translation, so every garden's agents bring decisions the same way and a lesson learned in one garden reaches the rest.
+		- The work garden's definition was first written on its own, on the same day as this one, and the two drifted. On 2026-12-22 codekiln asked that this garden be its home: "workflow-centric Knowledge Garden entity definitions that are not specific to work should have their proper home in my encode garden, and be proxied or translated to obsidian" in the work garden. The general parts of the work garden's version, the no-picker rule, `decided::`, `see-also::` and the draft-page relationship, moved here then.
+	- ## History
+		- [[2026-12-18 Fri]] — [codekiln/logseq-encode-garden#770](https://github.com/codekiln/logseq-encode-garden/pull/770) added the Decision entity, and the work garden added a separate one.
+		- [[2026-12-19 Sat]] — [codekiln/logseq-encode-garden#777](https://github.com/codekiln/logseq-encode-garden/pull/777) made it Human Decision, with `## Recommendation`, `## My Decision` and `## Outcome`; the work garden did the same the next day.
+		- [[2026-12-22 Tue]] — this page made [[Logseq/Entity/Decision/Human]] the home of the definition, and the work garden's copy became its translation.
