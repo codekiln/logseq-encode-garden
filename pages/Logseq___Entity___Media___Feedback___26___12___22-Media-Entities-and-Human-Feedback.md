@@ -12,7 +12,7 @@ date:: [[2026-12-22 Tue]]
 	- ## Question
 		- Do these definitions name things the way you would, so that you can link a show, a service or a franchise without stopping to think?
 	- ## What I made
-		- Your side-note now links [[TV/Show/26/Blade-Runner-2099]], [[Prime-Video]] and [[Blade-Runner]]. Your wording is unchanged, including "void-conf test", which the franchise page names as the Voight-Kampff test.
+		- Your side-note now links [[TV/Show/26/Blade-Runner-2099]], [[Prime-Video]] and [[Blade-Runner]]. The test in your side-note now reads "Voight-Kampff test" and links [[Blade-Runner/Concept/Voight-Kampff-Test]].
 		- Entity definitions for those pages: [[Logseq/Entity/TV/Show]], [[Logseq/Entity/Media/Streaming-Service]] and [[Logseq/Entity/Media/Franchise]]. [[Logseq/Entity/Movie]] is unchanged apart from pointing at them.
 		- [[Logseq/Entity/Feedback/Human]], the definition this page is the first instance of.
 	- ## Review these
@@ -42,6 +42,11 @@ date:: [[2026-12-22 Tue]]
 			- If the shape works, the next step is a skill and a rule that have every harness use it, as `bring-codekiln-a-decision` does for decisions. I haven't made those.
 			- [[codekiln]]
 	- ## My Feedback
+		- [[codekiln]] 07:25 ET, in chat, on the "void-conf test" line: "Please correct my spelling everywhere. Actually, this should probably be... In general, this is like part of the problem space that which should help me figure out. Whenever I have a series or a franchise, I want to have a standard way to reference things from that universe. So that means that if there's a character, I want a standard way to make an entity definition for that character so that it's really predictable across all the franchises where the characters are modeled. Or if there's a technology, you know, for example, like a lightsaber, then there's a standard way that a concept entity that's a part of the universe would be represented."
+			- [[AI/Response]] Spelling: the side-note now says "Voight-Kampff test", "administered" and "interfaces".
+			- [[AI/Response]] The standard: every fictional world has one root page, which is the franchise page when there is one and the series hub otherwise. A character is `<World>/Character/<Name>`, as `Star-Wars/Character/Yoda`. Anything else from the world is `<World>/Concept/<Name>`, as `Star-Wars/Concept/Lightsaber`. [[Logseq/Entity/Person/Character]] already named characters this way under a series hub and now covers franchises too. [[Logseq/Entity/Fiction/Concept]] is new, and [[Blade-Runner/Concept/Voight-Kampff-Test]] is its first page.
+				- I used one entity for technology, places, groups and invented terms. Say so if you want technology kept apart from the rest, as `Star-Wars/Tech/Lightsaber`.
+				- [[My/AI/Rule/How to Communicate Effectively With Me/Talk to me like a friend, not in vague aphorisms]] links `Star Wars/Yoda`, a page with no file. Under this standard it would be `Star-Wars/Character/Yoda`. I left your link as it is.
 		- [[codekiln]]
 	- ## Outcome
 		-

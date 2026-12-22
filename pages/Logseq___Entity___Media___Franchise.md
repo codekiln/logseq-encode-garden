@@ -9,7 +9,7 @@ see-also:: [[Logseq/Entity/Media/Discussion]]
 		- A business franchise, in which a company licenses its brand and methods to independent operators, as McDonald's does with its restaurants, is part of that company's [[Logseq/Entity/Company]] page.
 	- ## Naming
 		- The franchise's name as a short top-level page, with hyphens in place of spaces, per [[My/Principle/Referential-Transparency]]: [[Blade-Runner]]. The word `Franchise` stays out of the page name; the frontmatter says what the page is.
-		- Things that exist inside the franchise's world and belong to no single work nest under the franchise page: a character who appears across works, a place, an invented term or device.
+		- Things that exist inside the franchise's world nest under the franchise page in one of two namespaces. A character is `<Franchise>/Character/<Name>`, per [[Logseq/Entity/Person/Character]]. Everything else, such as a technology, a place, a group or an invented term, is `<Franchise>/Concept/<Name>`, per [[Logseq/Entity/Fiction/Concept]]: [[Blade-Runner/Concept/Voight-Kampff-Test]].
 	- ## Works belong through `part-of::`
 		- Each work keeps the name its own entity gives it, such as `Movie/<YY>/<Title>` or `TV/Show/<YY>/<Title>`, and links the franchise with `part-of::`. A work's page name stays the same when the garden starts or stops tracking its franchise.
 		- A series inside a franchise is a [[Logseq/Entity/Series]] hub that links the franchise with `part-of::`.

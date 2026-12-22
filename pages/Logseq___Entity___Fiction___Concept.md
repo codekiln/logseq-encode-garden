@@ -1,0 +1,31 @@
+logseq-entity:: [[Logseq/Entity/Definition]]
+see-also:: [[Logseq/Entity/Media/Discussion]], [[Logseq/Entity/Person/Character]]
+
+- # Fictional Concept
+	- In this garden, **Fictional Concept** pages model a thing that exists only inside a fictional world: a technology, a place, a group, a species, or a term the stories invented.
+	- ## What counts as a Fictional Concept
+		- A lightsaber in Star Wars, the Voight-Kampff test in Blade Runner, a replicant, a starship, a planet.
+		- A fictional person is a [[Logseq/Entity/Person/Character]], which names its pages the same way.
+		- A real thing that appears in a story, such as a real city or a real scientist, keeps its own page, and the story links to it.
+		- A word from fiction that people now use about real life is a [[Logseq/Entity/Term]], as [[Horcrux]] is.
+	- ## Naming
+		- `<World>/Concept/<Name>`, with hyphens in place of spaces, per [[My/Principle/Referential-Transparency]]: [[Blade-Runner/Concept/Voight-Kampff-Test]].
+		- `<World>` is the page for the fictional world the thing belongs to:
+			- the [[Logseq/Entity/Media/Franchise]] page, when the garden has one, as `Blade-Runner` or `Star-Wars`;
+			- otherwise the [[Logseq/Entity/Series]] hub, as `Person/Joanne Rowling/Book/Series/Harry Potter`;
+			- otherwise the single work.
+		- A character of the same world sits beside it at `<World>/Character/<Name>`, so one world's namespace lists its characters under `Character` and everything else under `Concept`.
+		- `<Name>` is the singular name the stories use, as `Lightsaber` and `Replicant`.
+	- ## Frontmatter
+		- Mark each instance with `logseq-entity:: [[Logseq/Entity/Fiction/Concept]]`.
+		- `part-of::` links the world's page.
+		- Shared frontmatter conventions live on [[Logseq/Frontmatter]].
+	- ## Page shape
+		- An H1 linking the name to a stable reference page.
+		- `## About`: what the thing is inside the story, in a sentence or two.
+		- `## Appears in`: the works it appears in, linking each work that has a page.
+		- `## Sources`.
+	- ## Finding and deduplicating
+		- Search the name under the world's `Concept/` namespace, then the name alone, since an older page may sit at the top level.
+	- ## Examples
+		- [[Blade-Runner/Concept/Voight-Kampff-Test]]

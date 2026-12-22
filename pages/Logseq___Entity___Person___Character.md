@@ -6,7 +6,9 @@ logseq-entity:: [[Logseq/Entity/Definition]]
 		- A named figure whose identity is the character in a work of art, not the actor, author, or historical person who may share a name.
 		- Not this type: real-person hubs; the work itself; a term coined inside a work ([[Horcrux]]).
 	- ## Naming so neighbors sort together
-		- Nest the character under the creator and the work, so the page sits next to both when paths are sorted [[Lexicographically]].
+		- A character's page is `<World>/Character/<Name>`, where `<World>` is the page for the fictional world the character belongs to. Other things from that world sit beside it at `<World>/Concept/<Name>`, per [[Logseq/Entity/Fiction/Concept]].
+		- When the garden has a [[Logseq/Entity/Media/Franchise]] page for the world, that page is the world: `<Franchise>/Character/<Name>`, as `Star-Wars/Character/Yoda`.
+		- Otherwise, nest the character under the creator and the work, so the page sits next to both when paths are sorted [[Lexicographically]].
 		- When the work is a series: `Person/<Creator>/<Type>/Series/<Series Name>/Character/<Name>`.
 		- When the work is a standalone member of its type: `Person/<Creator>/<Type>/<rest>/Character/<Name>`.
 		- Example: [[Person/J. R. R. Tolkien/Book/Series/The Lord of the Rings/Character/Aragorn]] sits with [[Person/J. R. R. Tolkien]] and [[Person/J. R. R. Tolkien/Book/Series/The Lord of the Rings]].
