@@ -19,7 +19,7 @@
 	  card-last-score:: 1
 		- Shortcut: `<leader>/`
 		- Description: Live grep across the root directory, backed by [[ripgrep]]. `<leader>sg` is the same picker on a mnemonic chord; `<leader>sG` greps the current working directory.
-		- [[LazyVim/Tutorial/Search for a Phrase Across Files]] walks through phrase matching, literal punctuation, both directory scopes, and hidden or ignored files.
+		- [[LazyVim/Tutorial/Search-for-a-Phrase-Across-Files]] walks through phrase matching, literal punctuation, both directory scopes, and hidden or ignored files.
 	- **Search the Word Under the Cursor** [[Card]]
 	  card-last-interval:: -1
 	  card-repeats:: 1

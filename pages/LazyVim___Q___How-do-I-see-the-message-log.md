@@ -1,5 +1,5 @@
 logseq-entity:: [[Logseq/Entity/Question]]
-see-also:: [[LazyVim/Q/How can I see recent messages in LazyVim without the path getting cut off, like with pwd?]], [[LazyVim/Q/What is the keyshort to see the error log after a notification message disappears?]]
+see-also:: [[LazyVim/Q/How-can-I-see-recent-messages-in-LazyVim-without-the-path-getting-cut-off-like-with-pwd]], [[LazyVim/Q/What is the keyshort to see the error log after a notification message disappears?]]
 
 - # In [[LazyVim]], how do I see the message log?
 	- ## [[AI Answer]]
