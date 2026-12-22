@@ -1,0 +1,35 @@
+logseq-entity:: [[Logseq/Entity/Discussion]], [[Logseq/Entity/Diataxis/Explanation]]
+see-also:: [[Logseq/Entity/Proxy/Page]], [[Logseq/Proxy]], [[Logseq/Entity/Definition/Discussion]], [[My/Principle/Simplify/Don't Repeat Yourself DRY]]
+
+- # Knowledge Proxy Discussion
+	- How a page in one garden follows the page it stands in for in another garden when the two are written in different formats: what counts as the source page's version, who does the translating, what the downstream garden may keep as its own, and how the check runs without me.
+	- ## The problem
+		- My general-purpose entity definitions, such as [[Logseq/Entity/Decision/Human]], live in this garden. My Obsidian work garden models the same things, so it needs the same definitions in its own format: YAML frontmatter where this garden has `key:: value` properties, folders where this garden has namespaces.
+		- Two hand-kept copies of one definition break [[My/Principle/Simplify/Don't Repeat Yourself DRY]]: an improvement made here stays unknown there until someone notices.
+		- [[Logseq/Entity/Proxy/Page]] already solves this between two Logseq gardens by copying the page. A copy does not work across formats, and a converter would need a rule for every Logseq construct and every convention of the other garden. I ruled that out on [[2026-12-22 Tue]]: I want more determinism than a page that drifts, and I accept some difference between the two versions when it saves me from specifying a thousand translation layers.
+	- ## The version of a source page is its git commit
+		- The downstream page records the last commit to the source file that it reflects, in `proxy-source-commit:`, beside `proxy-for:`, the source file's address on GitHub. The page is behind when the source file has a commit after that one, and `git diff <pin>..<newest> -- <file>` is exactly what changed.
+		- Nothing is written on the source page. Every page in this garden already has a version, so any of them can be followed, and no edit can forget to raise a number.
+		- Weighed: a `version::` number on each entity definition. It would be a second record of what git already knows. It needs a bump on every edit and a check for a missed one, and it says that something changed without saying what. Its one advantage is that a typo fix would not count as a new version. With the commit, a typo fix costs an agent one short diff to read, and it then records the new commit without changing the page.
+		- Weighed: the date alone, `proxy-last-sync-date:`, which proxies in the work garden already carry. A day is too coarse to tell an edit made before the read from one made after it on the same day. The date stays as the record of when the source was last read, and it is how pages written before the pin existed get their first pin.
+	- ## Tasks find what changed; an agent with a checklist translates it
+		- The deterministic part is cheap, so tasks do it: `garden:proxies:behind` lists the pages behind their source with the diff command for each, and `garden:proxies:pin` writes the commit, so nobody types a hash.
+		- The translation is judgment, so an agent does it, with the `tend-garden-proxies` skill as its checklist: read the diff, say what the source now tells a reader that it did not before, change the downstream page to say that in its own garden's format, leave the sections the page marks as its own, and record the new commit.
+		- The tolerance: the two versions may differ in wording and layout. They may not differ in what they tell a reader to do.
+		- Weighed: a converter from Logseq pages to Obsidian pages. That is the thousand translation layers. It would also overwrite what the downstream garden adds for itself.
+	- ## What the downstream page keeps as its own
+		- A translated definition has sections the source never changes, such as *Translation for this garden*, which maps this garden's property names and namespaces to the other garden's frontmatter and folders, and *Work-only additions*. The tend leaves them. When a change here contradicts one, the agent keeps the local section and reports the contradiction.
+		- A page is a proxy because it carries `proxy-for:`, whatever kind of page it is otherwise. A one-paragraph summary with a link and a full translated definition are found, compared and pinned the same way, per [[My/Principle/Simplify/Create Uniform Interfaces]].
+	- ## A weekday check tells the garden's managing agent
+		- A garden joins by committing a `.garden-proxies` file at its root that names its managing agent. Each weekday morning `garden:proxies:tend` checks every such garden on the machine and messages that agent once when a page falls behind. The agent hands the tend to a worker I can watch, per [[My/AI/Rule/Dev/Workflow/Visible-and-Steerable-Workers]].
+		- The check starts no agent, so a day with nothing behind costs a few git commands.
+		- Weighed: a headless agent on a timer, as the Unfinished Log uses. The tend ends in a pull request and a merge, and I want to be able to see and steer the agent doing that.
+		- Weighed: a list of gardens in my dotfiles. The dotfiles keep work names out, and the garden naming its own agent is the more declarative form, per [[My/Principle/Declarative over Imperative]].
+	- ## Where it lives
+		- [codekiln/dotfiles#988 proxy pages follow their source page](https://github.com/codekiln/dotfiles/pull/988) holds the three tasks, the skill, the weekday LaunchAgent and the spec `openspec/specs/garden-proxy-tend`, whose archived design records the same decisions for the code's readers.
+		- Proxies between two Logseq gardens keep using [[Logseq/Entity/Proxy/Page/mise/Task/sync]], which copies the page and needs no agent.
+	- ## History
+		- [[2026-12-22 Tue]]: I asked for a way to tend my work garden so that pages descending from this garden's pages receive updates, and suggested a version number for entity definitions. The agent `entity-definition-propagation` chose the git commit over a number, for the reasons above. [[Logseq/Entity/Decision/Human]] was the first definition followed this way.
+	- ## Open questions
+		- Whether a Logseq garden's proxies should join the same weekday check, by having `garden:proxies:tend` run the sync task's preview for them.
+		- Whether the bundled starter definitions of an Obsidian plugin, which other people's gardens adopt, should name their source page the same way.
