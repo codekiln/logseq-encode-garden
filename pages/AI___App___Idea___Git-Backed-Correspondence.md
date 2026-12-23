@@ -1,0 +1,21 @@
+- # Git-backed correspondence
+	- An idea for a messenger designed for a small group of makers who already share a Git repository. A message might be a passing thought, a design question, a letter or an essay. It should all be possible to write in Markdown and keep in one place.
+	- Ordinary chat apps treat conversation history as captive data. A shared repository could make correspondence linkable, searchable and readable in any editor or AI harness. A person can talk with their own assistant, then selectively publish a message to a shared thread; the other person can do likewise.
+	- The idea is related to [[AI/App/Idea/Threadgarden]], but the unit of sharing is different: correspondence that participants deliberately send to one another, not a transcript of a private human–agent session.
+- # Architecture to explore
+	- A private Git repository is the durable archive. A Markdown file represents a message with a stable ID, author, timestamp, thread ID and optional reply-to ID. Distinguish human-authored messages and delegated agent contributions, and retain revision history.
+	- A phone-friendly shared site renders the conversation, supplies a Markdown composer and keeps live state in an authenticated database. Each participant and their authorized agents have an explicit, independently scoped identity. Private assistant conversations are not copied into shared storage.
+	- Explore [SiteSync](https://github.com/codekiln/sitesync) to sync the site and discrete content records between the hosted service and Git; see [[Idea/Site-First-Game-Design-Garden]]. Message-level bidirectional sync with conflict handling is a proposed capability, not a verified implementation.
+	- Use stable IDs and an idempotent pending-send queue. Two simultaneous sends should create two files, not overwrite a transcript. A new checkout should be sufficient to reconstruct all sent threads, apart from any explicitly ephemeral state.
+	- Treat [ChatGPT Sites](https://learn.chatgpt.com/docs/sites/data-and-connections) as one possible backend and UI. Verify that two separate identities and their respective agents can actually read and write shared message records; don't infer agent permissions from site editor status.
+	- A static website is a projection of the archive, not a write API. [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) can expose content from a private repository publicly. A private correspondence archive must not be deployed without a separately verified private access boundary.
+	- Git history is deliberately lasting and is not a substitute for a messenger offering disappearing messages or end-to-end encryption. Treat retention and the boundary between private assistant context and shared correspondence as product decisions.
+- # First experiment
+	- Two users and their assistants exchange a Markdown message and a threaded reply through an authenticated site without relying on a local computer.
+	- Both messages sync into the private Git archive. Clone it, rebuild the thread and open persistent links in a text editor. Edit one record in Git and retry a send to test reconciliation and deduplication.
+	- Confirm that an unauthorized third identity and the public internet cannot see the messages, assets or private metadata.
+	- If this loop works, a small writing editor and correspondence garden can grow around it. It should not require a new messaging network or proprietary export format.
+- # Related
+	- [[Interoperable-Context]]
+	- [[AI/App/Idea/Threadgarden]]
+	- [[Idea/Site-First-Game-Design-Garden]]
