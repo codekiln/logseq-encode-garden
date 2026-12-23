@@ -8,11 +8,28 @@ see-also:: [[Aluratek/ACKWS10F]], [[ChatGPT/Sites]], [[Android/WebView]], [[Andr
 	- ## Recommendation
 		- Keep ChatGPT sign-in sessions off this frame. The default decision, "don't embed signed-in sessions", holds.
 		- For a site whose data is public, rebuild the site for WebView 44 and ship it inside the frame's app. The frame then holds no secret.
-		- For a site that requires sign-in, put a small relay between the frame and the site. The relay holds a Sign in with ChatGPT bypass token, which opens one site and carries no account identity, and it returns only the fields the frame displays. The frame holds a key that is good for the relay alone.
+		- For a site that requires sign-in, put a small relay between the frame and the site, described under What the relay is. The relay holds a Sign in with ChatGPT bypass token, which opens one site and carries no account identity, and it returns only the fields the frame displays. The frame holds a key that is good for the relay alone.
 		- Three findings carry the recommendation:
 			- Anyone who can plug a USB cable into the frame can copy every cookie in it, with no prompt and no unlock. No setting on the device changes that.
 			- Signing in on the frame leaves a session for the whole ChatGPT account on it, since the sign-in happens at `auth.openai.com`.
 			- The sign-in is likely to fail before any of that matters. The frame's list of trusted certificate authorities lacks the one `auth.openai.com` uses, and WebView 44 cannot run the kind of script these pages load.
+	- ## What the relay is
+		- A relay is a small web program that we write and host on the internet, away from the frame. The frame asks the relay for data, the relay asks the Site, and the relay passes the answer back. Other names for it are a proxy or a backend.
+		- An example: suppose the Site shows a household's shopping list to signed-in visitors.
+			- 1. The Site's owner asks ChatGPT to generate a bypass token for that Site and saves it in the relay's secret settings.
+			- 2. Every few minutes the frame's app requests `https://<relay address>/list` and sends its own key.
+			- 3. The relay checks the key, then requests the Site's data route with the bypass token in the `OAI-Sites-Authorization` header.
+			- 4. The Site answers with the list as JSON. The relay passes on the item names and drops everything else.
+			- 5. The frame's app draws the list with its own page, written for WebView 44.
+		- What is stored where:
+			- On the frame: the relay key.
+			- On the relay: the bypass token.
+			- The ChatGPT password and account session are stored in neither place.
+		- The relay carries data only. The Site's own pages need a newer browser than the frame has, so the frame's screen is rebuilt for WebView 44, as Winter Commute was.
+		- What it costs:
+			- The relay is one more program to write and keep running. When it stops, the frame shows old data.
+			- The Site needs a route that returns its data as JSON. Its owner can ask ChatGPT to add one.
+		- A public Site with optional sign-in may need no relay. Its pages are open to everyone and its own server code decides who sees what, so that code could offer a route for the frame that checks a frame key. This follows from the [Data and connections](https://learn.chatgpt.com/docs/sites/data-and-connections) guide's "keep authorization decisions in server-side code" and has not been tried.
 	- ## How sign-in to a Site works
 		- A Site has two separate controls, per OpenAI's [Publish and share](https://learn.chatgpt.com/docs/sites/publishing-and-sharing) guide: "A site's audience setting and any sign-in feature built into the site are separate controls." A limited audience makes invited visitors "sign in with the account that received access". A public site can add optional Sign in with ChatGPT.
 		- Both use the visitor's ChatGPT account. The [Data and connections](https://learn.chatgpt.com/docs/sites/data-and-connections) guide gives the paths `/signin-with-chatgpt` and `/signout-with-chatgpt`, and says the site's server then receives the visitor's email in the `oai-authenticated-user-email` request header.
