@@ -1,5 +1,5 @@
 logseq-entity:: [[Logseq/Entity/Diataxis/Reference]]
-see-also:: [[Superscreen]], [[Person/Wes-Bos/GitHub/photo-frame-dashboard]], [[Android/ADB]]
+see-also:: [[Superscreen]], [[Person/Wes-Bos/GitHub/photo-frame-dashboard]], [[Android/ADB]], [[Aluratek/ACKWS10F/Report/26/12/Showing-a-Signed-In-ChatGPT-Site-on-the-Frame-Securely]]
 
 - # Aluratek ACKWS10F (10.1-inch Wi-Fi photo frame)
 	- 1280 × 800 IPS touchscreen, 32 GB internal storage, microSD, separate DC power supply, USB-A and USB-C ports. Best Buy SKU 6537437. Do not conflate it with AWS10F or AWFC10F.
