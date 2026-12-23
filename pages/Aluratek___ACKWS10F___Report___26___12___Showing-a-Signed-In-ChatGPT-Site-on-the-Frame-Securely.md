@@ -1,0 +1,113 @@
+author:: [[Anthropic/Model/Claude/5/2/Fable]]
+date-created:: [[2026-12-23 Wed]]
+see-also:: [[Aluratek/ACKWS10F]], [[ChatGPT/Sites]], [[Android/WebView]], [[Android/ADB]], [[Android/Root]]
+
+- # Showing a signed-in ChatGPT Site on the frame securely
+	- The question: can a [[ChatGPT/Sites]] site that requires sign-in be shown on an [[Aluratek/ACKWS10F]] photo frame without putting the account owner's ChatGPT account at risk?
+	- This is desk research written on 2026-12-23. Nothing was run on the frame, and nobody signed in anywhere. The observations of live servers were made from a Mac against public pages. The frame facts come from [[Aluratek/ACKWS10F]]: Android 6.0.1 with security patch date 2016-07-05, [[Android/WebView]] 44, and `ro.adb.secure=0`.
+	- ## Recommendation
+		- Keep ChatGPT sign-in sessions off this frame. The default decision, "don't embed signed-in sessions", holds.
+		- For a site whose data is public, rebuild the site for WebView 44 and ship it inside the frame's app. The frame then holds no secret.
+		- For a site that requires sign-in, put a small relay between the frame and the site. The relay holds a Sign in with ChatGPT bypass token, which opens one site and carries no account identity, and it returns only the fields the frame displays. The frame holds a key that is good for the relay alone.
+		- Three findings carry the recommendation:
+			- Anyone who can plug a USB cable into the frame can copy every cookie in it, with no prompt and no unlock. No setting on the device changes that.
+			- Signing in on the frame leaves a session for the whole ChatGPT account on it, since the sign-in happens at `auth.openai.com`.
+			- The sign-in is likely to fail before any of that matters. The frame's list of trusted certificate authorities lacks the one `auth.openai.com` uses, and WebView 44 cannot run the kind of script these pages load.
+	- ## How sign-in to a Site works
+		- A Site has two separate controls, per OpenAI's [Publish and share](https://learn.chatgpt.com/docs/sites/publishing-and-sharing) guide: "A site's audience setting and any sign-in feature built into the site are separate controls." A limited audience makes invited visitors "sign in with the account that received access". A public site can add optional Sign in with ChatGPT.
+		- Both use the visitor's ChatGPT account. The [Data and connections](https://learn.chatgpt.com/docs/sites/data-and-connections) guide gives the paths `/signin-with-chatgpt` and `/signout-with-chatgpt`, and says the site's server then receives the visitor's email in the `oai-authenticated-user-email` request header.
+		- Observation, 2026-12-23: a request for `/signin-with-chatgpt` on a public Site, sent with no credentials, answered with a redirect to `https://auth.openai.com/oauth/authorize` asking for the scopes `openid profile email` with a PKCE challenge. It also set a login-state cookie on the Site's domain that lasts 10 minutes, marked `HttpOnly; Secure; SameSite=Lax`.
+		- A person signing in on the frame would therefore type the account's password, or approve a second factor, on a page from `auth.openai.com` inside WebView 44. Afterwards the WebView would hold two things:
+			- A session at `auth.openai.com` for the whole account. I infer this from how OAuth sign-in services work. I did not sign in, so I did not see the cookie.
+			- A session cookie for the one Site.
+		- OpenAI documents a third kind of credential that needs no account session: the Sign in with ChatGPT bypass token. The site owner asks ChatGPT to generate one, and a caller sends it in the header `OAI-Sites-Authorization: Bearer <token>`. From the same guide:
+			- The token lets a script or service call a site that requires sign-in, with no browser session.
+			- "Bypass requests have no signed-in visitor identity. They don't receive the authenticated user headers described above or access to a visitor's connected apps."
+			- Anyone who has the token can open that site. "Store it in your service's secret storage, and keep it out of browser code, URLs, and source control."
+			- "The new token works immediately, but the previous token may remain valid until cached configuration expires, for up to five minutes."
+	- ## Threat model
+		- ### What an attacker can copy
+			- WebView 44 keeps cookies in a database file in the app's data folder, with no encryption. The WebView source at Chromium 44 builds the cookie store with no encryption helper: [`cookie_manager.cc`, lines 244 to 247](https://chromium.googlesource.com/chromium/src/+/refs/tags/44.0.2403.117/android_webview/native/cookie_manager.cc#244) pass `NULL` where one would go, and line 138 places the store under the app's data directory.
+			- Page storage, such as local storage and IndexedDB, sits in the same folder. Any token a page saves there is exposed the same way.
+		- ### Over USB
+			- The frame's debug service accepts any computer. In the Android 6.0.1 source, [`adb_main.cpp`, line 242](https://android.googlesource.com/platform/system/core/+/refs/tags/android-6.0.1_r1/adb/adb_main.cpp#242) turns off the key check when `ro.adb.secure` is `0`, and lines 111 to 146 decide whether the service keeps root. On this frame it keeps root.
+			- Root reads every app's data folder. Copying the cookie file takes one `adb pull` and under a minute. The screen can be off or locked.
+			- Who has that access: a guest, a housemate, a repair shop, a thief, or the next owner if the frame is sold or thrown away without a wipe. A frame sits in the open on a shelf by design.
+			- `ro.adb.secure` is a read-only property set by the firmware. Changing it means installing different firmware, and none is known for this model.
+		- ### Over the network
+			- Network ADB on TCP port 5555 has been closed on this unit. While it stays closed, the frame offers no root shell to the local network. Whether a factory reset reopens it depends on how it was closed, and that has not been tested.
+			- WebView 44 is Chromium from July 2015, and the system's last security patch is July 2016. Every browser and system flaw fixed since then is still open here. A hostile page, or anyone who can alter traffic the frame receives without HTTPS, has many published ways to run code inside the WebView and then read its cookies.
+			- The stock app `com.idwell.cloudframe` runs on the device and talks to its vendor's cloud. Whether the firmware ships a `su` program that would let that app, or any other, read the WebView's files has not been checked.
+		- ### What each stolen credential opens
+			- **An account session** (the `auth.openai.com` or `chatgpt.com` cookie): whatever a browser signed in as that person can do. That covers reading the chat history, saved memory and uploaded files, using the apps the account has connected, and editing and publishing the account's Sites. I did not test whether a copied cookie works from another computer. I found no OpenAI page saying sessions are tied to a device, so the safe assumption is that it works.
+			- **A Site session cookie**: that one Site, as that visitor.
+			- **A bypass token**: that one Site's sign-in check, with no visitor identity. A replacement token cuts the old one off within five minutes.
+			- **A key for a relay we run**: the same fields the frame already displays.
+		- ### Revoking an account session
+			- Per OpenAI's [Managing active sessions in ChatGPT](https://help.openai.com/en/articles/20001257-managing-active-sessions-in-chatgpt), **Log out of all sessions** "logs you out of all active sessions across devices, including your current session. It may take up to 30 minutes."
+			- The same page says the list does not show "Sign in with ChatGPT sessions used only for third-party services". It does not say whether a Site's session counts as one of those, so a session created on the frame might not appear in the list.
+			- The owner has to know the theft happened. A cookie copied over USB leaves nothing for the owner to notice.
+		- ### OpenAI's terms
+			- The [Terms of Use](https://openai.com/policies/row-terms-of-use/) say: "You may not share your account credentials or make your account available to anyone else". An account signed in on a frame that other people can read over USB is hard to square with that sentence.
+			- The terms also bar anyone to "Automatically or programmatically extract data or Output". A relay that held the account's session cookie and scraped pages would do this. The bypass token is the documented way for "a script or service" to call a site, so a relay built on it stays inside what OpenAI describes.
+	- ## What WebView 44 can and cannot do
+		- ### TLS to the Site: works today, with an end date
+			- WebView 44's highest TLS version is 1.2. The Chromium 44 source defines protocol versions up to `SSL_PROTOCOL_VERSION_TLS1_2` in [`ssl_config.h`](https://chromium.googlesource.com/chromium/src/+/refs/tags/44.0.2403.117/net/ssl/ssl_config.h#24).
+			- Observation, 2026-12-23: OpenSSL 4.1.1 on a Mac, limited to TLS 1.2, the P-256 curve and a 2015-style cipher list, completed a handshake with a `*.chatgpt.site` host using `ECDHE-ECDSA-AES128-GCM-SHA256`. The cipher list is my approximation of what Chrome 44 offers. A test on the frame would settle it.
+			- The server sent this certificate chain: the Site's certificate, issued by Google Trust Services `WE1`, issued by `GTS Root R4`, which is cross-signed by `GlobalSign Root CA`. The cross-signature expires on 2028-01-28.
+			- Android 6.0.1 trusts `GlobalSign Root CA`: it is the file [`b0f3e76e.0`](https://android.googlesource.com/platform/libcore/+/refs/tags/android-6.0.1_r1/luni/src/main/files/cacerts/b0f3e76e.0) in the trust store at tag `android-6.0.1_r1`, and its key identifier matches the one the cross-signed certificate names. That root certificate also expires on 2028-01-28.
+			- I read 157 of the 158 certificates in that trust store. None is a Google Trust Services root. So the frame can validate `chatgpt.site` only through the GlobalSign cross-signature, until 2028-01-28 at the latest, and sooner if Cloudflare stops sending the cross-signed certificate.
+			- The frame's clock has to be right. A frame that starts with a date in 2016 rejects every certificate as not yet valid.
+		- ### TLS to the sign-in page: fails
+			- Observation, 2026-12-23: `auth.openai.com` served a Let's Encrypt chain that ends at `ISRG Root X1`.
+			- Android trusts `ISRG Root X1` from version 7.1.1, per Let's Encrypt's [Certificate Compatibility](https://letsencrypt.org/docs/certificate-compatibility/) page, and none of the 157 certificates I read in the Android 6.0.1 store belongs to ISRG.
+			- The frame's WebView would refuse the connection to `auth.openai.com`, so the sign-in page would not load. An app can be written to ignore certificate errors. Doing that on a sign-in page hands the password to anyone on the network path.
+		- ### Scripts: the pages do not run
+			- Chrome runs `<script type="module">` from version 61, per [Chrome Platform Status](https://chromestatus.com/feature/5365692190687232). The public Site I looked at loads its whole app that way, so WebView 44 shows an empty page. That is why Winter Commute was rebuilt for the frame.
+			- I did not test OpenAI's sign-in page in an old browser. It is a current web app with bot checks, and I expect it to fail in the same way.
+		- ### Cookie protections: absent
+			- Chrome enforces the `SameSite` cookie attribute from version 51 ([Chrome Platform Status](https://chromestatus.com/feature/4672634709082112)) and the `__Secure-` and `__Host-` name prefixes from version 49 ([Chrome Platform Status](https://chromestatus.com/feature/4952188392570880)). WebView 44 stores such cookies and ignores the rules.
+			- The Site's login-state cookie is marked `SameSite=Lax`. In WebView 44 it would be sent on requests from other sites, which is the case the attribute exists to prevent.
+			- A server that relies on a current browser to enforce these rules gets no such enforcement from this WebView.
+	- ## Options
+		- ### Embed the signed-in Site in the WebView
+			- Secret on the frame: an account session and a Site session.
+			- If stolen: the whole ChatGPT account, until the owner notices and logs out everywhere.
+			- Feasibility: poor. The sign-in page fails certificate validation, and the Site's scripts do not run.
+			- Posture: the weakest of the four.
+		- ### A relay we control
+			- A small HTTPS service, such as a [[Cloudflare/Workers]] script. It stores the bypass token as a secret, calls one data route on the Site with the `OAI-Sites-Authorization` header, and returns only the fields the frame shows, as JSON.
+			- Secret on the frame: a key for the relay, sent by the frame's app code. If stolen, it reads what the frame already displays. Replacing the key at the relay ends the exposure.
+			- The Site has to offer a data route, and its owner has to generate the token. Bypass requests carry no visitor identity, so the route returns the same data to every caller. Data that differs per person needs a route designed for the frame.
+			- The relay's certificate has to chain to a root that Android 6.0.1 trusts. A native app can instead carry the relay's own certificate and check for that one, which also removes the 2028 date.
+			- The bypass token stays off the frame. On the frame it would open the whole Site to anyone with a cable.
+			- Posture: good. The account is never involved.
+		- ### Rebuild the public Site for the frame
+			- This is what picframe did for Winter Commute: the same data sources and logic, rewritten in ES5 and shipped inside the app.
+			- Secret on the frame: none.
+			- It fits data that is public. A site owner can also publish a second, public Site that shows only the fields fit for a shelf.
+			- Posture: the strongest of the four.
+		- ### Hardening the device
+			- These steps reduce risk for any option:
+				- Keep network ADB closed, and check after each restart that port 5555 is closed.
+				- Join only a guest network that isolates its clients from each other.
+				- Have the frame's app load a fixed list of HTTPS addresses and refuse every other navigation.
+				- Cover or disable the USB-C data port. The frame takes power through a separate DC jack, so the port can be closed off.
+				- Wipe the frame before it leaves the house.
+			- A newer WebView would fix the script and cookie gaps. Chrome 106 is the last release for Android 6.0, per the [Chromium announcement](https://groups.google.com/a/chromium.org/g/chromium-dev/c/z_RvoPoIeoM), and it dates from 2022. Replacing the system WebView means writing to the system partition as root, per [[Android/Root]].
+			- None of these steps changes `ro.adb.secure=0`. A covered port slows a person down, and the unauthenticated root shell is still behind it.
+	- ## When embedding could be acceptable
+		- All of these would have to hold:
+			- The account signed in on the frame is a spare ChatGPT account made for the frame, with no chat history and no connected apps, invited to the one Site as a viewer. The owner's main account never signs in on the frame.
+			- Everything that Site shows the viewer is fine for anyone who handles the frame to read.
+			- The frame stays in the owner's home, with the USB data port covered, network ADB closed, and a guest network with client isolation.
+			- The sign-in works in the WebView the frame runs, which probably means a replaced WebView and a trust store that includes the sign-in host's root.
+			- The owner knows how to end it: remove the viewer's invitation in the Site's sharing settings, then log out of all sessions on the spare account.
+		- With all of that in place, a stolen session opens one Site as a viewer. The relay reaches the same result with less work on the frame and no account at all, so I would still choose the relay.
+	- ## Not verified
+		- Nothing here was tested on the frame. The TLS results come from a Mac imitating an old client.
+		- I did not sign in, so the cookies that exist after sign-in, their lifetimes, and whether a copied cookie works elsewhere are inferred.
+		- One of the 158 trust store files could not be read.
+		- Whether the frame's firmware ships `su`, and what the stock app sends to its vendor, are unknown.
+		- How network ADB was closed on this unit, and whether a factory reset reopens it.
+		- The bypass token was read about in OpenAI's guide. Nobody generated or used one.
