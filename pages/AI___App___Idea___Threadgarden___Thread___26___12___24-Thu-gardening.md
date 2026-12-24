@@ -17,7 +17,9 @@ see-also:: [[AI/App/Idea/Threadgarden]], [[AI/App/Idea/Threadgarden/Problem/Gard
 				- To accept now: `<C-y>`, and `<C-n>` / `<C-p>` to move through the menu. To get Enter and Tab back: save, close the buffer with `<leader>bd`, and reopen the page.
 				- The fix belongs to lsg: [logseq-gardener#1472 · Enter stops picking from blink.cmp's menu after :e! on a Logseq page](https://github.com/codekiln/logseq-gardener/issues/1472) already describes it, and today's case, with Tab included, is [added there](https://github.com/codekiln/logseq-gardener/issues/1472#issuecomment-8030438587).
 					- [[My Note]]
-						- TODO @ai we have a tmux session for lsg work, and the manager periodically wakes up and checks if it has internet access and, if so, it keeps periodically improving lsg
+						- DONE @ai we have a tmux session for lsg work, and the manager periodically wakes up and checks if it has internet access and, if so, it keeps periodically improving lsg
+							- [[AI/Response]] [logseq-gardener#1472 · Enter stops picking from blink.cmp's menu after :e!](https://github.com/codekiln/logseq-gardener/issues/1472) is now in that manager's queue: its assignment file, `~/.local/state/lsg-claude-manager/assignment.md`, ends with a line handing it the bug ahead of new features. The manager isn't running, though. Its last pass ended 2026-12-22 at 17:07 ET, nothing on this Mac schedules `run.sh` any more, and there's no `gardener` tmux session. Until it runs again, nobody works on the bug.
+								- Restarting it means a 20-minute Opus pass every two hours or so, which is your call. Write `@ai restart lsg` here to have me start it.
 						- TODO @ai ensure the agent that works on that issue does a 5 why's analysis before beginning. 
 				- Replies on this page are now written through your open buffer and saved from Neovim, so they no longer reload it and break the keys again.
 	- [[codekiln]]
@@ -39,4 +41,5 @@ see-also:: [[AI/App/Idea/Threadgarden]], [[AI/App/Idea/Threadgarden/Problem/Gard
 					- Dotfiles changes for A: add `cask "superwhisper" if OS.mac?` to the Brewfile; install the CLI through mise from [superultrainc/superwhisper-cli-release](https://github.com/superultrainc/superwhisper-cli-release) (v0.2.0) instead of piping `install-cli.sh` into bash; check `dictate.lua` against the Mac CLI's real `--json` output, since `<leader>v` reads `session_id` and `text` and the docs don't list the fields; update the `nvim-dictate` spec and its test for macOS; and add a Mac how-to beside the Omarchy one.
 					- Only you can: decide on Pro, sign in to Superwhisper, grant Microphone and Accessibility to Superwhisper and Microphone to Ghostty, set Push to Talk to Right Option, and try one dictation in normal mode.
 					- Privacy: cloud models send the audio off the machine, as cloud mode on Omarchy does today. Local models keep it on the Mac on either plan.
-	- [[My Note]] 
+	- [[My Note]] let's go with superwhisper for now. 
+		- TODO @ai please start the process of ensuring superwhisper in my dotfiles for this and ensuring seamless dictation in lazyvim in tmux in ghostty. documentation should go in this garden. link to it.
