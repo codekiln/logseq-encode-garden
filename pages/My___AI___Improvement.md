@@ -3,6 +3,7 @@ see-also:: [[Logseq/Entity/AI/Improvement]], [[My/AI/Rule]]
 - Each page under this namespace records one change I asked an agent to make to how my agents work. This page is the weekly review: one heading per week, newest first, and one line per improvement. The agent that adds a page adds its line here. [[Logseq/Entity/AI/Improvement]] says how a page is named and shaped.
 - Improvements that affect only my work are logged in my private work garden instead.
 - ## Week of [[2026-12-21 Mon]] (2026-W52)
+	- [[My/AI/Improvement/26/12/25-Log-Pages-Take-Their-Shape-From-the-Definition]]: the `log-agent-improvement` skill points at the entity definition for a log page's sections instead of copying them, and a test fails if it names one, so pages follow the SCQA shape.
 	- [[My/AI/Improvement/26/12/25-Agent-Comments-From-My-Account-Start-With-AI]]: an agent that comments from my GitHub account starts with `AI (<who>): `, and `check-pr-ready` no longer counts such a comment as mine.
 	- [[My/AI/Improvement/26/12/24-Agents-Start-the-Claude-Code-mise-Declares]]: the tmux launcher starts the agent copy mise provides, whatever PATH finds first, an apply removes npm globals that shadow a mise tool, and a tmux server the launcher starts keeps none of the run's mise variables.
 	- [[My/AI/Improvement/26/12/22-The-Dotfiles-Manager-Is-Named-dotfiles-manager]]: the `dotfiles` session's manager is `dotfiles-manager`, so `dot` is not mistaken for another product; history pages keep `dot-manager`.
