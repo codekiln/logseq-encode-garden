@@ -13,6 +13,12 @@ see-also:: [[gh-aw]], [[Claude/Routine]], [[Claude/Desktop/Scheduled Task]], [[C
 		- A [[Claude/Desktop/Scheduled Task]] keeps its prompt in `~/.claude/scheduled-tasks/<name>/SKILL.md`, and keeps its schedule, folder and model in the app's own state. A [[Codex]] automation is a file at `~/.codex/automations/<id>/automation.toml` with an `rrule` and a prompt. Both are registered once per machine.
 		- Claude Code plugins can't declare a schedule, so a plugin's skill can't say "run me nightly".
 		- The goal is overnight jobs that wake every two hours and have a report ready by 8 a.m., written once and run wherever is cheapest and available.
+	- ## Existing standards
+		- [[AI/Coding/Q/Is-there-a-standard-for-declaring-a-scheduled-task-once-for-scripts-prompts-CI-and-local-runners]] surveyed them in December 2026, for scripts as well as prompts. No standard declares a task once for several runners.
+		- Adopt RFC 5545 RRULE, with a time zone, for the schedule; five-field cron is the subset every runner takes, and Codex's scheduled tasks already take RRULE.
+		- Borrow Temporal's overlap policy and catch-up window and Kubernetes' `concurrencyPolicy` and starting deadline for the policy fields, so none of them is invented here.
+		- Only runners with one central controller prevent a duplicate run across machines. Every local runner runs the task once per machine it is installed on, so the slot claim below stays necessary.
+		- gh aw ignores a Claude subscription token and needs an API key. Anthropic documents `claude setup-token` for a subscriber's own CI and scripts, but not whether it may sit in a third-party CI service; OpenAI's Codex guide allows a ChatGPT login only on trusted private runners. A plan-billed run therefore stays on a local machine or the vendor's own scheduled tasks.
 	- ## What one declaration would hold
 		- ### Fields every provider can use
 			- `name` and `description`.
