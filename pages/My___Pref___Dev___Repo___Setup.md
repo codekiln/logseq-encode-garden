@@ -1,4 +1,4 @@
-see-also:: [[My/Pref/Dev/mise/Tasks]], [[My/AI/Rule/Work in ghq repos]]
+see-also:: [[My/Pref/Dev/mise/Tasks]], [[My/AI/Rule/Work in ghq repos]], [[My/Pref/Dev/Repo/Setup/Install-Configure-Verify]]
 
 - # First-time setup of my repositories
 	- Every repository of mine is set up for work with one command, `mise run setup`, run once per clone: after `git clone`, or in an old clone that has drifted. A new worktree of a set-up clone needs nothing.
