@@ -1,0 +1,32 @@
+logseq-entity:: [[Logseq/Entity/Question]]
+see-also:: [[iPhone/Q/How-can-I-declare-the-desired-state-of-a-personal-iPhone-and-plan-apply-and-verify-it]], [[ChatGPT/Dot/Q/Can-I-start-a-call-with-a-ChatGPT-Dot-via-an-AirPods-gesture]]
+
+- # Which existing tool compiles plain-text files in git into [[Apple/Shortcuts]] on iPhone and Mac?
+	- ## [[AI Answer]]
+		- **Short answer:** [[Cherri]]. Keep `.cherri` files in git, compile them on the Mac with `cherri --derive-uuids`, and open the signed `.shortcut` once to add it. iCloud then syncs it to the iPhone. Writing a new DSL would not add anything Cherri lacks.
+		- ### Why Cherri
+			- It is the most active project. [Release v3.0.0](https://github.com/electrikmilk/cherri/releases/tag/v3.0.0) shipped on 2026-12-18, after v2.4.0 in November, and its default target is Apple platform 27.2. The [repository](https://github.com/electrikmilk/cherri) has 1,755 stars and a GPL-2.0 license.
+			- It signs with Apple's own `shortcuts sign` on macOS, per [Cherri: Signing](https://cherrilang.org/compiler/signing.html). Off macOS, or when Apple's signer refuses a file, it falls back to a remote signing service, but that service needs a RoutineHub API key, so without one the compile stops with an error.
+			- It diffs cleanly. Compiles assign random action UUIDs by default; `--derive-uuids` makes the same source give the same file, per the [Cherri FAQ](https://cherrilang.org/faq).
+			- It reads existing shortcuts. `cherri --import=` turns a signed or unsigned `.shortcut` file or an iCloud link into Cherri code, per [Cherri: Import Shortcut](https://cherrilang.org/decompilation.html). The feature is in beta, and its output is a starting point to tidy by hand.
+			- It reaches third-party actions two ways. `#import 'App Name'` reads the actions of apps installed on the Mac from the Shortcuts ToolKit database ([Import Actions](https://cherrilang.org/language/import-actions.html)), and `rawAction("identifier", {...})` writes any action by its identifier and parameter keys ([Raw Actions](https://cherrilang.org/language/raw-actions.html)).
+			- It can declare personal automation triggers, such as Wi-Fi, Bluetooth, charger or CarPlay, on Apple platforms 27 and later. Each automation still has to be turned on by hand after import, per [Cherri: Automations](https://cherrilang.org/language/automations.html).
+		- ### Steps that still need a tap
+			- Adding the compiled shortcut. macOS 27.3's `shortcuts` command has only `run`, `list`, `view` and `sign` (checked with `shortcuts help` on [[2026-12-26 Sat]]); nothing imports or creates a shortcut. Opening the file shows the Add Shortcut sheet.
+			- Turning on an automation, and the privacy prompts an action raises the first time it runs.
+			- A shortcut added on the Mac reaches the iPhone through iCloud sync of the Shortcuts library. Nothing in this answer was tried on a device.
+		- ### Other tools
+			- [[Shortcuts-Playground]] by Federico Viticci (v1.2.1, MIT, [repository](https://github.com/viticci/shortcuts-playground-plugin)): a [[Claude/Code]] and Codex plugin. An agent writes the shortcut as plist XML from a plain-English request, a validator checks it, and `shortcuts sign` signs it. The XML can live in git, but it is the file format itself, long and hard to read. Use it when an agent writes the shortcut and nobody reads the source.
+			- [[Perspective-Cuts]] (v0.2.0, MIT, [repository](https://github.com/taylorarndt/perspective-cuts)): a Swift text language that signs with `shortcuts sign` and has a `discover` command for third-party actions. Its README calls it highly experimental and says 35 actions are tested end to end. Its `compile --install` option writes to the Shortcuts database directly, which Apple doesn't document.
+			- [[clean-shortcuts]] (v0.1.0, Apache-2.0, [repository](https://github.com/damionrashford/clean-shortcuts)): a Swift result-builder DSL with YAML and JSON inputs and a decompiler. The YAML input is the only declarative option here, but the project is young, with 19 stars and its last push in May 2026.
+			- [[Jellycuts]]: an iPhone app with the Jelly language, last updated 2026-06-21 per its [App Store listing](https://apps.apple.com/us/app/jellycuts/id1522625245). Its open-source edition, [Open-Jellycuts](https://github.com/OpenJelly/Open-Jellycuts), was last pushed in June 2024. Editing happens in the app, away from git.
+			- [[ScPL]] (last pushed July 2021), [shortcuts-js](https://github.com/joshfarrant/shortcuts-js) (archived) and [Buttermilk](https://github.com/zachary7829/Buttermilk) (last pushed April 2022) all predate signed shortcut files and are unmaintained.
+			- Apple announced at WWDC 2026 that the Shortcuts app builds a shortcut from a plain-English description with Apple Intelligence ([MacRumors, 2026-06-08](https://www.macrumors.com/2026/06/08/apple-brings-natural-language-to-shortcuts/)). The result lives in the Shortcuts app, with no text source to keep in git.
+		- ### Can ChatGPT's "Open your dot" action with Mode Call be written in text?
+			- Probably, but its identifier and parameters are undocumented. [ChatGPT Dots: iOS widgets and shortcuts](https://learn.chatgpt.com/docs/dots/channels#ios-widgets-and-shortcuts) describes the action only in the Shortcuts editor: pick your dot, then a Mode of Messaging, Dictation or Call.
+			- Cherri's `#import` can't find it on the Mac. The ChatGPT app for macOS declares no App Intents (no `Metadata.appintents` in its bundle, checked [[2026-12-26 Sat]]), so the action exists only in the iOS app.
+			- To learn the identifier: build the shortcut once in the iPhone editor, share its iCloud link, and run `cherri --import=<link>`. The output shows the action as a `rawAction` with its identifier and parameters, which can then live in git. The chosen dot is probably stored as an account-specific value, so a shortcut copied to another account may need the dot picked again. This last step is untested.
+		- ### swyx
+			- No public writing by [[Person/Shawn-swyx-Wang]] about Shortcuts as code turned up in web searches on [[2026-12-26 Sat]]. Unconfirmed either way.
+		- ### ChatGPT Deep Research
+			- Two [[ChatGPT/Deep-Research]] runs on [[2026-12-26 Sat]] ([conversation](https://chatgpt.com/c/6b2fca4e-fdac-83e9-bc4e-b3aa5d1d86d5)) ran no web searches and cited no sources, and both contained errors the sources above contradict. Neither is filed. Both also recommended Cherri.
