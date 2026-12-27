@@ -1,0 +1,31 @@
+logseq-entity:: [[Logseq/Entity/Question]]
+see-also:: [[LV4AD/Ch/04 Opening Files/04 Mini.files Alternative]], [[yazi]]
+
+- # How might I try out [[nvim/Plugin/mini.files]] as described in [[LV4AD]] rather than the [[nvim/Plugin/snacks.nvim/Explorer]]? I'm more of a [[yazi]] guy on the filesystem and if I'm not mistaken, that's more like that.
+	- ## [[AI Answer]]
+		- Short answer: yes, mini.files is the closest of the two to yazi, and the smallest reversible way to try it is one keypress in `:LazyExtras`. It adds mini.files next to the snacks explorer; it does not replace it, so `<leader>e` keeps working and nothing is lost.
+		- **How they compare**
+			- [[nvim/Plugin/mini.files]]
+				- Miller columns, as in yazi: the parent folder on the left, the current folder in the middle and a preview on the right. `h` goes up a folder, `l` goes into a folder or opens a file, `j`/`k` move, `q` closes ([[LV4AD/Ch/04 Opening Files/04 Mini.files Alternative/Mini.files Miller Column Navigation]]).
+				- A floating window that closes when done, not a sidebar.
+				- Differs from yazi in how it changes files. There are no `a`/`r`/`d` keys. A folder is a text buffer: edit the names, add lines, delete lines, then press `=` and confirm with `y` to make the disk match ([[LV4AD/Ch/04 Opening Files/04 Mini.files Alternative/Apply Mini.files Filesystem Changes]]).
+				- Runs inside [[nvim]], so it has no image or PDF previews and no yazi plugins.
+			- [[nvim/Plugin/snacks.nvim/Explorer]]
+				- A sidebar tree built on the snacks picker, in the style of VS Code. It is what `<leader>e` opens in this config. It is also LazyVim's default explorer, because `lazyvim.json` lists no explorer extra.
+				- Neither Miller columns nor text-buffer editing. Add and delete use their own keys ([[LV4AD/Ch/04 Opening Files/03 Snacks Explorer]]).
+			- [[yazi]]
+				- A separate terminal program, version 26.9.1 here, with its own config in `~/.config/yazi`. It is not part of Neovim.
+				- `yazi.nvim`, the plugin that opens yazi inside Neovim, is **not** installed. `lazy-lock.json` has no yazi entry and no file under `lua/plugins/` mentions it. This config reaches yazi only from the shell.
+		- **Smallest way to try mini.files**
+			- 1. In Neovim, run `:LazyExtras`.
+			- 2. Move to `editor.mini-files` and press `x`. It moves to the Enabled list ([[LV4AD/Ch/05 Plugin Basics]]).
+			- 3. Restart Neovim. Lazy installs the plugin on startup.
+			- 4. Press `<leader>fm` to open mini.files at the current file's folder, or `<leader>fM` at the working directory. In this config nothing else uses either key. The extra also sets `g.` to toggle dotfiles, `gc` to set the working directory to the folder under the cursor, and `<C-w>s` / `<C-w>v` to open in a split.
+			- The extra's source is `lazyvim/plugins/extras/editor/mini-files.lua` in the installed LazyVim. It sets `use_as_default_explorer = false`, so opening a directory with `nvim .` still goes to the snacks explorer.
+		- **Undo**
+			- Run `:LazyExtras`, move to `editor.mini-files` under Enabled and press `x` again. Restart Neovim, then run `:Lazy clean` to delete the plugin files. Setting `extras` in `~/.config/nvim/lazyvim.json` back to `[]` does the same by hand.
+			- The toggle writes only `~/.config/nvim/lazyvim.json`. The dotfiles repo (`chezmoi/dot_config/nvim`) has no copy of that file, so a trial leaves no diff for chezmoi to report.
+		- **If the trial sticks**
+			- Pin it as a line in `lua/plugins/extras.lua`, as the other extras there are: `{ import = "lazyvim.plugins.extras.editor.mini-files" }`. That is a dotfiles change and not part of the trial.
+		- **If yazi itself is the goal**
+			- mini.files imitates the look and the `h`/`l` keys. For yazi's own previews, plugins and keys inside Neovim, the route is [mikavilpas/yazi.nvim](https://github.com/mikavilpas/yazi.nvim), which would be a new plugin spec. I did not check its current setup steps, so read its README before adding it.

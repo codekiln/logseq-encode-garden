@@ -1,5 +1,5 @@
 date:: [[2026-12-27 Sun]]
-see-also:: [[My/AI/Agent/Design/Log/26/12/21-Mon-thoughts-about-complexity]], [[AI/Coding/Idea/26/12/Declare-a-Scheduled-Agent-Job-Once-and-Run-It-on-Any-Provider]], [[AI/Coding/Q/What-short-exercise-with-an-AI-should-I-run-before-deciding-to-build-a-new-software-project]], [[My/AI/Agent/Fleet]]
+see-also:: [[My/AI/Agent/Design/Log/26/12/21-Mon-thoughts-about-complexity]], [[AI/Coding/Idea/26/12/Declare-a-Scheduled-Agent-Job-Once-and-Run-It-on-Any-Provider]], [[Design/Q/key-questions-to-answer-before-starting-project]], [[My/AI/Agent/Fleet]]
 
 - # Scheduled jobs, a reason to exist, and harness state
 	- A record of a software-design discussion codekiln had on [[2026-12-27 Sun]]. The dotfiles manager agent, `dot`, relayed its points to this garden, and an AI wrote them up, so the wording below is the AI's and the positions are codekiln's as relayed. The discussion itself is not quoted.
@@ -27,9 +27,9 @@ see-also:: [[My/AI/Agent/Design/Log/26/12/21-Mon-thoughts-about-complexity]], [[
 			- **Open question.** GitHub as the coordinator, which every authorized machine already reaches, or self-hosted CI. The idea page's ref push is one form of the GitHub option.
 		- ### A first prototype on two computers
 			- **Decision.** The first prototype runs across two computers codekiln has authorized, for three projects: [[Person/codekiln/GitHub/logseq-gardener]], the site-sync tool the idea page uses as its model, and the family messenger described on [[AI/App/Idea/Garden-Messenger]].
-			- **Decision.** No new framework is built before the design exercise in the next section has been run on this idea. [[AI/Coding/Q/What-short-exercise-with-an-AI-should-I-run-before-deciding-to-build-a-new-software-project]] already holds an illustrative run on it, written by an AI from garden pages; codekiln's own answers would replace that run.
+			- **Decision.** No new framework is built before the design exercise in the next section has been run on this idea. [[Design/Q/key-questions-to-answer-before-starting-project]] already holds an illustrative run on it, written by an AI from garden pages; codekiln's own answers would replace that run.
 	- ## A reason for a piece of software to exist
-		- [[AI/Coding/Q/What-short-exercise-with-an-AI-should-I-run-before-deciding-to-build-a-new-software-project]] holds the research: the precedents in design thinking, software craft and entrepreneurship, and a candidate exercise built from them. This section records only codekiln's own positions.
+		- [[Design/Q/key-questions-to-answer-before-starting-project]] holds the research: the precedents in design thinking, software craft and entrepreneurship, and a candidate exercise built from them. This section records only codekiln's own positions.
 		- **Hypothesis.** A piece of software deserves to exist when it is at least two of three: useful, beautiful, special. codekiln offered this as a proposal to test, and it has no published source.
 		- **Hypothesis.** Three limits weigh against starting a project even when the idea is good: it has to be maintained, it has to be kept secure, and codekiln's attention is finite.
 		- **Hypothesis.** The measure of a project is the benefit it brings to the people who use it. Stars and hype are not evidence of that.
