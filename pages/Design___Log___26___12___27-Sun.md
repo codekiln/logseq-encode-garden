@@ -4,4 +4,4 @@
 	- Everything related to design sits near the Design namespace. Design games live under `Design/Game/<suite>/<game-name>`.
 	- ## Actions
 		- [codekiln/logseq-encode-garden#1018 reframe the Design questions and games around design itself](https://github.com/codekiln/logseq-encode-garden/pull/1018) reworded [[Design/Q/How-can-a-team-find-its-own-design-principles]] and [[Design/Q/key-questions-to-answer-before-starting-project]] so they are about design, dropped AI from the first page's name, and moved the game suite and its six games to [[Design/Game/Find-Our-Own-Design-Principles]].
-		- In progress: a bug report for the `\P` key in [[lsg]]. Its link goes here when it is filed.
+		- Filed: [codekiln/logseq-gardener#1569 Pressing `\P` shows treesitter query errors when the vim parser is older than nvim-treesitter's queries](https://github.com/codekiln/logseq-gardener/issues/1569), a bug in [[lsg]] met during this review.
