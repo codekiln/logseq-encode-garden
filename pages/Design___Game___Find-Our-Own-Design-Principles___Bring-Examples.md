@@ -1,7 +1,7 @@
 logseq-entity:: [[Logseq/Entity/Game]]
 
 - # Bring Examples
-	- Part of [[Game/Cooperative/Find-Design-Principles-for-AI-Built-Software]]. Next: [[Game/Cooperative/Find-Design-Principles-for-AI-Built-Software/Name-the-Qualities]].
+	- Part of [[Design/Game/Find-Our-Own-Design-Principles]]. Next: [[Design/Game/Find-Our-Own-Design-Principles/Name-the-Qualities]].
 	- ## Goal
 		- Put real screens in front of the team before anyone states a principle, so the principles that follow describe software the players have seen and used.
 	- ## Players

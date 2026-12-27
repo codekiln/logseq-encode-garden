@@ -1,6 +1,6 @@
 author:: [[Anthropic/Model/Claude/5/5/Opus]]
 date-created:: [[2026-12-09 Wed]]
-see-also:: [[Person/Maggie Appleton]], [[Person/Maggie Appleton/Garden]], [[Design/Good/Web]], [[Person/Maggie Appleton/Garden/Antilibrary]], [[Person/Maggie Appleton/Essay/25/ai-enlightenment]], [[Person/Maggie Appleton/Talk/24/05/Home-Cooked Software and Barefoot Developers]], [[Person/Gergely Orosz/Pod/26/09 Design Engineering with Maggie Appleton]], [[Game/Cooperative/Find-Design-Principles-for-AI-Built-Software]], [[Digital Garden]]
+see-also:: [[Person/Maggie Appleton]], [[Person/Maggie Appleton/Garden]], [[Design/Good/Web]], [[Person/Maggie Appleton/Garden/Antilibrary]], [[Person/Maggie Appleton/Essay/25/ai-enlightenment]], [[Person/Maggie Appleton/Talk/24/05/Home-Cooked Software and Barefoot Developers]], [[Person/Gergely Orosz/Pod/26/09 Design Engineering with Maggie Appleton]], [[Design/Game/Find-Our-Own-Design-Principles]], [[Digital Garden]]
 
 - # Design survey of maggieappleton.com
 	- [[Anthropic/Model/Claude/5/5/Opus]] wrote this survey on [[2026-12-09 Wed]] from pages of https://maggieappleton.com/ and its source code fetched that day. Every claim links to the page it came from. A claim marked **Inference** is a reading of the evidence that the site does not state itself.
@@ -101,7 +101,7 @@ see-also:: [[Person/Maggie Appleton]], [[Person/Maggie Appleton/Garden]], [[Desi
 		- The [README](https://github.com/MaggieAppleton/maggieappleton.com-V3/blob/e8acbb65edb62646fb045e94511af712b8d7ad04/README.md) asks people not to fork the site wholesale, because "I designed it according to my own aesthetic preferences," and ends "I strongly encourage you to build your own garden!"
 		- Her older video tour of the Gatsby version is at [A Meta-Tour of This Site](https://maggieappleton.com/metatour).
 	- ## What another site designer could borrow
-		- Each of these comes from a feature cited above. The examples apply them to a small site for a book group. [[Game/Cooperative/Find-Design-Principles-for-AI-Built-Software]] describes games a team plays to find its own design principles.
+		- Each of these comes from a feature cited above. The examples apply them to a small site for a book group. [[Design/Game/Find-Our-Own-Design-Principles]] describes games a team plays to find its own design principles.
 		- Give each section of the menu a one-line description of what it holds and how sure the writing is, the way the Garden panel does on the [home page](https://maggieappleton.com/). A book group site could describe "Meeting notes" and "Reviews" this way.
 		- Mark every page with how finished it is and when it was started and last changed, as the growth stages and "Planted" and "Last tended" dates do on [A Treatise on AI Chatbots Undermining the Enlightenment](https://maggieappleton.com/ai-enlightenment). A reader then knows what to trust.
 		- Put the intended reader in a box at the top, as the [Assumed Audiences](https://maggieappleton.com/assumed-audience) note describes, so the writer can skip definitions the reader already knows.

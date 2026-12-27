@@ -12,7 +12,7 @@ snipd-link:: https://share.snipd.com/episode/996ce6fb-b676-4581-89b3-dabf7571491
 		- A metric records something true and forgets everything that is hard to count: a like keeps the reaction and drops its depth ((648cabc4-bac7-4cf5-88e1-fef2e66d18e6)).
 		- He applies the same argument to AI art: researchers who scored art by viewing hours measured how hard it is to stop watching ((0d41b5dc-37cb-4ae0-8566-2b660145d141)).
 		- The book has two endings, one sad and one happy, so the reader picks which to live in ((913c1575-6351-4e78-80f8-6ff591fdca08)).
-		- [[Design/Q/How-can-a-team-find-its-own-design-principles-for-AI-built-software]] applies these ideas to the design rules a team hands its AI coding tools.
+		- [[Design/Q/How-can-a-team-find-its-own-design-principles]] applies these ideas to a team finding its own design principles.
 		- Nguyen's own account of [games as an art of agency](https://academic.oup.com/book/32137) looks at the temporary goals and abilities a game lets players take on. See [[Thinking of Real Life as a Game]] for the contrast with [[Peterman-Pod/Pod/26/12-How-to-Be-a-Great-Engineer-in-the-AI-Era]].
 	- ## Snips
 		- ### What a game is
