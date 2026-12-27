@@ -30,6 +30,7 @@ date:: [[2026-12-27 Sun]]
 			- **Built-in approvals, observed**: with an empty allowlist, `touch <file>` and `mkdir <dir>` ran and `rm` did not; the chained `mise run repo:sync; touch f` and `mise run repo:sync $(touch f)` ran because each part was approved.
 			- **User rules today**: codekiln's `cli-config.json` allows `Shell(gh)` and `Shell(git push)`, so every `gh` subcommand, `gh pr merge` included, and every push run unprompted.
 			- **Other modes**: `--auto-review` (a server classifier runs safe calls and prompts for the rest), `--force` / `--yolo`, `--sandbox`, `--trust`.
+			- **Trust, observed**: `--trust` writes a lasting marker for the launch folder only, `~/.cursor/projects/<path with punctuation as ->/.workspace-trusted`, which covers every folder below it. It enables the project's hooks but leaves MCP servers to their own approval prompt. The dotfiles pass it only for a folder inside a root codekiln approved ([codekiln/dotfiles#1118](https://github.com/codekiln/dotfiles/pull/1118)).
 			- **Hooks**: `beforeShellExecution` and `preToolUse` in `.cursor/hooks.json`. The shell tool is named `Shell`; observed, a `preToolUse` hook with matcher `Bash` did not fire and one with matcher `Shell` did.
 		- ### Copilot CLI
 			- **Permission rules**: none a repo or user file can author for shell commands. `permissions.allow` / `ask` / `deny` are read only from MDM/enterprise managed settings; session approvals are machine-written to `~/.copilot/permissions-config.json` (rulesync's `copilotcli-permissions.ts`).
