@@ -1,9 +1,9 @@
 logseq-entity:: [[Logseq/Entity/Question]]
-see-also:: [[Latent-Space/Pod/26/12-Silicon-Valley-Is-Reward-Hacking-Jessy-Huang]], [[Design/Q/How-can-a-team-find-its-own-design-principles-for-AI-built-software]]
+see-also:: [[Latent-Space/Pod/26/12-Silicon-Valley-Is-Reward-Hacking-Jessy-Huang]], [[Design/Q/How-can-a-team-find-its-own-design-principles]]
 
 - # Key questions to answer before starting a project
-	- Asked [[2026-12-27 Sun]]. Coding agents make a new project cheap to start, and every project started still has to be maintained, secured and finished by one person. I'd like a set of questions I can answer in 10 to 15 minutes for each idea, built from principles that designers, programmers and founders already use, ending in a decision.
-	- [[Design/Q/How-can-a-team-find-its-own-design-principles-for-AI-built-software]] is the adjacent question. That page is about a team settling the qualities it wants in everything it builds; this page is about one person deciding whether one project gets built.
+	- Asked [[2026-12-27 Sun]]. A new project is cheap to start, and every project started still has to be maintained, secured and finished by one person. I'd like a set of questions I can answer in 10 to 15 minutes for each idea, built from principles that designers, programmers and founders already use, ending in a decision.
+	- [[Design/Q/How-can-a-team-find-its-own-design-principles]] is the adjacent question. That page is about a team settling the qualities it wants in everything it builds; this page is about one person deciding whether one project gets built.
 	- ## [[AI Answer]]
 		- **Short answer:** seven questions, one reframing step and one test written down before any code. The person starting the project answers each question in a sentence or two, and the answers end on one of five outcomes: no build, adopt, extend, prototype or new project. Each question applies a design principle with a named source: evidence from past events, jobs to be done, desirability, prior art, the walking skeleton, simplicity and reversible decisions. The sources are Jobs to Be Done, The Mom Test, Paul Graham, Sequoia, Martin Fowler, [[Person/Alistair-Cockburn]], [[Person/Rich Hickey]] and Saltzer and Schroeder. The set is a candidate. Nobody has run it on a real decision yet; the run below is an illustration an AI wrote from garden pages.
 		- Every source below was fetched on 2026-12-27 unless its line says otherwise.

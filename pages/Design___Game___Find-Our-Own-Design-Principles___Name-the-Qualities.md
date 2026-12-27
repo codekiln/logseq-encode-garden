@@ -1,7 +1,7 @@
 logseq-entity:: [[Logseq/Entity/Game]]
 
 - # Name the Qualities
-	- Part of [[Game/Cooperative/Find-Design-Principles-for-AI-Built-Software]]. Takes the example wall from [[Game/Cooperative/Find-Design-Principles-for-AI-Built-Software/Bring-Examples]]. Next: [[Game/Cooperative/Find-Design-Principles-for-AI-Built-Software/Whose-Game-Is-It]].
+	- Part of [[Design/Game/Find-Our-Own-Design-Principles]]. Takes the example wall from [[Design/Game/Find-Our-Own-Design-Principles/Bring-Examples]]. Next: [[Design/Game/Find-Our-Own-Design-Principles/Whose-Game-Is-It]].
 	- ## Goal
 		- Turn the clusters on the example wall into candidate qualities: Y, the qualities to maximize, and Z, the qualities to minimize.
 	- ## Players

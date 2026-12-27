@@ -2,7 +2,7 @@ logseq-entity:: [[Logseq/Entity/ChatGPT/Deep-Research/Report]]
 tags:: [[ChatGPT/Deep-Research]]
 cgpt-link:: https://chatgpt.com/c/6b196cc5-46bc-83ea-b19c-4e2e39264fd4
 date-created:: [[2026-12-09 Wed]]
-see-also:: [[Game/Cooperative/Find-Design-Principles-for-AI-Built-Software]]
+see-also:: [[Design/Game/Find-Our-Own-Design-Principles]]
 - # Precedents for a Solo-to-Team Game for Discovering Design Principles, Values, and Taste
 	- ## What the strongest precedents have in common
 		- The closest precedents to your proposed exercise do **not** usually begin by asking a group to “write our design principles.” They first externalize individual judgments, force trade-offs, compare concrete examples, and only then turn the resulting language into principles. The strongest pattern across the literature and practitioner reports is: **individual generation → structured comparison → clustering → explicit trade-offs → independent voting → drafting → testing the principles against an artifact → revision**. This is visible in design-principles workshops at Shiftgig, Atlassian, NextRequest, and Better, and it closely resembles the structure of Nominal Group Technique, Google/GV’s Note-and-Vote, Gamestorming exercises, and Liberating Structures’ 1-2-4-All.  [^1]
