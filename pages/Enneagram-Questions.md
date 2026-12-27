@@ -1,0 +1,4 @@
+- Three Enneagram-inspired questions for reflective conversation:
+	- Tell me something you used to be certain of.
+	- Tell me something you would like me to notice about you.
+	- Tell me something you found beautiful.
