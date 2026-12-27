@@ -3,7 +3,7 @@ logseq-entity:: [[Logseq/Entity/Game]]
 - # Blind Test
 	- Part of [[Design/Game/Find-Our-Own-Design-Principles]]. Takes the draft guide from [[Design/Game/Find-Our-Own-Design-Principles/Write-the-Rules]]. It ends by setting up the next round of [[Design/Game/Find-Our-Own-Design-Principles/Bring-Examples]].
 	- ## Goal
-		- Check whether the guide moves what gets built toward Y and away from Z, and decide together whether it is ready to adopt.
+		- Check whether the guide brings what gets built closer to Y and further from Z, and decide together whether it is ready to adopt.
 	- ## Players
 		- The whole team as judges, and one builder who does not judge.
 	- ## Materials

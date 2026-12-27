@@ -5,7 +5,7 @@ logseq-entity:: [[Logseq/Entity/Game]]
 	- ## Goal
 		- Turn the ranked Y and Z cards into X: instructions a builder can follow, saved as the team's draft design guide.
 	- ## Players
-		- The team in pairs. In each pair one player is the **Writer**. The other is the **Literal Reader**, who plays a builder new to the team and does exactly what the instruction says and nothing more.
+		- The team in pairs. In each pair one player is the **Writer**. The other is the **Literal Reader**, who plays a builder new to the team and does what the instruction says and nothing more.
 	- ## Materials
 		- The ranked cards, the example wall, paper for sketches, and the place where the guide will live.
 	- ## Moves
