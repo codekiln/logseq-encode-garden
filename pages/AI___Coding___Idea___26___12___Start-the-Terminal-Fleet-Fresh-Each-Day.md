@@ -1,6 +1,6 @@
 tags:: [[Idea]]
 date-created:: [[2026-12-26 Sat]]
-see-also:: [[My/AI/Agent/Fleet]], [[My/AI/Agent/Fleet/Bed Down]], [[My/Dotfiles/Scheduled-Jobs]], [[My/AI/Rule/Dev/Workflow/tmux-AI-LazyVim]], [[My/AI/Rule/Main-Manager-Wakes-the-Fleet]], [[My/AI/Rule/Merge-Into-My-Uncommitted-Work-Never-Set-It-Aside]], [[My/AI/Rule/Ask-for-My-Go-Where-the-Action-Runs]], [[My/AI/Rule/Build-Dotfiles-Behaviors-for-Every-Platform]], [[My/AI/Rule/Tmux/Keep-Sessions-and-Windows-in-Priority-Order]], [[My/AI/Rule/Tmux/Window/Max-One-Neovim]], [[nvim/Plugin/sidekick.nvim]]
+see-also:: [[My/AI/Agent/Fleet]], [[My/AI/Agent/Fleet/Bed Down]], [[My/Dotfiles/Scheduled-Jobs]], [[My/AI/Rule/Dev/Workflow/tmux-AI-LazyVim]], [[My/AI/Rule/Main-Manager-Wakes-the-Fleet]], [[My/AI/Rule/Merge-Into-My-Uncommitted-Work-Never-Set-It-Aside]], [[My/AI/Rule/Ask-for-My-Go-Where-the-Action-Runs]], [[My/AI/Rule/Build-Dotfiles-Behaviors-for-Every-Platform]], [[My/AI/Rule/Tmux/Keep-Sessions-and-Windows-in-Priority-Order]], [[My/AI/Rule/Tmux/Window/Max-One-Neovim]], [[nvim/Plugin/sidekick.nvim]], [[AI/Coding/Idea/26/12/A-Thin-Cross-Harness-Layer-Over-the-Terminal-Fleet]]
 
 - # Start the terminal fleet fresh each day
 	- Each morning, on every machine, the [[My/AI/Agent/Fleet]] starts over: the dotfiles are tended, the [[tmux]] server restarts on purpose, and each machine's declared sessions come back with fresh agents beside their [[LazyVim]] panes, on the newest [[mise]] tools. Nothing I left unsaved, typed or in progress is lost on the way.
