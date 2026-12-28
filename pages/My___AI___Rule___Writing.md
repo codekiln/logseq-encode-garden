@@ -1,1 +1,9 @@
 - When writing on my behalf, agents should follow [[My/AI/Rule]] and sub-namespaces as well as [[My/Pref/Writing]] and sub-namespaces
+- When you write or revise a page in my garden, start with these:
+	- [[My/Pref/Writing/Win the Reader's Trust/Persuade with Simple Narrative]]: open with the problem that made me build the thing, and tell what happened in order.
+	- [[My/Pref/Writing/Write-Garden-Pages-in-My-Voice]]: write as me.
+	- [[My/Pref/Writing/Be specific and explicit]]: name the case I'd see, and keep one name for each thing.
+	- [[My/Pref/Writing/Give every sentence a subject that can do its verb]]: name who acts.
+	- [[My/AI/Rule/How to Communicate Effectively With Me/Never make the reader resolve a reference]]: name the thing instead of writing *it*.
+	- [[My/AI/Rule/How to Communicate Effectively With Me/Avoid Excessive Detail and Superfluous References]]: tell me what happened and why, as a person would.
+	- [[My/Pref/Writing/Avoid Jargon, Especially Tech-speek]]: use my word for what I saw.
