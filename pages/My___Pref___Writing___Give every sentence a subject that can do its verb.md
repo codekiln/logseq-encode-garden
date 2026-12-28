@@ -26,6 +26,8 @@ see-also:: [[My/Pref/Writing/Be specific and explicit]], [[My/Pref/Writing/Use P
 	- ## Examples
 		- > A release builds and deploys the whole service.
 			- → The build script builds an image of the whole service. The DevOps team deploys the image.
+		- > When a repository has no CI, it runs the command the repository names under `command_when_no_ci`.
+			- → When my agents want to merge a pull request into a repository that has no CI, `check-pr-ready` runs the command the repository names under `command_when_no_ci`. Name who wants something done and which program does it; *it* could be the repository or the script.
 		- > The files a ticket touched say what that ticket changed in the build.
 			- → Read a developer's commits to see which files they changed.
 		- > A ticket that changed no file that runs while serving a request says so in its QA field.

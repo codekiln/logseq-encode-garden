@@ -1,1 +1,12 @@
 - Introducing complexity is a great way to do violence to a reader's trust that the writer cares for the reader's understanding.
+- # Open a page with the problem that called for it
+	- A page about something I built, chose or set up opens with the story of why: who had the problem, what went wrong, and what I did about it. What the thing is and how it works come after, once the reader knows what it is for.
+	- Tell what went wrong as the reader would have seen it, per [[My/Pref/Writing/Be specific and explicit]], so they recognize the problem as their own.
+	- Join the problem to the answer with its cause, as in "As a result, …".
+	- A definition as the first line, "X is a Y that does Z", hands the reader facts with nothing to hang them on.
+	- [[Example]] [[2026-12-28 Mon]]: agents opened [[check-pr-ready]] with a definition. I rewrote it as the story, and said: "I revised these heavily to meet my rhetoric."
+		- Before:
+			- > A command in codekiln's chezmoi dotfiles, installed as `~/.local/bin/check-pr-ready`, that says whether a pull request is ready to bring to codekiln: its checks, conversation, mergeability and title conventions. It exits 0 only when all pass, and otherwise prints a to-do list.
+		- After:
+			- > I found that my agents were telling me to review MRs that were insufficiently mature; they lacked a title that meets my standards, had merge conflicts or CI failures, had unresolved PR comments, etc.
+			- > As a result, now my dotfiles install a script into `~/.local/bin/check-pr-ready` that validates whether a pull request meets certain rules. It exits 0 only when all pass, and otherwise prints a to-do list.
