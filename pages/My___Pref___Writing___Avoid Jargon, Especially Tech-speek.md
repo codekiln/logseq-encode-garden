@@ -1,6 +1,7 @@
 - By "jargon" here I'm referring to words that make sense with people who are in a very narrow context.
 - AI coding tools by their very nature have been trained to overuse words that technologists would use. For example, instead of Bootstrapping or Initializing or Provisioning, consider the simpler way of saying this: "we'll do a one-time setup." Instead of "The Guide agent discovers what's installed at runtime," consider "When it starts to run the Guide AI should discover what is installed."
-- # Use the reader's word for an event
-	- A program's own word for an event, read in its log or its source, is not the reader's word. Name the event as the reader met it.
-	- Before you rephrase a log's word, find out what the event was from the program's documentation or source, per [[My/AI/Rule/Cite-Primary-Sources]]. A paraphrase of a word you didn't understand is the likeliest source of a wrong fact.
-	- [[Example]] [[2026-12-28 Mon]]: a Decision page about [[check-pr-ready]] spoke of "both kills" and of killing processes, in the Linux out-of-memory killer's words. What I saw was an out-of-memory warning. I said: "'both kills'? eesh. this is so hard to follow. in general, why are you talking about killing things", and asked whether a person or a script had closed something.
+- # Use my word for what I saw
+	- A program's word for an event, read in its log, is not my word for it. I want the event described the way I met it.
+	- [[Example]] [[2026-12-28 Mon]]: a Decision page about [[check-pr-ready]] spoke of "both kills", in the words of the Linux out-of-memory killer. I said: "'both kills'? eesh. this is so hard to follow. in general, why are you talking about killing things".
+		- Before: "Both kills came from a pull request that branched before the fix landed."
+		- After: "Both out-of-memory warnings came from a pull request that branched before the fix landed."

@@ -1,18 +1,16 @@
 - Introducing complexity is a great way to do violence to a reader's trust that the writer cares for the reader's understanding.
-- # Open a page with the problem that made me build the thing
-	- A page about something I built, chose or set up opens with the story of why: who had the problem, what went wrong, and what I did about it. What the thing is and how it works come after, once the reader knows what it is for.
-	- Tell what went wrong as the reader would have seen it, per [[My/Pref/Writing/Be specific and explicit]], so they recognize the problem as their own.
-	- Connect the problem to what I did with a word that shows cause, such as "As a result, …".
-	- A definition as the first line, "X is a Y that does Z", puts facts in front of the reader before the reader knows why they matter.
+- # Open with the problem that made me build the thing
+	- A page about something I built should read the way I'd tell a friend about it: what kept going wrong, and what I did about it. What the thing is comes after that, once the reader knows why it exists.
 	- [[Example]] [[2026-12-28 Mon]]: agents opened [[check-pr-ready]] with a definition. I rewrote it as the story, and said: "I revised these heavily to meet my rhetoric."
 		- Before:
 			- > A command in codekiln's chezmoi dotfiles, installed as `~/.local/bin/check-pr-ready`, that says whether a pull request is ready to bring to codekiln: its checks, conversation, mergeability and title conventions. It exits 0 only when all pass, and otherwise prints a to-do list.
 		- After:
 			- > I found that my agents were telling me to review MRs that were insufficiently mature; they lacked a title that meets my standards, had merge conflicts or CI failures, had unresolved PR comments, etc.
 			- > As a result, now my dotfiles install a script into `~/.local/bin/check-pr-ready` that validates whether a pull request meets certain rules. It exits 0 only when all pass, and otherwise prints a to-do list.
-- # Tell events in the order they happened
-	- When a page tells what happened, tell the events in order: what was there before, what happened, and what came of it. State the general point after the events, once the reader has seen them, never before.
-	- Suppose an opening states the general rule, then the effect, then the cause. The reader has to remember the rule and the effect until the cause arrives, then put all three in order.
-	- [[Example]] [[2026-12-28 Mon]], on a Decision page about [[check-pr-ready]]:
-		- > A pull request that branched before a fix landed on `main` still holds the code the fix replaced. Both kills came from a pull request that branched before codekiln/dotfiles#1071 landed. That pull request's copy of test/tmux-scope-memoryhigh-pressure.sh … killed a real process …
-		- I said: "who do you think I am, christopher nolan? paint a chronological picture of a situation".
+- # Tell what happened in the order it happened
+	- When a page tells me about something that happened, I want the events in order, then the lesson. A page that starts with the lesson and works back to the cause makes me hold the pieces until I can put them in order myself.
+	- [[Example]] [[2026-12-28 Mon]], on a Decision page about [[check-pr-ready]]. I said: "who do you think I am, christopher nolan? paint a chronological picture of a situation".
+		- Before:
+			- > A pull request that branched before a fix landed on `main` still holds the code the fix replaced. Both kills came from a pull request that branched before codekiln/dotfiles#1071 landed. That pull request's copy of test/tmux-scope-memoryhigh-pressure.sh … killed a real process …
+		- After:
+			- > An agent fixed a memory test on `main` so that it runs inside a memory limit. A pull request that had branched off before the fix still had the old test. When check-pr-ready ran that pull request's tests, the old test used up my desktop's memory, and I got an out-of-memory warning.

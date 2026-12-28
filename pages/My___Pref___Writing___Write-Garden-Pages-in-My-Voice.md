@@ -1,4 +1,4 @@
-- A page in my garden about my own work, setup or tools speaks as me. An agent that writes one for me writes in the first person: "I found", "my agents", "my dotfiles". It never names me in the third person, as in "codekiln's dotfiles" or "ready to bring to codekiln".
-- Link my own page for a thing in place of the tool's page: [[My/Dotfiles]] for my dotfiles, where [[chezmoi]] is only the tool that manages them. My page says what the thing is to me, and links the tool.
-- # Why
-	- [[Example]] [[2026-12-28 Mon]]: agents wrote the opening of [[check-pr-ready]] about "codekiln's chezmoi dotfiles" and a pull request "ready to bring to codekiln". I rewrote it as "I found that my agents were telling me…" and "my dotfiles install a script", with a link to [[My/Dotfiles]], and said: "I revised these heavily to meet my rhetoric."
+- A page in my garden about my own work, setup or tools speaks as me, in the first person: "I found", "my agents", "my dotfiles". It links my own page for a thing, such as [[My/Dotfiles]], where I say what the thing is to me, rather than the page for the tool behind it, such as [[chezmoi]].
+- [[Example]] [[2026-12-28 Mon]]: agents wrote the opening of [[check-pr-ready]] as an outsider describing me. I rewrote it in my voice, and said: "I revised these heavily to meet my rhetoric."
+	- Before: "A command in codekiln's chezmoi dotfiles … that says whether a pull request is ready to bring to codekiln"
+	- After: "I found that my agents were telling me to review MRs that were insufficiently mature … As a result, now my dotfiles install a script"
