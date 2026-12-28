@@ -1,6 +1,6 @@
 logseq-entity:: [[Logseq/Entity/Decision/Human]]
 status:: open
-datetime-last-updated-by-ai:: 2026-12-22 20:42 EST
+datetime-last-updated-by-ai:: 2026-12-28 15:11 EST
 asked-by:: `ghi-1048-pr-ready-agent-comments`, for `dot-manager`
 requesting-agent-signature:: `AI(harness="Claude Code", model="claude-sonnet-5-5", search="Treat-Agent-Signed-Comments-as-Not-codekilns")`
 date:: [[2026-12-22 Wed]]
@@ -42,4 +42,4 @@ see-also:: [[check-pr-ready]], [[My/AI/Rule/Bring-Me-Only-What-I-Can-Act-On]]
 		- **Choice:**
 		- **Reason:**
 	- ## Outcome
-		-
+		- [dotfiles#1049 · fix(pr-ready): an agent-signed comment is not codekiln's](https://github.com/codekiln/dotfiles/pull/1049) merged on 2026-12-25 at 11:15 UTC, with the `AI (<who>): ` convention. No choice was recorded under `## My Decision`, so this page does not say which option codekiln picked or whether they would decide the same way again.
