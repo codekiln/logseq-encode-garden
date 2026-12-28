@@ -1,6 +1,6 @@
 tags:: [[Idea]]
 date-created:: [[2026-12-15 Tue]]
-see-also:: [[gh-aw]], [[Claude/Routine]], [[Claude/Desktop/Scheduled Task]], [[ChatGPT/Task]], [[Codex]], [[Person/codekiln/GitHub/clilint/Idea/26/11/Declare checks per technology once for every repository]]
+see-also:: [[gh-aw]], [[Claude/Routine]], [[Claude/Desktop/Scheduled Task]], [[ChatGPT/Task]], [[Codex]], [[Person/codekiln/GitHub/clilint/Idea/26/11/Declare checks per technology once for every repository]], [[AI/Coding/Idea/26/12/A-Thin-Cross-Harness-Layer-Over-the-Terminal-Fleet]]
 
 - # Declare a scheduled agent job once and run it on any provider
 	- One file describes a recurring agent job: its prompt, its schedule, its tools and the limits on what it may change. A runner for each provider carries that file out, whether the provider is a [[gh-aw]] run, a [[Claude/Routine]], a [[ChatGPT/Task]], a [[Codex]] automation, or a LaunchAgent on whichever of codekiln's machines is awake.
