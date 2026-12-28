@@ -90,6 +90,7 @@ see-also:: [[gh-aw]], [[Claude/Routine]], [[Claude/Desktop/Scheduled Task]], [[C
 		- A runner acts as someone. A site's copies all show the same content, but a job run locally commits as codekiln, a routine commits as the account owner, and gh-aw commits as a bot. Who a pull request comes from, and which credentials reach Jira, depend on the runner.
 		- Time matters to a job and not to a site. A missed slot, a run that outlasts its interval, and a time zone all need rules a site never needs.
 		- Results come back differently. sitesync pulls rows into git through one format. A job's output is a pull request, a log or a message, and each provider keeps its run history in its own place.
+		- A merge that should reach a hosted site is the same problem with an event instead of a clock: one owner per slot, a claim before acting, and a result that is checked rather than assumed. [[ChatGPT/Sites/Report/26/12/Reconcile-Git-Merges-With-Deployed-Sites-and-Artifacts]] designs that for sitesync, including a claim ref that a second machine cannot win, because pushing the same object to an existing ref is not refused while pushing a different one is.
 	- ## Smallest first version
 		- Run the gh-aw declarations a repository already has, on whichever of codekiln's Macs is awake, with Claude Code, on the plan.
 		- A program, proposed and not yet written, called here `agent-job`:
