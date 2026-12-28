@@ -11,54 +11,10 @@ see-also:: [[My/AI/Rule/Bring-Me-Only-What-I-Can-Act-On]]
 	- See my [[My/Dotfiles]] repo's [openspec/specs/pr-ready-check](https://github.com/codekiln/dotfiles/blob/main/openspec/specs/pr-ready-check/spec.md) for the rule.
 	- When agents want to make a [[MR]] into a repository has no [[CICD]], it 
 		- runs the command the repository names under `command_when_no_ci`; in the dotfiles that command runs the [[lefthook]] pre-commit hooks over every file.
-		- In my dotfiles, the command is in [.github/pr-ready.json](https://github.com/codekiln/dotfiles/blob/main/.github/pr-ready.json), which check-pr-ready reads from the branch the pull request merges into.
-		- check-pr-ready runs that command on the pull request's branch merged with `main` as it is today, which is what a merge would produce. So a branch made before a fix on `main` runs the fixed code.
-	- My standard for a ready pull request is a list of readiness rules, written down as `expect` lines in check-pr-ready's own [test/check-pr-ready.sh](https://github.com/codekiln/dotfiles/blob/main/test/check-pr-ready.sh). A pull request that deletes or changes a readiness rule, or removes a repository requirement from .github/pr-ready.json, makes a readiness edit, and it comes to me on a Human Decision page.
-		- [find-readiness-edits](https://github.com/codekiln/dotfiles/blob/ghi-1154-bar-tightens-merges/chezmoi/dot_local/bin/executable_find-readiness-edits), installed beside check-pr-ready, finds readiness edits. When it finds a removed setup line that no entry in [setup-lines.json](https://github.com/codekiln/dotfiles/blob/ghi-1154-bar-tightens-merges/chezmoi/dot_local/share/check-pr-ready/setup-lines.json) covers, the pull request is sent back to the agent, not to me.
-		- The agent merges every other pull request once check-pr-ready prints `READY`.
-		- [[check-pr-ready/Explanation/How-a-Pull-Request-Reaches-codekiln]] draws the whole process.
-- ## Words on these pages
-	- Each idea on the check-pr-ready pages has one name, chosen so it can't be read as something more common. The pages use only these names; the word each replaces is under _Avoid_.
-	- ### The two kinds of test
-		- **Readiness rule**: one rule of codekiln's standard for a ready pull request, such as "an unresolved review thread is a to-do". Each is written down as one `expect` line in [test/check-pr-ready.sh](https://github.com/codekiln/dotfiles/blob/main/test/check-pr-ready.sh).
-			- _Avoid_: test, test case. Those words read as any unit test in any repository.
-		- **The pull request's own tests**: the tests a pull request's repository runs on that pull request, in CI or through `command_when_no_ci`. check-pr-ready reads only whether they passed.
-			- _Avoid_: checks, the tests.
-		- How they differ: a readiness rule says what check-pr-ready demands of every pull request; the pull request's own tests say whether that one pull request's code works.
-	- ### The programs and files
-		- **check-pr-ready**: the program, [check-pr-ready](https://github.com/codekiln/dotfiles/blob/main/chezmoi/dot_local/bin/executable_check-pr-ready), that an agent runs before naming a pull request to codekiln. It prints `READY` or a to-do list.
-			- _Avoid_: the check, it. Other things are called checks too, such as the jobs in CI.
-		- **find-readiness-edits**: the program, [find-readiness-edits](https://github.com/codekiln/dotfiles/blob/ghi-1154-bar-tightens-merges/chezmoi/dot_local/bin/executable_find-readiness-edits), that lists the readiness edits a pull request makes. check-pr-ready runs it.
-			- _Avoid_: check-pr-bar, its old name. "Bar" reads as a bar chart or a status bar.
-		- **Repository requirement**: one key, value or list item in a repository's [.github/pr-ready.json](https://github.com/codekiln/dotfiles/blob/main/.github/pr-ready.json), a file of extra requirements check-pr-ready reads from the branch the pull request merges into.
-			- _Avoid_: requirement on its own, declaration.
-		- **command_when_no_ci**: the repository requirement that holds the command check-pr-ready runs when no CI ran on a pull request. In codekiln's dotfiles it runs the [[lefthook]] pre-commit hooks over every file.
-			- _Avoid_: local_gate, its old name, and "gate" as a metaphor.
-		- **Setup line**: a line of [test/check-pr-ready.sh](https://github.com/codekiln/dotfiles/blob/main/test/check-pr-ready.sh) outside every readiness rule, such as one that writes a file a readiness rule reads.
-		- **setup-lines.json entry**: one pattern in [setup-lines.json](https://github.com/codekiln/dotfiles/blob/ghi-1154-bar-tightens-merges/chezmoi/dot_local/share/check-pr-ready/setup-lines.json) that says whether removing a matching setup line is a readiness edit.
-			- _Avoid_: rule, for these, and "place" for what an entry does.
-	- ### What happens to a pull request
-		- **Readiness edit**: a deleted or changed readiness rule, or a removed repository requirement. A pull request that makes one goes to codekiln on a Human Decision page.
-			- _Avoid_: lowering the bar, trigger, deleting a test case.
-		- **Human Decision page**: a garden page, made per [[Logseq/Entity/Decision/Human]], where codekiln answers a question such as `merge` or `keep`.
-			- _Avoid_: "decision" on its own, and "decide" for what a program does; find-readiness-edits finds and lists.
-		- **Agent merge**: the agent that opened the pull request merges it itself once check-pr-ready prints `READY`, without asking codekiln.
-			- _Avoid_: ordinary review. No one reviews in that step.
-		- **Sent back to the agent**: check-pr-ready lists a to-do item for the agent that opened the pull request, and nothing goes to codekiln.
-			- _Avoid_: goes back to its author, place a change.
-	- ### Git and CI words
-		- **Pull request**: a proposed change to a repository on GitHub. codekiln's own lines on this page call it an [[MR]]; it is the same thing.
-			- _Avoid_: PR in prose.
-		- **CI passed**: every CI job GitHub ran on the pull request finished and passed, and at least one ran.
-			- _Avoid_: green, red.
-		- **The pull request's branch**: the branch the agent pushed and asks to merge.
-			- _Avoid_: head, head commit.
-		- **main as it is today**: `main`, or whichever branch the pull request merges into, with every change it has gained since the pull request's branch was made.
-			- _Avoid_: tip, base, base commit.
-		- **The branch merged with main as it is today**: what a merge would produce. check-pr-ready runs `command_when_no_ci` on it.
-			- _Avoid_: the head merged into its base's tip, merged-into, ref.
-		- **Where the branch was made**: the point on `main` where the pull request's branch started. find-readiness-edits compares each file there with the same file on the branch.
-			- _Avoid_: fork point, branch point, merge base.
-		- A commit is named only where a reader needs one, such as check-pr-ready remembering a passing run by its commits.
-		- **Step**: one shape in the flowchart on [[check-pr-ready/Explanation/How-a-Pull-Request-Reaches-codekiln]].
-			- _Avoid_: box, diamond.
+		- I choose that command in my dotfiles' [.github/pr-ready.json](https://github.com/codekiln/dotfiles/blob/main/.github/pr-ready.json).
+		- When a pull request's branch was made before a fix landed on `main`, check-pr-ready used to run the command on the branch as it was, without that fix. That happened with a test that uses up memory on purpose: I fixed the test on `main`, but older branches still ran the old version, and Omarchy showed me out-of-memory warnings. So now check-pr-ready first merges the pull request's branch into a temporary copy of `main` and runs the command there. That way the command tests what `main` will hold after the real merge.
+	- Any repository can add its own requirements in a .github/pr-ready.json file, such as labels every pull request must carry.
+	- When the pull request meets every requirement, check-pr-ready prints `READY`, and the agent that opened the pull request merges the pull request without asking me, unless the pull request could make check-pr-ready easier to pass. When check-pr-ready prints a to-do list instead, the agent fixes each item on it.
+		- An agent could make check-pr-ready easier to pass, for example by changing check-pr-ready so it stops listing unresolved comments. check-pr-ready has its own test file, [test/check-pr-ready.sh](https://github.com/codekiln/dotfiles/blob/main/test/check-pr-ready.sh), and I call each test in that file a readiness rule. In each readiness rule, the test file hands check-pr-ready a pretend pull request and checks what check-pr-ready answers. For example, in one readiness rule the pretend pull request has an unresolved review comment, and the readiness rule checks that the comment lands on the to-do list. My pre-commit hooks run every readiness rule. If an agent changed check-pr-ready to stop listing unresolved comments, that readiness rule would fail. But the agent could also change or remove that readiness rule in the same pull request, and then check-pr-ready would still print `READY`.
+		- So my dotfiles also install [find-readiness-edits](https://github.com/codekiln/dotfiles/blob/main/chezmoi/dot_local/bin/executable_find-readiness-edits), a program that tells an agent whether a pull request removes or changes a readiness rule, or changes .github/pr-ready.json, where a repository lists its own requirements and the command check-pr-ready runs. When find-readiness-edits finds either, the agent brings the pull request to me on a Decision page instead of merging it.
+		- The flowchart on [[check-pr-ready/Explanation/How-a-Pull-Request-Reaches-codekiln]] shows every step from an agent opening a pull request to the agent merging it or bringing it to me.
