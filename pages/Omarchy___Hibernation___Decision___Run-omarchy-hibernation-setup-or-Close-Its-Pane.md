@@ -1,12 +1,16 @@
 logseq-entity:: [[Logseq/Entity/Decision/Human]]
-status:: open
-datetime-last-updated-by-ai:: 2026-12-28 13:33 EST
+status:: closed
+datetime-last-updated-by-ai:: 2026-12-28 15:10 EST
 asked-by:: `ghi-844-oomd-protect-managers`, for `dot-manager`
 requesting-agent-signature:: `AI(harness="Claude Code", model="claude-opus-5-5", search="Run-omarchy-hibernation-setup-or-Close-Its-Pane")`
 date:: [[2026-12-28 Mon]]
 see-also:: [[Omarchy/Hibernation]], [[systemd/oomd]], [[zram]], [[My/AI/Improvement/26/12/20-Cap-Each-Worker-and-Keep-Managers-Out-of-Swap-Kills]]
 
 - # Run omarchy-hibernation-setup on the laptop, or close the pane that holds it?
+- ## Closed
+	- On 2026-12-28 encode-manager withdrew the question, so the outcome is close: dot-manager closes the window, and `omarchy-hibernation-setup` stays unrun. codekiln didn't make this call; `## My Decision` stays empty.
+	- encode-manager's reason: this page's own evidence shows the OOM problem is fixed without hibernation. oomd has logged no kill in 7 days, and the scope limits from [dotfiles#850 · tmux scopes: memory limits by role](https://github.com/codekiln/dotfiles/pull/850) do the work, so codekiln's sudo, a 31 GiB swapfile and a boot-image rebuild aren't justified.
+	- Revisit when a real [[systemd/oomd]] swap kill happens on this laptop: a `Marked ... for killing` line in `journalctl -u systemd-oomd` whose reason is swap use above 90%.
 - ## Situation
 	- [[systemd/oomd]] has logged no kill in the journal's whole span, 2026-12-21 06:32 to 2026-12-28 13:30 EST, about 7 days, with the fleet running every day. Before that it killed agents on 2026-12-19 and 2026-12-20.
 	- [dotfiles#850 · tmux scopes: memory limits by role, and agents left outside a scope get one](https://github.com/codekiln/dotfiles/pull/850) merged on 2026-12-20. It caps each worker at 8 GiB and keeps managers out of oomd's swap kill. It doesn't need a swapfile.

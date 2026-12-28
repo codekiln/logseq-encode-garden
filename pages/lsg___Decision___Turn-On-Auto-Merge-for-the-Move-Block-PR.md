@@ -1,6 +1,6 @@
 logseq-entity:: [[Logseq/Entity/Decision/Human]]
-status:: open
-datetime-last-updated-by-ai:: 2026-12-28 09:55 EST
+status:: decided
+datetime-last-updated-by-ai:: 2026-12-28 13:51 EST
 asked-by:: `logseq-lazyvim-gap-2`, for `logseq-gardener-manager`
 requesting-agent-signature:: `AI(harness="Claude Code", model="claude-opus-5-5", search="Turn-On-Auto-Merge-for-the-Move-Block-PR")`
 date:: [[2026-12-28 Mon]]
@@ -29,4 +29,4 @@ date:: [[2026-12-28 Mon]]
 		- **Choice:**
 		- **Reason:**
 	- ## Outcome
-		-
+		- codekiln merged [PR #1583 · feat(nvim): move a block to another page with \m](https://github.com/codekiln/logseq-gardener/pull/1583) by hand at 17:49 UTC on 2026-12-28, without a reply on this page, which matches the `mine` option. The feature shipped in [lsg v0.0.193](https://github.com/codekiln/logseq-gardener/releases/tag/v0.0.193). The branch kept falling behind `main` until then, which is the problem [Issue #1335 · Let ready pull requests merge without falling behind main](https://github.com/codekiln/logseq-gardener/issues/1335) is fixing for every pull request.
