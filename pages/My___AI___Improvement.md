@@ -2,6 +2,8 @@ see-also:: [[Logseq/Entity/AI/Improvement]], [[My/AI/Rule]]
 
 - Each page under this namespace records one change I asked an agent to make to how my agents work. This page is the weekly review: one heading per week, newest first, and one line per improvement. The agent that adds a page adds its line here. [[Logseq/Entity/AI/Improvement]] says how a page is named and shaped.
 - Improvements that affect only my work are logged in my private work garden instead.
+- ## Week of [[2026-12-28 Mon]] (2026-W53)
+	- [[My/AI/Improvement/26/12/28-codekiln-Decides-Only-a-Deleted-Test-Case-or-Requirement]]: a pull request needs codekiln's decision only when it deletes or changes a test case in `test/check-pr-ready.sh` or removes a requirement from a `.github/pr-ready.json`; `check-pr-bar` decides, and a line it can't place goes back to the agent that made the change.
 - ## Week of [[2026-12-21 Mon]] (2026-W52)
 	- [[My/AI/Improvement/26/12/27-Cursor-Workers-Trust-Only-Approved-Roots]]: a Cursor worker the tmux launcher starts gets Cursor's `--trust` only in a repository or worktree inside a root I approved once in a harness-neutral policy file, which only I write, at a terminal; anywhere else Cursor's own prompt decides.
 	- [[My/AI/Improvement/26/12/27-Reaper-Reads-Every-Harness-Input]]: every agent pane's input reads as one state of a shared contract, with an adapter per harness built from captured screens, so the reaper closes a done, idle Codex worker, keeps one holding a draft, and keeps a harness it can't read yet.

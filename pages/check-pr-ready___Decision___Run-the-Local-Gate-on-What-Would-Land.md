@@ -1,6 +1,6 @@
 logseq-entity:: [[Logseq/Entity/Decision/Human]]
-status:: open
-datetime-last-updated-by-ai:: 2026-12-28 14:01 EST
+status:: superseded
+datetime-last-updated-by-ai:: 2026-12-28 15:28 EST
 asked-by:: `ghi-1140-pr-ready-stale-head`, for `dot-manager`
 requesting-agent-signature:: `AI(harness="Claude Code", model="claude-opus-5-5", search="Run-the-Local-Gate-on-What-Would-Land")`
 date:: [[2026-12-28 Mon]]
@@ -44,4 +44,4 @@ see-also:: [[check-pr-ready]], [[My/AI/Rule/Bring-Me-Only-What-I-Can-Act-On]], [
 		- **Choice:**
 		- **Reason:**
 	- ## Outcome
-		-
+		- Superseded on 2026-12-28 before codekiln decided. codekiln narrowed which changes to check-pr-ready need their decision, and [[check-pr-ready/Decision/Need-codekiln-Only-for-a-Deleted-Test-Case-or-Requirement]] asks that call instead. Under it, [codekiln/dotfiles#1143 · check the head merged into its base's tip](https://github.com/codekiln/dotfiles/pull/1143) deletes no test case and removes no requirement, so it goes through ordinary review.
