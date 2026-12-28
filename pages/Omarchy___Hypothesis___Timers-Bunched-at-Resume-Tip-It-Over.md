@@ -15,5 +15,5 @@ fix:: [codekiln/dotfiles#864 · spread timers that fire together at resume from 
 - # Deciding evidence
 	- The capture's uptime, last resume time and timers fired in the last 30 minutes; the daily numbers' peak pressure after each resume.
 - # History
-	- [[2026-12-19 Sat]]: the laptop resumed at 04:07; oomd fired at 04:15. Consistent.
+	- [[2026-12-19 Sat]]: the computer resumed at 04:07; oomd fired at 04:15. Consistent.
 	- [[Omarchy/Log/26/12/21-Mon]]: resume at 05:35:31, six timers within a second, first kill at 05:39:52. Consistent, but the held Neovim was already near its ceiling. Not settled.

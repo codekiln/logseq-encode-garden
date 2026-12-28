@@ -1,6 +1,6 @@
 see-also:: [[Omarchy/Hypothesis]], [[nvim/Decision/Memory-Cap-for-Neovim-Scopes]], [[systemd/oomd]], [[systemd/MemoryMax]], [[Omarchy/Log/26/12/21-Mon]]
 
-- A plan for running my fleet of coding agents, each with a [[nvim]] beside it in [[tmux]], on my 31 GB [[Omarchy]] laptop without out-of-memory kills. Written by Claude Fable 5.2 on [[2026-12-21 Mon]] for [codekiln/dotfiles#887 · Plan a memory-stable agent and editor setup on Omarchy](https://github.com/codekiln/dotfiles/issues/887), after I declined to approve a memory cap for Neovim on [[nvim/Decision/Memory-Cap-for-Neovim-Scopes]].
+- A plan for running my fleet of coding agents, each with a [[nvim]] beside it in [[tmux]], on my 31 GB [[Omarchy]] desktop without out-of-memory kills. Written by Claude Fable 5.2 on [[2026-12-21 Mon]] for [codekiln/dotfiles#887 · Plan a memory-stable agent and editor setup on Omarchy](https://github.com/codekiln/dotfiles/issues/887), after I declined to approve a memory cap for Neovim on [[nvim/Decision/Memory-Cap-for-Neovim-Scopes]].
 - # Summary
 	- The three incidents of 2026-12-19 to 21 had one shape. Memory went to something nobody was using: a test's files in `/tmp`, a Neovim stopped at a prompt in a pane nobody watched, language servers beside agents that never type. Then [[systemd/oomd]] ended programs that had done nothing wrong.
 		- [[Omarchy/Incident/26/12/systemd-oomd-Killed-tmux-and-the-Restart-Changed-Its-Theme]]
