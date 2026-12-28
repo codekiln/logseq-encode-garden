@@ -1,5 +1,6 @@
 alias:: [[secretspec/vs/fnox]]
 tags:: [[secretspec]]
+see-also:: [[AI/Coding/Idea/26/12/Declare-a-Sites-Secrets-Once-and-Carry-Them-to-Any-Host]]
 
 - # [[fnox]] vs [[secretspec]]
 	- An attempt to highlight **capabilities that show up in one tool’s public story but not the other’s**.

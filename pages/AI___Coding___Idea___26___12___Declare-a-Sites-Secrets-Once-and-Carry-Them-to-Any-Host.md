@@ -1,0 +1,102 @@
+tags:: [[Idea]]
+date-created:: [[2026-12-28 Mon]]
+author:: [[Anthropic/Model/Claude/5/5/Opus]]
+see-also:: [[ChatGPT/Sites/Report/26/12/Reconcile-Git-Merges-With-Deployed-Sites-and-Artifacts]], [[ChatGPT/Sites/Report/26/12/A-Rust-CLI-to-Publish-and-Sync-Database-Backed-Sites-Across-ChatGPT-Sites-Claude-Artifacts-and-GitHub-Pages]], [[AI/Coding/Idea/26/12/Declare-a-Scheduled-Agent-Job-Once-and-Run-It-on-Any-Provider]], [[AI/Coding/Idea/26/12/A-Thin-Cross-Harness-Layer-Over-the-Terminal-Fleet]], [[Design/Log/26/12/28-Mon]], [[fnox]], [[fnox/vs/secretspec]], [[fnox/How To/Set Up a Project with age and SSH Keys]], [[My/Pref/Dev/Tool/Secrets/fnox]], [[Secret/Rotation]], [[Credential/Manage/ment]]
+
+- # Declare a site's secrets once and carry them to any host
+	- A site published to several hosts with [sitesync](https://github.com/codekiln/sitesync) needs secrets on some of them: a key to sign push messages, an API key its server code calls, a storage key for uploads. Today each secret is set by hand on each host, in that host's own form, and nothing in git says which secrets a site needs, where each one lives, or how to replace one.
+	- The idea: a site declares its secrets once, by name and purpose, beside its `sitesync.json`. A general secrets lifecycle, which any GitHub organization can use, generates each value, keeps it encrypted at rest without a proprietary vault, delivers it to each host through that host's own secret interface, checks it is there, rotates it, and backs it up. Where a host can't hold a secret, or can only hold it in a way no other host matches, the declaration says so with a reason, and the site owner may choose that feature knowing it won't port.
+	- This is a design captured on [[2026-12-28 Mon]]. Nothing here is built. Claims about hosts are marked **documented** (the vendor's page says it), **inferred** (follows from documented facts, untested) or **unresolved**. Sources were read on 2026-12-28 and are listed at the end.
+	- ## Two things kept apart
+		- **The lifecycle**: the declaration format, the commands, the per-host delivery adapters and one guide that says what each host needs and flags what won't port. It is generic and public, and holds no secret of anyone's. If it proves useful it would likely be a codekiln project. No repository is created and no ownership moves now.
+		- **An organization's secrets**: the encrypted values for that organization's own projects, kept in that organization's own private repository or store, encrypted to that organization's own recipients. The lifecycle reads them; it never ships with them.
+		- The split matches the one sitesync already makes between its core and its adapters: the core "opens no network connection, reads no credential", and a launcher outside every repository reads a storage key from the user's secrets tool ([sitesync docs/security.md](https://github.com/codekiln/sitesync/blob/f1df4eb/docs/security.md), "No network and no credentials"; [docs/media-store.md](https://github.com/codekiln/sitesync/blob/f1df4eb/docs/media-store.md), step 6). The lifecycle would be that launcher, made general.
+	- ## The declaration
+		- One entry per secret, values never included, in the spirit of [[secretspec]], whose committed file "only declares" names and rules ([[fnox/vs/secretspec]]):
+			- name and purpose, in a sentence a newcomer can read
+			- kind: a generated key pair, a random token, or a value issued by another service (an API key, a storage key)
+			- for each copy of the site: `use`, `not-needed`, or `unsupported` with a reason, the same shape as sitesync's per-copy answers for collections and features ([sitesync #50 Host abilities in the manifest](https://github.com/codekiln/sitesync/issues/50) proposes it for abilities)
+			- `portable: false` with a reason, when the owner knowingly chooses a feature only one host offers
+			- rotation: how a new value reaches every consumer, and what breaks for users when it changes
+			- backup class: whether losing the value loses data or only access
+		- `check` fails a secret with no answer for a copy, the way sitesync's `check` fails an unanswered collection today.
+	- ## Storing values without a proprietary vault
+		- ### fnox with age, the proposed default
+			- [[fnox]]'s age provider keeps ciphertext in a committed `fnox.toml` and "can decrypt them, offline and without a cloud account"; "The ciphertext is safe to commit." ([fnox age provider](https://fnox.jdx.dev/providers/age)). **Documented.**
+			- Recipients can be native age keys or SSH `ssh-ed25519` and `ssh-rsa` keys, and "Every recipient will be able to decrypt the file." ([age README](https://github.com/FiloSottile/age), "Multiple recipients", "SSH keys"). So a project's recipients are its maintainers' keys plus one CI key, and [[fnox/How To/Set Up a Project with age and SSH Keys]] already walks through it.
+			- Hardware keys work through [age-plugin-yubikey](https://github.com/str4d/age-plugin-yubikey), which keeps "The secret key material … inside a YubiKey". fnox also lists FIDO2, YubiKey, OS keychain, password-store and KeePass providers ([fnox age provider](https://fnox.jdx.dev/providers/age), provider list).
+			- age 1.4 and later make post-quantum `age1pq1` keys by default (same fnox page). The age README says files encrypted to legacy keys must be re-encrypted after moving to post-quantum keys.
+		- ### Alternatives
+			- [[sops]]: also encrypts to age, and to AWS, GCP and Azure KMS ([sops README](https://github.com/getsops/sops)). A fit where a team already uses sops; it adds no host delivery.
+			- [[secretspec]]: declares requirements only and reads values from providers such as the system keyring or `pass`. Its declaration is the model for the one above; its refusal to hold even ciphertext in git means a second store is needed.
+			- A cloud KMS or secret manager, such as [[AWS/Secrets Manager]], for an organization that already runs one. That is a choice of provider per organization, not a dependency of the lifecycle.
+			- [[1Password]] stays possible as one fnox provider among many, per [[My/Pref/Dev/Tool/Secrets/fnox]]; the lifecycle never requires it.
+		- ### What re-encryption can't do
+			- "Re-encryption cannot revoke access to old ciphertext in git history; rotate the underlying secret if that person's access must end." ([fnox age provider](https://fnox.jdx.dev/providers/age)). **Documented.** Removing a maintainer therefore always means rotating every value they could decrypt, and the lifecycle's `retire-recipient` step is a rotation, not a file edit.
+	- ## Delivering values to each host
+		- ### Self-hosted Cloudflare Worker
+			- Set with `wrangler secret put`, or up to 100 at once with `--secrets-file` on `wrangler deploy` or `wrangler versions upload` ([Workers secrets](https://developers.cloudflare.com/workers/configuration/secrets/), "Upload secrets alongside code"). **Documented.**
+			- Values are "not visible within Wrangler or Cloudflare dashboard after you define them" (same page, "Compare secrets and environment variables"). The host can't serve as the backup, so the encrypted copy in git is the only source to restore from.
+			- `wrangler secret put` "creates a new version of the Worker and deploys it immediately"; `wrangler versions secret` makes a version without deploying (same page). The lifecycle should use the second, so a secret change goes out with the reconciled build from [[ChatGPT/Sites/Report/26/12/Reconcile-Git-Merges-With-Deployed-Sites-and-Artifacts]] instead of beside it.
+			- Whether rolling back to an earlier version restores that version's secrets is **unresolved**; the page doesn't say.
+			- [Secrets Store](https://developers.cloudflare.com/secrets-store/), in open beta, holds "account-level secrets" shared across Workers. Per-Worker secrets stay the default: one site, one scope.
+		- ### ChatGPT Sites
+			- The owner adds, updates or removes "hosted environment variables and secrets" in the Site's settings, and should "Keep secret values out of prompts, attached files, and site content" ([Managing a site](https://learn.chatgpt.com/docs/sites/managing-a-site), "Configure runtime environment values"). sitesync already documents an owner setting a model key this way and never reading it ([sitesync docs/abilities.md](https://github.com/codekiln/sitesync/blob/f1df4eb/docs/abilities.md), "The key"). **Documented.**
+			- No documented interface sets a Site secret from a script or CI, so delivery to a Site is an agent work order the owner's session carries out, like publishing ([[ChatGPT/Sites/Report/26/12/Reconcile-Git-Merges-With-Deployed-Sites-and-Artifacts]], "Answer"). **Inferred.**
+			- "Other Sites apply saved environment-variable changes when you publish", while on regional hosting a changed secret value "can affect the live Site without publishing again" ([Creating and using ChatGPT Sites](https://help.openai.com/en/articles/20001339-creating-and-using-chatgpt-sites), "Update secrets and environment variables"). **Documented.** A rotation plan has to know which of the two a Site is on.
+			- A remix copies no "Runtime settings, secrets, database records, and files" (same article, "Remix a Site"), so a copy made by remixing starts with no secrets and needs a fresh delivery.
+			- Whether a secret's value can be read back or exported is **unresolved**: no page read says either way. Treat the host as write-only.
+		- ### Claude artifacts
+			- An artifact runs no server code of its own, and its Content Security Policy makes "a `fetch`, XHR, or WebSocket call to your API" fail ([Claude Code artifacts](https://code.claude.com/docs/en/artifacts), "Page constraints"). **Documented.** A page therefore can't hold a secret: anything in it is readable by every viewer, and there is no server of its own to keep one.
+			- What an artifact offers instead uses the viewer's own account: connector calls go "through the viewing account's connected tools" and "The page never sees anyone's credentials" (same page, "How connector calls work for viewers"). A model call counts against the reader's own Claude use ([sitesync docs/security.md](https://github.com/codekiln/sitesync/blob/f1df4eb/docs/security.md), "Model cost").
+			- So every secret's answer for a Claude copy is `not-needed` (the viewer's account stands in) or `unsupported` with a reason.
+		- ### GitHub Pages and CI
+			- Pages serves files only, so a Pages copy takes no runtime secret.
+			- The CI that builds and deploys a self-hosted copy reads its deploy token from GitHub Actions secrets: organization, repository or environment level, "the secret at the lowest level takes precedence", at most 100 repository and 100 environment secrets, each "limited to 48 KB" ([Secrets reference](https://docs.github.com/en/actions/reference/security/secrets)). Values are sent "encrypted with LibSodium using the public key" from the API ([REST secrets](https://docs.github.com/en/rest/actions/secrets)), and the read endpoints list secrets "without revealing their encrypted value". **Documented.**
+			- An organization secret can be limited to selected repositories, which is how one organization's CI key reaches only that organization's site repositories (same pages).
+	- ## Worked examples
+		- ### A VAPID key for Web Push
+			- The application server keeps an ECDSA P-256 signing key pair, and a subscription created with its public key is restricted to it: a push service rejects a message when "the public key used to sign the JWT doesn't match" ([RFC 8292](https://www.rfc-editor.org/rfc/rfc8292), sections 2 and 4.2). "An application server that needs to replace its signing key needs to request the creation of a new subscription" (section 4.2). **Documented.**
+			- So the private key is a secret whose loss or rotation drops every subscriber until each device subscribes again. Its backup class is "losing it loses reach", and its rotation plan must include a page that resubscribes with the new public key.
+			- The public key is not secret; it goes in the build as `applicationServerKey` ([MDN PushManager.subscribe](https://developer.mozilla.org/en-US/docs/Web/API/PushManager/subscribe)).
+			- On iOS and iPadOS, push reaches a web app only after it is added to the Home Screen ([WebKit, Web Push for Web Apps on iOS and iPadOS](https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/), 2023).
+			- Per copy: Cloudflare `use`. ChatGPT Sites: **unresolved**, since no Sites page read mentions service workers or push. Claude artifact: `unsupported`, since the page has no server to sign from. GitHub Pages: `unsupported`.
+			- The one key pair should be shared by every copy that sends push, so a subscriber stays reachable when the sending copy changes. A copy that can't hold it marks push `portable: false`.
+		- ### Runtime settings and backing up app secrets
+			- Hosts don't give secrets back (Cloudflare, documented; Sites, unresolved), and a Sites remix copies none. The encrypted entries in git are the backup, and restoring a copy means delivering them again.
+			- Sites also "doesn't have a built-in way to back up your database records and uploaded files together" ([Creating and using ChatGPT Sites](https://help.openai.com/en/articles/20001339-creating-and-using-chatgpt-sites), "Review versions and saved data"); sitesync's `backup` covers rows and uploads ([docs/data-repository.md](https://github.com/codekiln/sitesync/blob/f1df4eb/docs/data-repository.md)). A full restore is sitesync's backup plus the lifecycle's secrets.
+			- Plain settings that are not secret stay out of the secret store, per [[My/Pref/Dev/Tool/Secrets/Do Not Store Non-Secrets in Secret Managers]].
+		- ### Who may deploy code that uses a secret
+			- On a Site, editors "can inspect the live database and publish code that uses the Site's secrets and storage" ([Creating and using ChatGPT Sites](https://help.openai.com/en/articles/20001339-creating-and-using-chatgpt-sites), "Give someone edit access"). **Documented.** Granting edit grants use of every secret, without any way to read it. The guide flags this before an editor is added.
+			- On Cloudflare, whoever holds the deploy token can ship code that reads every secret bound to the Worker. Keep the token in a GitHub environment so only the deploy job sees it, as the reconcile report recommends.
+			- On a Claude artifact, editors on Team and Enterprise can republish, and there is no secret to reach.
+			- An agent that delivers a secret should never see its value: `fnox exec` and the credential proxy in [[My/Pref/Dev/Tool/Secrets/fnox]], "How an agent uses a secret it shouldn't see", rank the options.
+		- ### Reader identity
+			- Cloudflare: [Cloudflare Access](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/) sends a signed `Cf-Access-Jwt-Assertion` header the Worker must validate. The Access application settings are configuration, not secrets; the signing keys are Cloudflare's. **Documented.**
+			- ChatGPT Sites: Sign in with ChatGPT; the reader's email arrives in a request header (`oai-authenticated-user-email`, read in a summary of [Data and connections](https://learn.chatgpt.com/codex/sites/data-and-connections), not verbatim). A private Site's bypass token is a secret to store and rotate.
+			- Claude artifact: the viewer's claude.ai account, with no secret on the page's side.
+			- Identity doesn't port: an email from Access, an email from ChatGPT and a Claude account are three namespaces. A site that keys rows by reader must say which one each copy uses.
+		- ### Storage
+			- Sites keep data in a database of up to 10 GB and files in storage ([Creating and using ChatGPT Sites](https://help.openai.com/en/articles/20001339-creating-and-using-chatgpt-sites), "Storage limits"), with no secret the owner manages.
+			- A self-hosted copy's [[Cloudflare/D1]] database exports with `wrangler d1 export` and restores to any minute within 7 days on the free plan or 30 on the paid plan ([D1 Time Travel](https://developers.cloudflare.com/d1/reference/time-travel/)). Its bindings are configuration, not secrets.
+			- An object store such as B2 needs a key scoped to one bucket with no right to delete, as sitesync's media store guide sets out ([docs/media-store.md](https://github.com/codekiln/sitesync/blob/f1df4eb/docs/media-store.md), step 3). That key is a lifecycle secret whose consumer is a local launcher, not a host.
+	- ## What can't port
+		- A secret on a host with no server code (Claude artifacts, GitHub Pages).
+		- Setting a Site secret from a script: no documented interface, so it needs the owner's agent session.
+		- Reading a value back from a host, for backup or audit.
+		- Reader identity across hosts.
+		- Revoking a former recipient's access to old ciphertext without rotating the value.
+	- ## How it fits the other ideas
+		- [[AI/Coding/Idea/26/12/Declare-a-Scheduled-Agent-Job-Once-and-Run-It-on-Any-Provider]]: rotation reminders, the check that every copy has each secret, and the hand-off of a Site delivery to an agent are scheduled jobs, with the same one-run-per-occurrence claim.
+		- [[AI/Coding/Idea/26/12/A-Thin-Cross-Harness-Layer-Over-the-Terminal-Fleet]]: an agent that delivers secrets is a worker whose harness must keep values out of its transcript, and the manager hands it the work order without the value.
+		- [[ChatGPT/Sites/Report/26/12/Reconcile-Git-Merges-With-Deployed-Sites-and-Artifacts]]: a secret change becomes one more difference the reconciler's `plan` can report, by name and fingerprint, never by value.
+	- ## Open questions
+		- Should the lifecycle be a sitesync adapter step, or a tool of its own that sitesync calls? The second serves sites that don't use sitesync; the first adds nothing new to install.
+		- What fingerprint can show a host holds the right value without revealing it, when hosts don't give values back? A marker variable set beside each secret, the way sitesync's ChatGPT adapter marks a published version, is one candidate.
+		- Can a ChatGPT Site register a service worker and send Web Push? No Sites page read says.
+	- ## Sources read 2026-12-28
+		- sitesync at `f1df4eb`: [docs/security.md](https://github.com/codekiln/sitesync/blob/f1df4eb/docs/security.md), [docs/media-store.md](https://github.com/codekiln/sitesync/blob/f1df4eb/docs/media-store.md), [docs/abilities.md](https://github.com/codekiln/sitesync/blob/f1df4eb/docs/abilities.md), [docs/data-repository.md](https://github.com/codekiln/sitesync/blob/f1df4eb/docs/data-repository.md), [#50 Host abilities in the manifest](https://github.com/codekiln/sitesync/issues/50), [#182 Keep a site's data in a separate repository](https://github.com/codekiln/sitesync/issues/182).
+		- Secrets at rest: [fnox age provider](https://fnox.jdx.dev/providers/age), [What is fnox](https://fnox.jdx.dev/guide/what-is-fnox), [age README](https://github.com/FiloSottile/age), [age format spec](https://github.com/C2SP/C2SP/blob/main/age.md), [age-plugin-yubikey](https://github.com/str4d/age-plugin-yubikey), [sops README](https://github.com/getsops/sops).
+		- Hosts: [Workers secrets](https://developers.cloudflare.com/workers/configuration/secrets/), [Secrets Store](https://developers.cloudflare.com/secrets-store/), [D1 Time Travel](https://developers.cloudflare.com/d1/reference/time-travel/), [D1 import and export](https://developers.cloudflare.com/d1/best-practices/import-export-data/), [Access JWT validation](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/), [Creating and using ChatGPT Sites](https://help.openai.com/en/articles/20001339-creating-and-using-chatgpt-sites), [Managing a site](https://learn.chatgpt.com/docs/sites/managing-a-site), [Data and connections](https://learn.chatgpt.com/codex/sites/data-and-connections), [Claude Code artifacts](https://code.claude.com/docs/en/artifacts), [GitHub Actions secrets reference](https://docs.github.com/en/actions/reference/security/secrets), [REST secrets](https://docs.github.com/en/rest/actions/secrets).
+		- Web Push: [RFC 8292](https://www.rfc-editor.org/rfc/rfc8292), [MDN PushManager.subscribe](https://developer.mozilla.org/en-US/docs/Web/API/PushManager/subscribe), [WebKit, Web Push for Web Apps on iOS and iPadOS](https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/).
+	- `-- AI(harness="Claude Code", model="claude-opus-5-5")`
