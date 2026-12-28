@@ -1,5 +1,5 @@
 logseq-entity:: [[Logseq/Entity/Diataxis/How To]]
-see-also:: [[Codex/Plugin]], [[Claude/Code/Plugin/Skills-Directory Plugin]]
+see-also:: [[Codex/Plugin]], [[Claude/Code/Plugin/Skills-Directory Plugin]], [[ChatGPT/Sites/Explanation/Per-User-AI-Access-to-a-Shared-Site-Through-MCP]]
 - # How To Develop and Share a Team Plugin for ChatGPT and Claude
 	- ## Overview
 		- Develop and test the plugin against editable files on the author's computer before publishing or sharing a release. This local edit-and-test cycle is an expected authoring step in both Claude and ChatGPT/Codex.
