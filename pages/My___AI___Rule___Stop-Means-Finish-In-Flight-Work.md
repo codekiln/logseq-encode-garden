@@ -1,6 +1,6 @@
 see-also:: [[My/AI/Rule/Managers-Hand-Work-to-Workers]], [[My/AI/Rule/Main-Manager-Wakes-the-Fleet]], [[My/AI/Rule/Dev/Workflow/Knowledge-Garden-Change-End-to-End]], [[My/AI/Agent/Fleet]]
 
-- When I ask agents to stop, for the night, while I'm away, before the laptop suspends or before a usage limit runs out, every piece of work that has started is brought to a merged or saved state first. Only work still queued and unstarted waits for later.
+- When I ask agents to stop, for the night, while I'm away, before the computer suspends or before a usage limit runs out, every piece of work that has started is brought to a merged or saved state first. Only work still queued and unstarted waits for later.
 - A started pull request is harder for me to remember than for an agent to finish. Work left half-written overnight comes back to me as a chore: a branch to find, a worker's context to rebuild, a change to reread.
 - [[My Note]] [[2026-12-21 Mon]], relayed by garden-manager from the memory-hill-climb worker's pane: "stop for the night" means finish the in-flight pull requests to merge, not leave them unwritten.
 - # What counts as started

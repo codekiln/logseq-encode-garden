@@ -16,7 +16,7 @@ see-also:: [[My/AI/Agent/Fleet]], [[My/AI/Agent/Fleet/Bed Down]], [[My/Dotfiles/
 			- a worker in the middle of a turn
 			- work not yet saved where the next session can reach it, such as uncommitted changes in a worktree or a handoff not yet written
 	- ## One declaration per machine
-		- [[My/Dotfiles/Scheduled-Jobs]] is the model: one declaration in the dotfiles lists every scheduled job, says which machines run it and why a platform is left out, and a generated garden page lists the result. The fleet inventory would work the same way. One file declares, for each machine (the Omarchy laptop, the personal Macs and the work Mac), its tmux sessions in priority order, the manager and harness of each session's window 0, and the standing windows a session opens with.
+		- [[My/Dotfiles/Scheduled-Jobs]] is the model: one declaration in the dotfiles lists every scheduled job, says which machines run it and why a platform is left out, and a generated garden page lists the result. The fleet inventory would work the same way. One file declares, for each machine (the Omarchy desktop, the personal Macs and the work Mac), its tmux sessions in priority order, the manager and harness of each session's window 0, and the standing windows a session opens with.
 		- The dotfiles already declare part of this. `chezmoi/.chezmoidata/agents.toml` names `main_session`, the session whose window 0 holds the machine's main manager, per [[My/AI/Rule/Main-Manager-Wakes-the-Fleet]], and each machine overrides it in `~/.config/dotfiles/machine.toml`.
 		- Workers are not in the inventory. A worker's window exists while its job does; the manager restarts the ones still running after reading its handoff.
 	- ## What the dotfiles do today
