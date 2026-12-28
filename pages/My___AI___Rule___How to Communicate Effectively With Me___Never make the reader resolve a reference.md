@@ -16,4 +16,4 @@ see-also:: [[My/Pref/Writing/Be specific and explicit]]
 	- > `check-pr-bar`, installed beside it, decides whether a pull request needs codekiln's decision: it does when it deletes or changes a test case in `test/check-pr-ready.sh` or removes a requirement from `.github/pr-ready.json`.
 	- *Beside it* is the script the page is about. *It does* is the pull request, and *when it deletes* is the pull request again, though the nearest noun is `check-pr-bar`.
 	- Rewritten, naming each thing where it is used:
-		- > `check-pr-bar` is installed beside `check-pr-ready`. It lists what a pull request changes in my standard for a ready pull request. When a pull request deletes or changes one of those rules, the pull request comes to me on a Decision page.
+		- > `check-pr-bar` is installed beside `check-pr-ready`. It lists the rules of my standard for a ready pull request that a pull request deletes or changes. When it finds one, I decide whether the pull request can merge.
