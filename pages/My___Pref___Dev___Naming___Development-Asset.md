@@ -1,6 +1,7 @@
-see-also:: [[My/Principle/Referential-Transparency]], [[My/Pref/Dev/Naming/Development-Asset/Discussion]]
+see-also:: [[My/Principle/Referential-Transparency]], [[My/Pref/Dev/Naming/Development-Asset/Discussion]], [[My/Pref/Naming/Choose-Rare-Words]]
 
 - One naming standard covers every development asset that I or my agents create for a piece of work: the AI session name in [[Claude Code]] or [[Codex/CLI]], the [[tmux/session]] and [[tmux/Window]] names, the git branch, the [[git/worktree]] directory, and the Logseq page about the work when there is one.
+- A tool, task, skill or page that lasts past one piece of work is named after a word that is rare across my repositories, per [[My/Pref/Naming/Choose-Rare-Words]].
 - # The shape
 	- `<id>-<slug>`: an id that names the work item, then a short kebab-case slug that says what the work is about.
 		- Work with no tracked item takes the slug alone, such as `tend-dotfiles`.
