@@ -10,3 +10,9 @@
 		- After:
 			- > I found that my agents were telling me to review MRs that were insufficiently mature; they lacked a title that meets my standards, had merge conflicts or CI failures, had unresolved PR comments, etc.
 			- > As a result, now my dotfiles install a script into `~/.local/bin/check-pr-ready` that validates whether a pull request meets certain rules. It exits 0 only when all pass, and otherwise prints a to-do list.
+- # Tell events in the order they happened
+	- When a page tells what happened, tell the events in order: what was there before, what happened, and what came of it. State the general point after the events, once the reader has seen them, never before.
+	- An opening that states the general rule, then the effect, then the cause makes the reader hold the rule and the effect until the cause arrives, and only then put them in order.
+	- [[Example]] [[2026-12-28 Mon]], on a Decision page about [[check-pr-ready]]:
+		- > A pull request that branched before a fix landed on `main` still holds the code the fix replaced. Both kills came from a pull request that branched before codekiln/dotfiles#1071 landed. That pull request's copy of test/tmux-scope-memoryhigh-pressure.sh … killed a real process …
+		- I said: "who do you think I am, christopher nolan? paint a chronological picture of a situation".
