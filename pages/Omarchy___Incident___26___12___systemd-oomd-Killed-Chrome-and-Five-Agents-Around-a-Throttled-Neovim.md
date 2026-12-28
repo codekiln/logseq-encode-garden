@@ -1,6 +1,6 @@
 see-also:: [[Omarchy/Log/26/12/21-Mon]], [[tmux/Log/26/12/21-Mon]], [[Omarchy/Incident/26/12/systemd-oomd-Killed-Idle-Managers-Before-the-Growing-Worker]], [[Omarchy/Incident/26/12/systemd-oomd-Killed-tmux-and-the-Restart-Changed-Its-Theme]], [[systemd/oomd]], [[nvim]]
 
-- [[2026-12-21 Mon]] After the laptop resumed from suspend, [[systemd/oomd]] killed Google Chrome twice and five agent scopes while about 15 GB of RAM was free. This is the third out-of-memory incident in three days, after [[Omarchy/Incident/26/12/systemd-oomd-Killed-tmux-and-the-Restart-Changed-Its-Theme]] and [[Omarchy/Incident/26/12/systemd-oomd-Killed-Idle-Managers-Before-the-Growing-Worker]].
+- [[2026-12-21 Mon]] After the computer resumed from suspend, [[systemd/oomd]] killed Google Chrome twice and five agent scopes while about 15 GB of RAM was free. This is the third out-of-memory incident in three days, after [[Omarchy/Incident/26/12/systemd-oomd-Killed-tmux-and-the-Restart-Changed-Its-Theme]] and [[Omarchy/Incident/26/12/systemd-oomd-Killed-Idle-Managers-Before-the-Growing-Worker]].
 	- The machine suspends to RAM, and its swap is on zram, compressed swap held in RAM.
 	- The earlier two incidents were kills for swap use. This one was a kill for memory pressure: oomd acted because programs were stalled waiting on memory, not because memory had run out.
 - # The causal chain
@@ -14,7 +14,7 @@ see-also:: [[Omarchy/Log/26/12/21-Mon]], [[tmux/Log/26/12/21-Mon]], [[Omarchy/In
 	- On Linux with [[systemd]], every app runs in its own cgroup, and each cgroup can carry its own limits. `MemoryHigh` doesn't kill anything; it throttles the one cgroup that passes it.
 	- oomd decides by pressure across a whole slice, so one throttled scope raises the pressure figure for every app in the slice, and the kill falls on whichever scope oomd is allowed to pick.
 	- macOS has no per-app memory limit a user sets. The same leak there would have grown into compressed memory and swap, and the system would step in only when the whole machine ran short.
-	- On this laptop only scopes that agents launch carry a cap. A Neovim I start by hand isn't capped, and neither is Chrome. The held Neovim was capped only because an agent's task had restarted it in a capped scope.
+	- On this computer only scopes that agents launch carry a cap. A Neovim I start by hand isn't capped, and neither is Chrome. The held Neovim was capped only because an agent's task had restarted it in a capped scope.
 - # Testing each fix against the next incident
 	- Every memory fix since 2026-12-19 rested on a guess about why oomd fired, and one of them caused this incident. So the fixes now go through a loop: write each guess down as a hypothesis that could be proved wrong, collect evidence automatically, and score the hypotheses each time new evidence arrives. Work that survives scoring stays; work that doesn't is undone.
 	- The register holds 17 hypotheses: 7 supported by evidence so far, 5 still open, and 5 refuted. Each one states a prediction, what the next capture or the daily numbers should show if it is true. It lives in my private garden because it records machine details.

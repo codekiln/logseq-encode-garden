@@ -3,7 +3,7 @@ date:: [[2026-12-21 Mon]]
 week:: 2026-W52
 
 - ## Situation
-	- codekiln's dotfiles hold about 170 shell tests under `test/`, and agents write most of them. A pre-commit hook runs each test when a file it covers changes, so a broken setup is caught before it reaches codekiln's Mac or their Omarchy laptop, which runs Linux.
+	- codekiln's dotfiles hold about 170 shell tests under `test/`, and agents write most of them. A pre-commit hook runs each test when a file it covers changes, so a broken setup is caught before it reaches codekiln's Mac or their Omarchy desktop, which runs Linux.
 	- Many tests fake a fresh user by setting `HOME` or an `XDG_*_HOME` variable, such as `XDG_CONFIG_HOME`, to a throwaway sandbox folder, then run the real tools against it.
 - ## Complication
 	- On 2026-12-21, [codekiln/dotfiles#905 every test under test/ runs from the pre-commit hook or waits on a tracked list](https://github.com/codekiln/dotfiles/pull/905) showed that 22 tests ran in no hook and failed on `main` with nobody noticing. While fixing them, eight more that the hook did run turned out to fail on the Mac.
