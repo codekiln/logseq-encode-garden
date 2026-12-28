@@ -1,6 +1,6 @@
 logseq-entity:: [[Logseq/Entity/Decision/Human]]
 status:: open
-datetime-last-updated-by-ai:: 2026-12-28 13:52 EST
+datetime-last-updated-by-ai:: 2026-12-28 14:01 EST
 asked-by:: `ghi-1140-pr-ready-stale-head`, for `dot-manager`
 requesting-agent-signature:: `AI(harness="Claude Code", model="claude-opus-5-5", search="Run-the-Local-Gate-on-What-Would-Land")`
 date:: [[2026-12-28 Mon]]
@@ -16,6 +16,7 @@ see-also:: [[check-pr-ready]], [[My/AI/Rule/Bring-Me-Only-What-I-Can-Act-On]], [
 		- Today the check runs that gate in a scratch worktree checked out at the pull request's head, as it stands.
 	- ## Complication
 		- A head that branched before a fix on `main` still holds the code the fix replaced. Both kills came from a head older than [codekiln/dotfiles#1071 · run live-kill tests through memtest](https://github.com/codekiln/dotfiles/pull/1071): its copy of `test/tmux-scope-memoryhigh-pressure.sh` killed a real process outside `test/lib/memtest.sh`. [codekiln/dotfiles#1140 · check-pr-ready runs its gate on a stale head](https://github.com/codekiln/dotfiles/issues/1140) names the class: a check of a pull request runs code its base branch has already replaced.
+		- `check-pr-ready` on the pull request lists one more item besides the bar: its gate fails one job, `agent-trust`, the Cursor trust test that fails on every pull request until [codekiln/dotfiles#1139 · Cursor trust test fails on every PR](https://github.com/codekiln/dotfiles/issues/1139) is fixed. A worker is fixing it. The pull request merges only after that fix lands, is merged in, and the gate passes, so `merge` waives nothing.
 		- Any fix changes the readiness bar of [[My/AI/Rule/Bring-Me-Only-What-I-Can-Act-On]], and that rule says a change to the bar reaches codekiln only as a Human Decision. So the pull request that carries the fix never prints READY and merges only on codekiln's go.
 	- ## Question
 		- May [codekiln/dotfiles#1143 · run the local gate on the head merged into its base's tip](https://github.com/codekiln/dotfiles/pull/1143) merge, so the gate always runs on what a merge would land?
