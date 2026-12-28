@@ -1,5 +1,5 @@
 tags:: [[Diataxis/Reference]], [[rulesync]], [[Claude Code]], [[Codex/CLI]], [[CursorAI/CLI]], [[GitHub/CoPilot/CLI]]
-see-also:: [[rulesync/Decision/How-Far-a-Repo-May-Pre-Authorize-Itself]], [[Claude/Code/Settings]]
+see-also:: [[rulesync/Decision/How-Far-a-Repo-May-Pre-Authorize-Itself]], [[Claude/Code/Settings]], [[AI/Coding/Idea/26/12/A-Thin-Cross-Harness-Layer-Over-the-Terminal-Fleet]]
 date:: [[2026-12-27 Sun]]
 
 - # Review and Merge Policy Across Harnesses Reference

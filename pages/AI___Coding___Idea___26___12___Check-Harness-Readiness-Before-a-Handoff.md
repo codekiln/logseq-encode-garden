@@ -1,5 +1,5 @@
 date-created:: [[2026-12-18 Fri]]
-see-also:: [[My/Principle/Own-the-System-Around-the-Models]], [[My/AI/Improvement/26/12/18-Switch-a-Worker-Between-Harnesses]]
+see-also:: [[My/Principle/Own-the-System-Around-the-Models]], [[My/AI/Improvement/26/12/18-Switch-a-Worker-Between-Harnesses]], [[AI/Coding/Idea/26/12/A-Thin-Cross-Harness-Layer-Over-the-Terminal-Fleet]]
 
 - # Check Harness Readiness Before a Handoff
 	- Before moving work to another agent, check whether the destination can finish the actions still due. Keep the intended outcome, the work already done and the pending action in a portable handoff. This extends [[My/AI/Improvement/26/12/18-Switch-a-Worker-Between-Harnesses]], which preserves the work file and gives the successor access to prior context. [[My/Principle/Own-the-System-Around-the-Models]] supplies the test for the design: a model or harness swap should cost less attention while preserving the outcome.
