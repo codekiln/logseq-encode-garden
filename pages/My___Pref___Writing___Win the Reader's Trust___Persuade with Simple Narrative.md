@@ -3,7 +3,7 @@
 	- A page about something I built, chose or set up opens with the story of why: who had the problem, what went wrong, and what I did about it. What the thing is and how it works come after, once the reader knows what it is for.
 	- Tell what went wrong as the reader would have seen it, per [[My/Pref/Writing/Be specific and explicit]], so they recognize the problem as their own.
 	- Connect the problem to what I did with a word that shows cause, such as "As a result, …".
-	- A definition as the first line, "X is a Y that does Z", gives the reader facts before the reader knows why they matter.
+	- A definition as the first line, "X is a Y that does Z", puts facts in front of the reader before the reader knows why they matter.
 	- [[Example]] [[2026-12-28 Mon]]: agents opened [[check-pr-ready]] with a definition. I rewrote it as the story, and said: "I revised these heavily to meet my rhetoric."
 		- Before:
 			- > A command in codekiln's chezmoi dotfiles, installed as `~/.local/bin/check-pr-ready`, that says whether a pull request is ready to bring to codekiln: its checks, conversation, mergeability and title conventions. It exits 0 only when all pass, and otherwise prints a to-do list.
