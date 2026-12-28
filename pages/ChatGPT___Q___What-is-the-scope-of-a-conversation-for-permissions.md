@@ -1,0 +1,11 @@
+logseq-entity:: [[Logseq/Entity/Question]]
+
+- # What is the scope of a conversation in [[ChatGPT]] when it comes to permissions?
+	- Asked [[2026-12-23 Wed]]. A GitHub workflow can require separate confirmations for creating a branch, updating a file, and opening a pull request.
+	- What defines a conversation for a permission granted in it? Is it the continuing Dot conversation, an individual task, a single turn, a delegated thread, or the connected account? Does it survive changing devices, starting another task, or a scheduled continuation?
+	- ## [[AI Answer]]
+		- [[Answer/Official]] from [Managing app permissions in ChatGPT](https://help.openai.com/en/articles/20001495-managing-app-permissions-in-chatgpt): action approval and persistent connected-app permissions are distinct. A one-time approval covers the action being requested. Where available, saved permissions may allow subsequent actions for the connected account, subject to provider, workspace, and safety restrictions. They do not themselves connect an account or grant new provider access.
+		- [Control your dot](https://learn.chatgpt.com/docs/dots/controls) distinguishes custom rules governing actions from plugin permissions. [Connect computers and apps to your dot](https://learn.chatgpt.com/docs/dots/computers-and-apps) distinguishes the persistent computer connection from messaging channels and task-specific access.
+		- The exact meaning and lifetime of a conversation-scoped approval across Dot messages, delegated work, scheduled continuations, and different ChatGPT clients remain open questions. The cited documentation describes account/app and single-action permissions, but does not establish all those boundaries. Do not infer ongoing authorization from the fact that one action succeeded.
+		- A useful controlled test would compare two benign actions in one task, a later request in the same Dot chat, a separate task or conversation, a scheduled continuation, and a different device, holding the account/app and operation constant. Record which approval choices are actually offered and which require fresh confirmation. No permissions need to be broadened to perform that comparison.
+		- -- AI(harness="ChatGPT dot", thread="ChatGPT conversation permission scope")

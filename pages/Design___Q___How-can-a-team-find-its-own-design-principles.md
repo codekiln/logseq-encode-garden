@@ -1,0 +1,27 @@
+logseq-entity:: [[Logseq/Entity/Question]]
+
+- # How can a team find its own design principles?
+	- A team wants a design guide: instructions that whoever builds a screen follows, so that the result looks and behaves the way the team wants. Writing that guide means settling X, Y and Z.
+		- **X** is the set of instructions a builder needs to make software that has the qualities in Y and few of the qualities in Z.
+		- **Y** is the set of qualities the organization wants its software and websites to maximize.
+		- **Z** is the set of qualities it wants them to minimize.
+	- X is quick to write once Y and Z are settled, and a ready-made X is on offer before they are. A vendor's design system, a popular public style guide, or a tool's defaults can each supply one; for a team that builds with AI engines, the engine's own habits are one more. A team that takes one has adopted someone else's Y and Z without discussing them, and every screen built after that looks more like everyone else's.
+	- The thought problem is how a team can arrive at its own X, Y and Z, together, before a ready-made set decides for it.
+	- ## [[AI Answer]]
+		- **Short answer:** play a chain of cooperative games in which each game's output feeds the next, and the last game produces the team's guide. [[Design/Game/Find-Our-Own-Design-Principles]] lays out the chain.
+		- ### What the episode says about it
+			- [[Freakonomics-Radio/Pod/Series/We-Are-All-Gamers-Now/3/26/11-Whose-Game-Are-You-Playing]] is about this risk in life outside work, and several of its highlights carry over to a team's design rules.
+			- A design guide from outside the team works like an institution's metric. It was fixed somewhere else for someone else's purpose, and it travels well because it ignores local context. Adopting it means playing that team's game. ((a6236b02-406e-4ecd-a777-53638e7e727e))
+			- Nguyen's name for adopting a measure as your own value is value capture. A team can stop asking what it values and start grading its screens against the imported rules. ((94f72ad4-bccd-42ba-91e9-228f9002c74f))
+			- Players can change a game's scoring when it stops serving them. A team's guide should stay that easy for the team to change. ((373d3b69-d5d2-42ab-bf87-2dc693762861))
+			- A rule that is easy to check, such as a contrast ratio or a spacing scale, can crowd out a quality that is hard to check, such as whether a page respects the reader's attention. Y needs both kinds, and Z can name what the easy checks leave out. ((648cabc4-bac7-4cf5-88e1-fef2e66d18e6)) ((0933182b-0758-414c-982c-a53769b507ec))
+			- Time spent watching made a poor measure of art. A Y card written as "time on page" would reward the wrong screens in the same way. ((0d41b5dc-37cb-4ae0-8566-2b660145d141))
+			- Artists get the most from AI when they point it at an odd purpose of their own. The design guide is where a team writes down its own purpose. ((79488133-1d9e-4bc2-a254-a8823beb7aab))
+			- Nguyen calls games toy governments: rules designed to make action interesting. A design guide is a small government for everything the team builds, and the team gets to write its rules. ((9807bd4b-7cfe-475c-b958-ff92e833c832))
+			- Rewards rarely make people care; a party game cannot award points for relaxing. A team told to adopt principles will comply without owning them, so the process has to make taking part voluntary and interesting. ((149f0742-5df2-4983-83f4-28e47e996b0e))
+			- Nguyen gave his book two endings so the reader chooses. A facilitator who hands a team finished principles makes the choice for it. ((913c1575-6351-4e78-80f8-6ff591fdca08))
+		- ### The games
+			- The team gathers screens it wants more and less of in [[Design/Game/Find-Our-Own-Design-Principles/Bring-Examples]], names Y and Z from them in [[Design/Game/Find-Our-Own-Design-Principles/Name-the-Qualities]], and traces where each card came from in [[Design/Game/Find-Our-Own-Design-Principles/Whose-Game-Is-It]]. It ranks Y and records how conflicts resolve in [[Design/Game/Find-Our-Own-Design-Principles/Pick-a-Side]], writes X as the draft guide in [[Design/Game/Find-Our-Own-Design-Principles/Write-the-Rules]], and checks the guide against no guide and an outside guide in [[Design/Game/Find-Our-Own-Design-Principles/Blind-Test]].
+			- Everyone writes alone before anyone speaks, and every card points at a screen the team can see. Both rules keep the first idea spoken, a senior voice, or a ready-made suggestion from setting the team's taste before everyone has been heard.
+		- **Research in progress:** [Claude research chat: how teams have built design plugins for AI engines and arrived at their principles](https://claude.ai/chat/0d78465c-28e1-4571-8d08-47bc6253b479), started 2026-12-07. Its findings are not yet on this page.
+	- [[Design/Q/key-questions-to-answer-before-starting-project]] is the adjacent question. This page is about a team settling the qualities it wants in everything it builds; that page is about one person deciding whether one project gets built.

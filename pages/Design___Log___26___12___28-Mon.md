@@ -1,0 +1,6 @@
+- [[2026-12-28 Mon]] Secrets for a site published to several hosts
+	- A site that sitesync publishes to a self-hosted Cloudflare Worker, a ChatGPT Site and a Claude artifact needs secrets on some copies and can hold none on others. The design keeps a general secrets lifecycle, usable by any GitHub organization, apart from any organization's own encrypted values, and stores values with fnox and age rather than a proprietary vault.
+	- Each secret is declared once, by name and purpose, with an answer per copy: use it, doesn't need it, or can't hold it, with the reason. A feature only one host offers, such as Web Push from a copy with server code, may be chosen knowingly and is marked as not portable.
+	- The worked examples are a VAPID signing key, backing up runtime settings and app secrets, who may deploy code that uses a secret, reader identity, and storage.
+	- Design: [[AI/Coding/Idea/26/12/Declare-a-Sites-Secrets-Once-and-Carry-Them-to-Any-Host]].
+	- Companions from the same day: [[AI/Coding/Idea/26/12/Declare-a-Scheduled-Agent-Job-Once-and-Run-It-on-Any-Provider]] runs the rotation and presence checks as scheduled jobs, and [[AI/Coding/Idea/26/12/A-Thin-Cross-Harness-Layer-Over-the-Terminal-Fleet]] covers the worker that delivers a secret without seeing it.

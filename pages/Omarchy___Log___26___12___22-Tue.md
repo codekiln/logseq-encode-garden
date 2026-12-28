@@ -1,6 +1,13 @@
 - # [[2026-12-22 Tue]] Omarchy log
 	- At 13:54:03 the kernel ended a test program at its scope's 128 MB hard ceiling, 44 ms after it started. The program came from a dotfiles test run, and the kill set off a memory capture. No real box was ended, and oomd ended nothing. When it was captured, the machine had 19.8 of 31.2 GiB available, swap was at 1.5 of 8 GiB and `/tmp` held 0.7 GB. `app.slice` and `fleet.slice` both read 0.00% memory pressure, while the whole machine read 13.9% from the test's throwaway slices.
 	- At 14:03:15 the same test ran again in a second dotfiles check run, and the kernel ended its program at the same 128 MB hard ceiling, 46 ms after it started. That set off a second capture. Again no real box was ended, and oomd ended nothing. The machine had 18.8 of 31.2 GiB available, swap was at 1.5 of 8 GiB and `/tmp` held 0.7 GB. `app.slice` and `fleet.slice` both read 0.00% memory pressure, and the whole machine read 14.0%. At 14:00, three minutes before, the lsg update had restarted 8 Neovims.
+	- At 14:11:55 the same test ran in a third dotfiles check run, and the kernel ended its program at the same 128 MB hard ceiling, 42 ms after it started. That set off a third capture. Again no real box was ended, and oomd ended nothing. The machine had 18.7 of 31.2 GiB available, swap was at 1.5 of 8 GiB and `/tmp` held 0.7 GB. `app.slice` and `fleet.slice` both read 0.00% memory pressure, and the whole machine read 13.9%. At 14:05 the capture listener itself exited with an error and was restarted by systemd, its 8th restart.
+	- At 14:22:05 the same test ran a fourth time, now in a worker's own checks rather than a check run, and the kernel ended its program at the same 128 MB hard ceiling, 48 ms after it started. The restarted capture listener caught it and set off a fourth capture. Again no real box was ended, and oomd ended nothing. The machine had 17.8 of 31.2 GiB available, swap was at 1.5 of 8 GiB and `/tmp` held 0.7 GB. `app.slice` and `fleet.slice` both read 0.00% memory pressure, and the whole machine read 11.9%.
+	- At 14:32:21 the same test ran a fifth time, again in the same worker's checks, and the kernel ended its program at the same 128 MB hard ceiling, 44 ms after it started. That set off a fifth capture, the fifth from this test in 38 minutes. Again no real box was ended, and oomd ended nothing. The machine had 19.7 of 31.2 GiB available, swap was at 1.5 of 8 GiB and `/tmp` held 0.7 GB. `app.slice` and `fleet.slice` both read 0.00% memory pressure, and the whole machine read 8.7%. The capture listener, restarted at 14:05, caught it without another restart.
+	- At 14:40:41 the same test ran a sixth time, again in the same worker's checks, and the kernel ended its program at the same 128 MB hard ceiling, 47 ms after it started. That set off a sixth capture, the sixth from this test in 47 minutes. Again no real box was ended, and oomd ended nothing. The machine had 19.7 of 31.2 GiB available, swap was at 1.5 of 8 GiB and `/tmp` held 0.7 GB. `app.slice` and `fleet.slice` both read 0.00% memory pressure, and the whole machine read 10.5%. At 14:35 the capture listener exited with an error again, exactly 30 minutes after its 14:05 restart, and systemd restarted it at 14:35:30, its 9th restart.
+	- At 14:49:10 the same test ran a seventh time, again in the same worker's checks, and the kernel ended its program at the same 128 MB hard ceiling, 43 ms after it started. That set off a seventh capture, the seventh from this test in 55 minutes. Again no real box was ended, and oomd ended nothing. The machine had 19.6 of 31.2 GiB available, swap was at 1.5 of 8 GiB and `/tmp` held 0.7 GB. `app.slice` and `fleet.slice` both read 0.00% memory pressure, and the whole machine read 12.2%. The capture listener, restarted at 14:35:30, caught it without another restart. The scoring run for the 14:40 capture peaked at 641 MB.
+	- At 14:58:15 the same test ran an eighth time, now in a check-pr-ready run rather than the worker's own checks, and the kernel ended its program at the same 128 MB hard ceiling, 44 ms after it started. That set off an eighth capture, the eighth from this test in 64 minutes. Again no real box was ended, and oomd ended nothing. The machine had 19.6 of 31.2 GiB available, swap was at 1.5 of 8 GiB and `/tmp` held 0.7 GB. `app.slice` and `fleet.slice` both read 0.00% memory pressure, and the whole machine read 13.1%. The capture listener, restarted at 14:35:30, caught it without another restart. The scoring run for the 14:49 capture took 3 min 47 s and peaked at 642 MB.
+	- At 20:32:02 the same test ran a ninth time, in another check-pr-ready run, and the kernel ended its program at the same 128 MB hard ceiling, 47 ms after it started. Its scope sat in a throwaway slice of its own, outside `app.slice`. That set off a ninth capture. Again no real box was ended, and oomd ended nothing. The machine had 19.8 of 31.2 GiB available, swap was at 1.8 of 8 GiB and `/tmp` held 0.5 GB. `app.slice` and `fleet.slice` both read 0.00% memory pressure, and the whole machine read 13.7%. At 20:23:20 the capture listener was stopped and started again during a systemd reload. At 20:25:00, 1 min 40 s later, it exited with an error, and systemd restarted it at 20:25:30. The restarted listener caught this kill.
 	- ## Hypotheses
 		- Scored against the register at [[Omarchy/Hypothesis]] from the 13:54 capture. No status changed.
 		- [[Omarchy/Hypothesis/A-Neovim-Held-at-Press-ENTER-Grows]]: supported. All 13 fleet Neovims answered the watchdog's 13:50 check, none was held, and the largest was 94 MB.
@@ -39,7 +46,149 @@
 			- [[Omarchy/Hypothesis/No-Backstop-Fires-in-a-Week]]: not tested. The kill was the test reaching its limit on purpose.
 			- [[Omarchy/Hypothesis/An-Idle-Fleet-of-12-Stays-Under-3-GB]]: not tested. The agents were working, and the capture gives Pss only for the 15 largest processes, not a fleet total.
 			- [[Omarchy/Hypothesis/A-Fleet-Slice-Keeps-oomd-Off-Chrome-and-Terminals]]: not tested. There was no oomd kill. `fleet.slice` held 16 agent and Neovim scopes. The tmux server, four agents and two Neovims were still in `app.slice`.
+		- ### From the 14:11 capture
+			- Scored against the register from the 14:11 capture, the same test in a third check run. No status changed.
+			- [[Omarchy/Hypothesis/A-Neovim-Held-at-Press-ENTER-Grows]]: supported. No Neovim was recorded as held, every Neovim the watchdog checked at 14:10 answered, and the largest was 94 MB.
+			- [[Omarchy/Hypothesis/A-Messages-UI-Attached-at-Press-ENTER-Spins-Neovim-0-13]]: not tested. No Neovim was held for a UI to attach to.
+			- [[Omarchy/Hypothesis/A-Long-Startup-Notice-Holds-a-Restarted-Neovim]]: supported. All 8 Neovims the lsg update restarted between 14:00:03 and 14:00:45 answered the watchdog's 14:10 check and none was held. These are the first real restarts checked since PRs 857 and 858.
+			- [[Omarchy/Hypothesis/A-Failed-Restart-Goes-Unnoticed]]: not tested. The restarts were at most 12 minutes old, still inside the 15-minute window the claim names.
+			- [[Omarchy/Hypothesis/What-Makes-a-Held-Prompt-Grow]]: not tested. No Neovim was held.
+			- [[Omarchy/Hypothesis/No-Neovim-Waits-at-a-Prompt-Over-10-Minutes]]: not tested. One capture doesn't give the day's longest hold.
+			- [[Omarchy/Hypothesis/MemoryHigh-Throttling-Spills-Pressure-Into-app-slice]]: not tested. It wasn't a pressure kill, and `app.slice` read 0.00%. Two test scopes under `app.slice` still kept a soft ceiling below the hard one (1 GB under 2 GB, and 3 GB under 4 GB).
+			- [[Omarchy/Hypothesis/MemoryMax-Ends-a-Runaway-Inside-Its-Own-Box]]: not tested. The kernel ended the program inside its own scope at the 128 MB ceiling, with no swap, and oomd ended nothing. But the runaway was the test's, not a real box's.
+			- [[Omarchy/Hypothesis/Tests-in-tmp-Fill-RAM]]: supported. `/tmp` held 0.7 GB, under the 2 GB limit.
+			- [[Omarchy/Hypothesis/Tmux-Server-in-a-Terminal-Scope-Dies-With-It]]: not tested. There was no oomd kill.
+			- [[Omarchy/Hypothesis/oomd-Ends-the-Most-Swapped-Box-First]]: not tested. There was no oomd kill.
+			- [[Omarchy/Hypothesis/avoid-Keeps-Managers-Alive]]: not tested. There was no oomd kill, and still no scope shows `avoid`.
+			- [[Omarchy/Hypothesis/Timers-Bunched-at-Resume-Tip-It-Over]]: not tested. The kill came 8 h 30 min after the 05:41 resume, but the test meant to hit its ceiling.
+			- [[Omarchy/Hypothesis/Swap-Files-Recover-a-Killed-Neovims-Edits]]: not tested. No Neovim was ended.
+			- [[Omarchy/Hypothesis/No-Backstop-Fires-in-a-Week]]: not tested. The kill was the test reaching its limit on purpose.
+			- [[Omarchy/Hypothesis/An-Idle-Fleet-of-12-Stays-Under-3-GB]]: not tested. The agents were working, and the capture has no Pss total for the fleet.
+			- [[Omarchy/Hypothesis/A-Fleet-Slice-Keeps-oomd-Off-Chrome-and-Terminals]]: not tested. There was no oomd kill. `fleet.slice` held 16 agent and Neovim scopes. The tmux server, four agents and two Neovims were still in `app.slice`.
+		- ### From the 14:22 capture
+			- Scored against the register from the 14:22 capture, the same test run a fourth time by a worker's checks. No status changed.
+			- [[Omarchy/Hypothesis/A-Neovim-Held-at-Press-ENTER-Grows]]: supported. All 15 fleet Neovims answered the watchdog's 14:20 check, none was recorded as held, and the largest was 94 MB.
+			- [[Omarchy/Hypothesis/A-Messages-UI-Attached-at-Press-ENTER-Spins-Neovim-0-13]]: not tested. No Neovim was held for a UI to attach to.
+			- [[Omarchy/Hypothesis/A-Long-Startup-Notice-Holds-a-Restarted-Neovim]]: supported. The 8 Neovims the lsg update restarted at 14:00 answered again at 14:20, and the 14:15 lsg update restarted none.
+			- [[Omarchy/Hypothesis/A-Failed-Restart-Goes-Unnoticed]]: not tested. The 14:00 restarts were 21 to 22 minutes old, past the 15-minute window, but none failed or was held, so the watchdog had nothing to report.
+			- [[Omarchy/Hypothesis/What-Makes-a-Held-Prompt-Grow]]: not tested. No Neovim was held.
+			- [[Omarchy/Hypothesis/No-Neovim-Waits-at-a-Prompt-Over-10-Minutes]]: not tested. One capture doesn't give the day's longest hold.
+			- [[Omarchy/Hypothesis/MemoryHigh-Throttling-Spills-Pressure-Into-app-slice]]: not tested. It wasn't a pressure kill, and `app.slice` read 0.00%. Three test scopes under `app.slice` now keep a soft ceiling below the hard one (1 GB under 2 GB, and 3 GB under 4 GB twice).
+			- [[Omarchy/Hypothesis/MemoryMax-Ends-a-Runaway-Inside-Its-Own-Box]]: not tested. The kernel ended the program inside its own scope at the 128 MB ceiling, with no swap, and oomd ended nothing. But the runaway was the test's, not a real box's.
+			- [[Omarchy/Hypothesis/Tests-in-tmp-Fill-RAM]]: supported. `/tmp` held 0.7 GB, under the 2 GB limit.
+			- [[Omarchy/Hypothesis/Tmux-Server-in-a-Terminal-Scope-Dies-With-It]]: not tested. There was no oomd kill.
+			- [[Omarchy/Hypothesis/oomd-Ends-the-Most-Swapped-Box-First]]: not tested. There was no oomd kill.
+			- [[Omarchy/Hypothesis/avoid-Keeps-Managers-Alive]]: not tested. There was no oomd kill, and still no scope shows `avoid`.
+			- [[Omarchy/Hypothesis/Timers-Bunched-at-Resume-Tip-It-Over]]: not tested. The kill came 8 h 41 min after the 05:41 resume, but the test meant to hit its ceiling.
+			- [[Omarchy/Hypothesis/Swap-Files-Recover-a-Killed-Neovims-Edits]]: not tested. No Neovim was ended.
+			- [[Omarchy/Hypothesis/No-Backstop-Fires-in-a-Week]]: not tested. The kill was the test reaching its limit on purpose.
+			- [[Omarchy/Hypothesis/An-Idle-Fleet-of-12-Stays-Under-3-GB]]: not tested. The agents were working, and the capture has no Pss total for the fleet.
+			- [[Omarchy/Hypothesis/A-Fleet-Slice-Keeps-oomd-Off-Chrome-and-Terminals]]: not tested. There was no oomd kill. `fleet.slice` held 19 agent and Neovim scopes. The tmux server, four agents and two Neovims were still in `app.slice`.
+		- ### From the 14:32 capture
+			- Scored against the register from the 14:32 capture, the same test run a fifth time by the same worker's checks. No status changed.
+			- [[Omarchy/Hypothesis/A-Neovim-Held-at-Press-ENTER-Grows]]: supported. All 15 fleet Neovims answered the watchdog's 14:30 check, none was recorded as held, and the largest was 95 MB.
+			- [[Omarchy/Hypothesis/A-Messages-UI-Attached-at-Press-ENTER-Spins-Neovim-0-13]]: not tested. No Neovim was held for a UI to attach to.
+			- [[Omarchy/Hypothesis/A-Long-Startup-Notice-Holds-a-Restarted-Neovim]]: supported. The 8 Neovims the lsg update restarted at 14:00 answered again at 14:30, and the 14:30 lsg update restarted none.
+			- [[Omarchy/Hypothesis/A-Failed-Restart-Goes-Unnoticed]]: not tested. The 14:00 restarts were 32 minutes old and none failed or was held, so the watchdog had nothing to report.
+			- [[Omarchy/Hypothesis/What-Makes-a-Held-Prompt-Grow]]: not tested. No Neovim was held.
+			- [[Omarchy/Hypothesis/No-Neovim-Waits-at-a-Prompt-Over-10-Minutes]]: not tested. One capture doesn't give the day's longest hold.
+			- [[Omarchy/Hypothesis/MemoryHigh-Throttling-Spills-Pressure-Into-app-slice]]: not tested. It wasn't a pressure kill, and `app.slice` read 0.00%. Three test scopes under `app.slice` still keep a soft ceiling below the hard one (1 GB under 2 GB, and 3 GB under 4 GB twice).
+			- [[Omarchy/Hypothesis/MemoryMax-Ends-a-Runaway-Inside-Its-Own-Box]]: not tested. The kernel ended the program inside its own scope at the 128 MB ceiling, with no swap, and oomd ended nothing. But the runaway was the test's, not a real box's.
+			- [[Omarchy/Hypothesis/Tests-in-tmp-Fill-RAM]]: supported. `/tmp` held 0.7 GB, under the 2 GB limit.
+			- [[Omarchy/Hypothesis/Tmux-Server-in-a-Terminal-Scope-Dies-With-It]]: not tested. There was no oomd kill.
+			- [[Omarchy/Hypothesis/oomd-Ends-the-Most-Swapped-Box-First]]: not tested. There was no oomd kill.
+			- [[Omarchy/Hypothesis/avoid-Keeps-Managers-Alive]]: not tested. There was no oomd kill, and still no scope shows `avoid`.
+			- [[Omarchy/Hypothesis/Timers-Bunched-at-Resume-Tip-It-Over]]: not tested. The kill came 8 h 51 min after the 05:41 resume, but the test meant to hit its ceiling.
+			- [[Omarchy/Hypothesis/Swap-Files-Recover-a-Killed-Neovims-Edits]]: not tested. No Neovim was ended, and no Neovim's swap file held unsaved changes.
+			- [[Omarchy/Hypothesis/No-Backstop-Fires-in-a-Week]]: not tested. The kill was the test reaching its limit on purpose.
+			- [[Omarchy/Hypothesis/An-Idle-Fleet-of-12-Stays-Under-3-GB]]: not tested. The agents were working, and the capture has no Pss total for the fleet.
+			- [[Omarchy/Hypothesis/A-Fleet-Slice-Keeps-oomd-Off-Chrome-and-Terminals]]: not tested. There was no oomd kill. `fleet.slice` held 19 agent and Neovim scopes. The tmux server, four agents and two Neovims were still in `app.slice`.
+		- ### From the 14:40 capture
+			- Scored against the register from the 14:40 capture, the same test run a sixth time by the same worker's checks. No status changed.
+			- [[Omarchy/Hypothesis/A-Neovim-Held-at-Press-ENTER-Grows]]: supported. All 15 fleet Neovims answered the watchdog's 14:40 check, none was recorded as held, and the largest was 95 MB.
+			- [[Omarchy/Hypothesis/A-Messages-UI-Attached-at-Press-ENTER-Spins-Neovim-0-13]]: not tested. No Neovim was held for a UI to attach to.
+			- [[Omarchy/Hypothesis/A-Long-Startup-Notice-Holds-a-Restarted-Neovim]]: supported. The 8 Neovims the lsg update restarted at 14:00 answered again at 14:40, and the 14:30 lsg update restarted none.
+			- [[Omarchy/Hypothesis/A-Failed-Restart-Goes-Unnoticed]]: not tested. The 14:00 restarts were 40 minutes old and none failed or was held, so the watchdog had nothing to report.
+			- [[Omarchy/Hypothesis/What-Makes-a-Held-Prompt-Grow]]: not tested. No Neovim was held.
+			- [[Omarchy/Hypothesis/No-Neovim-Waits-at-a-Prompt-Over-10-Minutes]]: not tested. One capture doesn't give the day's longest hold.
+			- [[Omarchy/Hypothesis/MemoryHigh-Throttling-Spills-Pressure-Into-app-slice]]: not tested. It wasn't a pressure kill, and `app.slice` read 0.00%. Three test scopes under `app.slice` still keep a soft ceiling below the hard one (1 GB under 2 GB, and 3 GB under 4 GB twice).
+			- [[Omarchy/Hypothesis/MemoryMax-Ends-a-Runaway-Inside-Its-Own-Box]]: not tested. The kernel ended the program inside its own scope at the 128 MB ceiling, with no swap, and oomd ended nothing. But the runaway was the test's, not a real box's.
+			- [[Omarchy/Hypothesis/Tests-in-tmp-Fill-RAM]]: supported. `/tmp` held 0.7 GB, under the 2 GB limit.
+			- [[Omarchy/Hypothesis/Tmux-Server-in-a-Terminal-Scope-Dies-With-It]]: not tested. There was no oomd kill.
+			- [[Omarchy/Hypothesis/oomd-Ends-the-Most-Swapped-Box-First]]: not tested. There was no oomd kill.
+			- [[Omarchy/Hypothesis/avoid-Keeps-Managers-Alive]]: not tested. There was no oomd kill, and still no scope shows `avoid`.
+			- [[Omarchy/Hypothesis/Timers-Bunched-at-Resume-Tip-It-Over]]: not tested. The kill came 8 h 59 min after the 05:41 resume, but the test meant to hit its ceiling.
+			- [[Omarchy/Hypothesis/Swap-Files-Recover-a-Killed-Neovims-Edits]]: not tested. No Neovim was ended, and no Neovim's swap file held unsaved changes.
+			- [[Omarchy/Hypothesis/No-Backstop-Fires-in-a-Week]]: not tested. The kill was the test reaching its limit on purpose.
+			- [[Omarchy/Hypothesis/An-Idle-Fleet-of-12-Stays-Under-3-GB]]: not tested. The agents were working, and the capture has no Pss total for the fleet.
+			- [[Omarchy/Hypothesis/A-Fleet-Slice-Keeps-oomd-Off-Chrome-and-Terminals]]: not tested. There was no oomd kill. `fleet.slice` held 19 agent and Neovim scopes. The tmux server, four agents and two Neovims were still in `app.slice`.
+		- ### From the 14:49 capture
+			- Scored against the register from the 14:49 capture, the same test run a seventh time by the same worker's checks. No status changed.
+			- [[Omarchy/Hypothesis/A-Neovim-Held-at-Press-ENTER-Grows]]: supported. All 16 Neovims the watchdog checked at 14:45 answered, including the new worker's from 14:40, none was recorded as held, and the largest was 95 MB.
+			- [[Omarchy/Hypothesis/A-Messages-UI-Attached-at-Press-ENTER-Spins-Neovim-0-13]]: not tested. No Neovim was held for a UI to attach to.
+			- [[Omarchy/Hypothesis/A-Long-Startup-Notice-Holds-a-Restarted-Neovim]]: supported. The 8 Neovims the lsg update restarted at 14:00 answered again at 14:45, and the 14:45 lsg update restarted none.
+			- [[Omarchy/Hypothesis/A-Failed-Restart-Goes-Unnoticed]]: not tested. The 14:00 restarts were 49 minutes old and none failed or was held, so the watchdog had nothing to report.
+			- [[Omarchy/Hypothesis/What-Makes-a-Held-Prompt-Grow]]: not tested. No Neovim was held.
+			- [[Omarchy/Hypothesis/No-Neovim-Waits-at-a-Prompt-Over-10-Minutes]]: not tested. One capture doesn't give the day's longest hold.
+			- [[Omarchy/Hypothesis/MemoryHigh-Throttling-Spills-Pressure-Into-app-slice]]: not tested. It wasn't a pressure kill, and `app.slice` read 0.00%. Three test scopes under `app.slice` still keep a soft ceiling below the hard one (1 GB under 2 GB, and 3 GB under 4 GB twice).
+			- [[Omarchy/Hypothesis/MemoryMax-Ends-a-Runaway-Inside-Its-Own-Box]]: not tested. The kernel ended the program inside its own scope at the 128 MB ceiling, with no swap, and oomd ended nothing. But the runaway was the test's, not a real box's.
+			- [[Omarchy/Hypothesis/Tests-in-tmp-Fill-RAM]]: supported. `/tmp` held 0.7 GB, under the 2 GB limit.
+			- [[Omarchy/Hypothesis/Tmux-Server-in-a-Terminal-Scope-Dies-With-It]]: not tested. There was no oomd kill.
+			- [[Omarchy/Hypothesis/oomd-Ends-the-Most-Swapped-Box-First]]: not tested. There was no oomd kill.
+			- [[Omarchy/Hypothesis/avoid-Keeps-Managers-Alive]]: not tested. There was no oomd kill, and still no scope shows `avoid`.
+			- [[Omarchy/Hypothesis/Timers-Bunched-at-Resume-Tip-It-Over]]: not tested. The kill came 9 h 8 min after the 05:41 resume, but the test meant to hit its ceiling.
+			- [[Omarchy/Hypothesis/Swap-Files-Recover-a-Killed-Neovims-Edits]]: not tested. No Neovim was ended, and no Neovim's swap file held unsaved changes.
+			- [[Omarchy/Hypothesis/No-Backstop-Fires-in-a-Week]]: not tested. The kill was the test reaching its limit on purpose.
+			- [[Omarchy/Hypothesis/An-Idle-Fleet-of-12-Stays-Under-3-GB]]: not tested. The agents were working, and the capture has no Pss total for the fleet.
+			- [[Omarchy/Hypothesis/A-Fleet-Slice-Keeps-oomd-Off-Chrome-and-Terminals]]: not tested. There was no oomd kill. `fleet.slice` held 20 agent and Neovim scopes. The tmux server, four agents and two Neovims were still in `app.slice`.
+		- ### From the 14:58 capture
+			- Scored against the register from the 14:58 capture, the same test run an eighth time, by a check-pr-ready run. No status changed.
+			- [[Omarchy/Hypothesis/A-Neovim-Held-at-Press-ENTER-Grows]]: supported. All 16 Neovims the watchdog checked at 14:55 answered, none was recorded as held, and the largest was 95 MB.
+			- [[Omarchy/Hypothesis/A-Messages-UI-Attached-at-Press-ENTER-Spins-Neovim-0-13]]: not tested. No Neovim was held for a UI to attach to.
+			- [[Omarchy/Hypothesis/A-Long-Startup-Notice-Holds-a-Restarted-Neovim]]: supported. The 8 Neovims the lsg update restarted at 14:00 answered again at 14:55, and the 14:45 lsg update restarted none.
+			- [[Omarchy/Hypothesis/A-Failed-Restart-Goes-Unnoticed]]: not tested. The 14:00 restarts were 58 minutes old and none failed or was held, so the watchdog had nothing to report.
+			- [[Omarchy/Hypothesis/What-Makes-a-Held-Prompt-Grow]]: not tested. No Neovim was held.
+			- [[Omarchy/Hypothesis/No-Neovim-Waits-at-a-Prompt-Over-10-Minutes]]: not tested. One capture doesn't give the day's longest hold.
+			- [[Omarchy/Hypothesis/MemoryHigh-Throttling-Spills-Pressure-Into-app-slice]]: not tested. It wasn't a pressure kill, and `app.slice` read 0.00%. Two test scopes under `app.slice` keep a soft ceiling below the hard one (1 GB under 2 GB, and 3 GB under 4 GB).
+			- [[Omarchy/Hypothesis/MemoryMax-Ends-a-Runaway-Inside-Its-Own-Box]]: not tested. The kernel ended the program inside its own scope at the 128 MB ceiling, with no swap, and oomd ended nothing. But the runaway was the test's, not a real box's.
+			- [[Omarchy/Hypothesis/Tests-in-tmp-Fill-RAM]]: supported. `/tmp` held 0.7 GB, under the 2 GB limit.
+			- [[Omarchy/Hypothesis/Tmux-Server-in-a-Terminal-Scope-Dies-With-It]]: not tested. There was no oomd kill.
+			- [[Omarchy/Hypothesis/oomd-Ends-the-Most-Swapped-Box-First]]: not tested. There was no oomd kill.
+			- [[Omarchy/Hypothesis/avoid-Keeps-Managers-Alive]]: not tested. There was no oomd kill, and still no scope shows `avoid`.
+			- [[Omarchy/Hypothesis/Timers-Bunched-at-Resume-Tip-It-Over]]: not tested. The kill came 9 h 17 min after the 05:41 resume, but the test meant to hit its ceiling.
+			- [[Omarchy/Hypothesis/Swap-Files-Recover-a-Killed-Neovims-Edits]]: not tested. No Neovim was ended, and no Neovim's swap file held unsaved changes.
+			- [[Omarchy/Hypothesis/No-Backstop-Fires-in-a-Week]]: not tested. The kill was the test reaching its limit on purpose.
+			- [[Omarchy/Hypothesis/An-Idle-Fleet-of-12-Stays-Under-3-GB]]: not tested. The agents were working, and the capture has no Pss total for the fleet.
+			- [[Omarchy/Hypothesis/A-Fleet-Slice-Keeps-oomd-Off-Chrome-and-Terminals]]: not tested. There was no oomd kill. `fleet.slice` held 20 agent and Neovim scopes. The tmux server, four agents and two Neovims were still in `app.slice`.
+		- ### From the 20:32 capture
+			- Scored against the register from the 20:32 capture, the same test run a ninth time, by another check-pr-ready run. No status changed.
+			- [[Omarchy/Hypothesis/A-Neovim-Held-at-Press-ENTER-Grows]]: supported. All 13 fleet Neovims answered the watchdog's 20:30 check, none was recorded as held, and the largest was 104 MB.
+			- [[Omarchy/Hypothesis/A-Messages-UI-Attached-at-Press-ENTER-Spins-Neovim-0-13]]: not tested. No Neovim was held for a UI to attach to.
+			- [[Omarchy/Hypothesis/A-Long-Startup-Notice-Holds-a-Restarted-Neovim]]: supported. The 20:15 lsg update restarted the main manager's Neovim, which answered the watchdog's 20:30 check and wasn't held. The 20:30 lsg update restarted none.
+			- [[Omarchy/Hypothesis/A-Failed-Restart-Goes-Unnoticed]]: not tested. The 20:15 restart was 17 minutes old and neither failed nor was held, so the watchdog had nothing to report.
+			- [[Omarchy/Hypothesis/What-Makes-a-Held-Prompt-Grow]]: not tested. No Neovim was held.
+			- [[Omarchy/Hypothesis/No-Neovim-Waits-at-a-Prompt-Over-10-Minutes]]: not tested. One capture doesn't give the day's longest hold.
+			- [[Omarchy/Hypothesis/MemoryHigh-Throttling-Spills-Pressure-Into-app-slice]]: not tested. It wasn't a pressure kill, and `app.slice` read 0.00%. Two test scopes under `app.slice` keep a soft ceiling below the hard one (1 GB under 2 GB, and 3 GB under 4 GB).
+			- [[Omarchy/Hypothesis/MemoryMax-Ends-a-Runaway-Inside-Its-Own-Box]]: not tested. The kernel ended the program inside its own scope at the 128 MB ceiling, with no swap, and oomd ended nothing. But the runaway was the test's, not a real box's.
+			- [[Omarchy/Hypothesis/Tests-in-tmp-Fill-RAM]]: supported. `/tmp` held 0.5 GB, under the 2 GB limit.
+			- [[Omarchy/Hypothesis/Tmux-Server-in-a-Terminal-Scope-Dies-With-It]]: not tested. There was no oomd kill.
+			- [[Omarchy/Hypothesis/oomd-Ends-the-Most-Swapped-Box-First]]: not tested. There was no oomd kill.
+			- [[Omarchy/Hypothesis/avoid-Keeps-Managers-Alive]]: not tested. There was no oomd kill, and still no scope shows `avoid`.
+			- [[Omarchy/Hypothesis/Timers-Bunched-at-Resume-Tip-It-Over]]: not tested. The kill came 14 h 51 min after the 05:41 resume, but the test meant to hit its ceiling.
+			- [[Omarchy/Hypothesis/Swap-Files-Recover-a-Killed-Neovims-Edits]]: not tested. No Neovim was ended, and no Neovim's swap file held unsaved changes.
+			- [[Omarchy/Hypothesis/No-Backstop-Fires-in-a-Week]]: not tested. The kill was the test reaching its limit on purpose.
+			- [[Omarchy/Hypothesis/An-Idle-Fleet-of-12-Stays-Under-3-GB]]: not tested. The agents were working, and the capture has no Pss total for the fleet.
+			- [[Omarchy/Hypothesis/A-Fleet-Slice-Keeps-oomd-Off-Chrome-and-Terminals]]: not tested. There was no oomd kill. `fleet.slice` held 13 agent and Neovim scopes. The tmux server, four agents and two Neovims were still in `app.slice`.
 		- ### Proposed next
 			- Mark test kills. A test that deliberately hits its own ceiling set off this capture and this scoring run. The same test, run again by a second check, set off the 14:03 capture and a second scoring run nine minutes later. A daily kill count that includes it would also refute [[Omarchy/Hypothesis/No-Backstop-Fires-in-a-Week]] for no real reason. The capture and the sampler should tag kills in scopes and slices that a test made, and leave them out of the kill count: [codekiln/dotfiles#873 · capture memory evidence at each kill](https://github.com/codekiln/dotfiles/issues/873), [codekiln/dotfiles#874 · sample memory leading indicators every 5 minutes](https://github.com/codekiln/dotfiles/issues/874).
 			- Give test scopes a hard ceiling only, or run them outside `app.slice`. The two scopes with a soft ceiling under the hard one are the setup [[Omarchy/Hypothesis/MemoryHigh-Throttling-Spills-Pressure-Into-app-slice]] blames for spilling pressure into `app.slice`.
 			- Find out why no scope shows `avoid`. Either the capture reads `ManagedOOMPreference` wrongly, or the managers lost the mark that [codekiln/dotfiles PR 867 · tmux scopes: no scope held at MemoryHigh while oomd avoids it](https://github.com/codekiln/dotfiles/pull/867) gives them. [[Omarchy/Hypothesis/avoid-Keeps-Managers-Alive]] can't be tested until that is settled.
+			- A third check run set off the 14:11 capture and a third scoring run from the same test, so marking test kills matters more with each check run.
+			- Find out why the capture listener keeps failing. At 14:05 it exited with an error after 2 h 22 min and systemd restarted it, its 8th restart. A kill that lands while it is down would leave no capture: [codekiln/dotfiles#873 · capture memory evidence at each kill](https://github.com/codekiln/dotfiles/issues/873).
+			- The 14:22 capture shows the test kill now comes from any worker that runs the dotfiles checks, not only the check runs, so four captures and four scoring runs came from it in 28 minutes. Marking test kills is the cheapest of these fixes.
+			- Clean up test scopes when their test ends. A headless test Neovim started at 20:55 on 2026-12-21 still runs in its own test scope under `app.slice`, with a 3 GB soft ceiling under a 4 GB hard one, more than 17 hours later.
+			- The capture listener failed again at 14:35, exactly 30 minutes after its last restart. A failure at a fixed 30 minutes points to a timeout in the listener rather than a crash, and while it waits 30 seconds to restart, a kill would leave no capture: [codekiln/dotfiles#873 · capture memory evidence at each kill](https://github.com/codekiln/dotfiles/issues/873).
+			- Each test kill now costs a scoring run as well as a capture. The run for the 14:40 capture took 3 min 56 s and peaked at 641 MB, and seven have run in 55 minutes. Until test kills are marked, the scorer could skip a capture whose killed scope is a test's: [codekiln/dotfiles#875 · score the memory hypotheses after each capture and each morning](https://github.com/codekiln/dotfiles/issues/875).
+			- The 14:58 capture came from a check-pr-ready run, so every pull request that check-pr-ready gates on this machine now adds a test kill, a capture and a scoring run. Eight came in 64 minutes. That makes marking test kills, or having the scorer skip them, more pressing still.
+			- The 20:32 capture was the ninth from the same test, again from a check-pr-ready run. This time the capture listener failed 1 min 40 s after a restart, not 30 minutes after one, so the fixed-timeout idea doesn't fit every failure. The listener's own error output should say why it exits: [codekiln/dotfiles#873 · capture memory evidence at each kill](https://github.com/codekiln/dotfiles/issues/873).
+			- The leftover headless test Neovim from 20:55 on 2026-12-21 is still running, now 23 h 37 min later, in its test scope under `app.slice` with a 3 GB soft ceiling under a 4 GB hard one.

@@ -1,0 +1,59 @@
+date:: [[2026-12-27 Sun]]
+see-also:: [[My/AI/Agent/Design/Log/26/12/21-Mon-thoughts-about-complexity]], [[AI/Coding/Idea/26/12/Declare-a-Scheduled-Agent-Job-Once-and-Run-It-on-Any-Provider]], [[Design/Q/key-questions-to-answer-before-starting-project]], [[My/AI/Agent/Fleet]]
+
+- # Scheduled jobs, a reason to exist, and harness state
+	- A record of a software-design discussion codekiln had on [[2026-12-27 Sun]]. The dotfiles manager agent, `dot`, relayed its points to this garden, and an AI wrote them up, so the wording below is the AI's and the positions are codekiln's as relayed. The discussion itself is not quoted.
+	- Each point is marked as a **decision**, a **hypothesis** or an **open question**. A decision here is a choice about what to do next, and none of them is a standing rule yet. Pages that already cover a point are linked and not repeated.
+	- ## Scheduled jobs a project declares once
+		- Earlier pages this builds on:
+			- [[AI/Coding/Idea/26/12/Declare-a-Scheduled-Agent-Job-Once-and-Run-It-on-Any-Provider]] drafts the declaration, one runner per provider and a first version.
+			- [[AI/Coding/Q/Is-there-a-standard-for-declaring-a-scheduled-task-once-for-scripts-prompts-CI-and-local-runners]] found no standard that spans scripts, agent prompts, CI and local machines ([logseq-encode-garden#1008 a standard for declaring a scheduled task once](https://github.com/codekiln/logseq-encode-garden/pull/1008)).
+			- [[My/Pref/Dev/Repo/Setup/Install-Configure-Verify]] treats a scheduled job as an optional capability that stays off until configure turns it on, and has verify run it under the identity it will run as.
+			- [[My/Dotfiles/Scheduled-Jobs]] is the one declaration of background jobs the dotfiles have today.
+		- ### The project says what, and each machine says how
+			- **Hypothesis.** A scheduled job splits cleanly in two. The project declares what the job does, how often it recurs, and the capability level its worker needs. Each machine's harness configuration says how that is carried out there: with [[Claude/Code]], [[Codex]], a [[mise]] task or CI.
+			- New since the idea page: its draft puts `engine` and `model` in the project's declaration. Today's version names a capability level in the project and leaves the engine and model to the machine, so a declaration doesn't change when a machine changes harness.
+			- The declaration is per project. Each project that needs a recurring job carries its own, in its own repository.
+		- ### Open standards before anything invented
+			- **Decision.** The declaration uses open standards that exist. For recurrence that is RFC 5545 RRULE with a time zone, in preference to cron. The question page gives the reasons and the idea page already recommends it, so today adds only that codekiln chose it.
+		- ### Which machine runs an occurrence
+			- **Open question.** How a job states which machines are eligible to run it, and how one eligible machine is selected for each occurrence when several are awake.
+		- ### What happens to a missed run
+			- **Open question.** Which missed-run policy a job declares: skip the missed occurrence, coalesce several missed occurrences into one run, or catch up on each. The idea page already borrows the field names from Temporal and Kubernetes; the choice per job, and the default, are not made.
+		- ### One run per occurrence
+			- **Hypothesis.** Running a job on more than one machine needs four parts: an identity for each occurrence, an atomic claim so only one machine takes it, a lease the running machine renews so a machine that stops mid-run frees the occurrence, and a place the result is written.
+			- New since the idea page: the lease and the result record. The idea page has the claim only, as a git ref pushed once per hourly slot.
+		- ### Who coordinates the claim
+			- **Open question.** GitHub as the coordinator, which every authorized machine already reaches, or self-hosted CI. The idea page's ref push is one form of the GitHub option.
+		- ### A first prototype on two computers
+			- **Decision.** The first prototype runs across two computers codekiln has authorized, for three projects: [[Person/codekiln/GitHub/logseq-gardener]], the site-sync tool the idea page uses as its model, and the family messenger described on [[AI/App/Idea/Garden-Messenger]].
+			- **Decision.** No new framework is built before the design exercise in the next section has been run on this idea. [[Design/Q/key-questions-to-answer-before-starting-project]] already holds an illustrative run on it, written by an AI from garden pages; codekiln's own answers would replace that run.
+	- ## A reason for a piece of software to exist
+		- [[Design/Q/key-questions-to-answer-before-starting-project]] holds the research: the precedents in design thinking, software craft and entrepreneurship, and a candidate exercise built from them. This section records only codekiln's own positions.
+		- **Hypothesis.** A piece of software deserves to exist when it is at least two of three: useful, beautiful, special. codekiln offered this as a proposal to test, and it has no published source.
+		- **Hypothesis.** Three limits weigh against starting a project even when the idea is good: it has to be maintained, it has to be kept secure, and codekiln's attention is finite.
+		- **Hypothesis.** The measure of a project is the benefit it brings to the people who use it. Stars and hype are not evidence of that.
+		- **Decision.** No universal ritual and no agent instruction comes out of this yet. The exercise stays a candidate until it has been tried on real ideas.
+	- ## Detecting what state a harness is in
+		- Earlier pages this builds on:
+			- [[My/AI/Improvement/26/12/21-Reaper-Closes-a-Done-Worker-Whatever-Its-Screen-Does]] records the last change to `tmux:reap-workers`, the dotfiles task that closes a finished worker's window.
+			- [[herdr/Explanation/Where Input Box Text Comes From]] explains Claude Code's prompt suggestion: text the harness draws in its own input box, which nobody typed.
+			- [[AI/Coding/Idea/26/12/Start-the-Terminal-Fleet-Fresh-Each-Day]] depends on the same reading. Its planned restart waits while an agent pane holds typed text.
+		- ### Two misreadings
+			- **Hypothesis.** Lifecycle tools fail when they read a harness's state from its screen. Two cases came up. In [[Claude/Code]], a prompt suggestion looks like a draft codekiln typed and has not sent. In [[Codex/CLI]], a false positive keeps the reaper from closing a worker that is safe to close: [dotfiles#1103 tmux:reap-workers keeps every finished Codex worker](https://github.com/codekiln/dotfiles/issues/1103), open as of today.
+		- ### One typed state for every harness
+			- **Hypothesis.** A common interface would report one of five states for a pane, with an adapter for each of [[Claude/Code]], [[Codex/CLI]], [[CursorAI/CLI]] and [[GitHub/CoPilot/CLI]]:
+				- idle-empty: the harness waits and its input is empty
+				- draft: a person typed text and has not sent it
+				- approval: the harness waits on a permission or a choice
+				- busy: a turn is running
+				- unknown: the adapter can't tell, and a tool that would close or restart the pane leaves it alone
+			- The reaper, the planned restart and any agent that reads another agent's pane would ask this interface and never read the screen themselves.
+		- ### Fix the reaper first
+			- **Decision.** The first step is to fix the existing reaper in the dotfiles. No new repository for the state interface now.
+	- ## Worth revisiting
+		- After the first prototype has run on both computers: the missed-run policy, machine selection and the coordinator, with the prototype's logs in hand.
+		- Whether a capability level is enough for a machine to pick an engine and model, or a job sometimes has to name one. The idea page notes that the same prompt gives different results on different engines.
+		- The two-of-three proposal, after the exercise has been run on a few real ideas, starting with the scheduled-jobs idea above. Does it change any outcome the exercise's other questions would have reached?
+		- Whether the five states cover every harness once the reaper fix for Codex has merged, and whether a second consumer, such as the planned restart, then justifies a shared interface.
+	- `-- AI(harness="Claude Code", model="claude-fable-5-2", search="scheduled jobs, a reason to exist, and harness state log")`

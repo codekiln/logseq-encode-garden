@@ -19,3 +19,4 @@ fix:: [codekiln/dotfiles PR 857 · lsg pickup: skip a Neovim that can't answer, 
 	- [[2026-12-20 Sun]]: the three held Neovims all stopped at the unsaved-text notice after the 15:29 restart. Supported.
 	- [[Omarchy/Log/26/12/21-Mon]]: the 2026-12-21 incident grew from that held Neovim. Supported.
 	- [[Omarchy/Log/26/12/21-Mon]]: with the deployed message setting from PR 858, a 15-line startup notice in a repro cleared itself in about 3 s instead of holding. The fix does what it promises in a repro; the post-restart check will test it on real restarts.
+	- [[Omarchy/Log/26/12/22-Tue]]: the lsg update restarted 8 Neovims between 14:00:03 and 14:00:45. All 8 answered the watchdog's 14:10 check, and none was held. Supported; status unchanged.

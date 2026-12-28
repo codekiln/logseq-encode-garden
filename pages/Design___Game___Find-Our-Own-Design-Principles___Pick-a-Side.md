@@ -1,9 +1,9 @@
 logseq-entity:: [[Logseq/Entity/Game]]
 
 - # Pick a Side
-	- Part of [[Game/Cooperative/Find-Design-Principles-for-AI-Built-Software]]. Takes the traced list from [[Game/Cooperative/Find-Design-Principles-for-AI-Built-Software/Whose-Game-Is-It]]. Next: [[Game/Cooperative/Find-Design-Principles-for-AI-Built-Software/Write-the-Rules]].
+	- Part of [[Design/Game/Find-Our-Own-Design-Principles]]. Takes the traced list from [[Design/Game/Find-Our-Own-Design-Principles/Whose-Game-Is-It]]. Next: [[Design/Game/Find-Our-Own-Design-Principles/Write-the-Rules]].
 	- ## Goal
-		- Rank the Y cards and record which quality wins when two of them conflict on a real screen. A principle that never loses to another one cannot help an AI engine or a person decide anything.
+		- Rank the Y cards and record which quality wins when two of them conflict on a real screen. A principle that never loses to another one cannot help anyone decide anything.
 	- ## Players
 		- The whole team. Two players argue each pair, and everyone votes.
 	- ## Materials

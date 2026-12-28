@@ -1,0 +1,19 @@
+- # Garden messenger
+	- An idea for a messenger that is also a knowledge garden. A chat app with a canvas added on keeps the conversation and the notes apart; here the conversations become the garden.
+	- Nothing here is a chosen design. These are positions from talking it over with [[Person/Matadorian]]. Three design prototypes exist, and none has consensus.
+- ## How it would feel
+	- Chat starts in one thread, with nothing to set up first.
+	- As the thread grows, an AI proposes splitting it into titled threads. The people accept, rename or regroup them.
+	- The people file those threads together into a shared hierarchy, one level deep or perhaps two. Anyone in the conversation can rename or move a category.
+	- Each thread is like a file in a folder. A folder index page, like the ones [[QuartzMD]] generates, lists the conversation pages in familiar nested folders, and that index is how people browse past discussions. [[Person/Matadorian]] seemed to like this when it came up; that is an observed preference, not a confirmed design.
+	- Editable Markdown pages sit beside the conversations in the same folders, much like an [[Obsidian/Folder/Note]]. Shared plugins might come later.
+	- Nobody has to learn [[Logseq]]. The affordances stay as simple as [[Obsidian]] or a [[QuartzMD]] site: folders, pages and links.
+- ## Every message keeps its identity
+	- Each message keeps its stable ID, author, original timestamp and provenance. Splitting or filing a thread points at the messages and never copies them, so no message is lost and no copy drifts into a second version of the truth.
+	- The original chronology is never rewritten. A thread is a view over the messages; the single timeline stays underneath.
+	- People and the AI agents they authorize both send messages and both tend the categories. Each contribution records who made it.
+- ## Storage
+	- A live database is the authority for live chat. Git is an eventually consistent backup and export, not the live store. [[AI/App/Idea/Git-Backed-Correspondence]] works through the same split in more detail.
+- ## Related
+	- [[AI/App/Idea/Git-Backed-Correspondence]] — the same storage split, for correspondence among makers who share a repository.
+	- [[AI/App/Idea/Threadgarden]] — conversations as garden pages with a stable link to each message. It is the precedent for keeping AI context, not an interface this idea requires. Its [[AI/App/Idea/Threadgarden/Problem/Garden-First-Agent-Conversation]] states the problem both ideas share.

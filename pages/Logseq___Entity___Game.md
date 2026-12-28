@@ -24,3 +24,4 @@ logseq-entity:: [[Logseq/Entity/Definition]]
 	- ## Examples in this garden
 		- [[Co/Nintendo/Game/Super Mario]]
 		- [[Game/Video/Cookie Clicker]]
+		- [[Design/Game/Find-Our-Own-Design-Principles]], a suite of games kept beside the subject it serves

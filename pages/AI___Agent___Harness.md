@@ -1,7 +1,7 @@
 logseq-entity:: [[Logseq/Entity/Concept]]
 tags:: [[Diataxis/Concept]]
 alias:: [[AI Agent Harness]], [[AI Agent Harnesses]]
-see-also:: [[AI/Agent]], [[AI/Agent/Framework]], [[AI/Agent/Skill]], [[GitHub/CoPilot/CLI]]
+see-also:: [[AI/Agent]], [[AI/Agent/Framework]], [[AI/Agent/Skill]], [[GitHub/CoPilot/CLI]], [[AI/Coding/Idea/26/12/A-Thin-Cross-Harness-Layer-Over-the-Terminal-Fleet]]
 
 - # AI agent harness
 	- ## Overview

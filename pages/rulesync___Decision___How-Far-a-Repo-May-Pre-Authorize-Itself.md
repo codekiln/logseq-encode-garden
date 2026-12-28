@@ -1,6 +1,6 @@
 logseq-entity:: [[Logseq/Entity/Decision/Human]]
 status:: open
-datetime-last-updated-by-ai:: 2026-12-22 09:10 EST
+datetime-last-updated-by-ai:: 2026-12-27 08:55 EST
 asked-by:: `repo-pre-authorized-actions`
 requesting-agent-signature:: `AI(harness="Claude Code", model="claude-opus-5-5", search="How-Far-a-Repo-May-Pre-Authorize-Itself")`
 date:: [[2026-12-22 Tue]]
@@ -62,6 +62,7 @@ date:: [[2026-12-22 Tue]]
 		- Copilot CLI's limit, from rulesync's `src/features/permissions/copilotcli-permissions.ts`: "the CLI's `permissions.allow`/`ask`/`deny` rule arrays are accepted only in MDM/enterprise managed settings".
 		- Claude Code reads its `autoMode` key only from user and managed settings, so a repo can't steer the classifier. The proposal keeps that boundary and grants one command through `permissions.allow` instead.
 		- Your shared library for bringing a change into your checkout already leaves staged work alone: [`chezmoi/dot_config/mise/tasks/logseq/_ship.sh`](https://github.com/codekiln/dotfiles/blob/main/chezmoi/dot_config/mise/tasks/logseq/_ship.sh), "Staged work is codekiln's lazygit staging".
+		- Refreshed on 2026-12-27 with rulesync 55.0.0, in [[rulesync/Ref/Review-and-Merge-Policy-Across-Harnesses]]: [[CursorAI]] CLI matches `Shell(mise run repo:sync)` as a word prefix of each simple command, so it rejects `mise run repo:other` and a command chained onto sync, and accepts extra arguments after sync. Codex and Copilot CLI are unchanged. The same page lines up push, pull request, comment and merge actions per harness.
 		- Your words that started it, relayed by work-manager: "I would like to have an ability to have each garden or actually each repo make it so that it can pre-authorize itself." And: "There's nothing really special about Knowledge Garden repositories, but there are a whole class of repositories that are not like regular source code repositories that have rigid ci."
 	- ## My Decision
 		- Answer here, on this page: write your option word under Choice and your reason under Reason. The worker that asked has been closed so it isn't holding a window open while it waits. `dot-manager` checks this page before each dotfiles update and starts a worker to carry out your answer.

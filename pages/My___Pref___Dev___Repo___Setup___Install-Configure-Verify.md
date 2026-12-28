@@ -1,0 +1,24 @@
+see-also:: [[My/Pref/Dev/Repo/Setup]], [[My/Pref/Dev/Tool/Obsidian/Plugins/One-Install-Task-for-Every-Garden]], [[My/Principle/Simplify/Create Uniform Interfaces]], [[My/AI/Rule/Ask-Before-a-Machine-Wide-Install]]
+
+- This is where my thinking is heading, not yet a standard. It will change as I set up more repositories and plugins this way.
+- # The same three commands in every repository and agent plugin
+	- My repositories and the plugins I write for AI agent harnesses use the same lifecycle command names, and each name means the same thing everywhere:
+		- **install** gets what the thing depends on: tools, packages, built files and MCP servers.
+		- **configure** sets what differs per repository and per person: who it runs as, my preferences, and any optional capability I choose to turn on.
+		- **verify** checks that the thing works, not only that it is installed. It runs it the way it will really run, under the identity it will run as.
+	- In my repositories, `mise run setup` from [[My/Pref/Dev/Repo/Setup]] does the install step. Nothing there is named configure or verify yet.
+- # Rules that hold in every step
+	- Humans and agents each get their own instructions. `README.md` tells a person how to run each step and what it changes; `AGENTS.md` tells an agent the same, plus which steps need my go. This follows the split [[My/Pref/Dev/Repo/Setup]] already makes.
+	- Each step is safe to run again and says what it did, so a person reading the output can follow it.
+	- No step installs anything on its own or adds, changes or removes a scheduled job without my approval, per [[My/AI/Rule/Ask-Before-a-Machine-Wide-Install]].
+	- An optional capability, such as a scheduled job, is off until I turn it on during configure. Verify then checks the identity that job will run under, not only the identity of whoever ran verify.
+- # Examples
+	- A plugin of release tools for an agent harness. Each repository that uses it needs its own install and configure, so the three commands give every repository the same way in.
+	- Onboarding an assistant that works through MCP servers.
+		- Install gets its MCP servers.
+		- Configure sets who it acts as, and can offer a scheduled check every 30 minutes, which stays off unless I turn it on.
+		- When two agents share cleanup work, their checks are staggered: one runs at :00 and :30, the other at :15 and :45. Each agent still waits up to 30 minutes between its own checks, so this is a fallback for when nothing else wakes them, not a way to respond in real time.
+		- Verify runs one check under the agent's own identity and shows that it can reach what it needs.
+- # Why
+	- A repository or plugin I come back to after months, or one a teammate opens for the first time, should not need its own setup steps learned again. One set of names with one set of meanings means the second repository is set up the way the first was, per [[My/Principle/Simplify/Create Uniform Interfaces]].
+	- An install that succeeds can still leave something that doesn't run, for example a scheduled job that runs as an identity without access. Only a separate verify step catches that.

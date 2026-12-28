@@ -1,2 +1,4 @@
 - https://superwhisper.com/
 	- The macOS app of [[Superwhisper]].
+	- [[My/Dotfiles]] install it as the Homebrew cask `superwhisper` in [chezmoi/Brewfile](https://github.com/codekiln/dotfiles/blob/main/chezmoi/Brewfile), and its command line, [[Superwhisper/CLI]], through [[mise]]. It updates itself.
+	- [[Mac/How-To/Dictate-With-Superwhisper]] covers its setup and keys.

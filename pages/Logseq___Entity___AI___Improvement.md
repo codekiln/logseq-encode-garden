@@ -14,9 +14,11 @@ see-also:: [[My/AI/Improvement]], [[My/AI/Rule/Suggest-Fixes-That-Reach-Every-Ag
 		- Its `date::` is the journal page of the day the change merged, as `[[2026-12-18 Fri]]`.
 		- Its `week::` is the ISO week of that day, as `2026-W51`, the value `date +%G-W%V` prints.
 	- ## Page shape
-		- Four H2 blocks, each with child bullets:
-			- A `## What changed` block: what an agent now does differently, in one or two sentences, and the class of mistake it fixes, per [[My/AI/Rule/Fix-the-Class-Not-the-Instance]].
-			- A `## Why` block: codekiln's words where they exist, with the time they said them, and a sentence of context.
+		- The page opens as an SCQA, in plain language, so a person or an agent who knows nothing of the change can tell what led to it and why it is justified. Saying only what changed is not enough (codekiln, review of [codekiln/logseq-encode-garden#914](https://github.com/codekiln/logseq-encode-garden/pull/914), 2026-12-22). H2 blocks, each with child bullets:
+			- A `## Situation` block: the setting before the change, with what each tool or term is.
+			- A `## Complication` block: what went wrong or was missing, with the evidence, and codekiln's words where they exist, with the time they said them.
+			- A `## Question` block: the question the change answers, in one sentence.
+			- A `## Answer` block: what an agent now does differently, why that is justified, and the class of mistake it fixes, per [[My/AI/Rule/Fix-the-Class-Not-the-Instance]].
 			- A `## Where it lives` block: each pull request, commit, rule, skill or page that carries the change, as a link with its id and title and a reason.
 			- A `## How it is checked` block: the test, hook, CI job or scripted agent run that shows it holds, or a sentence saying there is no mechanical check yet.
 		- Each new page also gets a line under its week on [[My/AI/Improvement]].

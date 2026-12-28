@@ -1,0 +1,50 @@
+tags:: [[Diataxis/How To]]
+logseq-entity:: [[Logseq/Entity/Diataxis/How To]]
+see-also:: [[Omarchy/How-To/Dictate-With-Superwhisper]], [[LazyVim/Q/How-do-I-dictate-into-LazyVim]], [[Mac/App/SuperWhisper]], [[Superwhisper/CLI]], [[Tool/Dictation]]
+
+- # How to dictate on the Mac with [[Superwhisper]]
+	- ## Overview
+		- The Mac runs the macOS build of the Superwhisper that [[Omarchy]] runs, so dictation uses the same keys on both machines:
+			- `⌥Space` ([[⌥]] + [[Key/Space]]) starts and stops dictation into any window.
+			- Holding Right Option ([[⌥]], the right-hand key) is push-to-talk.
+			- `<leader>v` ([[Key/Space]], [[Key/V]]) in [[LazyVim]] dictates from normal mode.
+		- [[My/Dotfiles]] install the app as the Homebrew cask `superwhisper` and its command line, [[Superwhisper/CLI]], through [[mise]], from [codekiln/dotfiles#1073 · Superwhisper dictation on the Mac, with the same keys as Omarchy](https://github.com/codekiln/dotfiles/issues/1073). Omarchy's setup is [[Omarchy/How-To/Dictate-With-Superwhisper]].
+	- ## Free or Pro
+		- **Free:** `⌥Space` and Right Option work, with local Whisper models that keep the audio on the Mac.
+		- **Pro** ($8.49 a month, $84.99 a year or $249.99 once, one license for every Mac and Windows PC, per [Superwhisper's plans](https://superwhisper.com/docs/billing/plans.md)) adds cloud models and file transcription. `<leader>v` needs file transcription: Neovim records the microphone and hands the file to Superwhisper. Without Pro, `<leader>v` waits 60 seconds and then says it needs Superwhisper Pro.
+	- ## One-time setup, done by hand
+		- These need your hands; the dotfiles can't do them.
+		- ### 1. Open Superwhisper
+			- Open `/Applications/superwhisper.app`. macOS asks whether to open an app downloaded from the Internet; choose Open.
+		- ### 2. Sign in
+			- Follow Superwhisper's first-run window to sign in. A Pro license, if you buy one, attaches to that account.
+		- ### 3. Grant permissions
+			- When asked, or in System Settings → Privacy & Security:
+				- **Microphone** for Superwhisper, so `⌥Space` and Right Option can record.
+				- **Accessibility** for Superwhisper, so it can paste the text at the cursor.
+				- **Microphone** for [[Ghostty]], so `<leader>v` can record through [[CLI/Tool/ffmpeg]]. macOS asks the first time you press `<leader>v`.
+		- ### 4. Set the keys
+			- In Superwhisper's settings, check that Toggle Recording is `⌥Space`, its default, per [Superwhisper's essential settings](https://superwhisper.com/docs/get-started/essential-settings.md).
+			- Set Push to Talk to Right Option. Superwhisper's docs say a single modifier key "can work" ([shortcuts not working](https://superwhisper.com/docs/common-issues/shortcuts-not-working.md)); if Right Option alone won't take, note what does.
+		- ### 5. Pick a model
+			- On the free plan, pick a local model in Superwhisper's settings and let it download. With Pro, a cloud model matches Omarchy's cloud mode.
+		- ### 6. Try it
+			- Dictate one sentence into each place in the Steps below, and note on this page how each behaved.
+	- ## Steps
+		- ### Dictate into any window
+			- Click where the text should go, press `⌥Space`, speak, and press `⌥Space` again. Or hold Right Option while you speak and let go.
+			- Superwhisper pastes the text at the cursor, its default on macOS ([advanced settings](https://superwhisper.com/docs/get-started/settings-advanced.md)).
+		- ### Dictate into Claude Code
+			- With the [[Claude/Code]] prompt focused in Ghostty, use `⌥Space` or Right Option. Read the text, then press `Enter` ([[⏎]]) yourself.
+		- ### Dictate into LazyVim
+			- In normal mode, press `<leader>v`, speak, and press `<leader>v` again. The text lands after the cursor and Neovim stays in normal mode. Needs Pro.
+			- With `⌥Space` instead: Superwhisper pastes, and in Ghostty a paste reaches Neovim as a bracketed paste, which Neovim inserts as text even in normal mode. This is expected but not yet tried on the Mac; on Omarchy the same keys type keystrokes, which normal mode runs as commands.
+		- ### Check what Superwhisper heard
+			- `superwhisper read` prints the newest transcript, and `superwhisper history` lists recent ones. `superwhisper doctor` says where its database is and whether it was found.
+	- ## Troubleshooting
+		- ### `<leader>v` says it needs Superwhisper Pro
+			- No transcript of the file arrived within 60 seconds. On the free plan that is expected. With Pro, check that Superwhisper is running and that `superwhisper read` shows the dictation.
+		- ### `<leader>v` says ffmpeg exited
+			- Ghostty has no Microphone permission. Grant it in System Settings → Privacy & Security → Microphone, then restart Ghostty.
+		- ### `superwhisper` is not on PATH
+			- mise installs it from the dotfiles' `~/.config/mise/config.toml`; `mise which superwhisper` shows the copy in use.
