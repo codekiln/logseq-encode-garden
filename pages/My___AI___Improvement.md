@@ -4,6 +4,7 @@ see-also:: [[Logseq/Entity/AI/Improvement]], [[My/AI/Rule]]
 - Improvements that affect only my work are logged in my private work garden instead.
 - ## Week of [[2026-12-28 Mon]] (2026-W53)
 	- [[My/AI/Improvement/26/12/28-A-Fresh-Reader-Reviews-a-Decision-Page-Before-I-See-It]]: before a Decision page reaches me, a reader with no context reviews it against my writing preferences, and the agent fixes what it lists until a review comes back empty.
+	- [[My/AI/Improvement/26/12/28-Garden-Pages-Open-With-My-Story-in-My-Voice]]: the writing preferences describe the writing I want, each with one before and after: a page about my own work opens with the problem that made me build the thing, speaks as me, keeps one name for each thing, and leaves out details I don't need.
 	- [[My/AI/Improvement/26/12/28-Workers-Mark-a-Wait-on-Me-So-the-Reaper-Keeps-Them]]: a worker that asks me for a go or a decision marks its tmux window with `tmux:wait-on`, and the reaper keeps that window until the worker clears the mark, even after its issue closed.
 - ## Week of [[2026-12-21 Mon]] (2026-W52)
 	- [[My/AI/Improvement/26/12/28-Words-To-Avoid-Catches-Every-Form-And-Says-What-To-Write]]: the words-to-avoid check matches a word's inflections, reads backticked headings, and tells the writer what to write instead of "gate" without banning it.

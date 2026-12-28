@@ -4,3 +4,10 @@
 - AI agents find this easy to parse, but humans find this type of language prohibitively difficult to read. It's too many details, references, etc. There's nothing in here that I can understand or react to. Imagine if one of the US President's aides came to the president with that paragraph. They would be fired on the spot. [[My/AI/Rule/How to Communicate Effectively With Me/Attempt to Hold a Space of Empathy for the Capabilities of Humans]]
 - As with [[My/AI/Rule/How to Communicate Effectively With Me/Get to the point]], [[My/AI/Rule/How to Communicate Effectively With Me/Never make the reader resolve a reference]] and [[My/AI/Rule/How to Communicate Effectively With Me/A pointer carries a link, an id with a slug, and a reason]], I need AI to respect that I have limited cognitive bandwidth, and speak to me like a human.
 - [[My/AI/Rule/How to Communicate Effectively With Me/Omit Ordinal Numbers Unless They Set a Structure for the Document]]
+- # Tell me what happened and why, as a person would
+	- I want to hear what happened and why, told the way a person would tell it. Every detail I don't need costs me attention, and it is one more thing that can be wrong. When I can't tell what a paragraph is for, it shouldn't be there.
+	- [[Example]] [[2026-12-28 Mon]], on a Decision page about [[check-pr-ready]]. On "this Omarchy laptop" I said: "I don't have an omarchy laptop yet. I have an omarchy desktop. this is an example of needless specificity". On the whole paragraph: "no human would use this type of language. instead, they would describe the event that happened and why it happened without unnecessary grammar knots and technical details. what's the point of this paragraph, even?"
+		- Before:
+			- > Since 2026-12-22, two OOM kills on this Omarchy laptop came from a test that check-pr-ready ran this way, and the journal shows no other OOM kill in that time: ... Each kill raised Omarchy's out-of-memory notice and left a capture in ~/.cache/oom-evidence ...
+		- After:
+			- > Twice this past week, a memory test that check-pr-ready ran on a pull request used up my desktop's memory, and I got an out-of-memory warning.

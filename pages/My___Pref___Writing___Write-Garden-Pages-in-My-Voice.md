@@ -1,0 +1,4 @@
+- A page in my garden about my own work, setup or tools speaks as me, in the first person: "I found", "my agents", "my dotfiles".
+- [[Example]] [[2026-12-28 Mon]]: agents wrote the opening of [[check-pr-ready]] as an outsider describing me. I rewrote it in my voice, and said: "I revised these heavily to meet my rhetoric."
+	- Before: "A command in codekiln's chezmoi dotfiles, installed as `~/.local/bin/check-pr-ready`, that says whether a pull request is ready to bring to codekiln."
+	- After: "As a result, now my dotfiles install a script into `~/.local/bin/check-pr-ready` that validates whether a pull request meets certain rules."
