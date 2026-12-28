@@ -8,9 +8,12 @@ see-also:: [[check-pr-ready]], [[check-pr-ready/Decision/Need-codekiln-Only-for-
 
 - # Should check-pr-ready run a repository's declared command on the pull request merged into the base branch's latest commit, and should the key that holds that command be named command_when_no_ci?
 	- ## Situation
-		- [check-pr-ready](https://github.com/codekiln/dotfiles/blob/main/chezmoi/dot_local/bin/executable_check-pr-ready) is a Python program in the dotfiles that decides whether a pull request is ready to bring to codekiln. When a repository has no CI, check-pr-ready runs a command the repository declares in [.github/pr-ready.json](https://github.com/codekiln/dotfiles/blob/main/.github/pr-ready.json), a file of extra requirements that check-pr-ready reads from the pull request's base branch. The dotfiles declare one command, the [[lefthook]] pre-commit hooks over every file, under the key `local_gate`:
+		- [check-pr-ready](https://github.com/codekiln/dotfiles/blob/main/chezmoi/dot_local/bin/executable_check-pr-ready) is a Python program in [[My/Dotfiles]] that [[AI/Agent/Manager]]s can use to determine if a pull request from an [[AI/Worker]] pases certain basic requirements for my attention. 
+		- In the case that a repository has no CI, check-pr-ready runs a command the repository declares in [.github/pr-ready.json](https://github.com/codekiln/dotfiles/blob/main/.github/pr-ready.json), a file of extra requirements that check-pr-ready reads from the pull request's base branch. The dotfiles declare one command, the [[lefthook]] pre-commit hooks over every file, under the key `local_gate`:
 			- ~~~json
-			  {"local_gate": "lefthook run pre-commit --all-files"}
+			  {
+					"local_gate": "lefthook run pre-commit --all-files"
+				}
 			  ~~~
 		- Until now, check-pr-ready has run that command in a scratch worktree checked out at the pull request's head commit as the head stands, without the commits `main` gained after the pull request branched.
 		- Since 2026-12-22, two OOM kills on this Omarchy laptop came from a test that check-pr-ready ran this way, and the journal shows no other OOM kill in that time: 2026-12-22 at 20:32 and 2026-12-28 at 13:29. Each kill raised Omarchy's out-of-memory notice and left a capture in `~/.cache/oom-evidence`, the folder where the [memory:capture task](https://github.com/codekiln/dotfiles/blob/main/chezmoi/dot_config/mise/tasks/memory/executable_capture) records the machine's memory state at each kill. [codekiln/dotfiles#1129 · Test OOM kills are still captured after #1071](https://github.com/codekiln/dotfiles/issues/1129) traced both kills.
