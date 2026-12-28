@@ -21,7 +21,7 @@ see-also:: [[check-pr-ready]], [[My/AI/Rule/Bring-Me-Only-What-I-Can-Act-On]], [
 	    AU -. runs the check again .-> G
 	  ```
 	- ## What each box checks
-		- **CI green on the head merged into main's tip**: every CI check on the pull request finished and passed, and at least one ran. In a repository without CI, the command its `.github/pr-ready.json` names under `local_gate` passed on the pull request merged into the base branch as it stands now; in the dotfiles that command runs the pre-commit hooks over every file. [codekiln/dotfiles#1143 · check the head merged into its base's tip](https://github.com/codekiln/dotfiles/pull/1143) brings the merge into main's tip.
+		- **CI green on the head merged into main's tip**: every CI check on the pull request finished and passed, and at least one ran. In a repository without CI, the command its `.github/pr-ready.json` names under `command_when_no_ci` passed on the pull request merged into the base branch as it stands now; in the dotfiles that command runs the pre-commit hooks over every file. [codekiln/dotfiles#1143 · check the head merged into its base's tip](https://github.com/codekiln/dotfiles/pull/1143) brings the merge into main's tip.
 		- **Every discussion thread resolved**: no review thread is open, and the last conversation comment from a person has a reply or a push after it.
 		- **No merge conflict**: GitHub says the pull request merges cleanly, and it isn't a draft.
 		- **Conventions met**: the title passes `check-pr-title`, and the title, description and labels match what the base branch's `.github/pr-ready.json` asks for.
