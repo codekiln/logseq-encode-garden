@@ -1,0 +1,71 @@
+logseq-entity:: [[Logseq/Entity/Concept]]
+tags:: [[Diataxis/Concept]]
+author:: [[Anthropic/Model/Claude/5/5/Opus]]
+date-created:: [[2026-12-28 Mon]]
+see-also:: [[ChatGPT/Sites]], [[Model Context Protocol]], [[ChatGPT/Plugin/How To/Develop and Share a Team Plugin for ChatGPT and Claude]], [[ChatGPT/Sites/Q/Can-an-AI-add-items-to-the-Make-a-Book-Group-Site-without-clicking-through-the-page]], [[ChatGPT/Sites/Q/To what extent is it possible, either using Claude artifacts or using ChatGPT sites, to have a database that backs the site?]], [[ChatGPT/Sites/Report/26/12/Reconcile-Git-Merges-With-Deployed-Sites-and-Artifacts]]
+
+- # Per-user AI access to a shared Site through MCP
+	- ## Overview
+		- A team publishes a web app as a [[ChatGPT/Sites]] Site. Each teammate can open it in a browser, and each teammate also wants to ask their own AI "show me the milestones I own" or "move my task to In Progress". Both paths should act on the same records, under that teammate's own permissions, without anyone holding the publisher's credentials.
+		- The tool layer for the AI path is an [[Model Context Protocol]] (MCP) server. The hard part is not the tools. It is getting each person's AI client a token that the Site will accept as that person.
+		- Platform facts below were checked against the linked OpenAI and MCP pages on 2026-12-28. Claims are marked **documented** (the vendor's page says it), **observed** (seen in one test with personal accounts in December 2026), or **untested**.
+	- ## Four separate controls
+		- Sharing the Site, signing in to the Site, installing an AI integration, and authorizing an action are four controls. Granting one does not grant the others.
+			- **Site access**: who may view the Site. The Sites gateway enforces it before the app's own code runs.
+			- **Integration install**: whether a person has the plugin that carries the MCP connection in their AI client.
+			- **Connection**: the OAuth grant that gives that person's client a token for the MCP server.
+			- **Domain authorization**: what the app lets this person read or change, checked by the server on every tool call. The model never decides this.
+		- Sharing a Site does not share its plugin. **Documented**: "Sharing the Site itself doesn't share its plugin" ([Hosting a plugin with ChatGPT Sites](https://help.openai.com/en/articles/20001547-hosting-a-plugin-with-chatgpt-sites)).
+	- ## Vocabulary
+		- **Plugin**: a package people install and share in ChatGPT and Codex. It can hold skills, an MCP server, and optional UI ([Plugin architecture](https://developers.openai.com/plugins/concepts/plugins)). It is a distribution unit, not the database or the permission model.
+		- **Skill**: instructions that teach an AI how to use tools or an API. A skill grants no access and holds no credentials. It cannot turn a browser sign-in into a token for a cloud agent.
+		- **MCP server**: exposes typed tools and checks each caller. Narrow business actions (`who_am_i`, `list_my_milestones`, `update_my_milestone_status`) are safer than a general SQL or fetch tool ([Build an MCP server](https://developers.openai.com/plugins/build/mcp-server)).
+		- **OAuth client**: the application asking for authorization. Its client ID names the application, not the person. When ChatGPT connects to an MCP server, ChatGPT is the client.
+		- **Authorization server**: issues tokens bound to one resource. The MCP server, as resource server, checks the token's audience and scope ([MCP authorization specification](https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization)).
+	- ## The routes
+		- ### Native Site plugin, shared inside a workspace
+			- The owner asks ChatGPT to add an MCP server to the Site, which produces a plugin. In a Business or Enterprise workspace the owner shares the plugin with coworkers, who each need access to the plugin and its Site, install it, and complete their own connection. **Documented** ([Hosting a plugin with ChatGPT Sites](https://help.openai.com/en/articles/20001547-hosting-a-plugin-with-chatgpt-sites)).
+			- Sites publishing and plugin permissions are separate workspace controls, and admins decide which plugins Sites may use. **Documented** ([Managing ChatGPT Sites for your workspace](https://help.openai.com/en/articles/20001338-managing-chatgpt-sites-for-your-workspace)).
+			- The sharing page names Business and Enterprise. The custom MCP page names Enterprise/Edu as well ([Connecting custom MCP servers](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)). Whether an Edu workspace offers the same plugin sharing is **untested**; check the workspace's actual controls before planning around it.
+			- This is the route to try first for a team.
+		- ### Native Site plugin, between personal accounts
+			- Pro and personal-account users "can't currently share their Site-hosted plugin directly with other ChatGPT users". **Documented** ([Hosting a plugin with ChatGPT Sites](https://help.openai.com/en/articles/20001547-hosting-a-plugin-with-chatgpt-sites)).
+			- **Observed**: exporting the plugin as an archive and importing it into a second personal account installs, but Connect fails with "Couldn't load plugin details" before the MCP server sees a request. The package still points at the owner's app registration. Repackaging is not a new registration.
+		- ### The Site's own MCP endpoint as a custom MCP server
+			- **Observed**: an unauthenticated POST to a Site's `/mcp` returns 401 with a Bearer challenge. Its protected-resource metadata names OpenAI's authorization server. That server's metadata offers authorization code, refresh and PKCE, but no dynamic client registration and no Client ID Metadata Document. ChatGPT then asks for a static client ID, and no self-service way to register one for a Site's native MCP was found.
+			- ChatGPT as a client supports CIMD, dynamic client registration, predefined clients and PKCE. **Documented** ([Plugin authentication](https://developers.openai.com/plugins/build/auth)). The block is on the Site's authorization server, not the client.
+			- What is missing is a registered OAuth client allowed to get a token for that one Site. That is not a transport, route or login problem.
+		- ### In-page tools through WebMCP
+			- [WebMCP](https://webmachinelearning.github.io/webmcp/) lets a web page give JavaScript tools to an AI agent running in a compatible browser. It is a W3C Community Group draft, not a W3C Standard. **Documented**.
+			- The tools run inside the signed-in page, so they can call the app's same-origin API with the visitor's Site session. No plugin install is needed.
+			- **Observed**: the Sites gateway rejects a cookie-only POST to `/mcp` with its Bearer challenge before the app's code runs. In-page tools have to call the app's ordinary browser API path, which can share one handler with `/mcp`.
+			- Limits: tools exist only while a compatible tab is open, so cloud chats and scheduled runs cannot count on them. The app can credit the signed-in person and mark the action as agent-made, but cannot tell one agent driving that tab from another. A heartbeat from the tab shows a tool-capable tab is open, not that an AI is working.
+		- ### A relay Site owned by the second person
+			- The second person publishes a Site of their own, which gives them their own native plugin, and that Site forwards narrow operations to the first Site's data.
+			- **Untested** in production, with two open questions: whether one hosted Site's backend can reach another hosted Site's endpoint, and whether the gateway strips forged visitor-identity headers on service-token calls.
+			- The cross-Site credential would be a Site-wide service token, much broader than one relay's job. Signing each relay request narrows the app operation, not the token's power. Avoid this route.
+		- ### Your own remote MCP server with your own OAuth
+			- Host an MCP server outside Sites, backed by an authorization server or the organization's identity provider. ChatGPT is the OAuth client; your server issues tokens for your resource. Follow the discovery, registration, exact redirect URI, PKCE, refresh and revocation rules in [Plugin authentication](https://developers.openai.com/plugins/build/auth).
+			- This works with any MCP client, not only ChatGPT, and it is the route when the native workspace path falls short. It needs the app's data behind an API you control, not reached around the Site's gateway.
+			- Two optional identity layers:
+				- **Sign in with ChatGPT inside the connector flow**: the outer OAuth transaction authorizes the connector with your server; an inner one signs the person in through OpenAI, and your server maps that identity to a local account and issues its own token. Limited to "selected commercial partners through a limited trial". **Documented** ([Sign in with ChatGPT in your plugin](https://developers.openai.com/siwc/chatgpt-plugin), [Request a client ID](https://developers.openai.com/siwc/request-client-id)). It yields a token for your server, never a token for a native Site's MCP.
+				- **Enterprise-Managed Authorization (EMA)**: ChatGPT sends your token endpoint an identity assertion signed by OpenAI or Okta, and your server returns a token with the member's scopes, so members skip a separate sign-in. **Documented** ([Managed authorization for plugins](https://developers.openai.com/plugins/build/managed-authorization)); check eligibility on that page before planning on it.
+		- ### A skill plus an API client
+			- Portable instructions for an agent that already has a legitimate way to call the API. It solves nothing about authentication.
+	- ## Choosing
+		- Use native shared Site plugins where the workspace supports them.
+		- Keep the domain operations in one service with separate adapters: browser HTTP, native Site MCP, and an optional standard remote MCP server. Then a second harness, a stricter identity provider, or access from outside the workspace is a new adapter, not a rewrite.
+		- Keep ordinary users as Site viewers with write rights to their own records in the app. Site editors can read live data and deploy code that uses storage and secrets, so they are trusted developers.
+	- ## A proof of concept that settles it
+		- A synthetic milestone board, two test users, one unassigned milestone and one private record each, Site private to those two.
+		- Native pass: the owner shares the Site's plugin in the real workspace; the second user installs and connects. From the second user's own chat: `who_am_i`, list, update a record with a stable ID, expected version and request ID, then check the change in the browser. The audit log should credit the second user and show an agent made the change.
+		- Negative checks: repeat the same request ID (no duplicate), read or write the other user's record, pass a different caller in the arguments, connect from an unauthorized account, reconnect after access is removed. None should succeed.
+		- Change a tool's schema and republish; the installed integration should see the new schema.
+		- External pass, only if the native pass fails: same actions and rules behind an approved HTTPS endpoint and the organization's identity provider. Test audience, scopes, expiry, refresh, revocation and tenant isolation.
+		- Done when a second person's AI reads and changes only what that person may, with no help or credentials from the publisher, every write is attributed, removing a member takes effect, and UI and AI see the same data. If it fails, record the UI state, HTTP status class and the failing layer rather than concluding the platform can't do it.
+	- ## Misconceptions
+		- "The second person can use the Site, so their AI can too." Site access and an AI connection are separate grants.
+		- "Send them the plugin file." Between personal accounts the package still refers to the owner's registration.
+		- "A skill gives the AI access." A skill only teaches; the server's token check grants access.
+		- "A signed-in browser tab authenticates a cloud agent." A scheduled or cloud agent needs its own renewable connection.
+		- "A Git merge publishes the plugin." Track the commit, the deployed Site version, the tool-schema version and a teammate's working connection as separate facts, as on [[ChatGPT/Sites/Report/26/12/Reconcile-Git-Merges-With-Deployed-Sites-and-Artifacts]].

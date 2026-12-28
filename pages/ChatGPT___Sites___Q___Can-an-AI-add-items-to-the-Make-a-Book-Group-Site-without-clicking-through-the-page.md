@@ -1,5 +1,5 @@
 logseq-entity:: [[Logseq/Entity/Question]]
-see-also:: [[Claude/Artifact]], [[ChatGPT/Sites/Q/To what extent is it possible, either using Claude artifacts or using ChatGPT sites, to have a database that backs the site?]]
+see-also:: [[Claude/Artifact]], [[ChatGPT/Sites/Q/To what extent is it possible, either using Claude artifacts or using ChatGPT sites, to have a database that backs the site?]], [[ChatGPT/Sites/Explanation/Per-User-AI-Access-to-a-Shared-Site-Through-MCP]]
 
 - # Can an AI add items to the Make a Book Group Site without clicking through the page?
 	- Asked 2026-12-11: can people's AIs add principles, ideas, techniques and Brainstorm use cases to the Make a Book Group Site, a tutorial site for an AI at Work session, through a small API, with a "download a skill" button that teaches their AI how? The site has a ChatGPT Site copy and a Claude artifact copy, each with its own database.
