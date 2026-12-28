@@ -1,0 +1,8 @@
+logseq-entity:: [[Logseq/Entity/Question]]
+
+- # What are good parameters for an image for a Goodnotes cover?
+- ## [[AI Answer]]
+	- For a **Goodnotes Standard portrait** notebook, start with a **1,896 × 2,452 px** image (width × height, roughly **1:1.29**). Use PNG for crisp lettering or line art and JPEG for a photo. This is a practical artwork size based on the reported Standard portrait PDF page size of about **455 × 588 pt** (6.32 × 8.17 in). [Standard template measurements](https://github.com/tim4431/gamma/blob/main/docs/research/goodnotes-onenote-import.md) · [Goodnotes iPad import formats](https://support.goodnotes.com/hc/en-us/articles/7353717816463-Import-files-into-Goodnotes)
+	- For an exact match, export an inside page as a flattened PDF, check its page size, then place the artwork edge to edge on a **one-page PDF of the same dimensions**. This works for Standard, A4, Letter, landscape, and imported planners. Keep any title large enough to read on the Library thumbnail.
+	- [[Answer/Official]] from [Import and manage custom notebook templates](https://support.goodnotes.com/hc/en-us/articles/7353728093199-Import-and-manage-custom-notebook-templates). Goodnotes accepts an image or PDF and recommends a PDF at the intended page size for the clearest result. The size category organizes templates and leaves the imported dimensions intact.
+	- On iPad, open the Library menu → **Manage Notebook Templates** → **Cover** → **Import** → **From Files** or **From Photos**. For an existing notebook, open page 1 and choose **More (…) → Change Template → Cover**. The first page is the cover shown in the Library. [Change a notebook cover in Goodnotes](https://support.goodnotes.com/hc/en-us/articles/7353696186511-Change-a-notebook-cover-in-Goodnotes)
