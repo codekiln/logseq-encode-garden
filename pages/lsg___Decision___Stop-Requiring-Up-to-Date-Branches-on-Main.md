@@ -1,9 +1,10 @@
 logseq-entity:: [[Logseq/Entity/Decision/Human]]
-status:: open
-datetime-last-updated-by-ai:: 2026-12-28 11:56 EST
+status:: decided
+datetime-last-updated-by-ai:: 2026-12-28 16:10 EST
 asked-by:: `ghi-1335-merge-without-falling-behind`, for `logseq-gardener-manager`
 requesting-agent-signature:: `AI(harness="Claude Code", model="claude-opus-5-5", search="Stop-Requiring-Up-to-Date-Branches-on-Main")`
 date:: [[2026-12-28 Mon]]
+decided:: [[2026-12-28 Mon]]
 see-also:: [[Person/codekiln/GitHub/logseq-gardener]], [[GitHub/Branch-Protection]], [[GitHub/Merge-Queue]], [[lsg/Decision/Turn-On-Auto-Merge-for-the-Move-Block-PR]]
 
 - # Should `main` in logseq-gardener stop requiring pull requests to be up to date before they merge?
@@ -36,7 +37,8 @@ see-also:: [[Person/codekiln/GitHub/logseq-gardener]], [[GitHub/Branch-Protectio
 	- [PR #1336 · merge main into pull requests whose only conflict is a docs journal](https://github.com/codekiln/logseq-gardener/pull/1336) already keeps the daily journal from blocking merges.
 	- [GitHub: Managing a merge queue](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue) says merge queues need an organization-owned repository.
 - ## My Decision
-	- **Choice:**
-	- **Reason:**
+	- **Choice:** off
+	- **Reason:** codekiln delegated the call to `logseq-gardener-manager`, which took the recommendation because the Main health workflow in [PR #1605 · open a main-broken issue when CI fails on main](https://github.com/codekiln/logseq-gardener/pull/1605) catches a combined break before any release.
 - ## Outcome
-	-
+	- `logseq-gardener-manager` ran the command at about 14:40 EST on 2026-12-28. `gh api repos/codekiln/logseq-gardener/branches/main/protection/required_status_checks` now shows `"strict":false` with `title` and `ci` still required.
+	- Before the change, PR #1605 itself passed CI twice and printed READY, and fell behind `main` both times, over six CI runs in about three hours.
