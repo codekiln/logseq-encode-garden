@@ -60,6 +60,7 @@
 	- ## Don't use the word "gate" as a metaphor
 	  collapsed:: true
 		- Today, Opus 5 said "The gate judges on text the graph produced." This was meaningless to me. Again, specific and explicit
+		- Say instead: Name what actually runs, such as "the pre-commit hooks" or "CI's checks".
 	- ## "Give" -> the operation you mean
 	  collapsed:: true
 		- "Give the folder a label after the tax year, such as FY27 Taxes" reads fine, because the label becomes part of the folder. An asset page is a separate page, and DVC tracking is a command. When "give" replaces an operation, name the operation: create a page, run `dvc add`.
