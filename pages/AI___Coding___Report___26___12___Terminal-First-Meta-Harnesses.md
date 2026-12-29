@@ -151,6 +151,8 @@ see-also:: [[AI/Coding/Idea/26/12/A-Thin-Cross-Harness-Layer-Over-the-Terminal-F
 		- 3. **OSC 7501 as the status format the fleet's own hooks emit.** One escape per state change lets any reader, tmux task or herdr, show it without screen patterns.
 		- 4. **Agent Mail, only if inboxes outgrow files.** It is the one cross-harness message store with threads and search. Its non-OSI license, the installer's writes into every harness config and its pull-only delivery weigh against it; `msg:*` already delivers to Codex live.
 		- 5. **harness-recall for history lookup, read-only, after codekiln's go.** Still the only cross-harness recall tool, but stale since April, and its Cursor source is the editor's store rather than the CLI's.
+	- ## Follow-up
+		- [[AI/Coding/Report/26/12/Subscription-Failover-Across-Coding-Agent-Harnesses]] carries this survey on to subscription logins, quota and handing work between harnesses.
 	- ## Gaps none of them fill
 		- **One name that survives a harness switch.** Every tool keys its records by its own session; agent-deck's handoff starts a new session with a new name.
 		- **Approvals that stay where the action runs.** No tool refuses to carry a human's go between agents; three offer auto-approval.
