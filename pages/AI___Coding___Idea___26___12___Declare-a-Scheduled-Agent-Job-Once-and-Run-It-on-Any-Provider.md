@@ -168,6 +168,21 @@ see-also:: [[gh-aw]], [[Claude/Routine]], [[Claude/Desktop/Scheduled Task]], [[C
 		- **Release reconciliation.** After merges, the job compares what merged with what is deployed and checks the deployed version, such as a build stamp the site serves, instead of assuming the deploy worked. Each release has one owner, claimed like an occurrence, so two sessions never publish the same release. [[ChatGPT/Sites/Report/26/12/Reconcile-Git-Merges-With-Deployed-Sites-and-Artifacts]] designs this merge-to-deploy step.
 		- **Where it stops.** On a destructive or security-sensitive action: a force push to the main branch, deleting a branch or data with no other copy, or a change to secrets, permissions or sign-in. It does not stop for ordinary reversible feature work; merging a ready pull request or nudging a peer goes ahead.
 		- [[rulesync/Ref/Review-and-Merge-Policy-Across-Harnesses]] lists how [[Claude/Code]], [[Codex/CLI]], [[CursorAI/CLI]] and [[GitHub/CoPilot/CLI]] let a repository allow a merge, ask first, or refuse it. "Only after the readiness check passes" is a condition a permission pattern can't express; in all four harnesses it needs a hook that runs the check before the merge. So the stop rules belong in a hook the job's harness runs, not only in the prompt.
+		- ### Proposal: escalate a stalled pull request
+			- A proposal under discussion, not yet a decision.
+			- **The failure it answers.** A pull request stalled for more than 24 hours while the job checked it every pass. Each pass saw the same state, matched a nudge key it had already sent, and did nothing else. A job that only repeats its observations unblocks nothing: no step hands the remaining work to someone who will do it.
+			- **What each pull request's record holds.**
+				- The exact head commit the record applies to.
+				- The remaining action, stated as one step, such as "rebase onto main" or "answer the review question on the config change".
+				- One accountable owner: a session or a person.
+				- A claim lease the owner renews with a heartbeat while working on it. A lease nobody renews expires.
+				- Evidence of progress: a new commit, a reply on the pull request, or a heartbeat that names what changed since the last one.
+			- **Escalation after the lease expires.**
+				- Contact the owner once, keyed by head commit and remaining action like any other nudge.
+				- If the next pass finds no active work, assign the remaining action to a separate repair candidate: a new branch started from the original head, with its own pull request. The original branch stays as its author left it.
+				- The job merges a repair only after independent tests pass on its exact head commit, and never over an explicit hold from the original author, such as a do-not-merge label or comment.
+			- **A draft flag alone is not evidence of work in progress.** A draft can sit untouched as long as any other pull request. Only a renewed lease or new activity counts.
+			- **Test fixtures follow their own contract.** Records the job's own tests build are synthetic, and the job handles them apart from live pull requests, so a test run never contacts a real owner or opens a real repair.
 	- ## Open questions
 		- ### Where the runner-only fields go
 			- `runners:` in the example above is a proposed key. gh-aw validates frontmatter when it compiles, and whether an extra key makes `gh aw compile` fail is unchecked.
