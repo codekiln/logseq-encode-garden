@@ -20,7 +20,28 @@
 		- [[Omarchy/Hypothesis/No-Backstop-Fires-in-a-Week]]: not tested. The kill was the test reaching its limit on purpose.
 		- [[Omarchy/Hypothesis/An-Idle-Fleet-of-12-Stays-Under-3-GB]]: not tested. The fleet had sat idle through the suspend, but the capture has no Pss total for the fleet, only for the 15 largest processes.
 		- [[Omarchy/Hypothesis/A-Fleet-Slice-Keeps-oomd-Off-Chrome-and-Terminals]]: not tested. There was no oomd kill. `fleet.slice` held 13 agent and Neovim scopes. The tmux server, four agents and two Neovims were still in `app.slice`.
+		- ### From the daily numbers
+			- Scored against the register from the day's summary: 97 samples, about 8 hours awake after the 13:26 resume. `app.slice` peaked at 0.00% full pressure, both over the day and in the 10 minutes after the resume. No Neovim was held at a prompt in any sample, and the largest Neovim, a manager's, reached 194 MB. `/tmp` peaked at 0.55 GB and swap at 1.9 GB, and memory available never fell below 15.3 GiB. All 60 checks after an automatic Neovim restart passed. The summary counts 2 kernel kill events, both in test scopes, and oomd ended nothing. One status changed.
+			- [[Omarchy/Hypothesis/A-Neovim-Held-at-Press-ENTER-Grows]]: supported. The longest hold was 0 s and the largest Neovim 194 MB, under the 500 MB the claim names.
+			- [[Omarchy/Hypothesis/A-Messages-UI-Attached-at-Press-ENTER-Spins-Neovim-0-13]]: not tested. No Neovim was held for a UI to attach to.
+			- [[Omarchy/Hypothesis/A-Long-Startup-Notice-Holds-a-Restarted-Neovim]]: supported. All 60 checks after an automatic restart passed, and no Neovim was held in any sample.
+			- [[Omarchy/Hypothesis/A-Failed-Restart-Goes-Unnoticed]]: not tested. No restart failed and no Neovim was held, so the watchdog had nothing to report.
+			- [[Omarchy/Hypothesis/What-Makes-a-Held-Prompt-Grow]]: not tested. No Neovim was held.
+			- [[Omarchy/Hypothesis/No-Neovim-Waits-at-a-Prompt-Over-10-Minutes]]: supported, from open. The day's longest hold was 0 s, under the 10 minutes the claim names, in the first daily summary to score it.
+			- [[Omarchy/Hypothesis/MemoryHigh-Throttling-Spills-Pressure-Into-app-slice]]: not tested. There was no pressure kill, and `app.slice` peaked at 0.00%.
+			- [[Omarchy/Hypothesis/MemoryMax-Ends-a-Runaway-Inside-Its-Own-Box]]: not tested. Both kernel kill events were in test scopes, so no real box ran away.
+			- [[Omarchy/Hypothesis/Tests-in-tmp-Fill-RAM]]: supported. `/tmp` peaked at 0.55 GB, under the 2 GB limit.
+			- [[Omarchy/Hypothesis/Tmux-Server-in-a-Terminal-Scope-Dies-With-It]]: not tested. There was no oomd kill.
+			- [[Omarchy/Hypothesis/oomd-Ends-the-Most-Swapped-Box-First]]: not tested. There was no oomd kill.
+			- [[Omarchy/Hypothesis/avoid-Keeps-Managers-Alive]]: not tested. There was no oomd kill.
+			- [[Omarchy/Hypothesis/Timers-Bunched-at-Resume-Tip-It-Over]]: not tested. Pressure after the resume, 0.00%, was no higher than the rest of the day, but no box was near its ceiling when the timers fired, and the claim needs one that is.
+			- [[Omarchy/Hypothesis/Swap-Files-Recover-a-Killed-Neovims-Edits]]: not tested. No Neovim was ended.
+			- [[Omarchy/Hypothesis/No-Backstop-Fires-in-a-Week]]: not tested. Both kernel kill events were tests reaching their limit on purpose. A count that doesn't mark them would read them as a refutation.
+			- [[Omarchy/Hypothesis/An-Idle-Fleet-of-12-Stays-Under-3-GB]]: not tested. The summary has no fleet total in private memory or Pss.
+			- [[Omarchy/Hypothesis/A-Fleet-Slice-Keeps-oomd-Off-Chrome-and-Terminals]]: not tested. There was no oomd kill.
 		- ### Proposed next
 			- Mark test kills. This is the tenth capture and scoring run from the same check-pr-ready test, the first since 2026-12-22. Landing 3 minutes after a resume, a test kill like this one also looks like evidence for [[Omarchy/Hypothesis/Timers-Bunched-at-Resume-Tip-It-Over]] in a daily count that doesn't tell it apart: [codekiln/dotfiles#873 · capture memory evidence at each kill](https://github.com/codekiln/dotfiles/issues/873), [codekiln/dotfiles#874 · sample memory leading indicators every 5 minutes](https://github.com/codekiln/dotfiles/issues/874).
 			- Clean up test scopes when their test ends. The headless test Neovim started at 20:55 on 2026-12-21 still runs in its test scope under `app.slice`, with a 3 GB soft ceiling under a 4 GB hard one, 6 days 16 h 34 min later.
 			- Find out why no scope shows `avoid`, as proposed on [[Omarchy/Log/26/12/22-Tue]]. [[Omarchy/Hypothesis/avoid-Keeps-Managers-Alive]] can't be tested until that is settled.
+			- Check the summary's kill count against the captures. It counts 2 kernel kill events in test scopes, one of them in a scope named only `test`, while one capture landed. Either the sampler counts one kill twice, at the slice and at the scope, or a second test kill left no capture: [codekiln/dotfiles#874 · sample memory leading indicators every 5 minutes](https://github.com/codekiln/dotfiles/issues/874), [codekiln/dotfiles#873 · capture memory evidence at each kill](https://github.com/codekiln/dotfiles/issues/873).
+			- Add a fleet total in private memory or Pss to the daily summary. Without it, [[Omarchy/Hypothesis/An-Idle-Fleet-of-12-Stays-Under-3-GB]] can't be scored from the daily numbers: [codekiln/dotfiles#874 · sample memory leading indicators every 5 minutes](https://github.com/codekiln/dotfiles/issues/874).
