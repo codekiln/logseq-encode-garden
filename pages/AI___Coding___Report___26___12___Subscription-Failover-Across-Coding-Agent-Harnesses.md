@@ -1,0 +1,92 @@
+author:: [[Anthropic/Model/Claude/5/5/Opus]]
+date-created:: [[2026-12-29 Tue]]
+see-also:: [[AI/Coding/Report/26/12/Terminal-First-Meta-Harnesses]], [[AI/Coding/Idea/26/12/A-Thin-Cross-Harness-Layer-Over-the-Terminal-Fleet]], [[Claude/Code]], [[Codex/CLI]], [[CursorAI/CLI]], [[GitHub/CoPilot/CLI]], [[rulesync]], [[herdr]], [[Conductor]]
+
+- # Handing work between coding-agent harnesses when a subscription runs out, December 2026
+	- ## Summary
+		- A manager agent can hand work from one native harness to another today, but only by moving the work through git and a written handoff. No harness reads another vendor's conversation, except that the Grok Build CLI, which now replaces Cursor's `agent` CLI, imports Claude Code sessions.
+		- Every vendor in scope supports its own CLI signed in with its own subscription, and Claude Code, Codex and Copilot also offer an SDK or server that runs on that login. The quota itself can be read by a program for Claude Code (the status line's `rate_limits`) and Codex (the app-server's `account/rateLimits/read`); Copilot counts premium requests.
+		- No orchestrator found detects that one vendor's quota is spent and moves the same task to another vendor. [NTM](https://github.com/Dicklesworthstone/ntm) rotates between several seats of the same vendor, and [agent-deck](https://github.com/asheshgoplani/agent-deck) builds a Claude-to-Codex handoff prompt on request.
+		- Recommendation: compose. Keep tmux, the dotfiles tasks and [[rulesync]]; add a small quota reader built on the two vendor surfaces above, a handoff note written to the work log, and a router that picks the next harness. Adopt no orchestrator wholesale.
+	- ## Method and limits
+		- Asked on [[2026-12-29 Tue]] as a [[ChatGPT/Deep-Research]] run ([conversation](https://chatgpt.com/c/6b341fe0-ef9c-83e9-81f4-88353c3326ef)). It ended "Research completed in 8m · 0 citations · 0 searches", and its text contradicted the vendor pages read below, such as saying the Claude Agent SDK can't draw on a Claude plan. It is not used here.
+		- Every claim below was read on 2026-12-29 from the source linked beside it. Nothing was installed or run, and no transcript or private data went into any search. Release and commit dates come from the GitHub API that day.
+		- Filter: each harness signs in with its vendor's own seat or subscription. Ways to borrow or reuse a login token are out of scope; this page names none and recommends none.
+	- ## What each vendor supports with a subscription login
+		- ### Anthropic: Claude Code and the Claude Agent SDK
+			- Signed in with a Claude plan, "the Claude Agent SDK and claude -p still draw from your subscription limits" (updated 2026-10-30). Anthropic paused its plan to change that on 2026-06-15, so third-party app use also still draws from those limits ([Use the Claude Agent SDK with your Claude plan](https://support.claude.com/en/articles/15036540-use-the-claude-agent-sdk-with-your-claude-plan)).
+			- Products made by others are a different case: "Unless previously approved, Anthropic does not allow third party developers to offer claude.ai login or rate limits for their products, including agents built on the Claude Agent SDK" ([Agent SDK overview](https://platform.claude.com/docs/en/agent-sdk/overview)). A personal tool that runs the user's own `claude` login is the first case; a tool shipped to others that offers a Claude login is the second.
+			- Lifecycle: `--resume`, `--continue` and `--fork-session`; `--resume` also accepts the path to a session's `.jsonl` transcript; `-p` with `--output-format json` or `stream-json` ([CLI reference](https://code.claude.com/docs/en/cli-reference)). The SDK can capture session ids and resume or fork them ([Sessions](https://platform.claude.com/docs/en/agent-sdk/sessions)).
+			- Quota: a `statusLine` command receives `rate_limits.five_hour.used_percentage`, `rate_limits.seven_day.used_percentage` and each window's `resets_at` ([Customize your status line](https://code.claude.com/docs/en/statusline)).
+			- Instructions: reads `CLAUDE.md`, and can read a repository's `AGENTS.md` in its place ([Memory](https://code.claude.com/docs/en/memory)).
+		- ### OpenAI: Codex CLI, Codex SDK and the app server
+			- Sign in with ChatGPT, including a device-code login for headless machines; the login is cached in `~/.codex/auth.json` or the OS credential store and refreshed during use ([Authentication](https://developers.openai.com/codex/auth)).
+			- The TypeScript SDK "lets your application start, continue, and resume local Codex threads"; existing integrations are pointed to the app server ([Codex SDK](https://developers.openai.com/codex/sdk)).
+			- The app server is a JSON-RPC protocol with `thread/start`, `thread/resume` and `thread/fork`, logins by `apiKey`, `chatgpt` or `chatgptDeviceCode`, and `account/rateLimits/read`, `account/rateLimits/updated` and `account/usage/read` for the ChatGPT plan's limits ([Codex App Server](https://developers.openai.com/codex/app-server)).
+			- CLI: `codex resume` and `codex fork` by id or `--last`; `codex exec --json` streams events, and `exec resume` continues a non-interactive task ([Developer commands](https://developers.openai.com/codex/cli/reference)).
+			- Limits: Plus and Business count local messages per five hours, Pro has no five-hour limit, and weekly limits apply. Past the included limit, Plus and Pro "can automatically use credits you already have" ([Pricing](https://developers.openai.com/codex/pricing)). A router that must stay inside the plan has to check that credits are off.
+		- ### Cursor, now Grok Build
+			- `cursor.com/cli` carries the banner "Cursor is now Grok Build", and Cursor's docs now redirect to `docs.grok.com` ([Cursor CLI](https://cursor.com/cli)).
+			- The new Grok Build CLI "combines the best of the two CLIs, the Grok CLI and the `agent` CLI"; `cursor-agent update --channel grok` moves to it, and organization teams need an admin to unify plans first ([The new Grok Build CLI](https://docs.grok.com/build/whats-new)).
+			- Lifecycle: `grok login --device-auth`, `grok sessions list|search`, `grok export <session-id>` to Markdown, `grok import` of Claude Code sessions, `grok worktree`, `-r` resume, `-w` worktree, `grok agent stdio` as an ACP agent, and Claude Code's flag names as aliases ([CLI reference](https://docs.grok.com/build/cli/reference)). The ACP example signs in with `grok login` or `XAI_API_KEY` ([Headless and scripting](https://docs.grok.com/build/cli/headless-scripting)).
+			- Earlier in 2026 the Cursor CLI gained lifecycle hooks, `/usage`, WebFetch and WebSearch tools with approval options, and one-click MCP sign-in ([CLI changelog, 2026-01-16](https://cursor.com/changelog/cli-jan-16-2026)).
+			- Browser: the browser tool is documented for the editor's Agents Window ([Browser](https://docs.grok.com/build/agents-window/agent/tools/browser)). The CLI reference lists no browser tool, so a CLI session reaches a browser only through an MCP server.
+		- ### GitHub Copilot CLI and SDK
+			- The CLI needs an active Copilot subscription, and each prompt uses one premium request from the monthly quota ([github/copilot-cli](https://github.com/github/copilot-cli)).
+			- The SDK, now [microsoft/copilot-sdk](https://github.com/microsoft/copilot-sdk), needs a Copilot subscription unless it uses bring-your-own-key, and can sign in with the `copilot` CLI's stored login.
+			- It runs as an ACP server with `copilot --acp --stdio`, in public preview ([ACP agents](https://agentclientprotocol.com/overview/agents)).
+		- ### Google: Gemini CLI
+			- For the unpaid tier and Google One users, "Gemini CLI was replaced by Antigravity CLI on June 18th, 2026" ([Gemini CLI authentication](https://geminicli.com/docs/get-started/authentication/)). A personal Google account now means [[Google/Antigravity]]'s CLI rather than Gemini CLI.
+			- Gemini CLI runs as an ACP agent with `gemini --acp` ([ACP agents](https://agentclientprotocol.com/overview/agents)).
+	- ## Handing off state, history and the working tree
+		- **The working tree moves through git.** Every orchestrator in [[AI/Coding/Report/26/12/Terminal-First-Meta-Harnesses]] gives a task its own worktree and branch, and the next harness opens the same worktree. Uncommitted edits travel too, since they sit in the worktree; [agent-deck](https://github.com/asheshgoplani/agent-deck/blob/main/docs/guide/worktrees.md) adds `worktree checkpoint save` with a handoff note, and restores edits unstaged.
+		- **History moves only in one case.** Grok Build imports Claude Code sessions ([CLI reference](https://docs.grok.com/build/cli/reference)). Claude Code, Codex and Copilot resume only their own sessions. Exports are Markdown or JSON (`grok export`, `codex exec --json`, Claude Code's `.jsonl` transcripts), readable by any harness as a file.
+		- **A written handoff stands in for the rest.** [agent-deck](https://github.com/asheshgoplani/agent-deck)'s `session handoff` "builds a prompt that carries a Claude conversation into a fresh Codex session". The dotfiles' `tmux:switch-harness` already writes the same kind of note into the outgoing manager's work log. Neither carries the tool-call history, so the note has to name the branch, what is done, what is left and the checks still to pass.
+	- ## Declaring intent once
+		- [AGENTS.md](https://agents.md/) lists Codex, Cursor, Gemini CLI, GitHub Copilot's coding agent, Jules, Amp, opencode, Aider and others as readers. Claude Code reads `AGENTS.md` in place of `CLAUDE.md` when told to ([Memory](https://code.claude.com/docs/en/memory)).
+		- [[rulesync]] v58.0.0 (2026-12-29, MIT) generates rules, MCP, skills, hooks and permissions for Claude Code, Codex CLI, Copilot CLI, Cursor and, newly, Grok Build ([dyoshikawa/rulesync](https://github.com/dyoshikawa/rulesync)). The Grok Build target matters for the Cursor change above.
+		- What does not translate between permission formats is on [[AI/Coding/Idea/26/12/A-Thin-Cross-Harness-Layer-Over-the-Terminal-Fleet]]; it has not changed.
+		- MCP servers are the one tool interface every harness here accepts, which makes MCP the place to put a shared browser or messaging tool.
+	- ## Quota awareness and failover
+		- **Readable by a program:** Claude Code (status-line `rate_limits`) and Codex (app-server `account/rateLimits/read`, with an `updated` notification). Copilot exposes a premium-request count per month. Grok Build's CLI reference documents no quota command; the Cursor CLI's `/usage` shows "streaks and stats".
+		- **Orchestrators that read quota:** [agent-deck](https://github.com/asheshgoplani/agent-deck/blob/main/docs/guide/tools.md)'s `agent-deck usage` prints Claude's five-hour and seven-day windows from the status-line data. [NTM](https://github.com/Dicklesworthstone/ntm) has `ntm quota`, and with its opt-in CAAM integration picks among several seats of one vendor by earliest reset (`--auto-rotate-accounts`, Claude and Codex only).
+		- **Cross-vendor failover:** none found. Pooling several personal seats of one vendor to stretch its limits is outside this report's filter.
+	- ## Human approvals
+		- Approvals stay in the harness's own prompt when the orchestrator only hosts the terminal: [herdr](https://herdr.dev/docs/agents/), [workmux](https://github.com/raine/workmux) and agent-deck by default, which show a "blocked" or "waiting" state and leave the answer to the person.
+		- Bypass is a default or an option elsewhere: NTM's launch templates start Claude Code, Codex and Gemini with their bypass flags and add a policy hook of its own ([templates.go](https://github.com/Dicklesworthstone/ntm/blob/main/internal/config/templates.go)); Claude Squad has `--autoyes`; CCManager has an experimental AI-checked Auto Approval; Grok Build has `--always-approve`.
+		- None of them refuses to carry a human's go from one agent to another, which the dotfiles' rule [[My/AI/Rule/Ask-for-My-Go-Where-the-Action-Runs]] requires.
+	- ## Session hierarchy, priority and scheduling
+		- Grouping: herdr has sessions, workspaces, tabs and panes, and groups a worktree with its repository; agent-deck has groups and remote hosts; workmux has a window per worktree; NTM spawns per project and across a scan directory. tmux itself names session, window and pane separately, which is why the fleet moved back from herdr (see [[herdr]]).
+		- Priority: none of the projects documents a priority order other than creation order or a sort.
+		- Scheduling: Paradev runs Automations on a schedule or event, on its Pro plan ([ParadevAI/Paradev](https://github.com/ParadevAI/Paradev)); NTM and workmux run declared pipelines or prompt matrices; agent-deck's conductor watches sessions. None schedules across vendors by quota.
+	- ## Messaging and portability
+		- Inside one harness: Grok Build now has "agent messaging" between agents in a session ([whats-new](https://docs.grok.com/build/whats-new)).
+		- Across harnesses: [MCP Agent Mail](https://github.com/Dicklesworthstone/mcp_agent_mail_rust) gives agents inboxes over MCP but needs the agent to poll; herdr's `agent prompt` and agent-deck's `session send` type into a pane.
+		- Protocols: the [Agent Client Protocol](https://agentclientprotocol.com/overview/agents) lists Claude (through the `claude-agent-acp` adapter on the Agent SDK), Codex (through `codex-acp`), Cursor, Gemini CLI, Copilot CLI and Grok Build. [A2A](https://a2a-protocol.org/latest/) is the agent-to-agent protocol, now under the Agentic AI Foundation, with a CLI and agent skill for coding assistants; none of the orchestrators here speaks it.
+		- Colleagues: what carries over is configuration, such as `AGENTS.md`, [[rulesync]] sources and project config files of the orchestrators. Each colleague signs in with their own seat; per Anthropic's SDK terms above, a shared tool must not offer a Claude login on others' behalf without approval.
+	- ## Projects judged reputable and active
+		- Judged on releases, docs, funding and activity on 2026-12-29; details per project are in [[AI/Coding/Report/26/12/Terminal-First-Meta-Harnesses]].
+		- [[Conductor]]: YC Summer 2024, YC page status "Acquired" ([YC](https://www.ycombinator.com/companies/conductor)); its blog announces a $22M Series A from Spark and Matrix and that "cmd is joining Conductor" ([blog](https://www.conductor.build/blog)). macOS desktop app; runs Claude Code and Codex on their own subscriptions.
+		- [agent-deck](https://github.com/asheshgoplani/agent-deck): MIT, release v1.16.48 on 2026-12-25, a self-described research preview; the most complete terminal manager for this question (quota reading, handoff, resume across 15 harnesses).
+		- [rulesync](https://github.com/dyoshikawa/rulesync): MIT, release v58.0.0 on 2026-12-29.
+		- [Paradev](https://github.com/ParadevAI/Paradev) (MIT, desktop-v2.2.0 on 2026-12-29) and [Emdash](https://github.com/generalaction/emdash) (Apache-2.0, v1.2.32 on 2026-12-29): active desktop apps, outside the tmux layout.
+		- [Omnara](https://github.com/omnara-ai/omnara): YC Summer 2025 ([YC](https://www.ycombinator.com/companies/omnara)), Apache-2.0, active; it now describes itself as a self-hostable managed-agent platform, a different job from running local CLIs.
+		- [herdr](https://github.com/herdrdev/herdr): Apache-2.0. Stable releases came every one to three weeks from June to October and stopped at v0.9.5 on 2026-10-14, with a preview build on 2026-12-05, the main repository's last commit. As of 2026-12-29 it has 615 open issues, 154 labelled bug, and 45 open pull requests; new reports arrive daily, such as a host shutdown dropping workspaces whose panes run Claude Code. Work has moved to [herdr-core](https://github.com/herdrdev/herdr-core) and the new desktop [herdr-app](https://github.com/herdrdev/herdr-app), both pushed in the last two days. The evidence matches codekiln's finding that it is immature.
+		- Not recommended: NTM and MCP Agent Mail, for bypass flags by default and a license that is not OSI-approved; Claude Squad, which shows no agent status and offers `--autoyes`; Toad, with no commit since 2026-05-26; workmux as a long-term base, since its author has left tmux.
+	- ## Build, adopt or compose
+		- **Adopt wholesale:** nothing. Each orchestrator wants to own the tmux session or window it starts, none fails over across vendors, and several make bypassing approvals easy.
+		- **Compose from vendor surfaces (recommended):**
+			- 1. A quota reader that records Claude Code's status-line `rate_limits` and Codex's `account/rateLimits/read` into the cache [dotfiles#712 Show each AI harness's unused capacity and time to reset in the tmux status line](https://github.com/codekiln/dotfiles/issues/712) proposes, plus the Copilot premium-request count. agent-deck's ingester is a working example to read.
+			- 2. A handoff note written by the outgoing agent to its work log, naming branch, state, what is left and the checks still to pass; the next harness opens the same worktree with that note as its first prompt. `tmux:switch-harness` already does this for managers.
+			- 3. A router in the main manager that picks the next harness by codekiln's preference order and remaining quota, and refuses one whose plan would spill into credits.
+			- 4. [[rulesync]] for instructions, with its new Grok Build target when the Cursor CLI moves.
+			- 5. ACP where a program has to drive a harness headlessly: one protocol reaches Claude (adapter), Codex (adapter), Copilot, Gemini and Grok Build.
+		- **Build:** only the router and the agent record that ties name, harness session id, worktree and log together, as the idea page proposes.
+	- ## Gaps no project fills
+		- Failover across vendors that moves the same task to the next harness when one plan is spent.
+		- Conversation history that crosses vendors, apart from Grok Build's import of Claude Code.
+		- A priority order for sessions that is configured, rather than creation order.
+		- Approvals that never pass between agents.
+		- A quota API for Copilot's and Grok Build's plans comparable to Claude Code's and Codex's.
+		- A browser tool in the Cursor (Grok Build) CLI matching the editor's.
+	- `-- AI(harness="Claude Code", model="claude-opus-5-5", search="subscription failover across coding agent harnesses")`
