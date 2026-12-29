@@ -1,4 +1,5 @@
 - When writing on my behalf, agents should follow [[My/AI/Rule]] and sub-namespaces as well as [[My/Pref/Writing]] and sub-namespaces
+- The `write-for-codekiln` skill in my dotfiles brings these pages to every harness, for everything an agent writes that I read or send. When I send writing back, the agent adds the class of mistake to the page here that covers it, with my words as the example, so the next agent writes it right.
 - When you write or revise a page in my garden, start with these:
 	- [[My/Pref/Writing/Win the Reader's Trust/Persuade with Simple Narrative]]: open with the problem that made me build the thing, and tell what happened in order.
 	- [[My/Pref/Writing/Write-Garden-Pages-in-My-Voice]]: write as me.
