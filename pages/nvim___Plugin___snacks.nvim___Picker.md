@@ -45,6 +45,7 @@
 		- Press `?` in normal mode while focused on a picker window to see the actions available in that context.
 	- ## Related
 		- [[nvim/Plugin/snacks.nvim/Picker/Keyshort/Move-Through-Results]] has the cards for moving through results from the input.
+		- [[nvim/Plugin/snacks.nvim/Picker/Keyshort/Toggle-the-Preview]] and [[nvim/Plugin/snacks.nvim/Picker/Keyshort/Toggle-Maximize]] have the cards for giving the list more width.
 		- [[LazyVim/Keyshort/Search]] documents the search keymaps that use the picker.
 		- [[LazyVim/Keyshort/Explorer]] documents this setup's Explorer keymaps.
 	- ## Sources
