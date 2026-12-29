@@ -1,6 +1,6 @@
 logseq-entity:: [[Logseq/Entity/Decision/Human]]
 status:: open
-datetime-last-updated-by-ai:: 2026-12-28 18:55 EST
+datetime-last-updated-by-ai:: 2026-12-28 19:18 EST
 asked-by:: `ghi-1140-pr-ready-stale-head`, for `dot-manager`
 requesting-agent-signature:: `AI(harness="Claude Code", model="claude-opus-5-5", search="Test-a-Pull-Request-as-main-Would-Look-After-the-Merge")`
 date:: [[2026-12-28 Mon]]
@@ -38,6 +38,7 @@ see-also:: [[check-pr-ready]], [[check-pr-ready/Decision/Bring-Me-Only-Pull-Requ
 			- check-pr-ready keeps running my pre-commit hooks on a branch without the fixes that reached `main` after the branch was made, as it did when an old copy of the test that uses up memory set off out-of-memory warnings on 2026-12-22 and 2026-12-28. The setting in .github/pr-ready.json keeps the name `local_gate`.
 			- Reply `keep`, and my agent closes #1143.
 	- ## Evidence
+		- Each `expect` line below calls a shell function that [test/check-pr-ready.sh](https://github.com/codekiln/dotfiles/blob/main/test/check-pr-ready.sh#L67) defines itself, not the Unix tool of that name. The function's three arguments are the readiness rule's name, the exit code the rule wants, and the text check-pr-ready's output must contain.
 		- The readiness rules #1143 rewords, each old line followed by its new line:
 			- ~~~diff
 			  -expect "zero checks and no local gate is not green" 1 "no CI check ran on the head, and the base branch declares no local_gate"
@@ -53,8 +54,12 @@ see-also:: [[check-pr-ready]], [[check-pr-ready/Decision/Bring-Me-Only-Pull-Requ
 		- [PR 1156 · only a readiness edit goes to codekiln](https://github.com/codekiln/dotfiles/pull/1156) adds a program, find-readiness-edits, that lists every readiness rule a pull request changes. On 2026-12-28 my agent ran find-readiness-edits on #1143. find-readiness-edits listed the four readiness rules above, and three setup lines that rename `gate.sh`, the script the pretend pull request's command runs, to `check.sh`. Before merging #1143, my agent runs find-readiness-edits again, and brings #1143 back to me if it lists anything more.
 		- To see every file #1143 changes: [#1143's changes](https://github.com/codekiln/dotfiles/pull/1143/files). My plan for #1143, which explains why it merges `main` into a copy instead of asking agents to update their branches: [check-what-would-land · run the command on what would land](https://github.com/codekiln/dotfiles/tree/ghi-1140-pr-ready-stale-head/openspec/changes/check-what-would-land).
 		- GitHub's documentation on testing a pull request merged with the branch it merges into: [events that trigger workflows, pull_request](https://docs.github.com/en/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows#pull_request).
+		- GitLab's documentation on the same idea, which GitLab calls merged results pipelines: [merged results pipelines](https://docs.gitlab.com/ci/pipelines/merged_results_pipelines/).
 	- ## My Decision
 		- **Choice:**
+			- let's go with the option in "Test what main would look like after the merge"
 		- **Reason:**
+			- while updating branches by merging the target branch into the merge branch makes sense, requiring that it be done for every commit and every pr is likely to cause significant churn. 
+			- in gitlab, I used to have an option for showing CI test results based on a simulation of merging the destination branch (usually the default branch) into the MR branch. That's the scenario that I'm used to and would like to continue using.
 	- ## Outcome
 		-
