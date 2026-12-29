@@ -1,0 +1,27 @@
+logseq-entity:: [[Logseq/Entity/Question]]
+
+- # Can [[MacOS]] Finder's Gallery view browse photos and videos in chronological order?
+	- Asked 2026-12-29: sorting a folder by Date Created in List view, then switching to Gallery view, shows the items in name order again.
+	- ## [[AI Answer]]
+		- **Short answer:** yes. Set the sort in Gallery view itself, because each Finder view keeps its own sort setting. In Gallery view, open View > Show View Options ([[⌘]] + [[Key/J]]), then set Sort By to Date Created and Group By to None.
+		- [[Answer/Official]] from [Sort and arrange items in the Finder on Mac – Apple Support](https://support.apple.com/en-ke/guide/mac-help/mchlp1745/mac)
+			- "In any view, choose View > Show View Options in the menu bar. Click the Sort By pop-up menu, then choose the sort order, such as Date Modified or Name."
+			- "In List view, move the pointer over the column name you want to sort by, then click it. Click the column name again to reverse the sort order." The page gives no way to reverse the order in the other views.
+			- "Your settings for sorting and arranging items in a folder apply until you change them."
+		- [[Answer/Official]] from [Change how folders are displayed in the Finder on Mac – Apple Support](https://support.apple.com/en-sg/guide/mac-help/mchldaafb302/27/mac/27)
+			- "Each view has various options." In Gallery view, "a large preview of the current item is shown above the row"; the Left and Right Arrow keys move through the row.
+		- **Why the order reverts:** Finder stores sort settings per view. On a Mac running macOS 27, `defaults read com.apple.finder StandardViewSettings` lists separate `ListViewSettings` (`sortColumn = name`) and `GalleryViewSettings` (`arrangeBy = name`). Clicking a List view column changes only the List view's sort, so Gallery view still uses its own, which defaults to name.
+		- **Steps**
+			- Open the folder and switch to Gallery view.
+			- Press [[⌘]] + [[Key/J]].
+			- Set Group By to None, so the items form one row instead of groups.
+			- Set Sort By to Date Created.
+			- To keep this for the folder, select "Always open in Gallery View". To make it the default for every folder that uses Gallery view, click Use as Defaults.
+		- **Which date Finder sorts by**
+			- Finder's sort keys are `name`, `kind`, `dateLastOpened`, `dateAdded`, `dateModified`, `dateCreated`, `size` and `label` (tags), as Finder's view settings name them. None of them is a photo's capture date.
+			- **Date Created** is the file's creation date on the disk. It matches the capture date only when the file was created when the photo was taken. A copy, a download or an export gets a new creation date, so it then reflects when the file arrived.
+			- **Date Added** is when the file landed in its current folder. **Date Modified** is the last time the file's contents changed.
+			- **Date taken** lives inside the file: EXIF `DateTimeOriginal` for photos, the creation date in a video's metadata. Spotlight copies it into `kMDItemContentCreationDate` ("Content created"), which Finder does not offer under Sort By.
+			- To sort by date taken, use the Photos app, or set each file's creation date from its metadata with a tool such as `exiftool "-FileCreateDate<DateTimeOriginal" <files>` and then sort Finder by Date Created.
+		- **Checked locally on 2026-12-29** with three synthetic JPEGs in a scratch folder, named `a.jpg`, `m.jpg` and `z.jpg`. `SetFile -d` gave them creation dates of 2024, 2022 and 2020, and exiftool gave them EXIF dates taken of 2019, 2010 and 2015. `GetFileInfo -d` showed the creation dates as set. Spotlight's image importer (`mdimport -t -d3`) reported `kMDItemContentCreationDate` as the EXIF date (2019 for `a.jpg`) while the file's creation date stayed 2024: one file, two "created" dates. The Gallery view sort was not driven by script, because scripting Finder needs a macOS Automation permission.
+		- **Limitation, unchecked:** a [Reddit thread in r/MacOS](https://www.reddit.com/r/MacOS/comments/1onxc28/sort_photos_in_finder_by_date_taken_ascending/) reports that Gallery view can't switch between oldest-first and newest-first. Reddit refused the fetch, so its contents are unread. Apple documents reversing the order only in List view.
