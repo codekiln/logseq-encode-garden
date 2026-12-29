@@ -1,4 +1,5 @@
 logseq-entity:: [[Logseq/Entity/Question]]
+see-also:: [[iPhone-Mirroring/Q/Why-does-AirDrop-stay-on-Waiting-when-started-from-iPhone-Mirroring]]
 
 - # Why does [[iPhone Mirroring]] time out connecting?
 	- ## [[AI Answer]]
