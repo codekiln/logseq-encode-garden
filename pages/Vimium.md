@@ -11,3 +11,4 @@ date-created:: [[2009-09-20 Sun]]
 	- Written in [[JavaScript]]. MIT license.
 	- Compared with [[Person/Dahan-Gong/GitHub/vimium-c]] and Surfingkeys on [[Chrome/Q/What-is-the-best-way-to-control-Chrome-with-my-keyboard-and-do-vim-keybindings-work]].
 	- Start with [[Vimium/Tutorial/Getting-Started]].
+	- Select and copy text with the keyboard: [[Vimium/Q/Can-I-select-text-with-visual-selection-in-Vimium]].
