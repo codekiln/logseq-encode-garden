@@ -1,7 +1,7 @@
 tags:: [[Idea]]
 date-created:: [[2026-12-28 Mon]]
 author:: [[Anthropic/Model/Claude/5/5/Opus]]
-see-also:: [[ChatGPT/Sites/Report/26/12/Reconcile-Git-Merges-With-Deployed-Sites-and-Artifacts]], [[ChatGPT/Sites/Report/26/12/A-Rust-CLI-to-Publish-and-Sync-Database-Backed-Sites-Across-ChatGPT-Sites-Claude-Artifacts-and-GitHub-Pages]], [[AI/Coding/Idea/26/12/Declare-a-Scheduled-Agent-Job-Once-and-Run-It-on-Any-Provider]], [[AI/Coding/Idea/26/12/A-Thin-Cross-Harness-Layer-Over-the-Terminal-Fleet]], [[Design/Log/26/12/28-Mon]], [[fnox]], [[fnox/vs/secretspec]], [[fnox/How To/Set Up a Project with age and SSH Keys]], [[My/Pref/Dev/Tool/Secrets/fnox]], [[Secret/Rotation]], [[Credential/Manage/ment]]
+see-also:: [[Secret/Management]], [[ChatGPT/Sites/Report/26/12/Reconcile-Git-Merges-With-Deployed-Sites-and-Artifacts]], [[ChatGPT/Sites/Report/26/12/A-Rust-CLI-to-Publish-and-Sync-Database-Backed-Sites-Across-ChatGPT-Sites-Claude-Artifacts-and-GitHub-Pages]], [[AI/Coding/Idea/26/12/Declare-a-Scheduled-Agent-Job-Once-and-Run-It-on-Any-Provider]], [[AI/Coding/Idea/26/12/A-Thin-Cross-Harness-Layer-Over-the-Terminal-Fleet]], [[Design/Log/26/12/28-Mon]], [[fnox]], [[fnox/vs/secretspec]], [[fnox/How To/Set Up a Project with age and SSH Keys]], [[My/Pref/Dev/Tool/Secrets/fnox]], [[Secret/Rotation]], [[Credential/Manage/ment]]
 
 - # Declare a site's secrets once and carry them to any host
 	- A site published to several hosts with [sitesync](https://github.com/codekiln/sitesync) needs secrets on some of them: a key to sign push messages, an API key its server code calls, a storage key for uploads. Today each secret is set by hand on each host, in that host's own form, and nothing in git says which secrets a site needs, where each one lives, or how to replace one.
