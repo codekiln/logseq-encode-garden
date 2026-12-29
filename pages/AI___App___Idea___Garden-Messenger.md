@@ -19,6 +19,22 @@
 	- Either shape has to stay portable, human-readable Markdown. A reply should point at what it answers with something a person can read, such as a page name and a heading, rather than only an opaque UUID that means nothing outside the app.
 - ## Storage
 	- A live database is the authority for live chat. Git is an eventually consistent backup and export, not the live store. [[AI/App/Idea/Git-Backed-Correspondence]] works through the same split in more detail.
+- ## Product experiments and reusable primitives
+	- codekiln's reflection on [[2026-12-29 Tue]]: a small collaborative messenger prototype is a proving ground for low-friction collaboration among people and agents. It shows, with real use, where working together still costs a person clicks, waits or context.
+	- codekiln draws a distinction between two kinds of work. It is a distinction to keep in view, not a plan to build either one.
+		- A **product experiment** answers whether a particular experience works for the people using it. It may lean on one platform's features where they help, as long as the gap is written down.
+		- A **reusable primitive** is a piece that would outlive any one experiment: a data model, a sync layer, a way to name identity. It is worth extracting only once an experiment has shown it is needed.
+	- ### A model that outlives the host and the harness
+		- A general-purpose agentic knowledge-garden messenger would keep its model apart from where it runs. The model is the namespace, the page, the discussion, the event and the identity of whoever made it, person or agent.
+		- That model would not depend on the provider or host that serves it, or on the agent harness that acts on it. An agent in any harness, through any host, reads and writes the same pages, discussions and events.
+	- ### What a site-sync layer would carry
+		- App/data separation, deployment and backups would come from a portable site-sync layer, the kind proposed in [[ChatGPT/Sites/Report/26/12/A-Rust-CLI-to-Publish-and-Sync-Database-Backed-Sites-Across-ChatGPT-Sites-Claude-Artifacts-and-GitHub-Pages]] and [[ChatGPT/Sites/Report/26/12/Reconcile-Git-Merges-With-Deployed-Sites-and-Artifacts]]. Git holds the app and a backup of the data; each host holds a copy.
+		- The secrets such a site needs on each host would be declared once, as in [[Secret/Management/Idea/26/12/Declare-a-Sites-Secrets-Once-and-Carry-Them-to-Any-Host]].
+		- A local prototype may use platform-specific features where they help, provided the gap is explicit: the page or manifest says which feature won't port and why.
+	- ### Enterprise use
+		- Use inside an organization may need runtime adapters, plus evaluation, observability and delegation for the agents taking part. [[LangSmith]] with [[LangSmith/Deep Agents]] is one possible example of that layer, not a decision.
 - ## Related
 	- [[AI/App/Idea/Git-Backed-Correspondence]] — the same storage split, for correspondence among makers who share a repository.
 	- [[AI/App/Idea/Threadgarden]] — conversations as garden pages with a stable link to each message. It is the precedent for keeping AI context, not an interface this idea requires. Its [[AI/App/Idea/Threadgarden/Problem/Garden-First-Agent-Conversation]] states the problem both ideas share.
+	- [[Secret/Management/Idea/26/12/Declare-a-Sites-Secrets-Once-and-Carry-Them-to-Any-Host]] — declaring the secrets a site needs once, for every host it is published to.
+	- [[ChatGPT/Sites/Report/26/12/A-Rust-CLI-to-Publish-and-Sync-Database-Backed-Sites-Across-ChatGPT-Sites-Claude-Artifacts-and-GitHub-Pages]] — the site-sync design that keeps app and data portable across hosts.
