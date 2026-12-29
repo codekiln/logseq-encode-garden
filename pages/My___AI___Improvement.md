@@ -4,6 +4,7 @@ see-also:: [[Logseq/Entity/AI/Improvement]], [[My/AI/Rule]]
 - Improvements that affect only my work are logged in my private work garden instead.
 - ## Week of [[2026-12-28 Mon]] (2026-W53)
 	- [[My/AI/Improvement/26/12/28-Ideas-Are-Filed-Under-Their-Subject]]: a new idea page is named for the subject it is about, per a new Logseq/Entity/Idea page, and a pre-commit hook fails one that links nothing under its subject.
+	- [[My/AI/Improvement/26/12/28-Every-Page-That-Shows-a-Binding-Links-Its-Keys]]: any page that shows a keyboard binding links its keys to Key pages, and a pre-commit check fails a binding with no Key links or a link to a missing Key page.
 	- [[My/AI/Improvement/26/12/28-One-Writing-Skill-Learns-From-Each-Page-I-Send-Back]]: one writing skill in every harness points agents to my writing preferences for everything they write for me, and turns writing I send back into a new preference.
 	- [[My/AI/Improvement/26/12/28-Garden-Pages-Open-With-My-Story-in-My-Voice]]: the writing preferences describe the writing I want, each with one before and after: a page about my own work opens with the problem that made me build the thing, speaks as me, keeps one name for each thing, and leaves out details I don't need.
 	- [[My/AI/Improvement/26/12/28-Workers-Mark-a-Wait-on-Me-So-the-Reaper-Keeps-Them]]: a worker that asks me for a go or a decision marks its tmux window with `tmux:wait-on`, and the reaper keeps that window until the worker clears the mark, even after its issue closed.
