@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+#MISE description="Fail when a staged page shows a keyboard binding without linking its keys to Key pages, or links a Key page that does not exist"
+#USAGE arg "[files]..." help="Staged files, as lefthook passes them; only added lines of pages/*.md and journals/*.md are checked"
+# The rule is "Binding notation" on [[Logseq/Entity/Key]]. The logic and its
+# tests are in mise-tasks/logseq/key-links/lib.
+set -euo pipefail
+exec python3 "$(dirname "$0")/key-links/lib/check_key_links.py" "$@"

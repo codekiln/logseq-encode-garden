@@ -1,0 +1,25 @@
+name: Logseq Key links check
+
+on:
+  pull_request:
+    paths:
+      - "mise-tasks/logseq/key-links/**"
+      - "mise-tasks/logseq/check-key-links"
+      - ".github/workflows/logseq-key-links.yml"
+  push:
+    branches: [main]
+    paths:
+      - "mise-tasks/logseq/key-links/**"
+      - "mise-tasks/logseq/check-key-links"
+      - ".github/workflows/logseq-key-links.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Test the Key links check
+        run: python3 -m unittest discover -s mise-tasks/logseq/key-links/lib -v

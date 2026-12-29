@@ -73,7 +73,7 @@
 	  card-next-schedule:: 2026-09-11T04:00:00.000Z
 	  card-last-reviewed:: 2026-09-10T10:07:37.748Z
 	  card-last-score:: 1
-		- Shortcut: `]]` next, `[[` previous
+		- Shortcut: `]]` ([[Key/Right-Square-Bracket]] [[Key/Right-Square-Bracket]]) next, `[[` ([[Key/Left-Square-Bracket]] [[Key/Left-Square-Bracket]]) previous
 		- Description: Cycles through the other occurrences of the symbol under the cursor, in place, without opening a picker. Backed by [[nvim/Plugin/snacks.nvim/Words]] over the LSP's document highlights, so it needs a server advertising [[nvim/LSP/documentHighlight]].
 		- Unlike `*` and `#`, these jumps do not set the search, so `n` and `N` do not follow them; see [[vim/Keyshort/Search-Forward-for-the-Word-Under-the-Cursor]] and [[vim/Q/How-can-I-go-to-the-next-and-previous-occurrence-of-the-word-under-the-cursor-in-vim-neovim-or-LazyVim]].
 		- [[nvim/Plugin/snacks.nvim/Words]] Test Setup

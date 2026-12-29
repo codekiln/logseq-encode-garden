@@ -43,6 +43,7 @@ logseq-entity:: [[Logseq/Entity/Definition]]
 				- Lead with **Short answer:** when useful.
 				- Cite **external** docs with markdown links in the answer body.
 				- Bold for labels; backticks for commands. Do not wrap `` `commands` `` in `**…**` (see [[Logseq/Flavored Markdown]]).
+				- A keyboard binding in the question or the answer links its keys, as **Binding notation** on [[Logseq/Entity/Key]] describes: `*` ([[*]]), `N` ([[⇧]] + [[Key/N]]).
 		- **Do not** add `## Related` solely to list internal wikilinks; use **`see-also::`** instead.
 		- ### Card-backed page shape
 			- When `logseq-entity::` includes [[Logseq/Entity/Card]] and the H1 ends with `[[card]]`, omit the `## Answer` section header and attribution block. The answer sits directly as a child bullet of the H1, as short as a card prompt requires:
