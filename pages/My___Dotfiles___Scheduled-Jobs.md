@@ -37,6 +37,10 @@ tags:: [[My/Dotfiles]]
 			- Runs: mise task `tmux:reap-workers` on macOS (launchd `com.codekiln.tmux-reap-workers`) and Omarchy (systemd `tmux-reap-workers.timer`).
 			- Spec: [tmux-reap-workers](https://github.com/codekiln/dotfiles/blob/main/openspec/specs/tmux-reap-workers/spec.md)
 	- ### On one platform, with the reason
+		- **backup-worktrees**: Keep temporary Git worktrees out of machine backups.
+			- When: at 03:15, every day; a run a wake sets off waits 300 seconds; a start missed while the machine was off runs at boot.
+			- Runs: mise task `backup:worktrees` on macOS (launchd `com.codekiln.backup-worktrees`) only, because Time Machine is the only backup system with an adapter so far; Omarchy and WSL have none declared in ~/.config/backup/policy.toml.
+			- Spec: [worktree-backup-exclusion](https://github.com/codekiln/dotfiles/blob/main/openspec/specs/worktree-backup-exclusion/spec.md)
 		- **sitesync-week.tick**: Run the sitesync week's headless Claude Code job.
 			- When: hourly at :23; a start missed during sleep runs at the wake.
 			- Runs: `~/.local/bin/claude-headless-job` on macOS (launchd `com.codekiln.sitesync-week.tick`) only, because claude-headless-job needs Playwright's Chromium, which playwright:install-chromium installs only on macOS; whether headless jobs run off macOS is [dotfiles#996](https://github.com/codekiln/dotfiles/issues/996).
