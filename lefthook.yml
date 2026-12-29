@@ -28,6 +28,12 @@ pre-commit:
     logseq-page-names:
       glob: "*.md"
       run: mise run logseq:check-page-names {staged_files}
+    # A new <Subject>/Idea/ page must link its subject, so an idea is filed by
+    # what it is about. See mise-tasks/logseq/check-idea-subject and
+    # [[Logseq/Entity/Idea]].
+    logseq-idea-subject:
+      glob: "pages/*___Idea___*.md"
+      run: mise run logseq:check-idea-subject {staged_files}
     # A new My/Pref page whose text addresses AI agents belongs under
     # My/AI/Rule. See mise-tasks/logseq/check-my-pref-audience and [[My/Pref]].
     logseq-my-pref-audience:
