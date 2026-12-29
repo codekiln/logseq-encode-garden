@@ -17,3 +17,7 @@ see-also:: [[My/Pref/Writing/Be specific and explicit]]
 	- *Beside it* is the script the page is about. *It does* is the pull request, and *when it deletes* is the pull request again, though the nearest noun is `check-pr-bar`.
 	- Rewritten, naming each thing where it is used:
 		- > `check-pr-bar` is installed beside `check-pr-ready`. It lists the rules of my standard for a ready pull request that a pull request deletes or changes. When it finds one, I decide whether the pull request can merge.
+- **A word that points at the rest of the page.** *Throughout*, *above*, *below* and *the case* send me looking for something the sentence never names.
+	- [[Example]] [[2026-12-28 Mon]], on [[ChatGPT/Sites/Report/26/12/Reconcile-Git-Merges-With-Deployed-Sites-and-Artifacts]]. I asked: "throughout *what* exactly?"
+		- Before: "sitesync is the reference implementation throughout."
+		- After: "The sections on the publishing script, the build stamp and the tests propose changes to sitesync. The sections on hosts and keys describe the hosts and don't depend on sitesync."

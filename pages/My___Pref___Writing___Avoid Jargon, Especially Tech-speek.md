@@ -5,3 +5,8 @@
 	- [[Example]] [[2026-12-28 Mon]]: a Decision page about [[check-pr-ready]] spoke of "both kills", in the words of the Linux out-of-memory killer. I said: "'both kills'? eesh. this is so hard to follow. in general, why are you talking about killing things".
 		- Before: "Both kills came from a pull request that branched before the fix landed."
 		- After: "Both times I got an out-of-memory warning, the test that used up the memory was in a pull request that started before the fix was merged."
+- # Say what a term stands for in words I'd use
+	- A phrase built to sound exact, such as a negated category or a billing term, makes me translate it back into what happens.
+	- [[Example]] [[2026-12-28 Mon]], on [[ChatGPT/Sites/Report/26/12/Reconcile-Git-Merges-With-Deployed-Sites-and-Artifacts]]. I said: "super awkward: 'non-person credential'" and "an agent 'run in their own cloud, on the plan, acting as the owner' is quite weird."
+		- Before: "with a non-person credential"; "starts an agent run in their own cloud, on the plan, acting as the owner"
+		- After: "a key that belongs to the repository or to a service account (an account made for a program, not a person), not my own login"; "Anthropic's or OpenAI's servers then start an agent session on their own computers, signed in as me and billed to my subscription."

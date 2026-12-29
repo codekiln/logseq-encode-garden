@@ -14,3 +14,8 @@
 			- > A pull request that branched before a fix landed on `main` still holds the code the fix replaced. Both kills came from a pull request that branched before codekiln/dotfiles#1071 landed. That pull request's copy of test/tmux-scope-memoryhigh-pressure.sh … killed a real process …
 		- After:
 			- > An agent fixed a memory test on `main` so that it runs inside a memory limit. A pull request that had branched off before the fix still had the old test. When check-pr-ready ran that pull request's tests, the old test used up my desktop's memory, and I got an out-of-memory warning.
+- # Say what I want before the means to get it
+	- When a page weighs ways to reach a goal, I want the goal first, in my terms, and then why one way is the first to check. A page that ranks options by closeness to a technique, without saying why that technique matters, leaves me asking why it matters.
+	- [[Example]] [[2026-12-28 Mon]], on [[ChatGPT/Sites/Report/26/12/Reconcile-Git-Merges-With-Deployed-Sites-and-Artifacts]]. I said: "why the focus on CI?"
+		- Before: "Neither OpenAI nor Anthropic documents an API … that publishes a new version … from CI with a non-personal credential." and a table of "Workflows ranked by closeness to ordinary CI".
+		- After: "What I want instead: when a pull request merges, the app on every host goes live with that change, and neither I nor an agent I start has to do the steps." Then: CI "is the first route to check because the job uses a key that belongs to the repository or to a service account (an account made for a program, not a person), not my own login." The table becomes "Options ranked by how close they come to going live after a merge with nobody starting the work".

@@ -9,3 +9,7 @@
 		- Five clashing metaphors in a single sentence:
 			- > Your sketch is ambiguous on one hinge, and it's the same illegal-state knot from before wearing new clothes.
 			- The images collide — sketching, a door hinge, a knot, and clothing, on top of the "illegal state" figure — so the reader decodes pictures instead of the point. Plainly: the description is unclear on one point, and it repeats an ambiguity from earlier.
+		- A figure of speech for something a program does:
+			- [[Example]] [[2026-12-28 Mon]], on [[ChatGPT/Sites/Report/26/12/Reconcile-Git-Merges-With-Deployed-Sites-and-Artifacts]]. I said: "'hand-carrying' ... agents don't have hands (yet)."
+				- Before: "without an agent hand-carrying each step"
+				- After: "Some agent has to do those steps, one at a time, after every merge, and I have to start that agent."
