@@ -1,5 +1,5 @@
 - # Page name preferences
-	- This encode garden prefers **singular** canonical page titles.
+	- This encode garden prefers **singular** standard page titles.
 	- Page names follow [[My/Principle/Referential-Transparency]] and [[My/Pref/Logseq/Namespaces/Should-be/Slugified]]: hyphens in place of spaces, Title Case kept, for example `Referential-Transparency`.
 	- **Exception:** a command, a flag, a setting or a file extension keeps the spelling from its documentation: [[Logseq/Pref/Page/Name/Identifier]].
 	- Multi-word concepts use **nested paths** (`Parent/Child/...`) when a type or topic warrants hierarchy—for entity type documentation see [[Logseq/Entity]] (for example [[Logseq/Entity/Software/Project]]). A phrase that names one thing stays one segment, its words joined by hyphens.
