@@ -1,27 +1,26 @@
 logseq-entity:: [[Logseq/Entity/Question]]
 
 - # Can [[MacOS]] Finder's Gallery view browse photos and videos in chronological order?
-	- Asked 2026-12-29: sorting a folder by Date Created in List view, then switching to Gallery view, shows the items in name order again.
+	- Asked 2026-12-29 on macOS 27.3.1: a folder in Gallery view, with Sort By set to Date Created, still seems to go in name order. Its View Options panel ([[⌘]] + [[Key/J]]) has Sort By but no Group By field. The Left and Right Arrow keys seem to step in name order rather than to the next thumbnail shown.
 	- ## [[AI Answer]]
-		- **Short answer:** yes. Set the sort in Gallery view itself, because each Finder view keeps its own sort setting. In Gallery view, open View > Show View Options ([[⌘]] + [[Key/J]]), then set Sort By to Date Created and Group By to None.
+		- **Short answer:** Gallery view can sort by Date Created, but Date Created is the date the file was written to this disk, not the date the photo was taken. Copied or received photos often have creation dates that follow their names. The arrow keys stepping in name order is reported, not reproduced.
 		- [[Answer/Official]] from [Sort and arrange items in the Finder on Mac – Apple Support](https://support.apple.com/en-ke/guide/mac-help/mchlp1745/mac)
 			- "In any view, choose View > Show View Options in the menu bar. Click the Sort By pop-up menu, then choose the sort order, such as Date Modified or Name."
 			- "In List view, move the pointer over the column name you want to sort by, then click it. Click the column name again to reverse the sort order." The page gives no way to reverse the order in the other views.
-			- "Your settings for sorting and arranging items in a folder apply until you change them."
 		- [[Answer/Official]] from [Change how folders are displayed in the Finder on Mac – Apple Support](https://support.apple.com/en-sg/guide/mac-help/mchldaafb302/27/mac/27)
-			- "Each view has various options." In Gallery view, "a large preview of the current item is shown above the row"; the Left and Right Arrow keys move through the row.
-		- **Why the order reverts:** Finder stores sort settings per view. On a Mac running macOS 27, `defaults read com.apple.finder StandardViewSettings` lists separate `ListViewSettings` (`sortColumn = name`) and `GalleryViewSettings` (`arrangeBy = name`). Clicking a List view column changes only the List view's sort, so Gallery view still uses its own, which defaults to name.
-		- **Steps**
-			- Open the folder and switch to Gallery view.
-			- Press [[⌘]] + [[Key/J]].
-			- Set Group By to None, so the items form one row instead of groups.
-			- Set Sort By to Date Created.
-			- To keep this for the folder, select "Always open in Gallery View". To make it the default for every folder that uses Gallery view, click Use as Defaults.
+			- In Gallery view, "a large preview of the current item is shown above the row"; the Left and Right Arrow keys move through the row. "Each view has various options."
 		- **Which date Finder sorts by**
 			- Finder's sort keys are `name`, `kind`, `dateLastOpened`, `dateAdded`, `dateModified`, `dateCreated`, `size` and `label` (tags), as Finder's view settings name them. None of them is a photo's capture date.
-			- **Date Created** is the file's creation date on the disk. It matches the capture date only when the file was created when the photo was taken. A copy, a download or an export gets a new creation date, so it then reflects when the file arrived.
-			- **Date Added** is when the file landed in its current folder. **Date Modified** is the last time the file's contents changed.
-			- **Date taken** lives inside the file: EXIF `DateTimeOriginal` for photos, the creation date in a video's metadata. Spotlight copies it into `kMDItemContentCreationDate` ("Content created"), which Finder does not offer under Sort By.
-			- To sort by date taken, use the Photos app, or set each file's creation date from its metadata with a tool such as `exiftool "-FileCreateDate<DateTimeOriginal" <files>` and then sort Finder by Date Created.
-		- **Checked locally on 2026-12-29** with three synthetic JPEGs in a scratch folder, named `a.jpg`, `m.jpg` and `z.jpg`. `SetFile -d` gave them creation dates of 2024, 2022 and 2020, and exiftool gave them EXIF dates taken of 2019, 2010 and 2015. `GetFileInfo -d` showed the creation dates as set. Spotlight's image importer (`mdimport -t -d3`) reported `kMDItemContentCreationDate` as the EXIF date (2019 for `a.jpg`) while the file's creation date stayed 2024: one file, two "created" dates. The Gallery view sort was not driven by script, because scripting Finder needs a macOS Automation permission.
-		- **Limitation, unchecked:** a [Reddit thread in r/MacOS](https://www.reddit.com/r/MacOS/comments/1onxc28/sort_photos_in_finder_by_date_taken_ascending/) reports that Gallery view can't switch between oldest-first and newest-first. Reddit refused the fetch, so its contents are unread. Apple documents reversing the order only in List view.
+			- **Date Created** is the file's creation date on this disk. **Date Added** is when the file landed in its current folder. **Date Modified** is the last time the file's contents changed.
+			- **Date taken** lives inside the file: EXIF `DateTimeOriginal` for photos, the creation date in a video's metadata. Spotlight copies it into `kMDItemContentCreationDate`, which Finder does not offer under Sort By.
+		- **Possible causes, and what was checked**
+			- **Creation dates that follow the names.** Verified for plain copies: `cp <file> <folder>` run on three files in a loop gave each a new creation date, written in the loop's order and 23 milliseconds apart, so all three show the same second. `cp -p` and `ditto` kept the original creation dates. A batch copied or received in name order therefore sorts by Date Created in name order. Whether AirDrop, Image Capture or a Finder copy writes files in name order is unverified.
+			- **Sort direction.** Apple documents reversing the order only in List view. Which way Gallery view runs for Date Created is unverified. A [Reddit thread in r/MacOS](https://www.reddit.com/r/MacOS/comments/1onxc28/sort_photos_in_finder_by_date_taken_ascending/) is said to report that Gallery view can't switch between oldest-first and newest-first; Reddit refused the fetch, so its contents are unread.
+			- **Arrow keys stepping in name order** while the thumbnails show date order would be a Finder bug. Reported on 2026-12-29 on macOS 27.3.1; not reproduced, because driving Finder's keys from a script needs macOS Automation or Accessibility permission.
+			- **Each view keeps its own sort.** Verified: `defaults read com.apple.finder StandardViewSettings` holds separate `ListViewSettings` (`sortColumn`) and `GalleryViewSettings` (`arrangeBy`), so sorting by a List view column leaves Gallery view's sort as it was.
+		- **How to tell which applies to a folder**
+			- In List view, Control-click a column header and show Date Created. If the dates rise in the same order as the names, the files' creation dates follow their names, and Gallery view is sorting correctly.
+			- `mdls -name kMDItemFSCreationDate -name kMDItemContentCreationDate <file>` shows the file's creation date beside the date taken, when Spotlight has indexed the folder.
+			- To check the arrow keys, use a test folder whose name order and creation order differ, such as `a.jpg` newest and `c.jpg` oldest, with `SetFile -d "01/01/2024 10:00:00" a.jpg`. Watch whether the arrow keys follow the thumbnails.
+		- **To browse by date taken:** use the Photos app. Or set each file's creation date from its metadata with `exiftool "-FileCreateDate<DateTimeOriginal" <files>`, on copies, then sort Finder by Date Created.
+		- **Test fixtures, 2026-12-29:** synthetic JPEGs in a scratch folder. `SetFile -d` gave `a.jpg`, `b.jpg` and `c.jpg` creation dates of 2024, 2022 and 2020, and three more files an identical 2018 date; exiftool gave EXIF dates taken that differ from both orders. `GetFileInfo -d` showed the dates as set. Spotlight's image importer (`mdimport -t -d3`) reported `kMDItemContentCreationDate` as the EXIF date while the creation date stayed as set: one file, two "created" dates. Finder's own order and its arrow keys were not observed.
