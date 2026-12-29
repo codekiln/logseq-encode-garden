@@ -8,6 +8,10 @@ tags:: [[My/Dotfiles]]
 			- When: every 15 minutes; a start missed during sleep runs at the wake.
 			- Runs: mise task `agents:wake` on macOS (launchd `com.codekiln.agents-wake`) and Omarchy (systemd `agents-wake.timer`).
 			- Spec: [agents-wake](https://github.com/codekiln/dotfiles/blob/main/openspec/specs/agents-wake/spec.md)
+		- **disk-watch**: Measure the internal SSD's free space against the 25/15 policy and tell the main manager when it gets worse.
+			- When: at 01:44, 05:44, 09:44, 13:44, 17:44, 21:44, every day; a run a wake sets off waits 300 seconds; a start missed while the machine was off runs at boot.
+			- Runs: mise task `disk:watch` on macOS (launchd `com.codekiln.disk-watch`) and Omarchy (systemd `disk-watch.timer`).
+			- Spec: [disk-free-watch](https://github.com/codekiln/dotfiles/blob/main/openspec/specs/disk-free-watch/spec.md)
 		- **fleet-record**: Record the agent windows for fleet:restore.
 			- When: every 5 minutes, from :02; a run a wake sets off is skipped.
 			- Runs: mise task `fleet:record` on macOS (launchd `com.codekiln.fleet-record`) and Omarchy (systemd `fleet-record.timer`).
