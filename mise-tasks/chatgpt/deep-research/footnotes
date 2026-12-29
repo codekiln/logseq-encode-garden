@@ -4,6 +4,7 @@
 #MISE dir="{{cwd}}"
 #USAGE flag "--pdf <file>" required=#true help="The report's PDF export"
 #USAGE flag "--markdown <file>" required=#true help="The report's Markdown export"
+#USAGE flag "--run-check <file>" required=#true help="The JSON line the skill's check-run.js printed for this run"
 #USAGE flag "--output <file>" help="Write the footnoted Markdown here instead of stdout"
 #USAGE flag "--allow-no-citations" help="Accept a report with no web citation markers"
 """Restore ChatGPT Deep Research citations using links embedded in the PDF.
@@ -20,6 +21,7 @@ Markdown order with Logseq-compatible footnote references, strips local
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import subprocess
 import sys
@@ -40,6 +42,11 @@ def parse_args() -> argparse.Namespace:
         "--markdown", required=True, help="Path to Deep Research Markdown export"
     )
     parser.add_argument(
+        "--run-check",
+        required=True,
+        help="JSON printed by the chatgpt-deep-research skill's scripts/check-run.js for this run.",
+    )
+    parser.add_argument(
         "--output",
         help="Write transformed Markdown here. Defaults to stdout.",
     )
@@ -49,6 +56,23 @@ def parse_args() -> argparse.Namespace:
         help="Allow Markdown with no web citation markers.",
     )
     return parser.parse_args()
+
+
+def require_full_run(check: dict) -> None:
+    """Refuse a run that did not search the web with the full Deep Research model.
+
+    ChatGPT falls back to a lightweight model when the account's full Deep
+    Research allowance is used up. That run shows "0 citations · 0 searches"
+    and its report is not research to file.
+    """
+    verdict = check.get("verdict")
+    searches = check.get("search_result_groups") or 0
+    if verdict != "full" or searches == 0:
+        raise SystemExit(
+            f"Run check says verdict={verdict!r}, model={check.get('model')!r}, "
+            f"search_result_groups={searches}: this run did not search the web "
+            "with the full Deep Research model. Do not file it as a report."
+        )
 
 
 def extract_pdf_anchors(pdf: Path) -> list[tuple[str, int]]:
@@ -122,6 +146,15 @@ def restore(markdown: str, anchors: list[tuple[str, int]], allow_empty: bool) ->
 
 def main() -> int:
     args = parse_args()
+    run_check = Path(args.run_check)
+    if not run_check.exists():
+        raise SystemExit(f"Run check not found: {run_check}")
+    try:
+        check = json.loads(run_check.read_text())
+    except json.JSONDecodeError as exc:
+        raise SystemExit(f"Run check is not JSON: {run_check}: {exc}")
+    require_full_run(check)
+
     pdf = Path(args.pdf)
     markdown_path = Path(args.markdown)
     if not pdf.exists():
