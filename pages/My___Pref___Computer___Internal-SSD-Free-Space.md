@@ -1,0 +1,22 @@
+see-also:: [[SSD]], [[My/Dotfiles/Scheduled-Jobs]]
+
+- Each of my computers' internal [[SSD]] is a fast working volume, not a long-term archive. It keeps more than a quarter of itself free, so builds, caches, backups' local snapshots and swap always have room.
+- # Thresholds
+	- Measure *actual* free space: what a write can take now, as `df` counts it. Space the OS calls purgeable counts as used.
+	- **Healthy**: more than 25% free.
+	- **Warn**: 25% free or less. Look at what grew and reclaim what regenerates on its own.
+	- **Critical**: 15% free or less. Find the root cause and plan a more aggressive recovery.
+- # Watching
+	- Watch each device at least every 4 hours until it has 14 verified healthy days in a row, then drop to lighter observation, such as once a day.
+	- A verified healthy day is a day with at least one measurement, every one of them healthy. A device that is off or offline all day does not count as healthy, so the streak starts over.
+	- A warning goes to an agent who can act on it, not only to a log nobody reads.
+- # What never happens on its own
+	- No automatic deletion of personal data.
+	- No purge of the backup system's local snapshots, and no interruption of a running backup.
+	- No disruption of an active build.
+	- Any destructive cleanup candidate is my call: an agent proposes it with its size and what would be lost, and waits for my approval.
+- # Where each part lives
+	- This rule is the same for every computer, so it lives here, once. It names no machine and holds no measurement.
+	- Each computer measures itself and keeps its own log locally, through an adapter for its OS: macOS first, then Omarchy, then the Windows work machine and future computers. A work machine gets an adapter only with the access approval that applies there.
+	- The evidence for a machine, such as what was found and what was reclaimed, goes in that machine's private history, which links to this page instead of restating it. No measurement or work-machine telemetry goes into this public garden.
+	- In my dotfiles the thresholds are the `[watch]` table of the disk layers, the `disk:watch` task measures against them, and the `disk-watch` job runs it every 4 hours: [disk-free-watch](https://github.com/codekiln/dotfiles/blob/main/openspec/specs/disk-free-watch/spec.md), from [codekiln/dotfiles#1189 Keep every computer's internal SSD above 25% free](https://github.com/codekiln/dotfiles/issues/1189).
