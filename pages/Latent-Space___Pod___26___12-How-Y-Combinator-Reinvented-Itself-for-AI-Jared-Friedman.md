@@ -1,0 +1,243 @@
+logseq-entity:: [[Logseq/Entity/Podcast/Episode]], [[Logseq/Entity/YouTube]]
+created-by:: [[Person/Basil-Chatha]]
+date-created:: [[2026/12/21]]
+readwise-link:: https://readwise.io/bookreview/66364873
+snipd-link:: https://share.snipd.com/episode/f98b1b20-73c9-40c6-8248-eb9ee2003f4a
+
+- # [How Y Combinator Reinvented Itself for AI — Jared Friedman | Forward Deployed](https://latent.space/p/yc-ai)
+	- [[Latent-Space/Pod]], Forward Deployed series, 2026-12-21, 69 min. [[Person/Basil-Chatha]] talks with [[Person/Jared-Friedman]], a partner at [[YC]] and cofounder of Scribd, about how coding agents changed the way YC and its startups build software, why the next market is software for agents, and why founders worry too much about moats.
+	- ## What Friedman says
+		- These are the guest's claims, paraphrased from codekiln's snips and checked against the episode transcript.
+		- **Moats show up years in, not on day one.** Founders and investors obsess over moats. Friedman thinks that is an overcorrection: "most of the moats that end up really working in the long run are not visible to the founders at the early stages." Stripe's documentation is public and Dropbox looked like a wrapper over S3, yet both are protected by subtle moats that are hard to see from outside ({{youtube-timestamp 3555}}, [snip](https://share.snipd.com/snip/533022c7-2038-42b4-a8ab-285bfc49f251)).
+		- **Making something people want is still the hard part.** "Make something people want is, like, pretty much always true. It's still hard to make something people want." AI coding made the *make* part easier; finding what people want still takes talented founders ({{youtube-timestamp 2790}}, [snip](https://share.snipd.com/snip/a86c40b1-d50f-4c2f-9a87-fc81245ba1f4)).
+		- **Space data centers may not need to be cheaper.** Friedman first doubted [Starcloud](https://www.ycombinator.com/companies/starcloud), the YC company putting GPUs in orbit, because launches are expensive and Earth has plenty of empty land. He changed his mind because data centers are becoming unpopular and "basically, all land on Earth is controlled by a government." His view, stated as a belief, not a forecast with numbers: "pretty soon space may be one of the only places where you even can build a AI data center. And so even if it's more expensive to build them in space, people will still do it there" ({{youtube-timestamp 2582}}, [snip](https://share.snipd.com/snip/8b9911f7-2236-42ca-a942-d4e516f712a2)).
+		- **AI-native startups grow faster with smaller teams.** Many YC companies go from $0 to $2M ARR during the three-month batch; before AI, $1M two years after the batch was the good path to a Series A ({{youtube-timestamp 2766}}).
+		- **Make something agents want.** Products built for humans often block agents on purpose, which opens room for agent-native versions such as AgentMail and Agent Phone; Supabase grew fast in 2025 because agents could spin up databases easily ({{youtube-timestamp 3288}}).
+	- ## codekiln's takeaways
+		- These are codekiln's own conclusions and analogies, not claims made in the episode.
+		- **Get the business working first; the moat comes later.** Following Friedman's point, a moat tends to emerge over years rather than being planned up front. The first job is to make something people want, with lasting engagement and unit economics that make the customer worth more than they cost to serve (a positive net present value). Friedman talks about moats and making something people want; the engagement, unit economics and NPV framing is codekiln's.
+		- **Character-driven, not plot-driven.** codekiln's analogy, not from the episode: a company's moat comes out of the company the way a story comes out of its characters in [[Person/Stephen King]]'s way of writing, rather than being plotted in advance.
+		- **A recent example of a venture growing out of earlier work.** [[Person/Mitchell Hashimoto]] doesn't appear in this episode; codekiln connected it. After [[HashiCorp]], Hashimoto built the terminal [[Ghostty]], then in July 2026 co-founded [[Superlogical]], whose first product, [[Superlogical/Rex]], draws its terminals with libghostty. See [[Peterman-Pod/Pod/26/12-How-to-Be-a-Great-Engineer-in-the-AI-Era]].
+		- **Orbital data centers are a hypothesis to watch.** Friedman's case is a hypothesis: if permitting and local opposition keep growing, and land on Earth stays hard to get, the relative economics of building in orbit could change. codekiln adds power costs on Earth as another factor that could move the comparison. Neither is a prediction.
+	- ## Sources
+		- [Latent Space episode page](https://latent.space/p/yc-ai), with chapters and the full transcript
+		- [YouTube recording](https://www.youtube.com/watch?v=Jb9useQG_TE)
+		- [Snipd episode](https://share.snipd.com/episode/f98b1b20-73c9-40c6-8248-eb9ee2003f4a)
+		- [Readwise highlights](https://readwise.io/bookreview/66364873)
+		- Timestamps: each snip's time is its Snipd time. Spot checks against the Latent Space chapters and transcript match the video within seconds, for example the moats snip at 59:15, where the chapter list's "Are moats overrated?" also starts. Each snip's summary is Snipd's, with names corrected against the transcript.
+	- ## People and companies
+		- People: [[Person/Basil-Chatha]], host; [[Person/Jared-Friedman]], guest
+		- Companies and tools: [[YC]], [[Claude/Code]], [[Codex]], Supabase, Starcloud, Boom Supersonic, AgentMail, Together AI, Conductor, cmux, LemonSlice, Wafer, Deepgram
+	- ## Video
+		- {{video https://www.youtube.com/watch?v=Jb9useQG_TE}}
+			- ### {{youtube-timestamp 0}} Cold open
+			- ### {{youtube-timestamp 48}} Introducing Jared Friedman
+			- ### {{youtube-timestamp 105}} The viral YC codebase chart
+				- #### {{youtube-timestamp 195}} AI Coding Made YC A Software Company
+					- Snipd: https://share.snipd.com/snip/f18535c6-cc71-4d4e-ba77-fdb089133b69
+					- AI coding transformed YC from a small internal software effort into an organization producing millions of lines rapidly.
+					- YC wrote under one million lines before 2025, then exceeded four million in nine months.
+			- ### {{youtube-timestamp 289}} How YC built its internal software
+				- #### {{youtube-timestamp 267}} Bookface Became YC’s Founder Operating Layer
+					- Snipd: https://share.snipd.com/snip/1050ec26-5cbc-421e-b16f-0edce1e835ca
+					- YC gradually built software for applications, company tracking, and founder collaboration as its accelerator scaled.
+					- Garry Tan created Bookface as a private founder network combining Facebook, LinkedIn, and Twitter-like functions.
+				- #### {{youtube-timestamp 274}} YC Scaled Software With Its Application Volume
+					- Snipd: https://share.snipd.com/snip/127fe7f2-7298-4336-a33c-dd7a9694f908
+					- Y Combinator’s internal software evolved from a simple application form into systems handling tens of thousands of applications per batch.
+					- As YC added companies, it built tools to track them and help founders connect.
+			- ### {{youtube-timestamp 363}} Inside Bookface
+				- #### {{youtube-timestamp 350}} Bookface Became YC’s Founder Social Network
+					- Snipd: https://share.snipd.com/snip/8f2c302e-af94-461a-959d-a653e9c0af47
+					- YC built Bookface to help founders keep track of one another as its community grew.
+					- The platform combines Facebook, LinkedIn, and Twitter, and most YC founders use it daily.
+				- #### {{youtube-timestamp 362}} YC’s Job Site Hires Half of Startup Teams
+					- Snipd: https://share.snipd.com/snip/fe482ed7-327b-4d83-b901-0ed5b7313b0a
+					- Work at a Startup became YC’s best channel for discovering early-stage startup jobs.
+					- Companies report hiring roughly half their team through the site, which surfaces one profile across YC employers.
+				- #### {{youtube-timestamp 390}} YC Built Its Own Founder Ecosystem
+					- Snipd: https://share.snipd.com/snip/31db20b2-5b8f-4e71-965b-e2a9bac4eb33
+					- Y Combinator gradually built software for applications, companies, jobs, co-founders, and startup education.
+					- Startup School reached hundreds of thousands, including students discovering startups in middle or high school.
+				- #### {{youtube-timestamp 501}} YC Can Give Founder Software Away
+					- Snipd: https://share.snipd.com/snip/f0eaf534-133d-4ef1-a97e-a2908da16996
+					- YC can give founder tools away because investment returns subsidize software development.
+					- Jared Friedman compares this model with Google’s free products, funded indirectly by a powerful monetization engine.
+				- #### {{youtube-timestamp 541}} AI Coding Unlocked YC’s Software Ambitions
+					- Snipd: https://share.snipd.com/snip/2d2b0f5c-8c53-4499-98dc-8ca6b17f3df7
+					- YC wanted to give startup founders free software, using its investment returns like Google uses AdWords revenue to fund free products.
+					- A dozen-person team launched only three or four products in ten years, until AI coding changed the constraint.
+				- #### {{youtube-timestamp 631}} AI Coding Unlocked YC’s Software Ambitions
+					- Snipd: https://share.snipd.com/snip/d351ed58-c862-453f-a1e4-5f81318ab903
+					- AI coding let YC produce far more software without hiring hundreds of engineers, turning its long-standing vision into reality.
+					- After Christmas 2025, the team returned to a world where Claude Code was “insanely good” at software engineering.
+			- ### {{youtube-timestamp 763}} Software tools for founders
+				- #### {{youtube-timestamp 754}} YC Measures AI Tools By Founder Adoption
+					- Snipd: https://share.snipd.com/snip/5902a502-4283-4be3-b292-9deb71fa472a
+					- YC tracks each tool by the share of the latest batch using it as their primary way to complete that task.
+					- Its sales CRM targets YC founders, measuring whether they conduct all their sales work inside it.
+				- #### {{youtube-timestamp 787}} YC Builds Tools For Underserved Early Startups
+					- Snipd: https://share.snipd.com/snip/482b8386-02d3-4548-b842-38ef5c32e1a4
+					- YC wants its internal tools to serve earliest-stage founders that mainstream SaaS companies overlook.
+					- Two-founder startups lack funding and make poor SaaS customers, leaving them underserved despite strong needs.
+				- #### {{youtube-timestamp 974}} YC Built An Automated Investment Back Office
+					- Snipd: https://share.snipd.com/snip/54c33a13-42d2-41bb-b98d-c4333832ef6a
+					- YC automated its legal and financial back office to manage thousands of investments and incorporate 250 companies per batch.
+					- The system handles stock distribution, bank accounts, governance paperwork, and investment documents for founders.
+			- ### {{youtube-timestamp 1048}} YC partners writing code
+				- #### {{youtube-timestamp 1048}} Coding Gave YC Partners Founder Empathy
+					- Snipd: https://share.snipd.com/snip/4512c706-1728-4865-9826-8cc4c7b79e9a
+					- AI coding let YC partners return to programming, improving both software output and founder empathy.
+					- Partners now experience the operational problems founders face instead of seeing only the polished surface of startups.
+				- #### {{youtube-timestamp 1171}} Coding Gives YC Partners Founder Empathy
+					- Snipd: https://share.snipd.com/snip/de7aa50b-3f72-4ef9-b186-518c87143ba0
+					- YC partners regained technical empathy by building software themselves with AI coding tools.
+					- Paul Graham modeled this through Hacker News, experiencing DNS outages and server problems alongside founders.
+				- #### {{youtube-timestamp 1219}} YC Became An Ideal Customer For Its Startups
+					- Snipd: https://share.snipd.com/snip/a356ab11-bd8e-4460-9a2d-b581a71719a7
+					- YC’s AI-native software work turned it into an ideal customer for companies in its batches.
+					- Its mid-sized scale combines real software needs and budget with unusually fast purchasing decisions.
+			- ### {{youtube-timestamp 1257}} YC as a customer
+				- #### {{youtube-timestamp 1257}} YC Became Its Startups’ Ideal Customer
+					- Snipd: https://share.snipd.com/snip/ad98901b-0241-44fa-bb7c-b3e1254b2f3e
+					- YC became an early customer for companies such as Conductor, Cappy, and cmux.
+					- Jared Friedman used cmux himself after searching for a terminal designed specifically for coding agents.
+				- #### {{youtube-timestamp 1393}} YC Moves From Prompt Engineering To Model Building
+					- Snipd: https://share.snipd.com/snip/5f4276b0-c5ec-4db8-a58d-65b80b40ac2f
+					- Y Combinator is expanding from prompt engineering into open-source models, post-training, fine-tuning, and its own inference.
+					- Its open-source QM harness marked an intermediate step before YC began building models internally.
+				- #### {{youtube-timestamp 1415}} Open Models Enable Specialized AI
+					- Snipd: https://share.snipd.com/snip/48cf5a32-5323-4d33-9f4d-43d1018134e4
+					- Open models and easier post-training now let startups optimize models for specialized needs.
+					- A near-frontier model can become best-in-class for niches such as fan fiction without frontier-scale budgets.
+			- ### {{youtube-timestamp 1478}} AI avatars of YC partners
+				- #### {{youtube-timestamp 1474}} YC Wove Five Startups Into One AI Avatar
+					- Snipd: https://share.snipd.com/snip/b4a13f68-7df8-4cb7-a9c8-461236bc5a57
+					- Jared built the Office Hour Simulator by integrating technology from five YC companies into an AI avatar of a YC partner.
+					- Wafer made the avatar’s thinking fast enough by optimizing open-source models for GPU inference.
+				- #### {{youtube-timestamp 1496}} YC Built an AI Avatar From Five Startups
+					- Snipd: https://share.snipd.com/snip/95697d48-3a83-4df7-9385-e076ee0c1b9a
+					- Jared Friedman built YC’s Office Hour Simulator by integrating technology from five YC companies.
+					- Wafer made the avatar’s thinking fast enough, while LemonSlice handled its talking face and Deepgram filtered noisy speech.
+				- #### {{youtube-timestamp 1635}} Post Training Beats Frontier Models For Specific Uses
+					- Snipd: https://share.snipd.com/snip/013258c1-4f77-4959-bf26-7d1f1ba2b720
+					- Better open models now let teams post-train near-frontier systems into stronger models for specific use cases without enormous budgets.
+					- Claude Code and Codex automate post-training, removing the need for specialized expertise.
+				- #### {{youtube-timestamp 1693}} Post Training Revives Creative AI Applications
+					- Snipd: https://share.snipd.com/snip/6b585fb8-dd79-43d0-9bfd-680fb6ef2e6c
+					- Open models can now be post-trained into frontier systems for specialized uses that major labs overlook, such as fan fiction.
+					- A consumer storytelling app trains its model specifically to write better fiction.
+				- #### {{youtube-timestamp 1968}} Human Judgment Keeps Data Markets Alive
+					- Snipd: https://share.snipd.com/snip/0b759c42-0628-4fbd-ac73-026d816ade55
+					- Synthetic data can teach coding, but human preferences still define good writing, conversation, and humor.
+					- LLMs remain “not funny at all,” so labs may need to buy much more human feedback data.
+				- #### {{youtube-timestamp 2039}} AI Startups Now Raise Money Just To Run
+					- Snipd: https://share.snipd.com/snip/be0af140-5d00-4438-8708-1a8d1f8f16dc
+					- AI software companies face meaningful inference costs, unlike traditional SaaS businesses with negligible serving expenses.
+					- Jared contrasts this with Dropbox, which resells storage at more than a 10x markup.
+			- ### {{youtube-timestamp 2197}} GPU access
+				- #### {{youtube-timestamp 2180}} Compute Access Became A Funding Advantage
+					- Snipd: https://share.snipd.com/snip/b2070eff-efd4-4eb1-bafb-042e7967d440
+					- YC assembled a GPU cluster with Together AI because startups cannot reliably buy compute, regardless of funding.
+					- Capacity sold out immediately, revealing compute access as a market bottleneck rather than merely a financial problem.
+				- #### {{youtube-timestamp 2424}} Boom Uses Data Centers To Fund Supersonic Jets
+					- Snipd: https://share.snipd.com/snip/de34bb64-2cee-4109-8c93-0dcb38ed8bd3
+					- Boom Supersonic adapted its jet-engine expertise into natural-gas turbines for data centers.
+					- Revenue from turbines can finance the slower, riskier development of its supersonic passenger aircraft.
+				- #### {{youtube-timestamp 2515}} Boom Gets Paid To Test Jet Engines
+					- Snipd: https://share.snipd.com/snip/57f2c8f7-0d0f-47d7-a1f2-ee8e225149da
+					- Boom can adapt its supersonic jet engines into lower-risk gas turbines for data centers.
+					- Selling turbines funds the jet program while generating real-world reliability data before human flights.
+			- ### {{youtube-timestamp 2599}} StarCloud
+				- #### {{youtube-timestamp 2582}} Space May Become AI Data Centers’ Only Option
+					- Snipd: https://share.snipd.com/snip/8b9911f7-2236-42ca-a942-d4e516f712a2
+					- Jared Friedman realized space data centers need not be cheaper if governments make terrestrial construction nearly impossible.
+					- Starcloud’s GPUs are already orbiting, despite space launches remaining expensive.
+				- #### {{youtube-timestamp 2672}} Space Data Centers Must Radiate Their Heat
+					- Snipd: https://share.snipd.com/snip/5a5f5b97-0532-4835-b6a9-190b5d5c8613
+					- Space may become one of the only places governments allow new AI data centers, even if orbital construction costs more.
+					- StarCloud solved radiation and cooling challenges, but vacuum prevents air from carrying GPU heat away.
+			- ### {{youtube-timestamp 2770}} AI-native startup batches
+				- #### {{youtube-timestamp 2766}} AI Startups Reach Millions In Three Months
+					- Snipd: https://share.snipd.com/snip/70d32659-ac98-411b-a604-1d91f75fdbc4
+					- AI-native YC companies now grow from zero to $2 million in revenue during the three-month accelerator.
+					- Before AI, reaching $1 million took two years and represented the exceptional Series A path.
+				- #### {{youtube-timestamp 2769}} AI Startups Reach Revenue Milestones in Months
+					- Snipd: https://share.snipd.com/snip/0105abc7-2a40-4948-9e9d-73652b96b96b
+					- AI-native companies are growing dramatically faster with much smaller teams than pre-ChatGPT startups.
+					- YC companies now routinely reach $2 million in revenue during its three-month batch, a feat unheard of before AI.
+				- #### {{youtube-timestamp 2780}} AI Companies Grow Faster With Smaller Teams
+					- Snipd: https://share.snipd.com/snip/a86c40b1-d50f-4c2f-9a87-fc81245ba1f4
+					- AI-native YC companies routinely reach $2 million in revenue during the three-month batch, versus two years for the old Series A benchmark.
+					- AI lets founders ship V1 products before YC and sell more valuable software early.
+				- #### {{youtube-timestamp 2784}} AI Made Startup Iteration Dramatically Faster
+					- Snipd: https://share.snipd.com/snip/9ea20ea3-21e3-4417-85bc-3648552b7e0f
+					- AI-native startups build faster, grow with smaller teams, and can reach $2 million ARR during one YC batch.
+					- Founders can now test multiple ideas and pivot repeatedly because building each product takes far less time.
+			- ### {{youtube-timestamp 2951}} Faster pivots
+				- #### {{youtube-timestamp 2947}} AI Coding Redefines What Technical Means
+					- Snipd: https://share.snipd.com/snip/9f58de48-514c-41a8-8408-f80e1f9935d6
+					- AI coding makes technical ability less about hand-written code and more about building excellent products with tools like Claude Code or Codex.
+					- Jared expects founders without traditional CS backgrounds to emerge, though YC has seen only a smattering so far.
+				- #### {{youtube-timestamp 3000}} The Two Archetypes Winning With AI Coding
+					- Snipd: https://share.snipd.com/snip/daa0f07c-674f-4990-b1d0-7b6dc92b5436
+					- Jared Friedman sees AI-native young founders and veteran engineering leaders emerging as the strongest builders with AI coding tools.
+					- Garry Tan represents the second archetype, managing large teams of agents like human engineering teams.
+				- #### {{youtube-timestamp 3028}} The Two Founder Archetypes Winning With AI Coding
+					- Snipd: https://share.snipd.com/snip/0cd15fea-29c9-4935-8aa9-0273244ff14e
+					- AI coding success currently comes from either young AI-native programmers or veteran engineers skilled at directing agent teams.
+					- Jared calls the latter the Garry Tan archetype, citing Peter Steinberger and Boris Cherny as thousand-X engineers.
+				- #### {{youtube-timestamp 3036}} The Two Archetypes Winning With AI Coding
+					- Snipd: https://share.snipd.com/snip/5db4c812-37d7-46d2-90bc-0a164eae98ec
+					- AI coding leaders now split between young AI-native founders and veteran engineers who know how to direct software agents.
+					- Garry Tan–type leaders translate decades of engineering management into managing large agent teams, becoming thousand-X engineers.
+				- #### {{youtube-timestamp 3171}} AI Rewrites Startup Hiring Ratios
+					- Snipd: https://share.snipd.com/snip/3978dd54-799b-4e37-ba5a-6905b3fade58
+					- AI coding agents let one engineer deliver the output of roughly 100 engineers from three years ago.
+					- Companies now hire far fewer engineers but still need human salespeople because customers are not ready to buy from AI agents.
+				- #### {{youtube-timestamp 3171}} AI Shrinks Engineering Teams but Not Sales
+					- Snipd: https://share.snipd.com/snip/655c16ec-dd05-46a5-a16e-2a8415d3e9b6
+					- AI coding agents let one exceptional engineer replace several engineers from three years ago.
+					- Companies still need many human salespeople because customers are not ready to buy from AI salespeople.
+				- #### {{youtube-timestamp 3192}} Why AI Replaces Engineers Before Salespeople
+					- Snipd: https://share.snipd.com/snip/c55812c2-ec48-4f75-8697-80781c9ec39b
+					- AI coding agents let one exceptional engineer produce the work of roughly 100 engineers from three years ago.
+					- Companies still need human salespeople because customers are not yet ready to buy from AI agents.
+				- #### {{youtube-timestamp 3288}} Build Agent Versions Of Human Products
+					- Snipd: https://share.snipd.com/snip/8eb04877-3b8e-4ecf-9867-4c92b4433d88
+					- Products designed for humans often block AI agents, creating opportunities for agent-native alternatives.
+					- Agent Mail built inboxes for agents because Gmail and other providers made bot account creation deliberately difficult.
+				- #### {{youtube-timestamp 3300}} The Agent Economy Needs Its Own Infrastructure
+					- Snipd: https://share.snipd.com/snip/6f380dc3-17a7-4a9f-b50c-6cab40e48d72
+					- Agents create demand for infrastructure designed around nonhuman identities and workflows.
+					- Agent Mail and Agent Phone address basic needs that human-focused services intentionally make difficult for bots.
+				- #### {{youtube-timestamp 3383}} Agents Choose Products Built For Them
+					- Snipd: https://share.snipd.com/snip/bde4dce9-e9df-42b9-88f9-c90d7ca42615
+					- Products designed for humans can become opportunities when agents struggle to use them.
+					- Supabase exploded because agents could easily create databases without human-oriented signup safeguards.
+			- ### {{youtube-timestamp 3468}} Agent Phone
+				- #### {{youtube-timestamp 3463}} The Agent Economy Gets Weird Fast
+					- Snipd: https://share.snipd.com/snip/c5b47241-6930-4188-a2ce-35cf84a0a94c
+					- Agents will need their own versions of identity-gated services, from phone numbers to banking and government interactions.
+					- An emerging agent economy could even create advertising designed for agents rather than humans.
+				- #### {{youtube-timestamp 3555}} Founders Should Not Obsess Over Early Moats
+					- Snipd: https://share.snipd.com/snip/533022c7-2038-42b4-a8ab-285bfc49f251
+					- Jared Friedman argues founders overfocus on moats because durable advantages often emerge only after years.
+					- Stripe and Dropbox appeared easy to copy initially, yet accumulated less visible protections at scale.
+				- #### {{youtube-timestamp 3555}} Early Startups Should Not Obsess Over Moats
+					- Snipd: https://share.snipd.com/snip/38262555-27ff-4fb5-957b-074df308b2fc
+					- Jared Friedman argues that concerns about software commoditization and startup moats are an overcorrection.
+					- Long-term moats are usually unpredictable and often invisible to founders until years into building the company.
+			- ### {{youtube-timestamp 3706}} Hard tech’s rise
+				- #### {{youtube-timestamp 3693}} Hard Tech Funding Surges After SpaceX Success
+					- Snipd: https://share.snipd.com/snip/2124821d-b5cd-4982-8d2b-c9acf09c7e08
+					- YC increased hard-tech companies from 5–10% to over 20% of its latest batch.
+					- SpaceX and Anduril showed investors that hard-tech startups could generate epic venture returns.
+				- #### {{youtube-timestamp 3704}} Hard Tech Expanded Across YC
+					- Snipd: https://share.snipd.com/snip/7909e197-c24e-43bd-9af8-ae860c4f74f7
+					- Hard-tech startups grew from roughly 5–10% to more than 20% of YC’s latest batch.
+					- Better funding and successes from SpaceX and Anduril made ambitious robotics, defense, and aerospace ventures more financeable.
+				- #### {{youtube-timestamp 3764}} AI Makes Moonshot Hardware Feel Possible
+					- Snipd: https://share.snipd.com/snip/7395e1ef-1ac1-4f11-abe4-6aafc362e3ab
+					- AI's success has made young founders more willing to pursue ambitious hard-tech ideas once considered crazy.
+					- YC-backed examples include data centers in space and brains grown in petri dishes for biological computing.

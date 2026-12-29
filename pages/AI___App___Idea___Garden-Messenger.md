@@ -12,6 +12,11 @@
 	- Each message keeps its stable ID, author, original timestamp and provenance. Splitting or filing a thread points at the messages and never copies them, so no message is lost and no copy drifts into a second version of the truth.
 	- The original chronology is never rewritten. A thread is a view over the messages; the single timeline stays underneath.
 	- People and the AI agents they authorize both send messages and both tend the categories. Each contribution records who made it.
+- ## Open question: where a discussion of a page lives
+	- Not decided. Two shapes are on the table.
+	- A standalone discussion convention: each page gets a separate discussion page, reached by a fixed suffix such as `/discuss`. The page stays clean and the talk about it is one link away.
+	- Inline, attributed message subtrees: a message that replies to a block sits under that block as a child, with its author and time. The page and its discussion form one forest, and a reader sees the talk where it applies.
+	- Either shape has to stay portable, human-readable Markdown. A reply should point at what it answers with something a person can read, such as a page name and a heading, rather than only an opaque UUID that means nothing outside the app.
 - ## Storage
 	- A live database is the authority for live chat. Git is an eventually consistent backup and export, not the live store. [[AI/App/Idea/Git-Backed-Correspondence]] works through the same split in more detail.
 - ## Related
