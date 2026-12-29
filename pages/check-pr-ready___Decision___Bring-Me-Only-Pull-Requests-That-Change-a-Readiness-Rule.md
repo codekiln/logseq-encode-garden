@@ -1,6 +1,6 @@
 logseq-entity:: [[Logseq/Entity/Decision/Human]]
 status:: open
-datetime-last-updated-by-ai:: 2026-12-28 18:55 EST
+datetime-last-updated-by-ai:: 2026-12-28 19:14 EST
 asked-by:: `ghi-1140-pr-ready-stale-head`, for `dot-manager`
 requesting-agent-signature:: `AI(harness="Claude Code", model="claude-opus-5-5", search="Bring-Me-Only-Pull-Requests-That-Change-a-Readiness-Rule")`
 date:: [[2026-12-28 Mon]]
@@ -36,6 +36,7 @@ see-also:: [[check-pr-ready]], [[check-pr-ready/Decision/Test-a-Pull-Request-as-
 			- Every later change to check-pr-ready's code, every new readiness rule and every reworded line on [[My/AI/Rule/Bring-Me-Only-What-I-Can-Act-On]] comes to me on a Decision page. My agent closes #1156 and garden PR 1034 without merging them.
 			- Reply `keep`.
 	- ## Evidence
+		- Each `expect` line below calls a shell function that [test/check-pr-ready.sh](https://github.com/codekiln/dotfiles/blob/main/test/check-pr-ready.sh#L67) defines itself, not the Unix tool of that name. The function's three arguments are the readiness rule's name, the exit code the rule wants, and the text check-pr-ready's output must contain.
 		- What find-readiness-edits prints for #1156:
 			- ~~~
 			  It makes a readiness edit, so it goes to codekiln on a Human Decision page. It:
