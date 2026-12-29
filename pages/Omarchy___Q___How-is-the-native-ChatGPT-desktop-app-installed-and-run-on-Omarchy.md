@@ -91,3 +91,4 @@ see-also:: [[ChatGPT/Dot/Q/How-can-personal-coding-projects-be-declared-once-acr
 			- Read Omarchy's source at `9b03269` through the GitHub API (no local clone): the install and remove scripts, launcher list, key bindings, pacman guard, `omarchy-refresh-pacman`, `omarchy-refresh-applications`, hooks, docs, and the pull requests that added and changed the app.
 			- Read the `openai-codex-desktop` PKGBUILD in omacom/omarchy-pkgs.
 			- Searched omacom/omarchy issues and pull requests, the AUR and the OpenAI community forum for reports.
+			- Ran one [[ChatGPT/Deep-Research]] report on the same question; it finished in 17 minutes with 0 searches and 0 citations, so nothing from it is used here.
