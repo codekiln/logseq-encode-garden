@@ -1,0 +1,96 @@
+logseq-entity:: [[Logseq/Entity/Standard]]
+see-also:: [[Decision-Video/Standard/Discussion]], [[Logseq/Entity/Decision/Human]], [[My/AI/Rule/Bring-Me-a-Decision-With-Zero-Hoops]]
+
+- # Decision Video Standard
+	- A decision video is a short narrated video that asks one busy person, such as an executive, to make one decision. This standard says what such a video must do and how to check it before the person sees it. It applies to any harness, model or rendering tool.
+	- The problem it fixes: a video can be accurate in every frame and still fail to communicate. The viewer watches a tour of screens or a large table, can't say afterwards what was asked of them, and has to rewind or ask. [[Decision-Video/Standard/Discussion]] gives the sources and the reasons behind each rule.
+	- ## Scope
+		- In scope: a video of up to about 90 seconds that brings one decision to one audience, alone or beside a written decision page such as a [[Logseq/Entity/Decision/Human]] page.
+		- Out of scope: product launches, tutorials, recordings of meetings, and videos with no decision to make.
+		- The written decision page stays the record. The video helps the viewer understand the choice; the viewer still answers where the decision page says.
+	- ## The rules
+		- ### Audience and the ask
+			- Before any storyboard, write one line: "This video asks <audience> to decide <the decision>, and recommends <option>." Every frame must serve that line; a frame that can't be traced to it is cut.
+			- Name what the audience already knows and what they don't. Words the audience wouldn't use stay off the screen and out of the narration.
+		- ### Story order: SCQA, outcome by beat 2
+			- The beats follow Situation, Complication, Question, Answer. The Answer comes early: the recommendation and what it gets the viewer are stated by the second beat. Everything after that is evidence for the recommendation and its alternatives.
+			- Check the beat list two ways. Remove every evidence beat: the remaining beats must still state the ask and the recommendation. Remove the ask and recommendation beats: if the video still seems complete, it is a tour, not a decision video.
+		- ### Options shown through one scenario
+			- Pick one concrete scenario, such as one user doing one thing at one time, and play it once under each option. The viewer compares outcomes on the same case instead of comparing lists of features.
+			- For each option, show what is at stake in that scenario: what it costs, what it risks, what it saves, with real numbers where the evidence has them. Say which trade-off the recommendation accepts.
+			- Show two or three options. A fourth option goes on the decision page, not in the video.
+		- ### Visuals: diagrams first, then purposeful clicks
+			- Explain how the thing works with an animated diagram before showing any real interface. The diagram is built on screen one part at a time, in step with the narration.
+			- After the diagram, real interface footage appears only to show an action that matters to the decision: a click, a highlighted field, an arrow to a value, or a zoom to the number being compared. Each action is named by the narration as it happens.
+			- No passive tour of screens. No table larger than three rows by three columns; put a larger table on the decision page.
+			- At most two things to read in any frame. A frame that needs more becomes two beats.
+		- ### First-pass comprehension
+			- A viewer understands every scene on the first watch and never has to rewind a hard one.
+			- Introduce a complex idea visually once, then reinforce it right away by showing it again in a new way: replay it slower, zoom into the part that matters, animate a step that was instant, or show it from a different perspective, such as a timeline after a flow diagram. Each repetition adds understanding; repeating the same narration over the same picture doesn't count.
+			- The cold-viewer check below is single-pass to test this rule.
+		- ### Voice and sound
+			- Narration is short and sounds like a person talking: contractions, plain words, one idea per line. Budget by word count, at about 2.2 to 2.5 spoken words per second, with most beats at 19 words or fewer.
+			- Audition before mixing: listen to the whole narration read aloud in at least two voices or takes and keep the clearest. Names, numbers and abbreviations are written the way they should be spoken.
+			- Mix pass: the voice leads, and music or effects never cover a word. Final loudness is about -14 LUFS integrated with true peak at or under -1 dBTP, measured on the finished file.
+			- Silence is allowed where the picture carries the beat.
+		- ### Readable on a phone
+			- Check frames at phone size, 390 pixels wide, before calling the video done. Every word on screen must be readable there. On a 1920 by 1080 frame, a working floor is 48 pixels for any text the viewer must read.
+		- ### Plan before building
+			- Write a storyboard before building anything: the ask line, then one row per beat with its SCQA role, what is on screen, the narration, its length and why it is there.
+			- Build a 20 to 30 second proof of the hardest beats, with real narration and sound, before rendering the full video. The independent critique below runs on the proof first.
+		- ### Independent critique, then revision
+			- A reviewer who did not build the video scores it against the rubric below, from frames and audio it takes itself, not from the builder's screenshots or self-assessment. The builder revises and the reviewer scores again.
+			- The rubric scores each area from 1 to 5:
+				- **Ask**: the audience, the decision and the recommendation are stated plainly by beat 2. A 1 is a video whose decision a viewer can't name.
+				- **Story**: SCQA order holds; every beat traces to the ask line. A 1 is a feature or screen tour.
+				- **Contrast**: one scenario plays under each option, with stakes and the trade-off named. A 1 is options described in lists.
+				- **Showing**: diagrams before interface, every interface action named and purposeful, each complex idea reinforced on first pass. A 1 is a passive screen recording or a large table.
+				- **Voice and sound**: natural, concise narration; voice clear over the mix; loudness on target. A 1 is robotic or rushed narration or words lost under music.
+				- **Phone fit**: everything readable at 390 pixels wide. A 1 is text a phone viewer can't read.
+			- The video ships when every area scores 4 or more. When any area scores 2 or less, the storyboard is revised before more building.
+		- ### Cold-viewer check, kept apart from build checks
+			- Build checks, such as length, loudness, missing frames and text clipping, say whether the file is made correctly. They never count toward whether it communicates.
+			- A cold viewer, a person or a fresh agent session with no context beyond the video, watches once without pausing or rewinding, then answers from memory:
+				- What decision are you being asked to make?
+				- What are the options?
+				- What does the video recommend, and why?
+				- In the scenario shown, what happens under each option?
+				- What does the recommended option cost or risk?
+			- Recall passes when at least four of the five answers match the storyboard's ask line and beats.
+			- Decision usefulness is asked separately: "Could you make this decision now? What else would you need?" It passes when the viewer can choose and names nothing essential that is missing.
+			- An agent viewer sees the frames and hears the audio at real speed where its harness allows; when it can only read sampled frames and a transcript, the report says so.
+		- ### Versions and feedback
+			- Each version keeps its storyboard, its proof, the critique scores, the cold-viewer answers and the audience's feedback together under its version number, so a later version can be compared with an earlier one.
+			- Public examples and eval data are synthetic. A real decision's video, transcript and feedback stay wherever that decision is kept.
+	- ## Acceptance test
+		- A decision video passes when every line below holds, with evidence attached to the version:
+			- The ask line exists and the storyboard was written before the build.
+			- The recommendation is spoken and shown by beat 2.
+			- One scenario plays under each option, with stakes and the trade-off named.
+			- An animated diagram comes before any interface footage, and every interface shot has a named action.
+			- No frame has more than two things to read; no table is larger than three by three.
+			- Each complex idea is reinforced right after it is introduced, with something new each time.
+			- The video runs 90 seconds or less, and no beat runs longer than 12 seconds of narration.
+			- A 20 to 30 second proof was critiqued before the full render.
+			- Loudness measures about -14 LUFS integrated with true peak at or under -1 dBTP.
+			- Every word on screen reads at 390 pixels wide.
+			- The independent critique scores every area 4 or more.
+			- A single-pass cold viewer gets at least four of five recall answers right and says they could decide now.
+	- ## Attention and time cost
+		- For the person deciding: one watch of 90 seconds or less, then a reply on the decision page. They don't review storyboards, proofs or critiques unless they ask to.
+		- For the maker: a storyboard, a 20 to 30 second proof, at least one critique and revision, a full render and a cold-viewer check. Expect several times the effort of a written decision page; a video is worth it when the choice depends on seeing something move, such as a flow, a timing or an interface.
+		- When the decision is plain in text, the written decision page alone is enough and no video is made.
+	- ## Example (synthetic)
+		- Ask line: "This video asks the team lead to decide how long the report cache keeps results, and recommends 30 days."
+		- Beats, about 60 seconds:
+			- 1, Situation, 6 s: an animated diagram builds a report request going through a cache to the database.
+			- 2, Complication and Answer, 9 s: "Today the cache forgets after 7 days, so a 10-day-old report takes 40 seconds. I recommend keeping 30 days."
+			- 3, Question, 4 s: "Keep 7 days, or pay to keep 30?"
+			- 4, Scenario under 7 days, 8 s: one user opens a 10-day-old report; the request misses the cache and a clock counts to 40 seconds.
+			- 5, Reinforcement, 7 s: the same miss replayed slower, zoomed into the cache, then shown as a timeline with the 40 seconds marked.
+			- 6, Scenario under 30 days, 8 s: the same user, the same report, the cache answers in 1 second; a cost meter shows the extra storage per month.
+			- 7, Interface, 9 s: a cursor clicks the cache setting, the field is highlighted, an arrow points from 7 to 30.
+			- 8, Ask, 5 s: "Reply 30 or 7 on the decision page."
+	- ## Adoption as a skill
+		- Recommendation: write this standard into one harness-neutral skill that every harness loads, which reads this page for the rules and owns the storyboard, proof, critique and cold-viewer steps. Rendering, voice and music tools stay swappable behind it. [[Decision-Video/Standard/Discussion]] weighs reusing an existing open-source video agent against building this skill.
+		- Installing a third-party rendering tool or calling a paid voice or music service needs the deciding person's go first.
