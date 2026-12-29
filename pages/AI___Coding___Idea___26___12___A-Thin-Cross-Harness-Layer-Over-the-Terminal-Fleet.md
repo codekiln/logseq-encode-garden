@@ -81,6 +81,14 @@ see-also:: [[AI/Agent/Harness]], [[My/AI/Agent/Fleet]], [[AI/Coding/Idea/26/12/S
 		- **One searchable history.** Transcripts and tool calls from every harness in one normalized, searchable store, shared read-only with the harnesses allowed to see it.
 		- **Stable links from session to project.** Each session points to its project with provenance: which repository, worktree, branch and work item it served, and which harness and model ran it.
 		- **Redaction and privacy boundaries.** Work and personal history stay apart; a harness sees only the history on its side of the boundary, and secrets are redacted before anything is indexed.
+		- **Subscription-aware harness routing.** Picks the *harness* a job runs in, which is a separate choice from the model inside it. It weighs:
+			- quota headroom and reset time, as observed, not estimated
+			- fit with the job's capabilities and permissions
+			- the job's priority
+			- limits on the provider seat
+			- codekiln's preferences, starting with [[My/Pref/Dev/AI/Harness/Preference-Order]]
+			- When the chosen harness runs low, it hands the job off on its own with a well-scoped handoff the next harness can resume, and makes no new paid API calls.
+			- Only two harnesses expose quota in machine-readable form: Claude Code, through the status line's `rate_limits` with `used_percentage` and `resets_at` per window ([Customize your status line](https://code.claude.com/docs/en/statusline)), and Codex, through the app server's `account/rateLimits/read` ([Codex App Server](https://developers.openai.com/codex/app-server)). [[AI/Coding/Report/26/12/Subscription-Failover-Across-Coding-Agent-Harnesses]] has the full comparison.
 		- **Capability discovery.** What each harness, model and version can do, read from the harness rather than assumed, so a job goes only where it can finish.
 		- **A minimum common feature layer.** The same features in every harness:
 			- Voice transcription that works the same everywhere on macOS and [[Omarchy]], with [[Superwhisper]] on macOS feeding any harness's prompt.
