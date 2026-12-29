@@ -50,4 +50,5 @@ see-also:: [[Logseq/Entity/Decision/Human/Discussion]], [[My/AI/Rule/Bring-Me-a-
 		- [[Logseq/Entity/Feedback/Human]]: a Human Feedback page asks codekiln to review work the agent has already designed or made. A Human Decision page asks for a call before the agent acts.
 		- [[Logseq/Entity/Question]]: a Question page records something codekiln wants to understand; a Human Decision page records something they must choose. A Human Decision may link Question pages as evidence.
 		- A draft page holds text codekiln will send to someone. A Human Decision about whether to send it sits beside the draft and links it.
+		- [[Decision-Video/Standard]]: when a call depends on seeing something move, such as a flow or a screen, a short video may accompany the page. It follows that standard, and codekiln still answers on the page.
 		- [[Architecture/Decision/Record]]: an ADR records an architectural decision for a codebase's future readers, in the codebase. A Human Decision page is codekiln's personal call, laid out so they can make it. A Human Decision that sets a codebase's architecture may lead to an ADR in that repository, which links back to it.
