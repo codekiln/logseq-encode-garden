@@ -23,11 +23,7 @@ logseq-entity:: [[Logseq/Entity/Definition]]
 		- A review prompt is marked with [[Card]]. Its child blocks hold the binding and the explanation, so review shows the action before revealing the keys.
 		- Alternative bindings for one action appear as sibling answer blocks beneath the same prompt.
 	- ## Binding notation
-		- Write the binding in backticks, in the notation the tool itself uses: `<A-m>` in Neovim, `Super+F` in Hyprland, `M-1` in tmux.
-		- After the binding, link each key it presses to its [[Logseq/Entity/Key]] page in parentheses, so every Key page's backlinks list the shortcuts that use it: `<A-m>` ([[⌥]], [[Key/M]]), `Super+F` ([[⌘]], [[Key/F]]).
-		- A key whose Key page has a symbol alias is linked by that symbol: [[⌘]], [[⌥]], [[⌃]], [[⇧]], [[⏎]], [[⎋]], [[↑]], [[↓]], [[←]], [[→]], and characters such as [[:]] and [[>]]. Other keys keep their `Key/` name, such as [[Key/F]] and [[Key/Print-Screen]].
-		- A character is one logical key, linked as itself: tmux's `:` is [[:]], and `M-+` is [[⌥]] + [[+]]. Writing it as Shift plus the key it shares on a US keyboard would break on other layouts. [[⇧]] appears in a chain only where the tool binds Shift itself, as in `S-Up` ([[⇧]] + [[↑]]), or for a capital letter: `G` is [[⇧]] + [[Key/G]].
-		- Link a key only when its Key page exists. A missing key stays as plain text until its Key page is written.
+		- A Keyshort page writes its bindings as **Binding notation** on [[Logseq/Entity/Key]] describes, as does every other page that shows a binding: `<A-m>` ([[⌥]] + [[Key/M]]).
 	- ## Relationship to other types
 		- A Keyshort is composed from one or more [[Logseq/Entity/Key]] instances.
 		- A Keyshort page may also be a [[Logseq/Entity/Card]] when it participates in Logseq review.
