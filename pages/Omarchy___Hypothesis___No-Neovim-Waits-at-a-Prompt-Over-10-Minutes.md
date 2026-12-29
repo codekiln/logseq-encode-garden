@@ -1,6 +1,6 @@
 logseq-entity:: [[Logseq/Entity/Hypothesis]]
-status:: open
-since:: [[Omarchy/Log/26/12/21-Mon]]
+status:: supported
+since:: [[Omarchy/Log/26/12/28-Mon]]
 
 - # Claim
 	- With every known way into a prompt closed, no Neovim stays at a prompt for more than 10 minutes.
@@ -18,3 +18,4 @@ since:: [[Omarchy/Log/26/12/21-Mon]]
 	- A Neovim waiting on its status line can fail to answer within 2 s and look hung rather than held ([codekiln/dotfiles#943 · test whether a status line that waits on a slow command makes a held Neovim repeat its prompt](https://github.com/codekiln/dotfiles/issues/943#issuecomment-7933226262)), so a silent Neovim counts as a possible hold until its mode is read.
 - # History
 	- [[Omarchy/Log/26/12/21-Mon]]: written from the plan. Not tested yet. Open.
+		- [[Omarchy/Log/26/12/28-Mon]]: the first daily summary to score it, from 97 samples over about 8 hours awake, recorded a longest hold of 0 s, and all 60 checks after an automatic Neovim restart passed. Supported, from open.
