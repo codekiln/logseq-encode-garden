@@ -17,6 +17,7 @@ logseq-entity:: [[Logseq/Entity/Concept]]
 	- ## Related
 		- [[Optimization]]
 		- [[Person/Robert-Pirsig/Metaphysics-of-Quality]]: static latching keeps each Dynamic gain the way hill climbing keeps each improving step.
+		- [[My/Principle/Intelligence-Ratchet]]: keeps an outcome's score and lowers the cost of reaching it.
 		- [[cybernetics]]: a feedback loop that adjusts toward a goal by comparing results.
 	- ## Sources
 		- [Wikipedia: Hill climbing](https://en.wikipedia.org/wiki/Hill_climbing)

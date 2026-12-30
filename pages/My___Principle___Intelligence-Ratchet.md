@@ -1,0 +1,43 @@
+see-also:: [[My/Principle/Compounding-Human-Attention]], [[My/AI/Rule/Rules-Start-Dynamic-and-Latch-Static]], [[Person/Robert-Pirsig/Metaphysics-of-Quality]], [[My/Principle/Own-the-System-Around-the-Models]], [[My/Principle/Start-with-the-Outcome-Not-the-Workflow]], [[Person/Satya-Nadella/Blog/26/12/The-Two-Frontiers-of-Intelligence]], [[My/Principle/Follow Ratchet Migrations]], [[Hill-Climbing]]
+
+- # Intelligence Ratchet
+	- Discover a valuable capability with the smartest model available. Capture what it does in evaluations, then replace its expensive reasoning, step by step, with cheaper and more predictable mechanisms that reach the same outcome. Spend frontier intelligence where there is still something to discover.
+	- What I say to an agent: "apply the Intelligence Ratchet to this prototype."
+- # The procedure
+	- Each pass runs four steps. Repeat the pass until no step gets cheaper without losing the outcome.
+	- 1. **Discover.** Let a capable model explore the problem freely and find what works. Write down the outcome it reaches, per [[My/Principle/Start-with-the-Outcome-Not-the-Workflow]].
+	- 2. **Latch.** Hold the outcome in a small set of representative examples, each with a metric or a pass/fail check. Include cases where the right answer is to do nothing, and keep some cases back as a holdout that no later step tunes against.
+	- 3. **Tighten.** Replace reasoning with something cheaper wherever the latched cases still pass. In rough order of cost: cut the prompt down to what the cases need; route the task to a smaller model; constrain the answer to a fixed set of choices, a classifier or an embedding lookup; and finally a deterministic script, lint rule or tool. A task can split, so that a script handles the cases it can decide and a model handles the rest.
+	- 4. **Verify.** Run the original and the candidate on cases neither has seen, and compare quality, cost and latency. Keep the candidate only when quality shows no material loss. The candidate keeps a way to say it is unsure, and passes those cases up to a more capable model or a person.
+- # A latch can be reopened
+	- The ratchet holds gains while the task and the cases it meets stay the same. When the task changes, or fresh cases start failing in Verify, the part that fails goes back to Discover. Its latched cases stay, and the new failures join them.
+	- [[Person/Robert-Pirsig]] warns about the other side in [[Person/Robert-Pirsig/Book/91/Lila]]: "Static quality patterns are dead when they are exclusive, when they demand blind obedience and suppress Dynamic change." An optimization that can never be reopened has stopped learning.
+- # How it relates to other ideas
+	- [[Hill-Climbing]] searches for a higher score. The Intelligence Ratchet keeps the score and lowers the cost of reaching it. It tightens the fit between what I intend and what runs, and keeps each gain.
+	- The end of a pass can still be a model, such as a smaller one or a classifier. A deterministic script is one place to stop, reached only when a script passes the cases.
+	- [[My/AI/Rule/Rules-Start-Dynamic-and-Latch-Static]] applies the same idea to the rules my agents follow. This page applies it to any capability an AI system provides.
+	- [[Person/Satya-Nadella/Blog/26/12/The-Two-Frontiers-of-Intelligence]] describes the same path for a company: build on a frontier model, write a benchmark, then tune cheaper models against it. [[My/Principle/Own-the-System-Around-the-Models]] keeps the latched cases outside any one model, so the ratchet works with whatever model comes next.
+	- [[My/Principle/Compounding-Human-Attention]] does for my attention what this page does for model cost.
+- # Examples
+	- ## A jig
+		- A woodworker's jig holds the work so that every cut comes out the same, which [[Book/The Nature and Art of Workmanship]] calls the workmanship of certainty. [[Person/codekiln/GitHub/clilint]] is where I'm building this idea for command-line tools: a fixture any agent can run against a CLI to get the same findings each time.
+		- **Discover:** a capable model reviews a CLI against [[CLI/Guidelines]] and finds what makes it hard for people and agents to use.
+		- **Latch:** each finding becomes a criterion with a stable `CLI-` identifier and a pair of fixture CLIs, one that passes and one that fails.
+		- **Tighten:** criteria a script can decide, such as whether `--help` exits zero, become checks that run without a model. Criteria that still need reading, such as whether an error message says what to do next, go to a smaller model that answers from a fixed set of findings.
+		- **Verify:** on CLIs the fixtures never covered, compare the frontier model's review with clilint's report for findings, cost and time.
+	- ## Writing
+		- I dislike sentences shaped "It's not X, it's Y" when nobody said X, per [[My/AI/Rule/State the Positive]].
+		- **Discover:** a frontier model reads my drafts, flags those sentences and rewrites them.
+		- **Latch:** collect the flagged sentences I agreed with, the rewrites I kept, and the comparisons [[My/AI/Rule/State the Positive]] allows, where both sides are live options. Keep some back as a holdout.
+		- **Tighten:** a pattern rule, as in [[Vale]], catches the plain shapes. A small model decides the ambiguous ones from a fixed choice of flag or keep. The frontier model writes only the rewrite.
+		- **Verify:** on new drafts, compare how many rewrites I keep and what each kept passage cost, before and after.
+	- ## A recorded playthrough
+		- A player agrees to have a session of a game recorded: inputs, pauses, retries and restarts.
+		- **Discover:** a capable model watches the recording and proposes where the player struggled.
+		- **Latch:** the struggles the player confirms become replayable cases, such as three deaths at the same jump, with sessions that went smoothly as negative cases.
+		- **Tighten:** counters on the event log, such as retries per section and time before the first input, replace watching the video.
+		- **Verify:** on a new playthrough, compare what the counters flag with what the model flags and with what the player reports.
+		- [[My/Principle/Compounding-Human-Attention]] covers what this example takes from the player: attention given without any written feedback, which the system has to handle with care.
+- # Where the name comes from
+	- I chose the name on [[2026-12-30 Wed]], in [codekiln/logseq-encode-garden#1105 · codify the Intelligence Ratchet and Compounding Human Attention principles](https://github.com/codekiln/logseq-encode-garden/issues/1105).
+	- "Latch" comes from Pirsig's term static latching in [[Person/Robert-Pirsig/Book/91/Lila]] (Bantam, 1991), the step that holds on to what Dynamic Quality finds. Chapter 12 ends on page 157 with "he had better do some static latching as quickly and thoroughly as possible," and chapter 13 opens with "Latching was what was needed all right." Both lines are from the scan of the 1991 Bantam edition, found with [Open Library's search inside](https://openlibrary.org/search/inside?q=%22static%20latching%20as%20quickly%20and%20thoroughly%20as%20possible%22). The term does not appear in [[Person/Robert-Pirsig/Book/74/Zen-and-the-Art-of-Motorcycle-Maintenance]]. [[Person/Robert-Pirsig/Metaphysics-of-Quality]] explains the idea.

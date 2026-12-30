@@ -14,3 +14,4 @@ logseq-entity:: [[Logseq/Entity/Person]]
 		- [Los Angeles Times obituary](https://www.latimes.com/local/obituaries/la-me-robert-pirsig-obituary-20170424-story.html), 2017-04-24
 	- ## In this garden
 		- [[My/AI/Agent/Design/Log/26/12/21-Mon-thoughts-about-complexity]] uses his static latching and Dynamic Quality to think about turning agent corrections into deterministic checks.
+		- [[My/Principle/Intelligence-Ratchet]] takes its Latch step from static latching.
