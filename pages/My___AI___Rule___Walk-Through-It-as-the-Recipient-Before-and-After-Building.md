@@ -1,0 +1,49 @@
+see-also:: [[Decision-Video/Standard]], [[My/AI/Rule/Bring-Me-a-Decision-With-Zero-Hoops]], [[My/AI/Rule/How to Communicate Effectively With Me/Attempt to Hold a Space of Empathy for the Capabilities of Humans]], [[My/AI/Rule/Fix-the-Class-Not-the-Instance]]
+
+- Anything an agent makes for a person to read or use, such as a page, a screen, a program, a message, a report or a video, gets two reviews from that person's side: one before it is designed and one after the real thing exists. Each review ends in findings the agent acts on, or in a written reason it found none.
+- The person is the recipient: me, or someone I send the work to.
+- # Before the design: write down who the recipient is
+	- Write the recipient model where the design is kept: the OpenSpec change's `design.md`, the storyboard, the top of a draft, or the pull request description. It has five lines:
+		- **Who**: their role in the task, such as "a volunteer coordinator". Take every trait from what the recipient has written down, such as their preference pages in the garden or their own words in the request. Leave out anything the agent would have to guess.
+		- **Goal**: the one thing they came to do.
+		- **Context and device**: phone, desktop or terminal; how much time they have; what they are in the middle of.
+		- **What they know**: the words they use, and the words they don't know.
+		- **Tolerance for complexity**: how many steps or screens before they give up or ask.
+	- Then answer five questions about the planned design. Each answer names a part of the design:
+		- What will they expect to see first?
+		- What will they click, tap or type first?
+		- What will confuse or frustrate them?
+		- What can wait behind a click, so the first view shows only what most visits need? Nielsen Norman Group calls this progressive disclosure: "Initially, show users only a few of the most important options." ([Progressive Disclosure](https://www.nngroup.com/articles/progressive-disclosure/))
+		- What is the shortest path to success, counted in steps?
+	- Each predicted frustration either changes the design or is kept with a sentence saying why it stays.
+- # After building: walk through the real thing as the recipient
+	- Walk the finished artifact, the one the recipient will get, with a realistic fixture: data of a realistic size that includes the awkward cases, such as a long name, an empty list, a hundred items or an error. In this public garden the fixture is synthetic.
+	- Collect evidence the reviewer looks at, rather than recalls:
+		- A page or a screen: screenshots at phone width (390 pixels) and desktop width (1440 pixels), at each step of the walk.
+		- A message or a report: the text as the recipient's app shows it, such as a rendered email, chat message or Logseq page.
+		- A terminal program: its real output for the recipient's task.
+		- A video: the checks in [[Decision-Video/Standard]], whose cold-viewer check is this walkthrough for video.
+	- Walk the shortest path step by step. At each step, ask the four questions of a cognitive walkthrough, as Nielsen Norman Group words them ([Evaluate Interface Learnability with Cognitive Walkthroughs](https://www.nngroup.com/articles/cognitive-walkthroughs/)):
+		- Will users try to achieve the right result?
+		- Will users notice that the correct action is available?
+		- Will users associate the correct action with the result they're trying to achieve?
+		- After the action is performed, will users see that progress is made toward the goal?
+	- A reviewer who did not build the artifact does the walk: a fresh agent session or a person, given only the recipient model, the task and the artifact. The builder's own account of the artifact doesn't count as a walk.
+- # What a finding is
+	- A finding names the step, what the recipient sees there, why it would stop or slow them, the evidence (a screenshot or quoted output), and the fix.
+	- "Could be clearer" or "the user might be confused" without a step and evidence is not a finding; the reviewer rewrites it until it has both, or drops it.
+	- Claims about the recipient come from the recipient model. The reviewer's own feelings are not evidence.
+	- A review with no findings lists the steps it walked, the evidence it looked at for each, and why each question came out clean at each step. A review that skipped the awkward cases of the fixture is not finished.
+	- After the fixes, the reviewer walks the changed steps again and records what it saw.
+- # Where the results go
+	- Both reviews go under a `Recipient walkthrough` heading in the pull request description or the design file, with the screenshots attached. An agent hands me an artifact only after its walkthrough is done and its findings are fixed or kept with a reason.
+- # When the recipient corrects the artifact
+	- A correction from the recipient is a finding both reviews missed. The agent fixes the artifact, then names the class of frustration the correction belongs to, per [[My/AI/Rule/Fix-the-Class-Not-the-Instance]], and records it as a rule or a skill change with a before and after example that can be tested, such as two screenshots of the same step. The change is logged per [[Logseq/Entity/AI/Improvement]], and the next before-design review reads it.
+- # Keep real recipients private
+	- A recipient model of a real person other than me stays wherever that work is kept, such as my private garden, never in this public garden. Public examples use made-up recipients.
+- # Example (synthetic)
+	- Recipient model: a volunteer coordinator checks a shift sign-up page on a phone between other tasks. They know the shifts and the volunteers, not the software. They give up after two screens.
+	- Before the design: the plan opened on a month calendar. The coordinator expects this week's unfilled shifts first, so the first view became a list of unfilled shifts this week, and the calendar and filters moved behind a "More" link.
+	- After building, with a fixture of 40 shifts, one of them named with 62 characters, at 390 pixels:
+		- Step 2, finding: on the long-named shift, the name wraps to four lines and pushes the "Sign up" button below the screen, so the coordinator won't notice the action is there. Fix: names clamp to two lines and the button sits on the card's first line. Walked again: the button shows on every card.
+		- Step 3, finding: after "Sign up", the button greys out with no message, so the coordinator can't tell whether it worked. Fix: the card shows "You're signed up" and the shift leaves the unfilled list. Walked again: both show.
