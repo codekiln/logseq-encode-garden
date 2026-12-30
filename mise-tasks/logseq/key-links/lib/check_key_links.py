@@ -12,6 +12,7 @@ The rule this enforces is "Binding notation" on [[Logseq/Entity/Key]]:
 - A Key link points at a Key page that exists.
 
 Only lines a change adds are checked, so older pages are not forced to migrate.
+In a merge, only lines new to both parents count as added; see main().
 Bindings are looked for on Keyshort pages and on pages that link a Keyshort or Key
 page, but not on Key pages or type pages, which talk about keys rather than show
 bindings. Every page and journal is checked for Key links to missing pages.
@@ -171,29 +172,55 @@ def added_lines(diff: str) -> set[int]:
 
 
 def main(argv: list[str]) -> int:
+    """Check staged files, or with --base REF the files a branch changes since REF.
+
+    Staged: a line counts as added when it is new to HEAD. In a merge it must also
+    be new to MERGE_HEAD, so merging main checks only the lines the merge itself
+    writes, such as a conflict resolution; main's own lines were checked when they
+    landed there. With --base, used by CI on a pull request, a line counts as added
+    when it is new since the merge base of REF and HEAD, so a commit that skipped
+    the hook, such as one rewritten by a rebase, is still checked before it merges.
+    """
     import subprocess
 
     def git(*args: str) -> str:
         return subprocess.run(["git", *args], check=True, capture_output=True, text=True).stdout
 
-    files = [f for f in argv if f.endswith(".md") and (f.startswith("pages/") or f.startswith("journals/"))]
+    def git_ok(*args: str) -> bool:
+        return subprocess.run(["git", *args], capture_output=True).returncode == 0
+
+    base = None
+    if argv[:1] == ["--base"]:
+        base, argv = argv[1], argv[2:]
+    root = Path(git("rev-parse", "--show-toplevel").strip())
+    if base is not None:
+        since = git("merge-base", base, "HEAD").strip()
+        changed = git("diff", "--name-only", "--diff-filter=AM", since, "HEAD").splitlines()
+        files = argv or changed
+        show = lambda f: git("show", f"HEAD:{f}")  # noqa: E731
+        diffs = lambda f: [git("diff", "-U0", since, "HEAD", "--", f)]  # noqa: E731
+    else:
+        changed = git("diff", "--cached", "--name-only", "--diff-filter=AM").splitlines()
+        files = argv
+        show = lambda f: git("show", f":{f}")  # noqa: E731
+        parents = ["HEAD"] + (["MERGE_HEAD"] if git_ok("rev-parse", "-q", "--verify", "MERGE_HEAD") else [])
+        diffs = lambda f: [git("diff", "--cached", "-U0", parent, "--", f) for parent in parents]  # noqa: E731
+    files = [f for f in files if f.endswith(".md") and (f.startswith("pages/") or f.startswith("journals/"))]
     if not files:
         return 0
-    root = Path(git("rev-parse", "--show-toplevel").strip())
     keys = KeyPages.load(root / "pages")
-    staged = {f for f in git("diff", "--cached", "--name-only", "--diff-filter=AM").splitlines()}
-    for f in staged:  # a Key page added in the same commit counts as existing
+    for f in changed:  # a Key page added in the same change counts as existing
         if f.startswith("pages/Key___") and f.endswith(".md"):
-            extra = KeyPages.from_texts({Path(f).stem.replace("___", "/"): git("show", f":{f}")})
+            extra = KeyPages.from_texts({Path(f).stem.replace("___", "/"): show(f)})
             keys.names |= extra.names
             keys.alias_to_name.update(extra.alias_to_name)
             keys.symbol_of.update(extra.symbol_of)
     problems: list[Problem] = []
     for f in files:
-        if f not in staged:
+        if f not in changed:
             continue
-        text = git("show", f":{f}")
-        problems += check_text(f, text, added_lines(git("diff", "--cached", "-U0", "--", f)), keys)
+        added = set.intersection(*(added_lines(d) for d in diffs(f)))
+        problems += check_text(f, show(f), added, keys)
     for p in problems:
         print(p)
     if problems:
