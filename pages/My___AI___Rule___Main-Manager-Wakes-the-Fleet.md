@@ -1,6 +1,8 @@
 see-also:: [[My/AI/Agent/Fleet]], [[My/AI/Rule/Dev/Workflow/tmux-AI-LazyVim]], [[My/AI/Rule/Managers-Hand-Work-to-Workers]], [[My/AI/Rule/Check-My-Harness-Usage-Yourself]], [[My/AI/Rule/Stop-Means-Finish-In-Flight-Work]]
 
-- Each computer I run agents on has one main manager: the manager of the computer's primary garden. On my Omarchy desktop it is the gardens manager, in window 0 of the `gardens` [[tmux/session]]. One of its jobs is to wake the other managing agents, and their workers, when my usage comes back after a limit.
+- Each computer I run agents on has one main manager: the manager of the computer's primary garden. On my Omarchy desktop it is encode-manager, in window 0 of the `encode` [[tmux/session]]. One of its jobs is to wake the other managing agents, and their workers, when my usage comes back after a limit.
+- Each computer's session names, and the manager in each session, are declared on its page `My/Computer/<machine>/Fleet/Inventory` in [[My/Repo/GitHub/codekiln/logseq-garden]]. On Omarchy those are `encode` for this garden, `ls-garden` for logseq-garden, `logseq-gardener` for that repo and `dotfiles` for my dotfiles, managed by `dotfiles-manager`. Agents read the names from that page. They never choose a session name or rename a session themselves.
+	- [[Example]] [[2026-12-29 Tue]]: this page named the main session `gardens`, so encode-manager renamed my `encode` session to `gardens`.
 - [[My Note]] [[2026-12-19 Sat]]
 	- > you are the main manager. process improvement: each computer should have a main manager. one of the main manager's jobs is to reawaken the other managing agents after usage credits come back. on this omarchy, it's the gardens manager. on my work computer it's one that manages my work garden.
 - # How an agent is woken

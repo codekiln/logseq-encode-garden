@@ -8,7 +8,7 @@ see-also:: [[My/AI/Rule/Main-Manager-Wakes-the-Fleet]], [[AI/Coding/Idea/26/12/A
 	- The order in tmux is the only record. A window's index is its priority, and a session's place in the tree is its priority. No option, file or page holds a second copy.
 	- A new worker starts last, at the lowest priority, as `tmux:ai-lazyvim` already places it. A new session also starts last.
 	- A session's manager ranks its own workers: first a worker waiting on my decision, then the work I asked for most recently, then the rest in the order they started. A manager parked by `tmux:switch-harness` goes last.
-	- The main manager ranks the sessions: its own first, then the sessions I'm working in most, then the rest. Its session is the one `AGENTS_WAKE_MAIN_SESSION` names, `work` on my work Mac and `gardens` on Omarchy.
+	- The main manager ranks the sessions: its own first, then the sessions I'm working in most, then the rest. Its session is the one `AGENTS_WAKE_MAIN_SESSION` names, `work` on my work Mac and `encode` on Omarchy, as each computer's page `My/Computer/<machine>/Fleet/Inventory` in logseq-garden declares.
 	- When I swap windows myself, with `S-Up` and `S-Down` in tree mode, that order is the new ranking. The tidy only closes gaps and moves the windows a manager names, so it never undoes mine.
 - # What the tidy does
 	- No gaps: tmux's `renumber-windows` is on, so a closing window never leaves a hole. For a session that already has gaps, `move-window -r` renumbers it once.
