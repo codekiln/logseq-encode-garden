@@ -16,6 +16,7 @@ week:: 2026-W53
 	- The Decision page, the `# CI:` comments in `lefthook.yml`, the `lefthook:check-ci` task's message, and the workflow, renamed to "Pre-commit hooks" in `pre-commit-hooks.yml`, use those names.
 	- The class of mistake: calling several distinct things by one generic word when a glossary could name each by what runs it. The fix is a glossary entry every agent meets through check-pr-ready, not a word list for this one page.
 - ## Where it lives
+	- [codekiln/logseq-encode-garden#1089 · name pre-commit hooks and CI jobs in the glossary](https://github.com/codekiln/logseq-encode-garden/pull/1089): the pull request that carries every change below.
 	- [[check-pr-ready/Glossary]]: the new entries Pre-commit hook and CI job, which check-pr-ready's help and to-do list link.
 	- [[lefthook/Decision/Run-Page-Names-and-Identity-Guard-in-CI]]: rewritten with those names.
 	- `lefthook.yml`, `mise-tasks/lefthook/check-ci` and `.github/workflows/pre-commit-hooks.yml` in this garden: the comments, the message and the workflow name.
