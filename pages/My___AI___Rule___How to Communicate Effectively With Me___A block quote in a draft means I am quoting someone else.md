@@ -1,4 +1,4 @@
-see-also:: [[My/AI/Rule/Markdown/Single Line Paragraphs]], [[My/Pref/Writing/Use Plain language]]
+see-also:: [[My/AI/Rule/Markdown/Single Line Paragraphs]], [[My/Pref/Writing/Use-Plain-language]]
 
 - When AI drafts a [[Slack]] post, a [[JIRA]] comment, a [[GitHub]] comment or an email for me to send, the draft is plain markdown: paragraphs, bullets, links, and a fenced code block where code is the point. I have AI write these in a markdown document so that I can copy them out and paste them where they are going.
 - I will copy from [[Obsidian]] into Jira or slack. A block quote costs me an edit on both trips: in Jira it arrives as a quote of my own words, and in Slack I strip the `>` off every line by hand.

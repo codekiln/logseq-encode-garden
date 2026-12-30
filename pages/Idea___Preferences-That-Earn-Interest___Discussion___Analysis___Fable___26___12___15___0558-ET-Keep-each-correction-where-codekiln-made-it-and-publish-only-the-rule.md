@@ -32,7 +32,7 @@ see-also:: [[Idea/Preferences-That-Earn-Interest]], [[My/AI/Rule/Store memory wh
 		- A rule change merges when the score on the set-aside records holds or rises. A rule whose removal leaves the score unchanged is a candidate for deletion, in the spirit of [[My/AI/Rule/Prune useless commandments]]. This test is what turns a growing pile of rules into a hill climb.
 		- The script reports the score for each model, because the rules [[Anthropic/Model/Claude/5/2/Fable]] needs may differ from the rules [[OpenAI/Model/GPT/6/3/Astra]] needs.
 		- [[AI/Paper/25/07/GEPA Reflective Prompt Evolution Can Outperform Reinforcement Learning]] describes a program that proposes prompt changes from failed attempts and keeps the changes that score better. I would wait to automate that until codekiln has enough records to set some aside.
-		- The score comes from codekiln's edits alone. [[My/Pref/Writing/Use Plain language]] rules out a readability formula, and a model's own opinion of good writing is the thing being corrected.
+		- The score comes from codekiln's edits alone. [[My/Pref/Writing/Use-Plain-language]] rules out a readability formula, and a model's own opinion of good writing is the thing being corrected.
 	- ## First step this month: a revise prompt in nvim that saves the pair
 		- Start with this public garden alone, where no boundary is needed.
 		- In the dotfiles, `sidekick.lua` defines the spell prompt as `spell = "Use the nvim-spell-review skill on {file}"`. Add a second prompt beside it for a new revise skill that receives the selected text.

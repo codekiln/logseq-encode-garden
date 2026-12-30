@@ -1,4 +1,4 @@
-see-also:: [[My/Pref/Writing/Be specific and explicit]], [[My/Pref/Writing/Use Plain language]], [[My/AI/Rule/How to Communicate Effectively With Me/Do not coin phrases unless asked]], [[My/AI/Rule/How to Communicate Effectively With Me/I am allergic to word salad]]
+see-also:: [[My/Pref/Writing/Be specific and explicit]], [[My/Pref/Writing/Use-Plain-language]], [[My/AI/Rule/How to Communicate Effectively With Me/Do not coin phrases unless asked]], [[My/AI/Rule/How to Communicate Effectively With Me/I am allergic to word salad]]
 
 - # A subject that can do its verb
 	- When describing responsibility for work, name the person or group of people responsible: “I propose…,” “The developer will…,” or “The support team decided….”
