@@ -14,7 +14,7 @@ week:: 2026-W53
 	- The rules name the current sessions: `encode` and encode-manager for this garden, `ls-garden` for logseq-garden, `logseq-gardener`, and `dotfiles` with `dotfiles-manager`. Dated examples and quotes keep the names they had then.
 	- The class of mistake: a rule restated a fact about one machine's setup, and an agent changed the machine to match the rule. The fix keeps the fact on one page per machine and has rules point there.
 - ## Where it lives
-	- [codekiln/logseq-encode-garden#PR · rules name codekiln's tmux sessions correctly](PRURL): updates the rules below and adds this page.
+	- [codekiln/logseq-encode-garden#1083 · rules use codekiln's current tmux session names](https://github.com/codekiln/logseq-encode-garden/pull/1083): updates the rules below and adds this page.
 	- [[My/AI/Rule/Main-Manager-Wakes-the-Fleet]]: names encode-manager in `encode` and says where the session names are declared.
 	- [[My/AI/Rule/Tmux/Keep-Sessions-and-Windows-in-Priority-Order]]: the main session on Omarchy is `encode`.
 	- [[My/AI/Rule/Managers-Hand-Work-to-Workers]]: a garden question goes to encode-manager.
