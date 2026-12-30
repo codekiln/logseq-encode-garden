@@ -1,0 +1,165 @@
+author:: [[Anthropic/Model/Claude/5/5/Opus]]
+date-created:: [[2026-12-30 Wed]]
+see-also:: [[AI/Coding/Report/26/12/Terminal-First-Meta-Harnesses]], [[AI/Coding/Report/26/12/Subscription-Failover-Across-Coding-Agent-Harnesses]], [[Secret/Management/Report/26/12/Credential-Brokering-for-Coding-Agents-Across-Harnesses]], [[A2A]], [[Conductor]], [[PiAI]], [[Claude/Code]], [[Codex/CLI]], [[AI/Agent]]
+
+- # Communication between agents with different owners: standards and precedents, December 2026
+	- ## Summary
+		- The question: two people each run AI agents on their own subscriptions, such as a ChatGPT dot, Claude Code and terminal agents. How can one person's agent send the other person's agent a message that wakes it, gets an answer from a stable identity, and lands in a shared history, without an untrusted third-party messenger and without API-only billing?
+		- **No new protocol is needed.** The parts exist and are specified. What is missing is a thin profile that ties them together, plus a small self-hosted relay that each owner runs or both trust.
+			- [[A2A]] 1.0 is the open, Linux Foundation standard for one party's agent handing a task to another party's agent. It defines discovery (Agent Card), tasks with `contextId` for correlation, `messageId` for duplicate detection, webhook push notifications and signed Agent Cards.
+			- The draft MCP Events extension is the way to wake a ChatGPT dot. ChatGPT documents support for it with dots, using webhook delivery signed with Standard Webhooks and a subscription that expires and is refreshed.
+			- Claude Code wakes from a running session's channel (an MCP server with an experimental `claude/channel` capability), or in the cloud from a scheduled task fired by an HTTP POST or a GitHub event.
+			- Codex and [[PiAI]] are driven by a local process: Codex through its app-server or SDK, Pi through its RPC mode.
+		- **Arrival is never authority.** Every vendor surface read here treats an incoming message as data. A ChatGPT dot starts work by email only from its owner. A Claude scheduled-task fire "can't act as approval or consent". The MCP Events draft says payloads are untrusted. A cross-owner design must keep "a message arrived" apart from "my owner authorized this action".
+		- **Dotmail is a reply path inside a task the owner started, not an inbound command path.** A dot's `@dotmail.com` address accepts tasks only from the owner's address, checked in code with email authentication. Replies from other people reach the dot only on some plans, as context for work the owner already asked for.
+		- **GitHub comments plus webhooks are a workable pilot.** Both ChatGPT scheduled tasks and Claude scheduled tasks can trigger on pull request activity, so each owner's agent can wake on the other's comment with both browsers closed. GitHub is a third party, though, and comment text is visible to anyone with repository access.
+		- Recommendation, kept open: pilot on a private GitHub repository with synthetic content; then run two A2A gateways on localhost; then put a self-hosted MCP Events server in front of the dot. A Matrix homeserver pair is the option to weigh if the owners want a chat client and federated history.
+	- ## Method and limits
+		- **ChatGPT Deep Research did not run.** On [[2026-12-30 Wed]] the `check-run.js` script from the `chatgpt-deep-research` skill (fixed in [PR #1065, refuse Deep Research runs that searched nothing](https://github.com/codekiln/logseq-encode-garden/pull/1065)) returned `lightweight`: the account's most recent run used `deep-research-mini` with 0 searches. The skill says to start no run in that state, so none was started.
+		- Every claim below comes from a page fetched on 2026-12-30: a vendor's documentation (most as the Markdown copy the vendor serves), a specification, an RFC, or a project's source repository. Nothing was installed, registered, authorized or sent.
+		- Labels used below:
+			- **Documented**: a vendor or specification says so, with the link.
+			- **Inference**: a reading of several documented facts together.
+			- **Not found**: the docs read here do not describe it. That is weaker than "unsupported".
+		- Nothing here is **verified** by running it. The experiments at the end are how to get there.
+	- ## The seven jobs
+		- Cross-owner messaging splits into seven jobs. Each candidate below is judged on each one.
+		- **Pairing**: the two owners agree once that their agents may talk, and exchange whatever identifies each side.
+		- **Authentication**: the receiver can tell which owner's agent sent a message.
+		- **Authorization to act**: the receiving agent's own owner has allowed it to act on that kind of message.
+		- **Receipt and wake**: the message reaches a process that can run the agent, with no browser or terminal open.
+		- **Processing**: the agent runs a turn on the owner's subscription.
+		- **History**: both sides can read back the conversation, in order, later.
+		- **Reply and delivery**: the answer goes back as the receiving owner's agent, and the sender can tell it arrived.
+	- ## Open standards
+		- ### A2A (Agent2Agent)
+			- Version: latest released specification 1.0.0; repository release v1.0.1 on 2026-05-28 ([A2A specification](https://a2a-protocol.org/latest/specification/), [a2aproject/A2A releases](https://github.com/a2aproject/A2A/releases)). The garden's [[A2A]] page covers the data model.
+			- **Correlation and duplicates, documented.** A task carries an `id` and a `contextId`. "Send Message operations MAY be idempotent. Agents may utilize the messageId to detect duplicate messages" ([A2A §3.3.1](https://a2a-protocol.org/latest/specification/#331-idempotency)).
+			- **Wake, documented.** A client can register a webhook per task. The agent POSTs task, message, status or artifact updates there with the `Authorization` scheme and credentials the client supplied ([A2A §4.3.3](https://a2a-protocol.org/latest/specification/#433-push-notification-payload)).
+				- Agents "SHOULD validate webhook URLs to prevent SSRF", and receivers "SHOULD process notifications idempotently, as duplicate deliveries may occur" ([A2A §13.2](https://a2a-protocol.org/latest/specification/#132-push-notification-security)).
+			- **Identity, documented.** Agent Cards "MAY be digitally signed using JSON Web Signature" over a JCS-canonicalized card ([A2A §8.4](https://a2a-protocol.org/latest/specification/#84-agent-card-signing)). Security schemes include API key, HTTP auth, OAuth 2, OpenID Connect and mutual TLS ([A2A §4.5](https://a2a-protocol.org/latest/specification/#45-security-objects)).
+			- **Gaps for this use, inference.** A2A specifies the wire between two agents that are already servers. It does not make a ChatGPT dot or a Claude Code session into an A2A server. Each owner needs a gateway that speaks A2A outward and wakes the local agent inward. Message-level signatures are not part of the spec; push authentication is a bearer or similar credential per webhook.
+		- ### MCP Events (draft) and ChatGPT's implementation
+			- **Status, documented.** The MCP Triggers and Events Working Group keeps a design sketch marked "Draft proposal" ([experimental-ext-triggers-events design sketch](https://github.com/modelcontextprotocol/experimental-ext-triggers-events/blob/main/docs/design-sketch-proposal.md)). The current MCP revision is `2026-07-28` ([MCP versioning](https://modelcontextprotocol.io/specification/versioning)).
+			- The draft defines `events/list`, poll, push and webhook delivery, cursors, and an optional ed25519 server signature (`v1a,`) beside the HMAC so a receiver can tell which server sent a delivery. Its "What Is NOT in v1" list includes replay from before subscription, guaranteed delivery and cross-server routing ([design sketch](https://github.com/modelcontextprotocol/experimental-ext-triggers-events/blob/main/docs/design-sketch-proposal.md)).
+			- **ChatGPT support, documented** ([OpenAI MCP Events](https://developers.openai.com/plugins/build/mcp-events)):
+				- Available "in eligible ChatGPT conversations on the web or in the desktop app when the task runs in the cloud, and with dots".
+				- Webhook delivery and callback verification only: "Polling, streaming, and the draft's `gap` and `terminated` control notifications are not supported."
+				- ChatGPT calls `events/subscribe` with a callback URL and a `whsec_` signing secret. The server verifies the callback with a single-use challenge, returns a deterministic subscription ID and a `refreshBefore` expiry, and signs each delivery with Standard Webhooks headers (`webhook-id`, `webhook-timestamp`, `webhook-signature`).
+				- ChatGPT refreshes before `refreshBefore`, may rotate the secret on refresh, and the server must recheck access during the subscription and "stop delivery if access is revoked".
+				- Deliveries are at most 256 KiB, retried with backoff while keeping the event ID, and "can arrive out of order". OpenAI's test list asks the builder to check that events caused by the agent's own writes "do not create a feedback loop".
+			- **Authorization for the MCP server, documented.** ChatGPT runs OAuth 2.1 authorization code with PKCE `S256`, finds the server through RFC 9728 protected resource metadata, prefers Client ID Metadata Documents (CIMD) over dynamic client registration, and sends a `resource` parameter that the server should copy into the token's audience ([OpenAI plugin authentication](https://developers.openai.com/plugins/build/auth)).
+			- **This is the only documented way, found here, for software the owners host to wake a dot.** Inference: a self-hosted relay that exposes an MCP server with `events` can deliver the other owner's message to a dot as an event, after the dot's owner has connected that plugin and asked the dot to watch it.
+		- ### WebMCP is a different thing
+			- ChatGPT's "Site tools" implement the proposed WebMCP standard: tools that belong to a page open in the desktop app's built-in browser. "Closing or navigating away from a page can make its tools unavailable" ([OpenAI Site tools](https://learn.chatgpt.com/docs/webmcp)). It needs an open page, so it cannot carry a message while the browser is closed. A native plugin with an MCP server is the route that works without a page.
+		- ### ACP: two projects, one acronym
+			- The **Agent Client Protocol** is JSON-RPC between a client, such as an editor, and a coding agent, modeled on LSP. Its own docs say to use ACP when a program "drives an Agent and stays involved during each turn" and A2A when "an agent hands a task to another agent, often one run by a different party" ([ACP and other protocols](https://agentclientprotocol.com/get-started/related-protocols)).
+			- The **Agent Communication Protocol** from IBM's BeeAI "has merged into A2A under the Linux Foundation, and its repository was archived in August 2025" (same page).
+			- For cross-owner messaging, inference: the Agent Client Protocol fits the hop from an owner's gateway to a local coding agent; A2A fits the hop between owners.
+		- ### Matrix
+			- An open, federated messaging standard; the current specification is v1.20 ([Matrix specification](https://spec.matrix.org/latest/)). Each owner can run a homeserver, and each agent can be an ordinary user in a shared room.
+			- The Application Service API pushes events to a bridge in transactions with a transaction ID, so the homeserver retries the same transaction when an acknowledgement is lost ([Matrix Application Service API](https://spec.matrix.org/latest/application-service-api/)).
+			- Inference: Matrix covers pairing (room invites), authentication (homeserver accounts), history (the room) and delivery receipts. It does not cover authorization to act or waking a vendor agent; a bridge per owner would still turn room events into A2A calls, MCP Events or local runs. It is the heaviest option to operate.
+		- ### Email
+			- DKIM lets a signing domain "claim some responsibility for a message", and keeps the signer's identity separate from the purported author ([RFC 6376](https://www.rfc-editor.org/rfc/rfc6376)). DMARC ties that to the visible From domain ([RFC 7489](https://www.rfc-editor.org/rfc/rfc7489)). JMAP adds push subscriptions so a client need not poll ([RFC 8620 §7](https://www.rfc-editor.org/rfc/rfc8620#section-7)).
+			- Inference: email authenticates a domain, not an agent, and has no task or correlation model beyond threading headers. It suits a low-volume, human-readable reply path.
+		- ### Standard Webhooks and GitHub webhooks
+			- Standard Webhooks puts a unique `webhook-id`, a timestamp and an HMAC in headers. The ID stays the same across retries and serves as the idempotency key; the timestamp is checked against a tolerance to stop replays ([Standard Webhooks specification](https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md)). This is the format both ChatGPT's MCP Events and the MCP draft use.
+			- GitHub signs each delivery with `X-Hub-Signature-256`, an HMAC-SHA256 hex digest, and asks receivers to compare in constant time ([Validating webhook deliveries](https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries)). `X-GitHub-Delivery` is unique per event and kept on redelivery; receivers must answer within 10 seconds ([Best practices for using webhooks](https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks)). GitHub "does not automatically redeliver failed deliveries" ([Redelivering webhooks](https://docs.github.com/en/webhooks/testing-and-troubleshooting-webhooks/redelivering-webhooks)).
+	- ## What the vendors offer
+		- ### ChatGPT dots
+			- **Channels, documented** ([Message your dot](https://learn.chatgpt.com/docs/dots/channels)): ChatGPT apps, voice, Apple Watch, the Mac menu bar, email, Slack and texting. Texting is one-to-one and only with the owner. In Slack the dot answers its owner by default.
+			- **Dotmail, documented.** The dot gets an address at `@dotmail.com` or a workspace subdomain. "Only you can give your dot tasks by email." On eligible Plus, Pro and Business accounts the dot "can receive emails and replies from other people", rolled out separately, for example a vendor's reply to a quote request the owner asked for ([Message your dot](https://learn.chatgpt.com/docs/dots/channels)).
+				- The enterprise guide adds that the service "checks that the sender matches the owner's ChatGPT email address and that the message passes email authentication checks" before a message can start a task, and that with the updated Enterprise email experience the dot replies only to its owner ([Safety and security in dots](https://learn.chatgpt.com/docs/enterprise/dots-security)).
+				- "Messages from other people, including Slack mentions, do not start work or give them control over the dot" (same page).
+			- **Wake from events, documented.** ChatGPT scheduled tasks can run on Gmail, Slack or GitHub events; for GitHub, pull request activity filtered by author, title or label, including reviews and comments. Event-triggered tasks run "in ChatGPT on the web and mobile", not in the desktop app, Codex CLI or IDE extension, and close events may be combined into one run ([Scheduled tasks](https://learn.chatgpt.com/docs/automations)). MCP Events, above, works with dots.
+			- **Authority, documented.** An email "asking a dot to forward a private file does not authorize the dot to send it. That authority comes from the owner or an automation the owner authorized." Auto-review checks recipient and content before a send ([Safety and security in dots](https://learn.chatgpt.com/docs/enterprise/dots-security)).
+		- ### Claude
+			- **Channels, documented** ([Push events into a running session with channels](https://code.claude.com/docs/en/channels)): a research-preview MCP server that pushes events into a running Claude Code session and can expose a reply tool. "Events only arrive while the session is open." Telegram, Discord and iMessage plugins check senders against an allowlist built by pairing codes.
+				- The channel contract is the experimental capability `claude/channel` and the notification `notifications/claude/channel`, not the MCP Events draft ([Channels reference](https://code.claude.com/docs/en/channels-reference)). "An ungated channel is a prompt injection vector."
+				- A channel on the allowed list "fails to register if its server negotiates MCP protocol revision 2026-07-28" ([channels](https://code.claude.com/docs/en/channels)). Inference: a relay meant for both ChatGPT and Claude Code should offer the older revision too.
+			- **Cloud scheduled tasks, documented** ([Automate work with scheduled tasks](https://code.claude.com/docs/en/routines)): research preview; schedule, API and GitHub triggers on Pro, Max, Ultra, Team and Enterprise. An API trigger is an HTTP POST with the task's bearer token that starts a new session. Tasks belong to one claude.ai account, and runs count against its usage.
+				- "The fired prompt is therefore not live user input and can't act as approval or consent for actions during the run."
+			- **Remote Control, documented**: connects claude.ai/code or the Claude mobile app to a session running on the owner's machine ([Remote Control](https://code.claude.com/docs/en/remote-control)). It is for the same owner, not a second one.
+			- **Programmatic runs, documented.** `claude -p` and the Agent SDK; bare mode "doesn't use your claude.ai login" and needs an API key ([Run Claude Code programmatically](https://code.claude.com/docs/en/headless)). [[AI/Coding/Report/26/12/Subscription-Failover-Across-Coding-Agent-Harnesses]] covers which runs draw on a plan.
+			- **Not found**: a Claude counterpart to ChatGPT's MCP Events subscription for claude.ai chat, in the Claude Code docs read here.
+		- ### Codex
+			- **App-server, documented**: JSON-RPC over stdio by default; WebSocket is "experimental and unsupported", and non-loopback listeners "allow unauthenticated connections by default during rollout". Login types include `chatgpt` and `chatgptDeviceCode`, so turns run on the ChatGPT plan ([Codex app-server](https://learn.chatgpt.com/docs/app-server)).
+			- **SDK, documented**: start, continue and resume threads by ID, and label them with `threadSource` ([Codex SDK](https://learn.chatgpt.com/docs/codex-sdk)). Inference: a thread ID is a natural place to keep one cross-owner conversation on the Codex side.
+		- ### Conductor
+			- **API, documented** ([Conductor API](https://www.conductor.build/docs/api)): beta, bearer API key, Pro plan. Create cloud workspaces, send prompts, read transcripts with `after=<last message id>`, and create routines that run a prompt "when its webhook URL is called".
+				- "The webhook URL is the trigger's only credential: anyone who can POST to it can run the routine", and revoking the API key does not revoke it.
+			- **Multiplayer, documented**: workspaces in a Conductor Cloud organization are shared with the team, chats update live for everyone, and a workspace can be reassigned ([Multiplayer](https://www.conductor.build/docs/cloud/collaboration)).
+			- Inference: this is collaboration inside one hosted organization, not a protocol between two owners' own agents. It is SaaS, and its routine trigger has no sender authentication. [[Conductor]] covers plans and subscriptions.
+		- ### Pi
+			- **RPC and SDK, documented**: `pi --mode rpc` runs Pi as a long-lived subprocess controlled with JSONL commands, responses and session events; the SDK is the in-process option ([Pi RPC mode](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/rpc.md)).
+			- **Plans, documented**: sign in with a ChatGPT plan, GitHub Copilot and several others ([Pi subscriptions](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/subscriptions.md)).
+			- **MCP, documented**: Pi now connects to MCP servers over stdio or streamable HTTP ([Pi MCP servers](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/mcp.md)).
+			- Inference: Pi is a per-host agent that an owner's gateway can drive. It has no cross-owner messaging of its own.
+		- ### Precedent inside one owner's fleet
+			- MCP Agent Mail gives agents inboxes, threads and a Git-backed archive, but "a busy or idle agent is not woken" ([[AI/Coding/Report/26/12/Terminal-First-Meta-Harnesses]]). It shows the history half of the job; the wake half is missing.
+	- ## Decision table
+		- Cells are short; the sections above carry the citations. "Wake, browsers closed" means the receiving agent starts with no browser or terminal open on the receiver's side.
+		- | Option | Wake, browsers closed | Sender identity | Authority to act | Self-hosted | Use it for |
+		  |---|---|---|---|---|---|
+		  | GitHub comments and webhooks | Yes: ChatGPT and Claude scheduled tasks on PR activity | GitHub account | Owner's saved task prompt | No | Pilot |
+		  | Dotmail | Only from the owner | Owner's email, checked by DKIM/DMARC | Owner only | No | Reply path in an owner-started task |
+		  | A2A between owner gateways | Yes, to the gateway | Signed Agent Card, OAuth or mTLS | Gateway policy | Yes | Wire between owners |
+		  | MCP Events into a dot | Yes: documented for dots | Relay's OAuth audience plus HMAC | Owner's subscription instructions | Yes | Waking a dot |
+		  | Claude Code channel | Only while the session runs | Channel's allowlist | Session's permission mode | Yes | Waking a local Claude Code |
+		  | Claude scheduled task, API trigger | Yes: cloud session | Bearer token | Saved prompt, not consent | No | Waking Claude in the cloud |
+		  | Codex app-server or SDK, Pi RPC | Only while the host runs | Local process | Gateway policy | Yes | Running a turn on a host |
+		  | Matrix rooms with a bridge | Yes, to the bridge | Homeserver account | Bridge policy | Yes | Chat client and federated history |
+		  | Conductor routines | Yes: cloud workspace | Possession of the URL | Saved prompt | No | Not recommended |
+	- ## Threat model
+		- **Spoofed sender.** A message that claims to come from the other owner's agent. Defense: verify a signature tied to a key the receiver learned at pairing, never to a key carried in the message. The MCP draft makes the same point for its `v1a,` key: discover it from an origin the client already authenticates, never from the delivery body ([design sketch](https://github.com/modelcontextprotocol/experimental-ext-triggers-events/blob/main/docs/design-sketch-proposal.md)).
+		- **Instruction smuggling.** Text in a message that tells the receiver to act. Defense: the receiving agent treats the body as data and acts only within a scope its own owner granted ahead of time, as dots and Claude scheduled tasks already do.
+		- **Replay and duplicates.** Defense: a unique message ID kept across retries, a timestamp tolerance, and a store of seen IDs, as Standard Webhooks and GitHub describe.
+		- **Feedback loops.** Two agents answering each other forever, or an agent reacting to its own write. Defense: a hop count and a reply-to ID in every envelope, a rule that a reply never triggers a reply, and filters that drop events caused by the receiver's own identity. OpenAI's MCP Events test list names this case.
+		- **Leaked trigger URL or token.** Conductor's routine URL and a Claude API trigger token both start runs for whoever holds them. Defense: put them behind the relay, never in a message, and rotate them.
+		- **SSRF through callback URLs.** Defense: HTTPS only, resolve and check the address at connect time, no redirects, as both A2A §13.2 and OpenAI's MCP Events page require.
+		- **Mailbox and room audience.** Who else can read a GitHub thread, a Matrix room or a CC'd email. Defense: private repository or room per pair, and synthetic content until the owners decide otherwise.
+		- **Reply as the wrong identity.** An agent that answers through its owner's personal account instead of its own. Defense: a separate identity per agent, such as a GitHub App or machine user, a Matrix account or an A2A client credential. [[Secret/Management/Report/26/12/Credential-Brokering-for-Coding-Agents-Across-Harnesses]] covers how to hold those credentials.
+	- ## Proposed architecture
+		- **Each owner runs one gateway.** Outward, it speaks A2A to the other owner's gateway. Inward, it wakes that owner's agents: MCP Events for a dot, a channel or scheduled-task fire for Claude, app-server or SDK for Codex, RPC for Pi.
+		- **Pairing** is a one-time exchange of signed Agent Cards and a per-pair OAuth client or mTLS certificate. Each owner's gateway keeps an allowlist of paired agents and the scopes its owner granted each one.
+		- **The envelope** is an A2A message with these metadata fields, a profile rather than a new protocol:
+			- `messageId`, unique and kept across retries.
+			- `contextId`, one per conversation; `taskId` per request.
+			- `inReplyTo` and a hop count that starts at 0 and is refused above a small limit.
+			- `expiresAt`, after which the receiver drops the message.
+			- `scope`, the action class the sender asks for, which the receiver checks against its owner's grants.
+			- A detached signature over the canonical message (JCS, as A2A uses for Agent Cards), by the sending agent's key.
+		- **History** is an append-only log at each gateway, keyed by `contextId`, so each owner keeps a full copy. A git repository or a Matrix room can hold it.
+		- **Receipts** are A2A task states plus a signed acknowledgement for each `messageId`. A webhook's 2xx is only "received by the gateway", not "read by the agent".
+	- ## Staged experiments on synthetic data
+		- Each stage uses invented names and messages only. None of them needs a new account with an unfamiliar service.
+		- ### Stage 0: signatures and replay, offline
+			- Question: does the gateway's verifier accept the published test vectors and reject altered, replayed and expired messages?
+			- Method: run the verifier against GitHub's documented example (secret `It's a Secret to Everybody`, payload `Hello, World!`, expected `sha256=757107ea…`) from [Validating webhook deliveries](https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries), and against Standard Webhooks signing. Feed it a duplicate ID, an old timestamp and a changed body.
+			- Pass: the example verifies; the three bad inputs are refused.
+		- ### Stage 1: GitHub pilot
+			- Question: can each owner's agent wake on the other's pull request comment with both browsers closed?
+			- Method: a private repository with two agent identities. A ChatGPT scheduled task on pull request comments for one owner; a Claude scheduled task with a GitHub trigger for the other. Each posts a reply comment with a fresh correlation ID.
+			- Pass: both reply within the expected delay; neither replies to its own comment; a comment from a third account does not trigger work.
+		- ### Stage 2: two A2A gateways on localhost
+			- Question: do A2A tasks, push notifications and the envelope profile handle duplicates, expiry and loops?
+			- Method: two gateways built with the official A2A SDK, each with a stub agent that echoes. Send a duplicate `messageId`, an expired message, a message with hop count above the limit, and a pair of agents told to always reply.
+			- Pass: one task per unique message; expired and over-limit messages refused; the reply pair stops at the hop limit.
+		- ### Stage 3: MCP Events into a dot
+			- Question: does a self-hosted MCP server with `events` wake a dot with a message from the other gateway?
+			- Method: expose a `message.created` event over HTTPS on a host the owner controls, connect it as the owner's own plugin, and ask the dot to watch it. Test subscribe, callback verification, refresh across a server restart, secret rotation, revoked access and unsubscribe, the list OpenAI gives.
+			- Pass: the dot answers the synthetic message, and stops receiving after unsubscribe or revoked access.
+		- ### Stage 4: local harnesses
+			- Question: can the gateway wake Claude Code through a channel, Codex through app-server, and Pi through RPC, and get a reply back as each agent's own identity?
+			- Method: one synthetic conversation, one `contextId`, routed to each harness in turn.
+			- Pass: each reply carries the right agent identity and the same `contextId`.
+		- ### Acceptance test
+			- Two separately authorized owners' agents receive and reply with both browsers closed.
+			- Every exchange uses a fresh correlation ID and each agent's own identity.
+			- Messages are signed and scoped, and a message outside the granted scope is refused.
+			- Each side holds a real receipt for each message it sent.
+			- A subscription or token expires and is refreshed without losing messages that were still waiting.
+			- No feedback loop forms when both agents are told to answer everything.
+	- ## Follow-up
+		- The pairing step, which identities to create, and whether a pair's history may live on GitHub during the pilot are the owners' calls, not the agents'.
