@@ -12,3 +12,5 @@ see-also:: [[Logseq/OG]]
 	- To try the latest by building from the source code
 		- Use `test/db` for stable releases. Fewer bugs and slower updates. Update frequency: days or weeks.
 		- Use `master` for the latest updates as they are developed. Expect more bugs and faster changes. Update frequency: hours or days.
+	- ## Reports
+		- [[Logseq/DB/Report/26/12/Hosting-Logseq-DB-on-ChatGPT-Sites]]: Logseq 2.0.4's web build running from static files with its graph in OPFS, and a whole-graph snapshot bridge on a ChatGPT Sites test Site.

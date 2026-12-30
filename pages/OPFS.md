@@ -27,4 +27,5 @@ see-also:: [[SQLite]], [[WebAssembly]], [[Cloudflare/D1]], [[CRDT]]
 	- ## In this garden
 		- [[ChatGPT/Sites/Q/To what extent is it possible, either using Claude artifacts or using ChatGPT sites, to have a database that backs the site?]] compares host-provided storage, the shared alternative to per-browser OPFS.
 		- [[ChatGPT/Sites/Report/26/12/A-Rust-CLI-to-Publish-and-Sync-Database-Backed-Sites-Across-ChatGPT-Sites-Claude-Artifacts-and-GitHub-Pages]] covers syncing site data across hosts, the job OPFS leaves to the app.
-		- [[Task/Management/Git-Friendly/Report/26/CRDT vs SQLite in git for task management]] weighs SQLite files against CRDTs for data that must merge.
+		- [[Task/Management/Git-Friendly/Report/26/CRDT vs SQLite in git for task management]]
+		- [[Logseq/DB/Report/26/12/Hosting-Logseq-DB-on-ChatGPT-Sites]] runs Logseq DB on OPFS in Chromium and WebKit, and syncs it between two devices with whole-database snapshots. weighs SQLite files against CRDTs for data that must merge.
