@@ -1,9 +1,10 @@
 logseq-entity:: [[Logseq/Entity/Decision/Human]]
-status:: open
-datetime-last-updated-by-ai:: 2026-12-29 20:25 EST
+status:: decided
+datetime-last-updated-by-ai:: 2026-12-29 20:31 EST
 asked-by:: `key-links-on-main`, for `encode-manager`
 requesting-agent-signature:: `AI(harness="Claude Code", model="claude-opus-5-5", search="Run-Page-Names-and-Identity-Guard-in-CI")`
 date:: [[2026-12-29 Tue]]
+decided:: [[2026-12-29 Tue]]
 see-also:: [[lefthook]], [[Logseq/mise/Task/check-page-names]], [[secretlint]], [[GitHub/Action]], [[check-pr-ready/Glossary]]
 
 - # How should a CI job run my page-names hook and my identity-guard hook, which need private code or private patterns?
@@ -37,7 +38,23 @@ see-also:: [[lefthook]], [[Logseq/mise/Task/check-page-names]], [[secretlint]], 
 		- [GitHub's documentation on using secrets in GitHub Actions](https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions): secrets are masked in logs and are not passed to workflows triggered by a pull request from a fork.
 		- Repository visibility on 2026-12-29: logseq-encode-garden and logseq-gardener are public; dotfiles and logseq-garden are private.
 	- ## My Decision
-		- **Choice:**
-		- **Reason:**
+		- **Choice:** page names `gardener`, as a reusable GitHub Action every repo with a Logseq graph can use; identity guard `secret`, with one source for the list that updates every repo that uses it.
+		- **Reason:** in codekiln's comments on the options, 2026-12-29:
+			- On page names: "I suppose this is the best - but it's probably best as a reusable github action I can pull in all of my repos that have logseq."
+			- On the identity guard: "this is fine, but we need a consistent way to do the same thing elsewhere (in other repos) - basically, we need a system whereby if that list changes, we will update downstream repos. maybe it could be a user-based environment variable, if such a thing is possible in github."
+	- ## Can my personal account hold one secret that all my repos read?
+		- No. GitHub Actions keeps secrets and variables at three levels: an organization, a repository, and an environment inside a repository. A personal account has none of its own. The only secrets a personal account holds are for Codespaces, and GitHub puts those in the terminal of a codespace, never in an Actions workflow.
+			- [GitHub Docs · Secrets](https://docs.github.com/en/actions/concepts/security/secrets): "Secrets allow you to store sensitive information in your organization, repository, or repository environments."
+			- [GitHub Docs · Variables](https://docs.github.com/en/actions/concepts/workflows-and-actions/variables): "you can define it at the organization, repository, or environment level."
+			- [GitHub Docs · Managing your account-specific secrets for GitHub Codespaces](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-your-account-specific-secrets-for-github-codespaces): account secrets are ones "you want to use in your codespaces", and [gh secret set](https://cli.github.com/manual/gh_secret_set) describes them as "available to Codespaces for your user".
+		- Six repos run the identity guard in a pre-commit hook today: dotfiles and escaps (private), clilint, gitpa and this garden (public) under my account, and albion-house/playing-valheim (private) under albion-house.
+		- Two things can hold one list for all of them:
+			- **An organization secret in albion-house.** I set it once and name the repos that may read it; changing it changes it for all of them. It costs two things. Every repo that reads it has to move into albion-house, which changes its URL and this garden's published site address. And albion-house is on GitHub Free, where "Organization-level secrets and variables are not accessible by private repositories" ([GitHub Docs · Using secrets in GitHub Actions](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets)), so dotfiles, escaps and playing-valheim would need a paid plan to read it.
+			- **A sync task in my dotfiles.** The list stays in my private graph. When it changes, a mise task runs `gh secret set` for each repo on its list of repos that run the identity guard, so every repo gets the new copy. It costs nothing, and every repo stays where it is. Each repo still holds its own copy of the secret, so a repo that starts running the identity guard has to be added to the task's list, and a change waits until the task runs on my machine. A list of patterns fits well inside GitHub's limit of 48 KB a secret ([GitHub Docs · Secrets reference](https://docs.github.com/en/actions/reference/security/secrets)).
+		- dotfiles-manager builds the sync task, because it works for every repo where it is today, private ones included. Moving repos into albion-house is under Open Questions.
+	- ## Open Questions
+		- Do I want my repos in albion-house, so one organization secret replaces the sync task? Moving changes each repo's URL and this garden's site address, and the three private repos would need a paid plan to read the secret. Until I answer `org`, dotfiles-manager builds the sync task.
 	- ## Outcome
-		-
+		- 2026-12-29: the owning managers are building it.
+			- gardener-manager puts `check-page-names` in [[Person/codekiln/GitHub/logseq-gardener]] as a composite GitHub Action that any repo with a Logseq graph calls with `--base`, and the dotfiles' global task becomes a wrapper around it. A composite action is a step inside a job, so this garden's `pages` CI job adds it next to its other checks; a reusable workflow would be a separate job of its own.
+			- dotfiles-manager keeps one source for the identity-guard list and builds the sync task that pushes it to every repo running the identity guard when the list changes. Then this garden's CI runs `secrets:scan` with it.
