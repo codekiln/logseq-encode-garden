@@ -8,6 +8,7 @@ see-also:: [[My/Principle/Simplify/Don't Repeat Yourself DRY]], [[My/AI/Rule/Fix
 	- Names that spec beside every platform guard it adds, such as a `.chezmoiignore` entry under a platform branch or a `uname` test, so a reader can find out what happens on the other platforms.
 - # How it is checked
 	- `scripts/openspec-platforms-check` runs inside `mise run openspec:validate` and the pre-commit hook. It fails when a new spec has no complete `Requirement: Platforms`, and when a platform guard names no spec that carries one. Its message says what to add. The spec is `openspec/specs/platform-behavior-catalog` in my dotfiles.
+	- It also fails a Platforms scenario that says only that nothing happens on a platform, such as "unchanged" or "not applied", with no reason and no issue, and a sentence anywhere else in a spec that calls a platform unchanged with no reason. [[Example]] [[2026-12-29 Tue]]: the Caps Lock spec's opening paragraph said "macOS and Windows/WSL are unchanged", and the check, which then read only the Platforms requirement, let it through.
 	- Specs written before the check sit on a baseline that only shrinks. A change that touches one of them adds its `Requirement: Platforms`, per [[My/Principle/Follow Ratchet Migrations]].
 - # What it costs me
 	- Nothing. A behavior reaches me already working on every machine I use, or with an issue that says when it will.
