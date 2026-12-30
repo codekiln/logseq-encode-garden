@@ -1,2 +1,7 @@
 - By "jargon" here I'm referring to words that make sense with people who are in a very narrow context.
 - AI coding tools by their very nature have been trained to overuse words that technologists would use. For example, instead of Bootstrapping or Initializing or Provisioning, consider the simpler way of saying this: "we'll do a one-time setup." Instead of "The Guide agent discovers what's installed at runtime," consider "When it starts to run the Guide AI should discover what is installed."
+- # Use my word for what I saw
+	- I want an event described the way I saw it, such as the warning on my screen, in my own words rather than the words of a program's log.
+	- [[Example]] [[2026-12-28 Mon]]: a Decision page about [[check-pr-ready]] spoke of "both kills", in the words of the Linux out-of-memory killer. I said: "'both kills'? eesh. this is so hard to follow. in general, why are you talking about killing things".
+		- Before: "Both kills came from a pull request that branched before the fix landed."
+		- After: "Both times I got an out-of-memory warning, the test that used up the memory was in a pull request that started before the fix was merged."

@@ -76,7 +76,29 @@ see-also:: [[AI/Agent/Harness]], [[My/AI/Agent/Fleet]], [[AI/Coding/Idea/26/12/S
 			- **Pacing toward 80% by 2027-01-03.** Each check-in, compare the share of each window used with the share of the window elapsed. Behind pace: the manager pulls the next pending personal-project job onto that harness. Ahead of pace: it stops starting new work there. Never past 100%: no job starts on a harness whose window is nearly spent, and the layer never turns on usage credits or Cursor on-demand spending.
 			- **The Mac.** A cap on concurrent workers per machine, read from free memory and load at each start, not a fixed number. No measurement for the Mac exists yet; [[Omarchy/Hypothesis/An-Idle-Fleet-of-12-Stays-Under-3-GB]] is the only measurement, on another machine.
 			- **Useful work.** The pending queue is what managers already track: open issues and garden requests in codekiln's personal projects. The router chooses where a job runs; it never invents work to spend allowance.
+	- ## Feature list
+		- Features wanted from the layer, beyond the parts above. Each is a want, with no design yet.
+		- **One searchable history.** Transcripts and tool calls from every harness in one normalized, searchable store, shared read-only with the harnesses allowed to see it.
+		- **Stable links from session to project.** Each session points to its project with provenance: which repository, worktree, branch and work item it served, and which harness and model ran it.
+		- **Redaction and privacy boundaries.** Work and personal history stay apart; a harness sees only the history on its side of the boundary, and secrets are redacted before anything is indexed.
+		- **Subscription-aware harness routing.** Picks the *harness* a job runs in, which is a separate choice from the model inside it. It weighs:
+			- quota headroom and reset time, as observed, not estimated
+			- fit with the job's capabilities and permissions
+			- the job's priority
+			- limits on the provider seat
+			- codekiln's preferences, starting with [[My/Pref/Dev/AI/Harness/Preference-Order]]
+			- When the chosen harness runs low, it hands the job off on its own with a well-scoped handoff the next harness can resume, and makes no new paid API calls.
+			- Only two harnesses expose quota in machine-readable form: Claude Code, through the status line's `rate_limits` with `used_percentage` and `resets_at` per window ([Customize your status line](https://code.claude.com/docs/en/statusline)), and Codex, through the app server's `account/rateLimits/read` ([Codex App Server](https://developers.openai.com/codex/app-server)). [[AI/Coding/Report/26/12/Subscription-Failover-Across-Coding-Agent-Harnesses]] has the full comparison.
+		- **Capability discovery.** What each harness, model and version can do, read from the harness rather than assumed, so a job goes only where it can finish.
+		- **A minimum common feature layer.** The same features in every harness:
+			- Voice transcription that works the same everywhere on macOS and [[Omarchy]], with [[Superwhisper]] on macOS feeding any harness's prompt.
+			- Images pasted or attached the usual way, even where a harness lacks image input.
+			- One shared browser automation provider.
+			- [[Model Context Protocol]] servers and tools registered once, for every harness.
+			- Adapters that fall back to the nearest equivalent, or say plainly that a feature is unavailable in that harness.
 	- ## Prior art
+		- [[AI/Coding/Report/26/12/Terminal-First-Meta-Harnesses]] surveys thirteen projects on the same criteria, compares them with the dotfiles' fleet tasks, and ranks what to adopt.
+		- [[AI/Coding/Report/26/12/Subscription-Failover-Across-Coding-Agent-Harnesses]] checks what each vendor supports on a subscription login, where quota can be read, and what it takes to hand a task to another harness when one plan is spent.
 		- [[Conductor]] runs Claude Code, Codex, Cursor and other agents on a Mac, one git worktree per workspace and one branch per workspace; an archived workspace is restored "from the History pane ... including its chat history" ([Workspaces and branches](https://www.conductor.build/docs/concepts/workspaces-and-branches)). Its docs say "Workspace isolation is development isolation, not a security boundary" and describe no shared permission or approval layer. It is a desktop app, so it replaces the tmux and LazyVim layout this fleet is built on.
 		- [claude-squad](https://github.com/smtg-ai/claude-squad) is terminal-native: tmux for each agent, git worktrees for each branch, pause and resume. Its README describes no cross-agent messaging, and its `--autoyes` mode auto-accepts prompts, which this layer rules out.
 		- [[herdr]] detects agent state on the pane border and gives agents a socket API; it is opt-in here, per codekiln's global rule.

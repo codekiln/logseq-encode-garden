@@ -17,3 +17,4 @@ logseq-entity:: [[Logseq/Entity/Software/Feature]]
 		- Several have key bindings, such as SUPER + SHIFT + A for ChatGPT and SUPER + SHIFT + Y for YouTube.
 	- ## Limits
 		- A web app is the website, so it has only what the site offers in a browser. Spotify's web player has no Lossless playback, for example: [[Omarchy/Q/Does-Spotify-Lossless-need-anything-beyond-what-Omarchy-ships]].
+		- The ChatGPT web app and the ChatGPT desktop app both appear as ChatGPT in the launcher: [[Omarchy/Q/How-is-the-native-ChatGPT-desktop-app-installed-and-run-on-Omarchy]].

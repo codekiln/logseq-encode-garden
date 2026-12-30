@@ -1,0 +1,163 @@
+author:: [[Anthropic/Model/Claude/5/5/Opus]]
+date-created:: [[2026-12-29 Tue]]
+see-also:: [[AI/Coding/Idea/26/12/A-Thin-Cross-Harness-Layer-Over-the-Terminal-Fleet]], [[Conductor]], [[herdr]], [[Workmux]], [[AI/Coding/Tool/Vibe Kanban]], [[Person/Timothy-Dillan/GitHub/harness-recall]], [[nvim/Plugin/sidekick.nvim]], [[AI/Agent/Harness]], [[My/AI/Agent/Fleet]]
+
+- # Terminal-first meta-harnesses: a survey of public projects, December 2026
+	- A meta-harness here is a program that starts and watches several native coding-agent CLIs, such as [[Claude/Code]], [[Codex/CLI]], [[GitHub/CoPilot/CLI]], [[CursorAI/CLI]] and Gemini CLI, without replacing them. Model wrappers that call an API themselves are out of scope. [[Conductor]] is the reference point; this survey looks for terminal-first projects that do the same job, and compares them with what the dotfiles' [[mise]] tasks already do for [[My/AI/Agent/Fleet]].
+	- ## Scope and method
+		- Every fact below was read on [[2026-12-29 Tue]] from the project's own repository, README, release list or docs, fetched that day. Licenses, last-commit and last-release dates come from the GitHub API. Nothing was installed or run.
+		- Thirteen projects, in four groups: terminal session managers, terminal control planes, messaging and recall, and desktop apps kept apart for contrast. Projects whose last commit is more than six months old are marked stale.
+		- Left out: [devflowinc/uzi](https://github.com/devflowinc/uzi), whose last push was 2025-06-04; [coplane/par](https://github.com/coplane/par), a worktree-and-session CLI with no agent awareness in its README; [stravu/crystal](https://github.com/stravu/crystal), now renamed Nimbalyst and a desktop app.
+		- "Login" below means whose account the agent spends. A tool that runs the vendor's unmodified CLI in a terminal spends whatever account that CLI is signed into, including a Claude or ChatGPT subscription; the tool never sees the token.
+	- ## Terminal session managers
+		- ### [agent-deck](https://github.com/asheshgoplani/agent-deck)
+			- **Kind.** TUI, a single Go binary on [[tmux]]; also an optional browser UI (`agent-deck web`) on `127.0.0.1:8420` with a token.
+			- **Orchestration or recall.** Orchestration. Its README calls it "a research preview for orchestrating agent harnesses".
+			- **Harnesses.** Claude Code, Codex, Gemini CLI, Antigravity, OpenCode, Kimi, Pi, Oh My Pi, Hermes, Copilot CLI, Cursor Agent, Muse, DeepSeek, Crush, Devin CLI, and any CLI defined in its config.
+			- **Login.** Runs "the unmodified `claude` CLI with your own login and never reads, copies or reuses a login token" ([Tools, costs and quotas](https://github.com/asheshgoplani/agent-deck/blob/main/docs/guide/tools.md)). The same page warns that plan limits assume ordinary use and suggests an API key or a Team plan for heavy unattended runs.
+			- **tmux.** Each agent is its own tmux session. It owns those sessions; it does not adopt windows started by another tool.
+			- **Isolation.** Git worktrees per session from a picker, plus an optional Docker sandbox ([Worktrees and sandboxes](https://github.com/asheshgoplani/agent-deck/blob/main/docs/guide/worktrees.md)).
+			- **Status and prompts.** Running, waiting, idle or error. Read from hooks where the harness has them (Claude Code, Codex notify, Gemini, Cursor, Kimi, Pi, Hermes) and from the screen otherwise; Copilot CLI is screen-only.
+			- **Messaging.** `agent-deck session send <session> "..."` types text into a running session. `agent-deck session handoff` builds a prompt that carries a Claude conversation into a fresh Codex session. A "conductor" agent watches sessions and reports to Telegram, Slack, Discord or Mattermost.
+			- **Resume.** Yes on restart for most harnesses; Copilot CLI and Crush no; Cursor resumes the last chat in the folder.
+			- **Declarative jobs.** No job file; per-session MCP servers and skills from a picker.
+			- **Allowance.** `agent-deck usage` prints each provider's five-hour and weekly window, read for Claude from the `rate_limits` block Claude Code passes to a `statusLine` command; `agent-deck hooks install` wraps an existing `statusLine` to collect it.
+			- **Platforms.** macOS, Linux, Windows through WSL.
+			- **License and activity.** MIT. Last push 2026-12-29; release v1.16.48 on 2026-12-25.
+			- **Footprint and risks.** One binary plus tmux; installs by `curl | bash`, Homebrew or `go install`. The TUI updates itself by default. Its hook installer edits each harness's user settings. `session send` types into another agent's pane, the same act codekiln's rules forbid for `tmux send-keys`. Its conductor guide shows `codex --dangerously-bypass-approvals-and-sandbox` as an example launch.
+		- ### [CCManager](https://github.com/kbwo/ccmanager)
+			- **Kind.** TUI in Node; its own PTY host, no tmux.
+			- **Orchestration or recall.** Orchestration of sessions across worktrees and several repositories.
+			- **Harnesses.** Claude Code, Gemini CLI, Codex CLI, Cursor Agent, Copilot CLI, Cline CLI, OpenCode, Kimi CLI, MiniMax Code, Grok Build.
+			- **Login.** Runs each vendor CLI as configured, so its own login.
+			- **tmux.** Deliberately none: "CCManager is completely self-contained. No need to install or configure tmux". It appends `--teammate-mode in-process` to `claude` to avoid a clash with Claude Code's agent teams.
+			- **Isolation.** Creates, merges and deletes worktrees; `.worktreeinclude` copies gitignored files such as `.env` into new ones; devcontainer support.
+			- **Status and prompts.** Idle, busy, waiting, with a detection strategy per CLI. Status-change hooks run a command on each transition.
+			- **Messaging.** None between agents.
+			- **Resume.** Reopens the sessions that were running when it last exited or crashed, recorded in `~/.config/ccmanager/sessions.json`. Can copy Claude Code session data into a new worktree.
+			- **Declarative jobs.** Command presets with fallbacks; per-project `.ccmanager.json`.
+			- **Platforms.** macOS, Linux and Windows; the README gives a `%APPDATA%` path.
+			- **License and activity.** MIT. Last push 2026-12-26; release v4.4.11 on 2026-10-27.
+			- **Footprint and risks.** `npm install -g ccmanager`. An experimental Auto Approval mode answers prompts after an AI check.
+		- ### [Claude Squad](https://github.com/smtg-ai/claude-squad)
+			- **Kind.** TUI in Go on [[tmux]].
+			- **Orchestration or recall.** Orchestration: one tmux session and one worktree per task, with a diff view and commit-and-push from the TUI.
+			- **Harnesses.** Defaults to `claude`; any program via `-p` or named profiles, with Codex, Gemini, Aider and OpenCode in the README.
+			- **Login.** Runs the CLI given. The README still tells Codex users to set `OPENAI_API_KEY`, which predates Codex's own ChatGPT sign-in.
+			- **tmux.** Required, with `gh`.
+			- **Isolation.** Worktree per session; `c` commits and pauses, `r` resumes.
+			- **Status and prompts.** None in the list; [CCManager's README](https://github.com/kbwo/ccmanager) makes the same point.
+			- **Messaging.** None.
+			- **Resume.** Pause and resume of its own sessions.
+			- **Declarative jobs.** Profiles in `~/.claude-squad/config.json`.
+			- **Platforms.** macOS and Linux (tmux).
+			- **License and activity.** AGPL-3.0. Last push 2026-11-13; release v1.0.20 on 2026-08-20.
+			- **Footprint and risks.** `brew` or `curl | bash`. `--autoyes` auto-accepts prompts for Claude Code and Aider.
+		- ### [workmux](https://github.com/raine/workmux)
+			- **Kind.** CLI plus a TUI dashboard and sidebar, in Rust, over [[tmux]], with [[Zellij]], kitty and WezTerm as other backends.
+			- **Orchestration or recall.** Orchestration of the worktree lifecycle: `workmux add` creates a worktree and a matching window with a pane layout, `workmux merge` merges and removes worktree, window and branch.
+			- **Harnesses.** Built-in: Claude Code, Gemini, Antigravity, Codex, Copilot CLI, OpenCode, Kiro, Mistral Vibe, Pi, Oh My Pi, Grok. Cursor Agent is not in the list.
+			- **Login.** Each CLI's own.
+			- **tmux.** Native: it rewrites the current session's `window-status-format` to show an agent icon in the window name.
+			- **Isolation.** Worktree per window; post-create hooks; copy or symlink `.env` and `node_modules`; optional container or Lima VM sandbox; remote agents over SSH.
+			- **Status and prompts.** Working, waiting, done, from hooks that `workmux setup` installs into each agent's config. Copilot CLI needs 1.0.18 for the waiting state; Pi and Antigravity have none.
+			- **Messaging.** A `/worktree` skill lets an agent delegate a task to a new worktree agent; the dashboard can send commands to panes. No agent-to-agent inbox.
+			- **Resume.** `workmux resurrect` restores worktree windows after a crash; forking a conversation into a new worktree works for Claude Code and Codex.
+			- **Declarative jobs.** Yes, the most of any tool here: prompt files with frontmatter `foreach` matrices, `-a claude -a gemini` fan-out, stdin-driven batches and a blocking wait for scripted sequences.
+			- **Platforms.** macOS and Linux (Homebrew); Windows not mentioned.
+			- **License and activity.** MIT. Last push 2026-12-29; release v0.1.290 on 2026-12-21.
+			- **Footprint and risks.** One binary. Its own author now says, in the README, "I don't use workmux anymore": he killed his tmux server on 2026-12-11 and moved to [Chasm](https://github.com/raine/chasm), a native app of his. Releases continue, but the long-term maintainer interest is in doubt.
+		- ### [herdr](https://github.com/herdrdev/herdr)
+			- **Kind.** A terminal multiplexer of its own in Rust (Herdr TUI), in place of tmux. A separate native app on `herdr-core` now exists as well; per [herdr.dev](https://herdr.dev), the two "don't share agents".
+			- **Orchestration or recall.** Orchestration: panes, tabs, workspaces, remote machines, and a CLI and socket API that agents use.
+			- **Harnesses.** Reads state from the screen for Claude Code, Codex, Copilot CLI, Cursor Agent, OpenCode, Pi, Droid, Devin, Kimi, Kilo, Hermes, Qwen, Grok, Antigravity and more; Gemini CLI and Cline are "state only, less tested" ([Agents](https://herdr.dev/docs/agents/)). Any agent can report its own state with the OSC 7501 escape.
+			- **Login.** Runs the CLIs unmodified: "herdr doesn't wrap or replace them; it owns their terminals."
+			- **tmux.** Replaces it. Its docs warn that an agent running inside tmux inside a Herdr pane is not detected.
+			- **Isolation.** `herdr worktree create|open|remove` makes a worktree and opens it as a workspace grouped with its repository ([CLI reference](https://herdr.dev/docs/cli-reference/)).
+			- **Status and prompts.** Blocked, working, done, idle, unknown, rolled up to tabs and workspaces.
+			- **Messaging.** `herdr agent prompt`, `agent read` and `agent wait` let one agent prompt another and wait until it is blocked or done; a skill teaches agents to use them only when `HERDR_ENV=1`.
+			- **Resume.** The server keeps terminals running when the client detaches; after a restart it restores the layout and resumes agents whose integration is installed with `herdr integration install <name>`.
+			- **Declarative jobs.** None found in the docs read.
+			- **Platforms.** macOS, Linux, Windows (PowerShell installer; endpoint-protected Windows in beta).
+			- **License and activity.** Apache-2.0. Last push 2026-12-05; stable v0.9.5 on 2026-10-14, preview builds since.
+			- **Footprint and risks.** One binary, `curl | sh`, Homebrew or `mise use -g herdr`. Integrations write into each agent's config. The garden's [[herdr]] page records why the fleet moved back to tmux on 2026-08-24: a herdr agent name carried the whole address in 32 characters, where tmux names session, window and pane separately.
+	- ## Terminal control planes
+		- ### [NTM, Named Tmux Manager](https://github.com/Dicklesworthstone/ntm)
+			- **Kind.** CLI and TUI in Go over [[tmux]], plus a REST, SSE and WebSocket API and a web dashboard (`ntm serve`, `ntm web`).
+			- **Orchestration or recall.** Orchestration, the broadest here: spawn mixed swarms (`ntm spawn payments --cc=3 --cod=2`), send work across panes, triage a task graph, checkpoints, timelines and an audit log.
+			- **Harnesses.** Claude Code, Codex, Antigravity, Oh My Pi and Grok Build; Gemini CLI "as legacy". Cursor Agent and Copilot CLI are not named.
+			- **Login.** Each CLI's own; Grok uses `grok login`. An opt-in "CAAM seat selection" picks among accounts.
+			- **tmux.** Native; named sessions with agent panes and a user pane.
+			- **Isolation.** Worktrees (`ntm worktrees`) and file reservations through Agent Mail.
+			- **Status and prompts.** Readiness and working-state detection per agent; pane badges show each agent's mail name.
+			- **Messaging.** Through [Agent Mail](https://github.com/Dicklesworthstone/mcp_agent_mail_rust), below: `ntm mail send payments --all "..."`.
+			- **Resume.** Pipelines and workflows resume from saved state; restore relaunches agents.
+			- **Declarative jobs.** Yes: pipelines, templates and recipes under `~/.config/ntm/` and `.ntm/`.
+			- **Platforms.** Linux and macOS (README badge).
+			- **License and activity.** "MIT License (with OpenAI/Anthropic Rider)": the [LICENSE](https://github.com/Dicklesworthstone/ntm/blob/main/LICENSE) grants no rights to OpenAI, Anthropic or anyone acting for them, so it is not an OSI license. Last push 2026-12-28; release v1.42.0 on 2026-12-14.
+			- **Footprint and risks.** `curl | bash -s -- --easy-mode`, with optional companions `br`, `bv`, Agent Mail, `cass`, `dcg`, `pt`. Its default launch templates in [internal/config/templates.go](https://github.com/Dicklesworthstone/ntm/blob/main/internal/config/templates.go) start Claude with `--dangerously-skip-permissions`, Codex with `--dangerously-bypass-approvals-and-sandbox` and Gemini with `--yolo`. It puts back a check of its own: a Claude Code `PreToolUse` hook against an NTM policy, approvals saved to disk, with self-approval refused, and `ntm safety install` registers the hook in `~/.claude/settings.json`.
+	- ## Messaging and recall
+		- ### [MCP Agent Mail (Rust)](https://github.com/Dicklesworthstone/mcp_agent_mail_rust)
+			- **Kind.** A local MCP server with a TUI, a web UI and a robot CLI (`am`). It replaced the Python [mcp_agent_mail](https://github.com/Dicklesworthstone/mcp_agent_mail), now marked deprecated.
+			- **Orchestration or recall.** Coordination only: agents register, send and fetch threaded messages, and reserve file paths for a time.
+			- **Harnesses.** Claude Code, Codex CLI, Gemini CLI, Oh My Pi, Copilot CLI "and any MCP-compatible client".
+			- **Login.** Not involved; agents call it as an MCP tool.
+			- **tmux.** Independent of the terminal.
+			- **Isolation.** Per-project archives; advisory file reservations with a time limit.
+			- **Status and prompts.** None.
+			- **Messaging.** The whole point: inboxes, threads, contact handshakes across projects, a Git-backed archive and SQLite search.
+			- **Resume.** Messages persist in the archive.
+			- **Declarative jobs.** Macros for common flows, such as booting a session.
+			- **Platforms.** macOS, Linux and Windows binaries.
+			- **License and activity.** The same MIT-with-rider license as NTM. Last push 2026-12-29; release v0.3.41 on 2026-11-21.
+			- **Footprint and risks.** An HTTP server on `127.0.0.1:8765`. The curl installer "runs setup for detected, supported MCP clients", writing MCP entries into each harness's config, such as `~/.codex/config.toml`. A message reaches an agent only when the agent calls `fetch_inbox`, so a busy or idle agent is not woken.
+		- ### [harness-recall](https://github.com/timothydillan/harness-recall)
+			- **Kind.** CLI (`hrc`) in Python.
+			- **Orchestration or recall.** Recall only: lists, searches, shows and exports past sessions from one SQLite full-text index.
+			- **Harnesses.** Codex (`~/.codex/sessions/`), Claude Code (`~/.claude/projects/`) and Cursor; Copilot "Planned".
+			- **Platforms.** macOS, Linux and Windows paths listed.
+			- **License and activity.** MIT. Stale: last commit 2026-04-07, no releases.
+			- **Footprint and risks.** On macOS its Cursor source is `~/Library/Application Support/Cursor/User/globalStorage/`, the Cursor editor's store and not the `agent` CLI's. Reading another app's folder there may raise macOS's "would like to access data from other apps" prompt.
+		- ### [Toad](https://github.com/batrachianai/toad)
+			- **Kind.** TUI in Python, a front end that talks to agents over the [Agent Client Protocol](https://agentclientprotocol.com/overview/introduction) and embeds a working shell.
+			- **Orchestration or recall.** A single interface to many agents: launch several, `ctrl+s` shows all their states, `ctrl+r` resumes a past session.
+			- **Harnesses.** Claude, Gemini, Codex, OpenHands "and many more" through ACP adapters.
+			- **Login.** Through each agent's ACP adapter; the README does not say which accounts each one uses.
+			- **tmux.** Runs in any terminal; manages no tmux sessions. It replaces the agent's own interface rather than hosting it.
+			- **Isolation, messaging, declarative jobs.** None in the README.
+			- **Platforms.** Linux and macOS; Windows through WSL.
+			- **License and activity.** AGPL-3.0. Stale: last commit and release v0.6.20 on 2026-05-26.
+	- ## Desktop apps, for contrast
+		- These run the same CLIs but replace the tmux and LazyVim layout with a window of their own, as [[Conductor]] does.
+		- ### [Paradev](https://github.com/ParadevAI/Paradev), formerly Superset
+			- Electron-style desktop app for macOS and Linux (experimental), with iOS and Android; "Windows: not yet available". Runs Claude Code, Codex, OpenCode, Gemini and Cursor Agent "on the plans and API keys you already have". Worktree per task, agent status in a sidebar, a `paradev` CLI and MCP server so agents drive the app, and scheduled or event-triggered Automations on the Pro plan. It says itself that "worktrees do not sandbox processes". MIT; last push and release desktop-v2.2.0 on 2026-12-29.
+		- ### [Emdash Classic](https://github.com/generalaction/emdash)
+			- Desktop app for macOS, Windows and Linux. Detects Claude Code, Codex, Cursor, OpenCode, Amp, Devin, Qwen Code, Droid and Copilot; a worktree per agent; SSH remotes; issues from Linear, GitHub, Jira and others. For agents with lifecycle hooks it "adds marked entries to the agent's user config" to read status and resume. Local SQLite; telemetry on unless turned off. Apache-2.0; last push and release v1.2.32 on 2026-12-29.
+		- ### [Vibe Kanban](https://github.com/BloopAI/vibe-kanban)
+			- Local web app started with `npx vibe-kanban`: a kanban board whose issues become workspaces for Claude Code, Codex, Gemini CLI, Copilot, Amp, Cursor, OpenCode and others. Its company shut down on 2026-04-10 and the project continues as community-maintained ([Goodbye bloop](https://www.vibekanban.com/blog/shutdown)). Apache-2.0; last push 2026-12-05. See [[AI/Coding/Tool/Vibe Kanban]].
+	- ## Against the dotfiles' fleet tasks
+		- The dotfiles already cover each axis above in some form, so the question for each project is what it adds. The tasks named are [[mise]] tasks under `~/.config/mise/tasks/` from [[My/Repo/GitHub/codekiln/dotfiles]].
+		- **Launch and layout.** `tmux:ai-lazyvim` starts Claude Code, Codex, Copilot CLI or Cursor Agent in a window with LazyVim and [[nvim/Plugin/sidekick.nvim]] beside it, on a named worktree, and records harness, log and transcript as window options. agent-deck, Claude Squad, workmux and NTM each want to own the window or session they start, so adopting one as the launcher means giving up that layout or re-creating it in its config. workmux's pane layout is the closest match.
+		- **Prompt detection.** `tmux:check-prompts` and the reaper read a typed input state for all four harnesses. agent-deck, workmux and herdr get the same from hooks where a harness has them, which is less brittle than reading the screen ([dotfiles#765 tmux:check-prompts counts a usage-reset banner that stays on screen](https://github.com/codekiln/dotfiles/issues/765) is a screen-reading bug). OSC 7501, herdr's open status escape, is a format a hook could emit for any reader.
+		- **Messaging.** `msg:register`, `msg:send` and `msg:wait` deliver through `codex queue` or file inboxes and never type into a pane. Agent Mail is the only project with real inboxes and threads across harnesses, but it relies on the agent polling; agent-deck and herdr deliver by typing into the pane.
+		- **Resume and restore.** `fleet:record` and `fleet:restore` rebuild every window with its session id. CCManager, workmux `resurrect`, herdr and agent-deck have equivalents for their own sessions only.
+		- **Harness switch.** `tmux:switch-harness` parks one manager and starts another with a handoff in the log. agent-deck's `session handoff` (Claude to Codex) is the only public counterpart found.
+		- **Allowance.** [dotfiles#712 Show each AI harness's unused capacity and time to reset in the tmux status line](https://github.com/codekiln/dotfiles/issues/712) is open. agent-deck's `usage` reads the same Claude `statusLine` `rate_limits` block that issue would need.
+		- **Declarative jobs.** No dotfiles counterpart yet; workmux's prompt-file matrices and NTM's pipelines are the precedents.
+		- **Approvals.** The fleet keeps every harness's own prompts and never sets an auto-approve mode. Claude Squad (`--autoyes`), CCManager (Auto Approval) and NTM (bypass flags by default) each offer the opposite.
+	- ## Adoption candidates, ranked
+		- 1. **agent-deck's quota reader, studied for dotfiles#712.** Its `agent-deck usage` and statusLine ingester do what `ai:usage` needs for Claude. Read the code; adopting the binary would bring its tmux ownership and self-update along.
+		- 2. **workmux's hook-based status and prompt-file matrices, as designs.** Its per-agent status hooks cover Claude Code, Codex and Copilot CLI and could feed `tmux:check-prompts`; its `foreach` frontmatter is a ready model for [[AI/Coding/Idea/26/12/Declare-a-Scheduled-Agent-Job-Once-and-Run-It-on-Any-Provider]]. Adopting the tool itself is weaker now that its author has left tmux.
+		- 3. **OSC 7501 as the status format the fleet's own hooks emit.** One escape per state change lets any reader, tmux task or herdr, show it without screen patterns.
+		- 4. **Agent Mail, only if inboxes outgrow files.** It is the one cross-harness message store with threads and search. Its non-OSI license, the installer's writes into every harness config and its pull-only delivery weigh against it; `msg:*` already delivers to Codex live.
+		- 5. **harness-recall for history lookup, read-only, after codekiln's go.** Still the only cross-harness recall tool, but stale since April, and its Cursor source is the editor's store rather than the CLI's.
+	- ## Follow-up
+		- [[AI/Coding/Report/26/12/Subscription-Failover-Across-Coding-Agent-Harnesses]] carries this survey on to subscription logins, quota and handing work between harnesses.
+	- ## Gaps none of them fill
+		- **One name that survives a harness switch.** Every tool keys its records by its own session; agent-deck's handoff starts a new session with a new name.
+		- **Approvals that stay where the action runs.** No tool refuses to carry a human's go between agents; three offer auto-approval.
+		- **Messaging that never types into a pane and still wakes the recipient.** Typing-based tools wake it; Agent Mail doesn't type but waits to be polled.
+		- **Routing by remaining allowance across Claude, Codex, Cursor and Copilot.** agent-deck reports quotas; nothing picks a harness from them.
+		- **Adopting windows another tool started.** Each manager rebuilds only what it launched itself, so none can sit over `tmux:ai-lazyvim`'s layout as a read-only view.
+		- **Cursor Agent and Copilot CLI everywhere.** NTM names neither, workmux lacks Cursor Agent, harness-recall lacks Copilot.
+	- `-- AI(harness="Claude Code", model="claude-opus-5-5", search="terminal-first meta-harness survey")`

@@ -8,6 +8,10 @@ tags:: [[My/Dotfiles]]
 			- When: every 15 minutes; a start missed during sleep runs at the wake.
 			- Runs: mise task `agents:wake` on macOS (launchd `com.codekiln.agents-wake`) and Omarchy (systemd `agents-wake.timer`).
 			- Spec: [agents-wake](https://github.com/codekiln/dotfiles/blob/main/openspec/specs/agents-wake/spec.md)
+		- **disk-watch**: Measure the internal SSD's free space against the 25/15 policy and tell the main manager when it gets worse.
+			- When: at 01:44, 05:44, 09:44, 13:44, 17:44, 21:44, every day; a run a wake sets off waits 300 seconds; a start missed while the machine was off runs at boot.
+			- Runs: mise task `disk:watch` on macOS (launchd `com.codekiln.disk-watch`) and Omarchy (systemd `disk-watch.timer`).
+			- Spec: [disk-free-watch](https://github.com/codekiln/dotfiles/blob/main/openspec/specs/disk-free-watch/spec.md)
 		- **fleet-record**: Record the agent windows for fleet:restore.
 			- When: every 5 minutes, from :02; a run a wake sets off is skipped.
 			- Runs: mise task `fleet:record` on macOS (launchd `com.codekiln.fleet-record`) and Omarchy (systemd `fleet-record.timer`).
@@ -33,6 +37,10 @@ tags:: [[My/Dotfiles]]
 			- Runs: mise task `tmux:reap-workers` on macOS (launchd `com.codekiln.tmux-reap-workers`) and Omarchy (systemd `tmux-reap-workers.timer`).
 			- Spec: [tmux-reap-workers](https://github.com/codekiln/dotfiles/blob/main/openspec/specs/tmux-reap-workers/spec.md)
 	- ### On one platform, with the reason
+		- **backup-worktrees**: Keep temporary Git worktrees out of machine backups.
+			- When: at 03:15, every day; a run a wake sets off waits 300 seconds; a start missed while the machine was off runs at boot.
+			- Runs: mise task `backup:worktrees` on macOS (launchd `com.codekiln.backup-worktrees`) only, because Time Machine is the only backup system with an adapter so far; Omarchy and WSL have none declared in ~/.config/backup/policy.toml.
+			- Spec: [worktree-backup-exclusion](https://github.com/codekiln/dotfiles/blob/main/openspec/specs/worktree-backup-exclusion/spec.md)
 		- **sitesync-week.tick**: Run the sitesync week's headless Claude Code job.
 			- When: hourly at :23; a start missed during sleep runs at the wake.
 			- Runs: `~/.local/bin/claude-headless-job` on macOS (launchd `com.codekiln.sitesync-week.tick`) only, because claude-headless-job needs Playwright's Chromium, which playwright:install-chromium installs only on macOS; whether headless jobs run off macOS is [dotfiles#996](https://github.com/codekiln/dotfiles/issues/996).

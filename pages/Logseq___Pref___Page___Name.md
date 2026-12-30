@@ -1,7 +1,8 @@
 - # Page name preferences
-	- This encode garden prefers **singular** canonical page titles.
+	- This encode garden prefers **singular** standard page titles.
 	- Page names follow [[My/Principle/Referential-Transparency]] and [[My/Pref/Logseq/Namespaces/Should-be/Slugified]]: hyphens in place of spaces, Title Case kept, for example `Referential-Transparency`.
 	- **Exception:** a command, a flag, a setting or a file extension keeps the spelling from its documentation: [[Logseq/Pref/Page/Name/Identifier]].
 	- Multi-word concepts use **nested paths** (`Parent/Child/...`) when a type or topic warrants hierarchy—for entity type documentation see [[Logseq/Entity]] (for example [[Logseq/Entity/Software/Project]]). A phrase that names one thing stays one segment, its words joined by hyphens.
+	- A new page's namespace names what the page is about. Never take it from the page you were working on or from a neighbouring page of the same type; a page about secrets goes under `Secret/`, even when the related pages sit under `AI/Coding/`. [[Logseq/Entity/Idea]] applies it to ideas.
 	- Plural, shortened, or contextual link surfaces belong in **`alias::`** per [[Logseq/Frontmatter/alias]]; do not encode parent context twice in `alias::` when the title already carries it.
 	- **Creator namespace with type segment:** when a work's creator already has a namespace in the garden, place the entity under `Creator/Type/Short Name` — interpose a type segment (e.g. `Font`, `Book`) between the creator and the leaf, matching the pattern of [[Person/Douglas Hofstadter/Book/85/Metamagical Themas]]. Drop redundant creator and type words from the leaf: `JetBrains/Font/Mono Nerd`, not `JetBrains/JetBrains Mono Nerd Font`. Reserve type-only top-level namespaces (e.g. `Font/<Name>`) as a fallback when no creator namespace exists. Exception: entities well-known enough to warrant a top-level page (e.g. [[Lazygit]], [[tmux]]) may stay at the top level regardless of creator.

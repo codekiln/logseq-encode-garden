@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+#MISE description="Fail on a newly staged <Subject>/Idea/ page that links nothing under its subject; the namespace may have been copied from a neighbour"
+#USAGE arg "[files]..." help="Staged files, as lefthook passes them; only newly added pages with an /Idea/ segment are checked"
+# An idea page is named <Subject>/Idea/<Name> or <Subject>/Idea/YY/MM/<Name>,
+# where <Subject> is what the idea is about. See [[Logseq/Entity/Idea]].
+# A new idea page must link [[<Subject>]] or a page under it, other than its
+# sibling ideas. A page that has nothing to say about its subject was likely
+# filed under the namespace of a neighbouring page. Edits to existing pages,
+# and child pages of an idea (its Discussion, Q or Plan pages), pass.
+import re
+import subprocess
+import sys
+
+added = subprocess.run(
+    ["git", "diff", "--cached", "--name-only", "--diff-filter=AR", "--", "pages/*___Idea___*.md"],
+    capture_output=True, text=True, check=True,
+).stdout.split()
+
+status = 0
+for path in added:
+    name = path[len("pages/"):-len(".md")].replace("___", "/")
+    if "/Idea/" not in name or name.startswith("Logseq/Entity/"):
+        continue
+    subject, rest = name.split("/Idea/", 1)
+    leaf = re.sub(r"^\d\d/\d\d/", "", rest)
+    if "/" in leaf:
+        continue  # a child page of an idea
+    s = subject.lower()
+    ideas = s + "/idea/"
+    try:
+        text = open(path, encoding="utf-8").read()
+    except FileNotFoundError:
+        continue
+    links = [l.strip().lower() for l in re.findall(r"\[\[([^\]]+)\]\]", text)]
+    if any((l == s or l.startswith(s + "/")) and not l.startswith(ideas) for l in links):
+        continue
+    print(
+        f"{path}: a new idea page under {subject}/Idea/ links nothing under [[{subject}]].\n"
+        f"  Name an idea for what it is about, per [[Logseq/Entity/Idea]]. If it is about {subject},\n"
+        f"  link [[{subject}]] or a page under it. If not, rename it to <Subject>/Idea/ for its real subject.",
+        file=sys.stderr,
+    )
+    status = 1
+sys.exit(status)

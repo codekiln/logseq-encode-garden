@@ -16,6 +16,7 @@ see-also:: [[Logseq/Entity/ChatGPT/Deep-Research/Report]], [[ChatGPT/Deep-Resear
 		- ### 2. Start Deep Research in Chrome
 			- List the tabs the Chrome tools can use and open a new tab. When several browsers are connected, use the one on the machine you run on. Ask codekiln only when none of them is.
 			- Go to `https://chatgpt.com/`. Use codekiln's personal account for this garden; a work garden names its own account.
+			- Before starting, run the skill's `scripts/check-run.js` (in `.rulesync/skills/chatgpt-deep-research/`) with the Chrome tools' JavaScript tool on that page. Off a conversation page it checks the account's most recent Deep Research run. When its `verdict` is `lightweight`, the full allowance is still used up: start no run, and tell codekiln, per Troubleshooting.
 			- Open the composer's **+** menu, choose **Deep research**, and check in a screenshot that the composer shows it.
 			- Type the prompt and press Enter.
 			- Deep Research may answer first with clarifying questions. Answer them from the request and the garden pages, and note each assumption for your report to codekiln. Ask codekiln only a question no page answers.
@@ -24,13 +25,18 @@ see-also:: [[Logseq/Entity/ChatGPT/Deep-Research/Report]], [[ChatGPT/Deep-Resear
 			- A run takes about 5 to 30 minutes. Check the tab about every ten minutes with a screenshot, and do other work between checks, such as reading the sources the question names.
 			- Wait with a background timer, such as a background `sleep 600`, so the session stays free to answer messages.
 			- The run is done when the conversation shows the finished report with its title and a download button.
+		- ### 3a. Check that the run searched the web
+			- Above the report, ChatGPT shows a line such as "Research completed in 6m · 25 citations · 220 searches". A line with "0 searches" means the run did not research anything.
+			- On the conversation page, run `scripts/check-run.js` with the Chrome tools' JavaScript tool and save the JSON line it prints to `run-check.json` in your scratch folder.
+			- File the report only when `verdict` is `full`. The footnotes task in step 5 refuses any other verdict.
+			- Any other verdict ends the import: keep the conversation link, file no report page, and tell codekiln the verdict and the model the check printed.
 		- ### 4. Export the PDF and the Markdown
 			- Open the report's download menu and choose **Export to PDF**, then open it again and choose **Export to Markdown**. When the report opens in a side viewer, close the viewer and use the download button in the conversation.
 			- Chrome saves them to `~/Downloads`: the PDF under the report's title and the Markdown as `deep-research-report.md`, with a number added when an older export has that name. Move both into your scratch folder at once, so a later run can't be confused with this one.
 		- ### 5. Restore the citations
 			- Run, with absolute paths:
 				- ~~~sh
-				  mise run chatgpt:deep-research:footnotes --pdf /path/to/report.pdf --markdown /path/to/deep-research-report.md --output /path/to/report-footnoted.md
+				  mise run chatgpt:deep-research:footnotes --run-check /path/to/run-check.json --pdf /path/to/report.pdf --markdown /path/to/deep-research-report.md --output /path/to/report-footnoted.md
 				  ~~~
 			- It prints how many citation groups became how many unique URL footnotes. A failure stops the import; [[ChatGPT/Deep-Research/mise/Task/footnotes]] lists the causes.
 		- ### 6. Write the report page
@@ -63,4 +69,6 @@ see-also:: [[Logseq/Entity/ChatGPT/Deep-Research/Report]], [[ChatGPT/Deep-Resear
 			- Tell codekiln the report's page, the number of footnotes, and any assumption you made answering Deep Research's questions.
 	- ## Troubleshooting
 		- **Deep research is missing from the + menu:** the account's Deep Research quota may be used up for the month. Tell codekiln, and file the question page without the report.
+		- **"0 citations · 0 searches", or `check-run.js` says `lightweight`:** ChatGPT ran its lightweight model, `deep-research-mini`, in place of the full one. It does this without a warning when the account's full Deep Research allowance is used up. The run takes the usual 5 to 10 minutes and writes a report that reads like research, but it searched nothing, and its claims can contradict the vendors' own pages. Neither a retry nor a prompt that asks for web search changes the model. Start no more runs, file no report, and tell codekiln that the allowance is used up. The allowance resets 30 days after its first use, per OpenAI's [Deep research in ChatGPT](https://help.openai.com/en/articles/10500283-deep-research-faq) help page; Settings > Usage on a Plus account shows no Deep Research counter.
+			- Found on 2026-12-29: every run on codekiln's personal account from 2026-12-23 13:30 UTC on ran `deep-research-mini` with 0 searches, after 14 full runs from 2026-12-05.
 		- **The footnotes task finds fewer PDF links than citation groups, or none:** export the PDF again from the report's download menu. If it still fails, stop and tell codekiln; a report without its footnotes isn't filed.

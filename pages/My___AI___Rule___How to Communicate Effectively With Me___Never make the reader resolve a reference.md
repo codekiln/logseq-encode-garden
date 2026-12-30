@@ -12,3 +12,8 @@ see-also:: [[My/Pref/Writing/Be specific and explicit]]
 	- *The tool* could be an AI agent or the Python script. *Its manual mode* and *its first proposal* reach back to different things, one sentence apart. *Which you've ruled out* could attach to the manual mode, to writing by hand, or to writing one message. *That research* and *its headline* send me back up the paragraph to find out whose they were.
 	- Rewritten, naming each thing where it is used:
 		- > The AI worker's search of past cases found the Python script `restore-reply.py`, written for ABC-123. The worker didn't propose extending `restore-reply.py`, because the script skips a message whose text is empty. `restore-reply.py` can also overwrite one message named by its id, but that is a one-off write to production, and you've asked for repeatable fixes only. The worker proposed extending the `rerun-turn` script instead. When I passed the worker's findings on to you, I left `restore-reply.py` out.
+- **One sentence, three *it*s.** Agents wrote this on [[check-pr-ready]], and I called it "indecipherable":
+	- > `check-pr-bar`, installed beside it, decides whether a pull request needs codekiln's decision: it does when it deletes or changes a test case in `test/check-pr-ready.sh` or removes a requirement from `.github/pr-ready.json`.
+	- *Beside it* is the script the page is about. *It does* is the pull request, and *when it deletes* is the pull request again, though the nearest noun is `check-pr-bar`.
+	- Rewritten, naming each thing where it is used:
+		- > `check-pr-bar` is installed beside `check-pr-ready`. It lists the rules of my standard for a ready pull request that a pull request deletes or changes. When it finds one, I decide whether the pull request can merge.

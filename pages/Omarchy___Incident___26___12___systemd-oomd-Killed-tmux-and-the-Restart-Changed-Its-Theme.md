@@ -42,7 +42,7 @@ see-also:: [[Omarchy/Log/26/12/19-Sat]], [[Omarchy/Incident/26/12/Dotfiles-Handl
 - # Timeline (EST, UTC−05:00)
 	- **2026-12-13 20:50** foot opens; the tmux server starts inside foot's cgroup.
 	- **2026-12-18 20:37** dotfiles #710 merges; at 20:40 chezmoi writes the Omarchy-based `tmux.conf`. The running server keeps its old settings.
-	- **2026-12-19 04:07** the laptop resumes from suspend.
+	- **2026-12-19 04:07** the computer resumes from suspend.
 	- **04:08–04:13** the logseq-gardener `/loop` agent starts the Logseq app about every 18 seconds.
 	- **04:14:21** the dotfiles #718 worker commits; the pre-commit test begins installing tools into `/tmp/ai-lazyvim-name.IVoHtx`.
 	- **04:15:22** systemd-oomd kills foot's cgroup, and with it the tmux server, every agent and every Neovim in tmux. Logseq dumps core.

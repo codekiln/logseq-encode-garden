@@ -19,6 +19,8 @@ logseq-entity:: [[Logseq/Entity/Person]]
 	- ## Appearances
 		- [[Pragmatic-Engineer/Pod/26/02-Mitchell-Hashimotos-New-Way-of-Writing-Code]], with [[Person/Gergely Orosz]]
 		- [[Peterman-Pod/Pod/26/12-How-to-Be-a-Great-Engineer-in-the-AI-Era]], with [[Person/Ryan-Peterman]]
+	- ## Mentioned in
+		- [[Latent-Space/Pod/26/12-How-Y-Combinator-Reinvented-Itself-for-AI-Jared-Friedman]], as an example of a venture that grew out of earlier open source work
 	- ## Links
 		- [GitHub: mitchellh](https://github.com/mitchellh)
 		- [Blog: mitchellh.com](https://mitchellh.com/)
