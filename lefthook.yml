@@ -8,7 +8,7 @@ pre-commit:
     # CI: none, it compares the whole repo to .rulesync/ on every commit, so the next commit's hook catches drift a skipped one left.
     rulesync-check:
       run: mise run rulesync:check
-    # CI: none yet, its patterns are private and this repo is public; a CI job could read them only from a repository secret, as ableton-project.yml reads SET_LEAK_NAMES.
+    # CI: identity-guard.yml, scan job, with the config codekiln's dotfiles task secrets:ci:sync keeps in the IDENTITY_GUARD_SECRETLINTRC secret.
     identity-guard:
       run: mise run secrets:scan {staged_files}
     # Normalize invisible paste-artifact characters (nbsp, narrow nbsp,
