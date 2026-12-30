@@ -29,7 +29,7 @@ pre-commit:
       stage_fixed: true
     # A new page whose name has a space or a % escape gets a different name in
     # Logseq, on disk and in the published URL. Edits to existing pages pass.
-    # CI: none yet, the hook runs a global task in codekiln's private dotfiles, which this repo's CI jobs cannot read.
+    # CI: pre-commit-hooks.yml, pages job, with logseq-gardener's check-page-names action.
     logseq-page-names:
       glob: "*.md"
       run: mise run logseq:check-page-names {staged_files}
