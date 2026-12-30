@@ -1,5 +1,6 @@
 tags:: [[Blog]], [[LangChain]], [[LangGraph]], [[v1.0]]
 alias:: [[LangChain/Blog/25/10/Agent Frameworks v1.0]]
+published-in:: [[LangChain/Blog]]
 
 - # LangChain and LangGraph Agent Frameworks Reach v1.0 Milestones
 	- ## Metadata

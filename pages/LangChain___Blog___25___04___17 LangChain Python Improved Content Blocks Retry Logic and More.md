@@ -1,4 +1,5 @@
 date-created:: [[2025-04-17 Thu]]
+published-in:: [[LangChain/Blog]]
 tags:: [[LangChain]], [[Blog]], [[Content-Blocks]], [[Retry-Logic]]
 
 - # LangChain Python Updates: Improved Content Blocks, Retry Logic and More

@@ -9,7 +9,7 @@ alias:: [[Subscribed Feed]]
 		- Not an instance: a single post — that is [[Logseq/Entity/Article]] or [[Logseq/Entity/Article/Blog]]. A feed read once and abandoned; drop the marker rather than recording a lapsed intent.
 	- ## Naming and links
 		- The type imposes no naming rule. An instance keeps the name its primary entity gives it, so a personal blog stays at `Person/<Name>/Blog` and its posts stay beneath it.
-		- One instance per feed. A site publishing several feeds gets one page per feed only when the feeds are genuinely separate publications.
+		- One instance per feed. A site publishing several feeds gets one page per feed only when the feeds are separate publications, each a [[Logseq/Entity/Publication]].
 	- ## Frontmatter
 		- **`feed-url::`** — required; the RSS or Atom URL a reader subscribes to, not the site's homepage. Find it from the homepage's `<link rel="alternate" type="application/rss+xml">`.
 		- **`feed-last-sync-date::`** — optional; the date the subscription was last confirmed present in the reader, per [[Logseq/Date]]. Absent means unconfirmed.
@@ -21,7 +21,8 @@ alias:: [[Subscribed Feed]]
 		- [[Readwise]] is the reader here, and it exposes no programmatic route to its subscriptions. The [[Readwise/CLI]] covers documents, highlights and tags only, and the [Reader API](https://readwise.io/reader_api) documents save, list, update, bulk update, delete, tags and webhooks — no feed endpoint on either.
 		- What works instead: collect the unsynced `feed-url::` values into an [[OPML]] file and load it through [[Readwise/Reader/Preferences/Add to Feed/Upload OPML file]], or add a single feed by hand at [[Readwise/Reader/Preferences/Add to Feed]]. Then stamp `feed-last-sync-date::` on the pages that went in.
 	- ## Relationship to other entity types
-		- **[[Logseq/Entity/Website]]** — the usual primary type for a site whose feed is followed.
+		- **[[Logseq/Entity/Publication]]** — the usual primary type for a blog or newsletter whose feed is followed.
+		- **[[Logseq/Entity/Website]]** — the primary type for a site whose feed is followed when the site, not a publication on it, is the subject.
 		- **[[Logseq/Entity/Article/Blog]]** — the individual posts that arrive through the feed; those pages are not instances of this type, their parent hub is.
 		- **[[Logseq/Entity/Podcast/Episode]]** — a podcast's feed takes this marker the same way a blog's does.
 		- **[[Logseq/Entity/Person]]** — a person hub is not the instance; the blog or site page beneath it is.

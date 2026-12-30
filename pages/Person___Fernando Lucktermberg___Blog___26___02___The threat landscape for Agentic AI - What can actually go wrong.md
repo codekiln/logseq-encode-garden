@@ -3,6 +3,7 @@ date-created:: [[2026/02/19]]
 created-by:: [[Person/Fernando Lucktermberg]]
 provider:: [[AI Maker]]
 platform:: [[Substack]]
+published-in:: [[Person/Fernando Lucktermberg/Blog]]
 intake-status:: full
 - # [The threat landscape for Agentic AI - What can actually go wrong](https://nextkicklabs.substack.com/p/the-threat-model-for-agentic-ai-what)
 	- ## Intake

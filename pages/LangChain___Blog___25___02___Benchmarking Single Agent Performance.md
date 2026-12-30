@@ -1,4 +1,5 @@
 date-created:: [[2025-02-10 Mon]]
+published-in:: [[LangChain/Blog]]
 
 - # TODO [Benchmarking Single Agent Performance](https://blog.langchain.dev/react-agent-benchmarking/)
 	- [[Key Insight]]

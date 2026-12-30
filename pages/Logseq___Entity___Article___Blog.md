@@ -1,10 +1,11 @@
 logseq-entity:: [[Logseq/Entity/Definition]]
+logseq-entity-hierarchy-type:: [[Logseq/Entity/Hierarchy/Frontmatter/Type/extends]]
 
 - # Blog
 	- In this garden, **Blog** pages model a single post on a person's blog, as a more specific [[Logseq/Entity/Article]].
 	- ## What counts as a Blog entity
 		- A dated post on an author's own site or habitual blogging venue, filed under that author.
-		- Not Blog entities: magazine or newspaper articles better filed as [[Logseq/Entity/Article]]; author hubs; the blog index itself.
+		- Not Blog entities: magazine or newspaper articles better filed as [[Logseq/Entity/Article]]; author hubs; the blog itself, which is a [[Logseq/Entity/Publication]] at `Person/<Name>/Blog`, even when the blog is a newsletter.
 	- ## Naming and links
 		- Preferred path: `Person/<Name>/Blog/<YY>/<MM>/<slug>`.
 		- `<YY>` and `<MM>` are the two-digit publication year and month. `<slug>` is the source URL slug when it is stable; otherwise a short title-case leaf.
@@ -16,6 +17,7 @@ logseq-entity:: [[Logseq/Entity/Definition]]
 	- ## Frontmatter
 		- Mark instances with **`logseq-entity:: [[Logseq/Entity/Article/Blog]]`**.
 		- Set **`created-by::`** to the author's person page.
+		- Set [[Logseq/Entity/Article/Frontmatter/published-in]] to the blog's page, `Person/<Name>/Blog`, when that page exists.
 		- Set **`date-created::`** to the publication date when known, per [[Logseq/Date]].
 		- Optional: **`logseq-created-time-year::`** linking to the matching [[Logseq/Entity/Time/Year]] instance; see that page for how it differs from `date-created::`.
 		- Optional: **`readwise-link:: <URL>`** when a Readwise Reader URL is available.

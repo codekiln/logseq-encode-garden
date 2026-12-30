@@ -8,14 +8,15 @@ logseq-entity:: [[Logseq/Entity/Definition]]
 		- Article entities may live under the author, publisher, site, or existing source namespace that best matches the garden, such as `Person/<Name>/Blog/<YY>/<MM>/<slug>`, `<Publication>/Article/YY/MM/<Title>`, or another established nearby pattern.
 		- Blog posts filed as first-class reading notes use the more specific type [[Logseq/Entity/Article/Blog]].
 		- Namespace labels such as `Blog`, `Article`, and `Essay` organize the page; `logseq-entity:: [[Logseq/Entity/Article]]` identifies the generic type.
-		- Not Article entities: author hub pages, publication hub pages, software/project pages mentioned by an article, books, standards, or concept pages that synthesize ideas across sources.
+		- An article that appeared in a [[Logseq/Entity/Publication]] links it with [[Logseq/Entity/Article/Frontmatter/published-in]].
+		- Not Article entities: author hub pages; the publication itself, which is a [[Logseq/Entity/Publication]]; an issue that gathers several articles, which is a [[Logseq/Entity/Publication/Issue]]; software or project pages an article mentions; books; standards; concept pages that synthesize ideas across sources.
 	- ## Naming and links
 		- Prefer the source title as the final page segment, with year/month/day segments when the surrounding namespace uses date-based import structure.
 		- Use the author or publisher namespace already present in the garden when it exists. Do not create a new author or organization page only for a weak one-off byline unless the source is likely to recur.
 		- `alias::` holds real alternate titles, previous paths, or short names likely to be searched, added only when codekiln asks for them, per [[My/AI/Rule/Logseq/No Aliases Unless Asked]].
 	- ## Finding and deduplicating
 		- Search in order: exact source URL; exact title; normalized title words under likely author, publication, Blog, Article, and Essay namespaces; byline plus distinctive title phrase. Classify: existing, similar, new, or blocked.
-		- One page per source work. If the same work is mirrored in multiple places, keep one import page and list alternate source links in body or frontmatter when useful.
+		- One page per source work. A piece republished in another publication or mirrored on another platform keeps one page, filed under the publication where it first appeared; `published-in::` lists each publication, and the other copies' URLs go under **Links**.
 	- ## Creator relationship
 		- When the author, company, or organization that wrote the piece is clear, set **`created-by::`** to that entity page.
 		- Prefer a person page for an individual byline, a company page for corporate authorship, and an organization page for institutional authorship.
@@ -24,6 +25,7 @@ logseq-entity:: [[Logseq/Entity/Definition]]
 		- Mark generic instances with **`logseq-entity:: [[Logseq/Entity/Article]]`**. Blog posts use **`logseq-entity:: [[Logseq/Entity/Article/Blog]]`** instead.
 		- Set **`created-by::`** when the creator is known.
 		- Set **`date-created::`** to the publication date when known.
+		- Set [[Logseq/Entity/Article/Frontmatter/published-in]] when the publication has a page in the garden.
 		- Optional: **`logseq-created-time-year::`** linking to the matching [[Logseq/Entity/Time/Year]] instance; see that page for how it differs from `date-created::`.
 		- Optional: **`readwise-link:: <URL>`** when a Readwise Reader URL is available.
 		- Shared frontmatter conventions live on [[Logseq/Frontmatter]].

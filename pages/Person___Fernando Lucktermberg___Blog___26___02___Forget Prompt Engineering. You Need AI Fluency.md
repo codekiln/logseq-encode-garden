@@ -3,6 +3,7 @@ date-created:: [[2026/02/19]]
 created-by:: [[Person/Fernando Lucktermberg]]
 provider:: [[AI Maker]]
 platform:: [[Substack]]
+published-in:: [[Person/Fernando Lucktermberg/Blog]]
 intake-status:: full
 - # [Forget "Prompt Engineering." You Need AI Fluency](https://nextkicklabs.substack.com/p/forget-prompt-engineering-you-need)
 	- ## Intake
