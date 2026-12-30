@@ -16,6 +16,11 @@ see-also:: [[My/Pref/Writing/Be specific and explicit]], [[My/Pref/Writing/Use-P
 		- A person: a developer, a tester, a reviewer, me.
 		- A group of people: the support team, the developers, the reviewers.
 		- Files, directories, tickets, proposals, and system components cannot intend, propose, decide, or approve. Name the people who do.
+	- ## Name the agent as the one who acts on its own work
+		- When an agent reports on work it owns, such as its own pull request, the agent is the subject of each next step. My name goes only on a call that is mine, and the report says that call is separate from the agent's work. A sentence that makes me the subject of the agent's next step hands its job to me.
+		- [[Example]] [[2026-12-29 Tue]]: an agent reporting on its own pull request in logseq-garden wrote, "PR 138 isn't merged yet. It's ready, but this garden can't print READY for any pull request until you settle a […] decision that's already waiting for you." I wrote back: "it sounds like you are trying to make me responsible for merging in this repo."
+			- Before: "It's ready, but this garden can't print READY for any pull request until you settle a […] decision that's already waiting for you."
+			- After: "I haven't merged pull request 138 yet, because `check-pr-ready` fails it: this garden has no CI and no command for `check-pr-ready` to run instead. I'll merge it once one of those exists."
 	- ## Describe automated behavior
 		- Name the program or command and the operation it performs: “The build script builds an image.” Use a verb that describes the actual operation.
 		- “The finder decides which channels need recovery” → “The recovery script lists channels that meet these conditions.” State the actual conditions in the surrounding text.
