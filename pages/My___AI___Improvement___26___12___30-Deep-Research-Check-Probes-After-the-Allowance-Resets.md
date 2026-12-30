@@ -16,7 +16,7 @@ week:: 2026-W53
 	- This is justified because the earliest full run in that window is the earliest the period can have started, so the reset can't come before the date the check gives. One probe per week after it costs at most a few lightweight runs.
 	- Class of mistake: a guard that stops work during an outage keeps reading the evidence from the start of the outage and never tests whether it has ended. Deep Research's spent allowance is the example.
 - ## Where it lives
-	- The pull request for this change: it rewrites the check, adds the Allowance page and the test, and updates the How-To.
+	- [codekiln/logseq-encode-garden#1100 fix(chatgpt-deep-research): wait for the allowance reset, then probe once](https://github.com/codekiln/logseq-encode-garden/pull/1100): rewrites the check, adds the Allowance page and the test, and updates the How-To.
 	- `.rulesync/skills/chatgpt-deep-research/scripts/check-run.js` and its `SKILL.md`: the check and when to follow each `next_step`, generated for every harness.
 	- [[ChatGPT/Deep-Research/Allowance]]: the recorded dates, the probes, and what ChatGPT's own screens show.
 	- [[ChatGPT/Deep-Research/How-To/Run-a-Report-and-File-It]]: step 2 reads the Allowance page and follows `next_step`; Troubleshooting explains the reset estimate.
