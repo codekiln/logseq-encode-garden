@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+#MISE description="Fail when a lefthook command in lefthook.yml does not say where CI runs it, or why CI can't"
+"""Each lefthook command carries a `# CI:` comment just above it.
+
+lefthook runs before a commit, but a rebase, a commit made with --no-verify and a
+merge on GitHub all skip it. A page that broke the Key links rule reached main
+that way, because the check ran only in lefthook. So each command says where CI
+runs the same check, such as `# CI: pre-commit-checks.yml, pages job`, or why it
+can't, such as `# CI: none, a fixer that rewrites the commit; nothing to gate`.
+"""
+
+import re
+import sys
+from pathlib import Path
+
+COMMAND = re.compile(r"^    ([\w-]+):\s*$")
+COMMENT = re.compile(r"^\s*#")
+CI = re.compile(r"^\s*# CI: \S")
+
+
+def missing(text: str) -> list[str]:
+    lines = text.splitlines()
+    out = []
+    for i, line in enumerate(lines):
+        m = COMMAND.match(line)
+        if not m:
+            continue
+        j = i - 1
+        has_ci = False
+        while j >= 0 and COMMENT.match(lines[j]):
+            has_ci = has_ci or bool(CI.match(lines[j]))
+            j -= 1
+        if not has_ci:
+            out.append(f"lefthook.yml:{i + 1}: {m.group(1)} has no '# CI:' comment above it")
+    return out
+
+
+def main() -> int:
+    problems = missing(Path(sys.argv[1] if len(sys.argv) > 1 else "lefthook.yml").read_text(encoding="utf-8"))
+    for p in problems:
+        print(p)
+    if problems:
+        print("Say where CI runs each check, or why it can't, in a '# CI:' comment. See mise-tasks/lefthook/check-ci.")
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
