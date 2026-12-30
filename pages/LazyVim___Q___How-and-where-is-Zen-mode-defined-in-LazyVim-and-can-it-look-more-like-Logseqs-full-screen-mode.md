@@ -15,14 +15,14 @@ see-also:: [[LazyVim/Q/Does-LazyVim-have-a-focus-mode-for-writing-centered-at-a-
 				- | Option | Default | What it does |
 				  | --- | --- | --- |
 				  | `win.width` | `120` | Width of the centered float, in columns. My dotfiles set `100`. |
-				  | `win.height` | `0` | The full height of the screen, less the command line. |
+				  | `win.height` | 0 | The full height of the screen, less the command line. |
 				  | `win.backdrop` | `{ transparent = true, blend = 40 }` | An empty float under Zen that covers the whole screen in black at 40% transparency. |
 				  | `win.wo.winhighlight` | `"NormalFloat:Normal"` | Paints the float in the colorscheme's normal background, not the float color. |
 				  | `show.statusline`, `show.tabline` | `false` | The float starts at the top row and ends above the command line, so it covers the buffer tabs and the statusline. |
-				  | `toggles.dim` | `true` | Dims the lines outside the current scope, the same switch as `<leader>uD`. |
+				  | `toggles.dim` | `true` | Dims the lines outside the current scope, the same switch as `<leader>uD` ([[Key/Space]] [[Key/U]] [[⇧]] + [[Key/D]]). |
 				  | `toggles.git_signs`, `toggles.mini_diff_signs` | `false` | Hides the change marks in the sign column. |
 				  | `toggles.diagnostics`, `toggles.inlay_hints` | commented out | Left on. Add either to hide it. |
-				  | `center` | `true` | Runs `zz` on open, so the cursor line sits mid-screen. |
+				  | `center` | `true` | Runs `zz` ([[Key/Z]] [[Key/Z]]) on open, so the cursor line sits mid-screen. |
 				- Zen saves each toggle's state when it opens and puts it back when it closes ([lines 176–204](https://github.com/folke/snacks.nvim/blob/f0b53692ffae53647b2cfd2627e8d9254994fa04/lua/snacks/zen.lua#L176-L204)). It closes by itself when the cursor goes to a window that isn't a float.
 			- **My overrides.** `chezmoi/dot_config/nvim/lua/plugins/snacks-zen.lua` in [codekiln/dotfiles](https://github.com/codekiln/dotfiles/blob/main/chezmoi/dot_config/nvim/lua/plugins/snacks-zen.lua) sets the width to 100 and turns off the number, sign and status columns in the float. It leaves the backdrop and the toggles at their defaults.
 		- ## What the sides are now
