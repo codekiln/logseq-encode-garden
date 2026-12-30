@@ -1,5 +1,5 @@
 logseq-entity:: [[Logseq/Entity/Software/Project]]
-see-also:: [[My/AI/Rule/Bring-Me-Only-What-I-Can-Act-On]]
+see-also:: [[My/AI/Rule/Bring-Me-Only-What-I-Can-Act-On]], [[check-pr-ready/Glossary]]
 
 - # check-pr-ready
 	- 	- I found that my agents were telling me to review [[MR]]s that were insufficiently mature; they:
@@ -18,3 +18,4 @@ see-also:: [[My/AI/Rule/Bring-Me-Only-What-I-Can-Act-On]]
 		- An agent could make check-pr-ready easier to pass, for example by changing check-pr-ready so it stops listing unresolved comments. check-pr-ready has its own test file, [test/check-pr-ready.sh](https://github.com/codekiln/dotfiles/blob/main/test/check-pr-ready.sh), and I call each test in that file a readiness rule. In each readiness rule, the test file hands check-pr-ready a pretend pull request and checks what check-pr-ready answers. For example, in one readiness rule the pretend pull request has an unresolved review comment, and the readiness rule checks that the comment lands on the to-do list. My pre-commit hooks run every readiness rule. If an agent changed check-pr-ready to stop listing unresolved comments, that readiness rule would fail. But the agent could also change or remove that readiness rule in the same pull request, and then check-pr-ready would still print `READY`.
 		- So my dotfiles also install [find-readiness-edits](https://github.com/codekiln/dotfiles/blob/main/chezmoi/dot_local/bin/executable_find-readiness-edits), a program that tells an agent whether a pull request removes or changes a readiness rule, or changes .github/pr-ready.json, where a repository lists its own requirements and the command check-pr-ready runs. When find-readiness-edits finds either, the agent brings the pull request to me on a Decision page instead of merging it. An agent makes such a change only when the change is the point of its work, never to reach me or to get past a to-do item.
 		- The flowchart on [[check-pr-ready/Explanation/How-a-Pull-Request-Reaches-codekiln]] shows every step from an agent opening a pull request to the agent merging it or bringing it to me.
+		- [[check-pr-ready/Glossary]] defines readiness rule, repository requirement, readiness edit and setup line, and says where each lives.
