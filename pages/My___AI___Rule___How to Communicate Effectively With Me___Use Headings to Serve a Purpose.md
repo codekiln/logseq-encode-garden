@@ -1,4 +1,4 @@
-see-also:: [[My/AI/Rule/How to Communicate Effectively With Me/Get to the point]], [[My/AI/Rule/How to Communicate Effectively With Me/Trim Filler]], [[My/Pref/Writing/Use Plain language]]
+see-also:: [[My/AI/Rule/How to Communicate Effectively With Me/Get to the point]], [[My/AI/Rule/How to Communicate Effectively With Me/Trim Filler]], [[My/Pref/Writing/Use-Plain-language]]
 
 - A heading serves a purpose: it gives the reader a memorable foothold and a sense of document structure. It is not a compressed description of the paragraph under it.
 - Prefer a label that commands attention — a short topic, or (in instructional prose) a clear charge. Avoid relative-clause titles, stranded prepositions, and section-summary glosses that are grammatically dubious and forgettable.

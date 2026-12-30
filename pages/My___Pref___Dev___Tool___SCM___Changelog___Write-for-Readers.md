@@ -1,4 +1,4 @@
-see-also:: [[My/Pref/Dev/Tool/SCM]], [[My/Principle/Favor Readers Over Writers]], [[My/Pref/Writing/Use Plain language]]
+see-also:: [[My/Pref/Dev/Tool/SCM]], [[My/Principle/Favor Readers Over Writers]], [[My/Pref/Writing/Use-Plain-language]]
 
 - A changelog is written for the person who upgrades the tool, not for the person who reviewed the change. Each entry says what the reader can now do, or what no longer goes wrong, and names the key, command or setting.
 - [[My Note]] [[2026-12-19 Sat]], on an `lsg` release commit: "the changelog entry here looks pretty bare. I want to express a lasting preference that changelogs look a bit like the changelogs that anthropic leaves for claude code."

@@ -1,0 +1,32 @@
+see-also:: [[My/Principle/Dispel Ambiguity]]
+
+- # Plain language
+	- ## What to assume about the reader
+		- They are intelligent but may not share your domain expertise.
+		- They should understand the message on the first read.
+		- Simplicity never comes at the cost of being correct.
+		- Introduce a technical term only when it buys precision, and explain it the first time you use it.
+	- ## Tips
+		- Optimize for great communication with plain language, never a readability formula (see [[arXiv/Article/25/08/Evaluating the Evaluators: Are readability metrics good measures of readability?]]).
+	- ## How to write
+		- Put the main point first.
+		- Prefer common words or phrases over specialized ones; see [[My/Pref/Writing/Use the simpler word]].
+		- If two words together feel rare enough that a reader wonders whether you coined them on the spot, revise the phrase.
+		- Use active voice; see [[My/Pref/Writing/Give every sentence a subject that can do its verb]].
+		- Spell out an acronym before you abbreviate it.
+		- Order the information the way the reader needs it, not the way you discovered it.
+		- Cut the reader's mental effort.
+	- ## Say what happens, not your name for it
+		- Always explain things to me in plain, simple language. Tell me what happens: who or what does it, what it does, and what I would see. Use everyday words.
+		- An agent working on a task picks up its own names for things, such as "gate", "bar", "readiness check" or "check over the pages". The agent knows what each name stands for. I don't, because I wasn't there when it picked the name, so a sentence built from those names tells me nothing.
+		- Before you send me anything, read each noun and ask whether I would know what it is without having watched your session. Where I wouldn't, replace the noun with what happens: which command or person does what, when, and what it looks for.
+		- When a name is worth keeping because it will come up again, say what it stands for in the same sentence you first use it.
+		- [[Example]] [[2026-12-29 Tue]]: agents sent me these two replies.
+			- > The decision: how logseq-garden pull requests prove they're ready to merge. The repo has no CI, so its readiness check needs something else to run. The options are a local gate command, a check over the garden pages, lefthook, or none.
+			- > logseq-garden#142 (local readiness gate) sets up that gate.
+			- I had already said that "'check,' 'gate,' 'test,' etc are too vague." After these I said: "Please always and forever explain things to me in plain, simple language."
+			- After:
+				- > Before a logseq-garden pull request comes to you to merge, the script `check-pr-ready` looks to see whether the pull request passed CI. logseq-garden has no CI, so `check-pr-ready` has nothing to look at. You decide what it runs instead. [logseq-garden#142](https://github.com/codekiln/logseq-garden/pull/142) has `check-pr-ready` run the garden's Python tests, and a script that fails when a page has a link written as `[[Page|label]]`, on the agent's computer.
+	- ## Why this matters
+		- The common AI failure is writing as if every reader already owns decades of specialized vocabulary. Don't require background the reader may not have.
+		- Writing "down" to people is not the aim. Removing needless jargon and assumed context is.
