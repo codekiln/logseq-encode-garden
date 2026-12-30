@@ -1,6 +1,6 @@
 logseq-entity:: [[Logseq/Entity/Decision/Human]]
 status:: decided
-datetime-last-updated-by-ai:: 2026-12-29 20:31 EST
+datetime-last-updated-by-ai:: 2026-12-29 20:36 EST
 asked-by:: `key-links-on-main`, for `encode-manager`
 requesting-agent-signature:: `AI(harness="Claude Code", model="claude-opus-5-5", search="Run-Page-Names-and-Identity-Guard-in-CI")`
 date:: [[2026-12-29 Tue]]
@@ -54,7 +54,8 @@ see-also:: [[lefthook]], [[Logseq/mise/Task/check-page-names]], [[secretlint]], 
 		- dotfiles-manager builds the sync task, because it works for every repo where it is today, private ones included. Moving repos into albion-house is under Open Questions.
 	- ## Open Questions
 		- Do I want my repos in albion-house, so one organization secret replaces the sync task? Moving changes each repo's URL and this garden's site address, and the three private repos would need a paid plan to read the secret. Until I answer `org`, dotfiles-manager builds the sync task.
+			- Answered 2026-12-29, not `org`: "albion house is just for specific collaborations with joel, mostly around gaming." The dotfiles sync task stands.
 	- ## Outcome
 		- 2026-12-29: the owning managers are building it.
-			- gardener-manager puts `check-page-names` in [[Person/codekiln/GitHub/logseq-gardener]] as a composite GitHub Action that any repo with a Logseq graph calls with `--base`, and the dotfiles' global task becomes a wrapper around it. A composite action is a step inside a job, so this garden's `pages` CI job adds it next to its other checks; a reusable workflow would be a separate job of its own.
+			- gardener-manager puts `check-page-names` in [[Person/codekiln/GitHub/logseq-gardener]] as a composite GitHub Action that any repo with a Logseq graph calls with `--base`, and the dotfiles' global task becomes a wrapper around it. Tracked in [logseq-gardener#1943 · Check a pull request's new page names with a reusable GitHub Action](https://github.com/codekiln/logseq-gardener/issues/1943). A composite action is a step inside a job, so this garden's `pages` CI job adds it next to its other checks; a reusable workflow would be a separate job of its own.
 			- dotfiles-manager keeps one source for the identity-guard list and builds the sync task that pushes it to every repo running the identity guard when the list changes. Then this garden's CI runs `secrets:scan` with it.
