@@ -14,6 +14,6 @@ week:: 2026-W53
 	- The class of mistake is a report whose sentences make me the subject of a step that belongs to the agent. The preference [[My/Pref/Writing/Give every sentence a subject that can do its verb]] already asks writers to name who acts. It now has a section with this case as its before and after.
 - ## Where it lives
 	- [[My/Pref/Writing/Give every sentence a subject that can do its verb]], section "Name the agent as the one who acts on its own work": the preference every agent reads through the `write-for-codekiln` skill.
-	- The pull request that adds the section and this page: PR_URL
+	- The pull request that adds the section and this page: [logseq-encode-garden#1080 · an agent names itself as who acts on its own work](https://github.com/codekiln/logseq-encode-garden/pull/1080)
 - ## How it is checked
 	- There is no mechanical check yet. Nothing can tell by itself who a sentence should name. Agents reread their report against the preference before sending it, as the `write-for-codekiln` skill asks.
