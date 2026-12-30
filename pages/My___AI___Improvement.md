@@ -4,6 +4,7 @@ see-also:: [[Logseq/Entity/AI/Improvement]], [[My/AI/Rule]]
 - Improvements that affect only my work are logged in my private work garden instead.
 - ## Week of [[2026-12-28 Mon]] (2026-W53)
 	- [[My/AI/Improvement/26/12/29-Avoided-Words-Are-Caught-Wherever-Agents-Write]]: an agent hears about a word I asked agents to avoid wherever it writes one, in any repository, in a brief to another agent, in a script or in a reply to me, and each warning says what to write instead.
+	- [[My/AI/Improvement/26/12/29-A-Platform-Left-Unchanged-Needs-a-Reason]]: pressing both Shift keys on Omarchy no longer turns Caps Lock on, and the platforms check in my dotfiles fails a spec that leaves a platform unchanged or not applied without saying why.
 	- [[My/AI/Improvement/26/12/29-Agents-Read-Session-Names-From-the-Fleet-Inventory]]: the rules name my tmux sessions `encode`, `ls-garden`, `logseq-gardener` and `dotfiles`, and agents read each computer's session names from its fleet inventory page in logseq-garden instead of picking or renaming a session.
 	- [[My/AI/Improvement/26/12/29-Agents-Name-Themselves-as-Who-Acts-on-Their-Own-Work]]: an agent reporting on its own work names itself as the one who does each next step, and mentions a call of mine only as a separate item, never as what holds up its job.
 	- [[My/AI/Improvement/26/12/29-Every-Agent-Meets-the-PR-Readiness-Terms]]: check-pr-ready's help and to-do list link a garden glossary that defines readiness rule, repository requirement and readiness edit, so every agent that runs check-pr-ready meets the names I settled.
