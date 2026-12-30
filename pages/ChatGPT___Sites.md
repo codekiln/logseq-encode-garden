@@ -14,6 +14,8 @@ see-also:: [[OpenAI/Dev/Day/26]], [[ChatGPT/Plugin/Extension]], [[Claude/Artifac
 		- Public sites can offer optional Sign in with ChatGPT. Authorization decisions belong in server-side code; the guide documents authenticated email and optional full-name request headers.
 		- Workspace-private sites can use plugins to load connected-app data under each visitor's own connection and permissions. Sharing a site does not share the author's connected accounts.
 	- Viewing is public or limited to signed-in invited users. There is no passcode option.
+	- Reports
+		- [[Logseq/DB/Report/26/12/Hosting-Logseq-DB-on-ChatGPT-Sites]]
 	- Explanations
 		- [[ChatGPT/Sites/Explanation/Per-User-AI-Access-to-a-Shared-Site-Through-MCP]]
 	- Questions
