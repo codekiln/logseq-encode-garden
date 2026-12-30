@@ -1,6 +1,12 @@
+import contextlib
+import io
+import os
+import subprocess
+import tempfile
 import unittest
+from pathlib import Path
 
-from check_key_links import KeyPages, added_lines, check_text, is_binding
+from check_key_links import KeyPages, added_lines, check_text, is_binding, main
 
 KEYS = KeyPages.from_texts(
     {
@@ -100,6 +106,69 @@ class AddedLines(unittest.TestCase):
     def test_hunks(self):
         diff = "@@ -3,0 +4,2 @@\n+a\n+b\n@@ -9 +11 @@\n-x\n+y\n@@ -20,3 +22,0 @@\n"
         self.assertEqual(added_lines(diff), {4, 5, 11})
+
+
+PAGE = "pages/vim___Keyshort___Example.md"
+PAGE_HEAD = "logseq-entity:: [[Logseq/Entity/Keyshort]]\n- # Example\n"
+
+
+class InRepo(unittest.TestCase):
+    """main() in a real repository: a merge and a --base run."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.repo = Path(tmp.name)
+        cwd = os.getcwd()
+        os.chdir(self.repo)
+        self.addCleanup(os.chdir, cwd)
+        self.git("init", "-q", "-b", "main")
+        self.git("config", "user.email", "test@example.com")
+        self.git("config", "user.name", "test")
+        self.write("pages/Key___N.md", "logseq-entity:: [[Logseq/Entity/Key]]\n- # N\n")
+        self.write(PAGE, PAGE_HEAD)
+        self.commit("start")
+        self.git("branch", "feature")
+        # main gains a line with no Key links, as from a commit that skipped the hook
+        self.write(PAGE, PAGE_HEAD + "\t- Press `n` to go on.\n")
+        self.commit("unlinked binding on main")
+
+    def git(self, *args):
+        return subprocess.run(["git", *args], check=True, capture_output=True, text=True).stdout
+
+    def write(self, path, text):
+        (self.repo / path).parent.mkdir(parents=True, exist_ok=True)
+        (self.repo / path).write_text(text, encoding="utf-8")
+
+    def commit(self, message):
+        self.git("add", "-A")
+        self.git("commit", "-q", "--no-verify", "-m", message)
+
+    def run_main(self, *args):
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            code = main(list(args))
+        return code, out.getvalue()
+
+    def merge_main_into_feature(self):
+        self.git("switch", "-q", "feature")
+        self.git("merge", "-q", "--no-commit", "--no-ff", "main")
+
+    def test_merge_skips_lines_main_brought(self):
+        self.merge_main_into_feature()
+        self.assertEqual(self.run_main(PAGE), (0, ""))
+
+    def test_merge_checks_lines_the_merge_writes(self):
+        self.merge_main_into_feature()
+        self.write(PAGE, PAGE_HEAD + "\t- Press `n` to go on, or `N` to go back.\n")
+        self.git("add", PAGE)
+        code, out = self.run_main(PAGE)
+        self.assertEqual(code, 1)
+        self.assertIn("`n` is a binding with no Key links", out)
+
+    def test_base_checks_every_line_since_the_merge_base(self):
+        code, out = self.run_main("--base", "feature")
+        self.assertEqual(code, 1)
+        self.assertIn("`n` is a binding with no Key links", out)
 
 
 if __name__ == "__main__":
