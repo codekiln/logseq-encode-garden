@@ -1,11 +1,12 @@
-name: Pre-commit checks
+name: Pre-commit hooks
 
-# lefthook runs these checks before each commit, but a rebase, a commit made
-# with --no-verify and a merge on GitHub all skip pre-commit. The pages job
-# runs each check with --base over what a pull request adds, so a page that
-# breaks one cannot reach main that way. A check that looks only at added
-# lines or new pages belongs here; each command in lefthook.yml says in a
-# "# CI:" comment where CI runs it, or why it can't.
+# lefthook runs these pre-commit hooks before each commit, but a rebase, a
+# commit made with --no-verify and a merge on GitHub all skip them. The pages
+# job runs each hook's command with --base over what a pull request adds, so a
+# page that fails one cannot reach main that way. A hook that looks only at
+# added lines or new pages belongs here; each command in lefthook.yml says in a
+# "# CI:" comment which CI job runs it, or why none can.
+# See [[check-pr-ready/Glossary]] for pre-commit hook and CI job.
 on:
   pull_request:
     paths:
@@ -14,14 +15,14 @@ on:
       - "mise-tasks/logseq/**"
       - "mise-tasks/lefthook/**"
       - "lefthook.yml"
-      - ".github/workflows/pre-commit-checks.yml"
+      - ".github/workflows/pre-commit-hooks.yml"
   push:
     branches: [main]
     paths:
       - "mise-tasks/logseq/**"
       - "mise-tasks/lefthook/**"
       - "lefthook.yml"
-      - ".github/workflows/pre-commit-checks.yml"
+      - ".github/workflows/pre-commit-hooks.yml"
 
 permissions:
   contents: read

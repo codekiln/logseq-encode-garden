@@ -4,9 +4,10 @@
 
 lefthook runs before a commit, but a rebase, a commit made with --no-verify and a
 merge on GitHub all skip it. A page that broke the Key links rule reached main
-that way, because the check ran only in lefthook. So each command says where CI
-runs the same check, such as `# CI: pre-commit-checks.yml, pages job`, or why it
-can't, such as `# CI: none, a fixer that rewrites the commit; nothing to gate`.
+that way, because its pre-commit hook was the only thing that ran it. So each
+command says which CI job runs the same command, such as
+`# CI: pre-commit-hooks.yml, pages job`, or why none can, such as
+`# CI: none, a fixer that rewrites staged files; a CI job would have nothing to fail on`.
 """
 
 import re
@@ -40,7 +41,7 @@ def main() -> int:
     for p in problems:
         print(p)
     if problems:
-        print("Say where CI runs each check, or why it can't, in a '# CI:' comment. See mise-tasks/lefthook/check-ci.")
+        print("Say which CI job runs each pre-commit hook, or why none can, in a '# CI:' comment. See mise-tasks/lefthook/check-ci.")
     return 1 if problems else 0
 
 

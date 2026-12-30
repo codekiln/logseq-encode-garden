@@ -2,6 +2,7 @@ see-also:: [[check-pr-ready]], [[My/AI/Rule/Bring-Me-Only-What-I-Can-Act-On]], [
 
 - # check-pr-ready Glossary
 	- My agents and I call the parts of my standard for a ready pull request by these names, so an agent in any repository means what I mean.
+	- "Test" and "gate" name none of these things, and "check" names only the result GitHub shows for a CI job. Write the name below that fits, such as "the `logseq-page-names` pre-commit hook" or "the `pages` CI job".
 	- ## PR readiness rule
 		- One rule of my standard for a ready pull request, such as "an unresolved review thread is a to-do". Short form: readiness rule.
 		- Each readiness rule is one `expect` line in check-pr-ready's own test file, [test/check-pr-ready.sh](https://github.com/codekiln/dotfiles/blob/main/test/check-pr-ready.sh) in my dotfiles. The line hands check-pr-ready a pretend pull request and says what check-pr-ready must answer. My dotfiles' pre-commit hooks run every readiness rule.
@@ -14,3 +15,11 @@ see-also:: [[check-pr-ready]], [[My/AI/Rule/Bring-Me-Only-What-I-Can-Act-On]], [
 	- ## Setup line
 		- A line of [test/check-pr-ready.sh](https://github.com/codekiln/dotfiles/blob/main/test/check-pr-ready.sh) outside every readiness rule, such as one that writes a file a readiness rule reads.
 		- Removing a setup line can change what a readiness rule requires, so find-readiness-edits looks each removed setup line up in [setup-lines.json](https://github.com/codekiln/dotfiles/blob/main/chezmoi/dot_local/share/check-pr-ready/setup-lines.json). When no entry covers it, the pull request goes back to the agent that opened it, which adds an entry.
+	- ## Pre-commit hook
+		- A program lefthook runs on the staged files before each commit, such as `logseq-page-names`, which fails on a new page whose name has a space. When a pre-commit hook fails, the commit stops.
+		- Each pre-commit hook is one command under `pre-commit:` in a repository's `lefthook.yml`, such as [this garden's lefthook.yml](https://github.com/codekiln/logseq-encode-garden/blob/main/lefthook.yml). A rebase, a commit made with `--no-verify` and a merge on GitHub skip every pre-commit hook, so a repository also runs what it can of them as CI jobs. Each command in this garden's `lefthook.yml` says in a `# CI:` comment which CI job runs it, or why none can.
+		- A pre-commit hook is not a readiness rule, and check-pr-ready never runs one. A repository's pre-commit hooks count toward a ready pull request only through the CI jobs that run the same commands. My dotfiles' readiness rules run in a pre-commit hook there, which is the only place the two meet.
+	- ## CI job
+		- One job of a GitHub Actions workflow, which GitHub runs on each pull request, such as the `pages` job, which runs this garden's Key links, idea-subject and My/Pref audience hooks over what a pull request adds.
+		- Each CI job lives in a workflow file under the repository's `.github/workflows/`, such as [this garden's pre-commit-hooks.yml](https://github.com/codekiln/logseq-encode-garden/blob/main/.github/workflows/pre-commit-hooks.yml). GitHub shows each CI job's result on the pull request as a check, which is the only thing "check" names here.
+		- check-pr-ready doesn't run CI jobs; it reads their results. Its readiness rule `a red and a running check are to-dos` turns a failing or unfinished CI job into a to-do. Adding a CI job adds to what that rule waits on without changing the rule, so it is not a readiness edit. When no CI job ran, check-pr-ready runs the repository requirement `command_when_no_ci` instead.
