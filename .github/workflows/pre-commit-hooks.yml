@@ -47,6 +47,8 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+      - name: New page names have no space or % escape
+        uses: codekiln/logseq-gardener/.github/actions/check-page-names@v0.0.241
       - name: Key links on the lines this pull request adds
         run: python3 mise-tasks/logseq/key-links/lib/check_key_links.py --base "$BASE"
       - name: New idea pages link their subject

@@ -1,6 +1,6 @@
 logseq-entity:: [[Logseq/Entity/Decision/Human]]
 status:: decided
-datetime-last-updated-by-ai:: 2026-12-29 20:36 EST
+datetime-last-updated-by-ai:: 2026-12-29 21:45 EST
 asked-by:: `key-links-on-main`, for `encode-manager`
 requesting-agent-signature:: `AI(harness="Claude Code", model="claude-opus-5-5", search="Run-Page-Names-and-Identity-Guard-in-CI")`
 date:: [[2026-12-29 Tue]]
@@ -59,3 +59,6 @@ see-also:: [[lefthook]], [[Logseq/mise/Task/check-page-names]], [[secretlint]], 
 		- 2026-12-29: the owning managers are building it.
 			- gardener-manager puts `check-page-names` in [[Person/codekiln/GitHub/logseq-gardener]] as a composite GitHub Action that any repo with a Logseq graph calls with `--base`, and the dotfiles' global task becomes a wrapper around it. Tracked in [logseq-gardener#1943 · Check a pull request's new page names with a reusable GitHub Action](https://github.com/codekiln/logseq-gardener/issues/1943). A composite action is a step inside a job, so this garden's `pages` CI job adds it next to its other checks; a reusable workflow would be a separate job of its own.
 			- dotfiles-manager keeps one source for the identity-guard list and builds the sync task that pushes it to every repo running the identity guard when the list changes. Then this garden's CI runs `secrets:scan` with it.
+		- 2026-12-29: both pre-commit hooks now have a CI job.
+			- Page names: [logseq-gardener#1946 · check a pull request's new page names with a GitHub Action](https://github.com/codekiln/logseq-gardener/pull/1946) added the `check-page-names` action, released in logseq-gardener v0.0.241. This garden's `pages` CI job in `pre-commit-hooks.yml` runs it after checkout, added in PRNUM. The `logseq-page-names` pre-commit hook's `# CI:` comment in `lefthook.yml` names that job.
+			- Identity guard: [dotfiles#1218 · sync the identity-guard list to each repo's CI secret](https://github.com/codekiln/dotfiles/pull/1218) added the `secrets:ci:sync` task, which pushes the secretlint config to each repo that runs the identity guard, and the hook that runs it when the list changes. [encode-garden#1092 · identity-guard CI job](https://github.com/codekiln/logseq-encode-garden/pull/1092) added the `scan` CI job in `identity-guard.yml`, which runs `secrets:scan` on each pull request's changed files with that secret.
