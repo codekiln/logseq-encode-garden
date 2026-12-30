@@ -1,6 +1,7 @@
 tags:: [[AI/Agent/Framework]], [[Framework]], [[LangChain/Ecosystem]]
 created-date:: [[2025/04]]
 created-by:: [[Person/Harrison Chase]]
+published-in:: [[LangChain/Blog]]
 
 - # [How to think about agent frameworks](https://blog.langchain.dev/how-to-think-about-agent-frameworks/?utm_source=substack&utm_medium=email)
 	- ## [[My Notes]]

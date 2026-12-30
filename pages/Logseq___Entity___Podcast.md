@@ -4,7 +4,7 @@ logseq-entity:: [[Logseq/Entity/Definition]]
 	- In this garden, **Podcast** pages model a recurring show: a feed of episodes published under one title by one or more hosts.
 	- ## What counts as a Podcast
 		- A show with its own title and feed, such as [[Hard Fork/Pod]] or [[Person/Nathaniel Whittemore/Pod]]. The show is what someone subscribes to; an episode is what someone listens to.
-		- Not a Podcast: a single episode, which is a [[Logseq/Entity/Podcast/Episode]]; the host's or a guest's [[Logseq/Entity/Person]] hub; the network or company that publishes several shows.
+		- Not a Podcast: a single episode, which is a [[Logseq/Entity/Podcast/Episode]]; the host's or a guest's [[Logseq/Entity/Person]] hub; the network or company that publishes several shows; a title that publishes in other forms as well, which is a [[Logseq/Entity/Publication]] with its show beneath it.
 	- ## Episodes
 		- Each episode gets its own [[Logseq/Entity/Podcast/Episode]] page and belongs to one show.
 		- A show's page carries [[Logseq/Entity/Podcast]], and each episode's page carries [[Logseq/Entity/Podcast/Episode]].
@@ -22,6 +22,7 @@ logseq-entity:: [[Logseq/Entity/Definition]]
 		- Mark instances with **`logseq-entity:: [[Logseq/Entity/Podcast]]`**.
 		- Set **`created-by::`** to the host's person page, or to each host's page when the show has several.
 		- Optional: **`date-created::`** for the date the show launched, when known.
+		- **`part-of::`** — set when the show is one form of a broader [[Logseq/Entity/Publication]], linking that publication's page.
 		- Shared frontmatter conventions live on [[Logseq/Frontmatter]].
 	- ## Page shape
 		- The first body block is an H1 linking the show's home page: `- # [Show Title](https://example.com/show)`.
@@ -31,4 +32,5 @@ logseq-entity:: [[Logseq/Entity/Definition]]
 	- ## Relationship to other entities
 		- [[Logseq/Entity/Podcast/Episode]] — one episode of the show. The Podcast Episode definition page covers episode naming and page shape, including episodes that are also YouTube videos.
 		- [[Logseq/Entity/Person]] — the hosts. A host's person hub links to the show page.
+		- [[Logseq/Entity/Publication]] — a title that also publishes posts or issues. A show that is one form of such a title files at `<Publication>/Pod`, beneath the publication page.
 		- [[Logseq/Entity/Series]] — says how to name the page of an episode that belongs to a named sequence within the show.

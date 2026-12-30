@@ -1,0 +1,48 @@
+logseq-entity:: [[Logseq/Entity/Discussion]]
+see-also:: [[Logseq/Entity/Publication]]
+
+- # Publication Discussion
+	- Why blogs, newsletters, magazines and journals share one entity, where a publication's page goes, how its installments, publisher and platform link to it, and which existing pages move toward it.
+	- ## One entity for every form of recurring title
+		- [[Logseq/Entity/Publication]] covers blogs, newsletters, magazines, newspapers and scholarly journals, and [[Logseq/Entity/Publication/Frontmatter/publication-form]] records which of these a title is.
+		- Most newsletters in the garden are also blogs: a [[Substack]] post is sent by email and has its own web page. With an entity per form, *One Useful Thing* would need a blog page and a newsletter page for one title, or one page carrying two markers that say the same thing. A title that adds a form, such as a newsletter that starts a podcast, would change entity.
+		- [schema.org](https://schema.org/) splits the same ground in two: [Periodical](https://schema.org/Periodical) is "A publication in any medium issued in successive parts bearing numerical or chronological designations and intended to continue indefinitely, such as a magazine, scholarly journal, or newspaper", and [Blog](https://schema.org/Blog) stands apart from it. The garden has no use for the split: a blog and a magazine are found, followed and cited the same way.
+		- Alternatives weighed:
+			- *Periodical* as the name. schema.org's definition requires numbered or dated parts, which a blog does not have, and the word suggests print.
+			- *Blog* as the name, extending [[Logseq/Entity/Article/Blog]]. That page already means one post. schema.org's own note on [Blog](https://schema.org/Blog) says the posts "are often colloquially referred to by the same term", which is the confusion to avoid.
+			- *Outlet* or *Masthead*. Both are newspaper words that few people would use for a personal blog.
+	- ## The publication page is the namespace its posts file under
+		- A person's posts already file under `Person/<Name>/Blog/<YY>/<MM>/<slug>`, and a company's under `<Company>/Blog/…`. The page at `Person/<Name>/Blog` is the natural home for the publication, in the same way that [[Logseq/Entity/Podcast]] makes a show's `Pod` page the parent of its episodes. No existing post changes its path.
+		- A title known by its own name, or one with several forms, takes a short top-level page, as companies and organizations do. Its articles, issues and podcast file beneath it, so one namespace holds everything the title publishes.
+		- Alternative weighed: a dedicated `Publication/<Title>` namespace. It would separate a person's blog from the posts already filed under their name, and every existing post would need a rename.
+	- ## Publisher in `created-by::`, platform in its own property
+		- `created-by::` already names who makes a show on [[Logseq/Entity/Podcast]] and who made a site on [[Logseq/Entity/Website]]. Whoever makes a title is its publisher, so a new `publisher::` property would hold the same value as `created-by::` on nearly every page. schema.org gives each article a [publisher](https://schema.org/publisher); in the garden an article reaches its publisher through its publication.
+		- The platform changes without the title changing, so it is a property value and never a path segment. The garden already has one page filed under a platform name, [[NextKickLabs/Substack]], whose one post was published on a different Substack publication.
+		- A platform page, such as [[Substack]] or [[beehiv]], stays whatever entity it is. A platform is a product or a company, and the existing definitions cover both.
+	- ## Articles link their publication with `published-in::`
+		- [[Logseq/Entity/Article/Frontmatter/published-in]] makes the relationship explicit on the article, so a query, a backlink and a garden without Logseq namespaces all see it.
+		- `part-of::` was the alternative. It means a thing wholly inside one parent, as an episode is inside its show, and [[Logseq/Entity/Hierarchy/Frontmatter/Type/part-of]] uses it that way. A republished article appears in two publications, so it is published in them rather than part of either. schema.org's [isPartOf](https://schema.org/isPartOf) is looser and would cover both cases.
+		- One page per piece: a republished or cross-posted piece keeps its page under the publication where it first appeared, and lists the others in `published-in::`.
+	- ## An issue page only when the issue gathers several articles
+		- schema.org's [PublicationIssue](https://schema.org/PublicationIssue) is "A part of a successively published publication such as a periodical or publication volume, often numbered, usually containing a grouping of works such as articles." [[Logseq/Entity/Publication/Issue]] follows that: an issue is worth a page when it gathers articles the garden notes together.
+		- A newsletter that numbers its posts as issues sends one piece each time. That piece is an article, so the garden does not keep a second page for its issue.
+		- An article from an issue links its publication, not the issue, and files beneath the publication. The issue page lists its contents in printed order, as an album page lists its tracks on [[Logseq/Entity/Music/Recording]].
+	- ## Podcast keeps its own entity
+		- [[Logseq/Entity/Podcast]] and [[Logseq/Entity/Podcast/Episode]] carry rules about feeds, audio, video and timestamps that a written publication does not need. A show that is only a show stays a Podcast with no Publication page.
+		- When one title publishes both written posts and a show, the Publication page sits above the show page, and the show carries `part-of::` that page.
+	- ## The name `Latent-Space` already means something else
+		- *Latent Space* publishes articles and a podcast under one title. Its feed describes itself as "Everything from Latent Space: articles, AI News briefings and podcast episodes." The garden files its posts at `Latent-Space/Blog/…` and its show at [[Latent-Space/Pod]], so its publication page would be `Latent-Space`.
+		- That page name is already linked as the machine-learning concept, on [[Vector/ized]] and [[Logseq/Entity/Definition/Discussion]]. Making it the publication page would point those links at a newsletter.
+		- Until the concept links move to a page of their own, the garden has no Latent Space publication page. The posts and the show stay as filed.
+	- ## Bringing existing pages in line, one at a time
+		- Each change below happens when the page is next edited or when codekiln asks for it. None renames a page.
+		- [[Person/Przemysław Szypowicz/Blog]] is marked as a Website with a followed feed. Its primary entity becomes Publication, with its `feed-url::` kept: `logseq-entity:: [[Logseq/Entity/Publication]], [[Logseq/Entity/Feed/Subscribed]]`.
+		- [[Person/Fernando Lucktermberg/Blog]] holds only a link to a Substack profile. It becomes the Publication page for that author's posts, which already file beneath it.
+		- `Anthropic/Blog` holds several posts and has no page. A Publication page is created there when one is next needed.
+		- [[Zine/MIT Technology Review/20/08/Punching In]] is a magazine article under a `Zine` segment. Moving it would create an `MIT-Technology-Review` publication page and an `Article` path beneath it.
+		- Posts filed before `published-in::` existed gain it when edited. [[LangChain/Blog/25/04/How to think about agent frameworks]] was the first.
+		- Most `Person/<Name>/Blog` posts sit under a person namespace whose name has a space, such as `Person/Ethan Mollick` and `Person/Simon Willison`. A new page's name may not have one, per [[My/Principle/Referential-Transparency]], so each of those publication pages waits until its person namespace is renamed with hyphens. That rename changes the path of every page in the namespace and is made one person at a time, when codekiln asks for it.
+	- ## Gardens with YAML frontmatter
+		- Every property these definitions add holds a page link or a date, so a garden with YAML frontmatter keeps the same keys and quotes the links. Such a garden follows each definition as a [[Logseq/Entity/Proxy/Downstream]].
+	- ## History
+		- [[2026-12-30 Wed]] — [[Logseq/Entity/Publication]] and [[Logseq/Entity/Publication/Issue]] defined, with `publication-form::`, `publication-platform::` and `published-in::`; [[LangChain/Blog]] filed as the first instance.
