@@ -8,55 +8,55 @@ pre-commit:
     # CI: none, it compares the whole repo to .rulesync/ on every commit, so the next commit's hook catches drift a skipped one left.
     rulesync-check:
       run: mise run rulesync:check
-    # CI: none yet, its patterns are private and this repo is public; CI could read them only from a repository secret, as ableton-project reads SET_LEAK_NAMES.
+    # CI: none yet, its patterns are private and this repo is public; a CI job could read them only from a repository secret, as ableton-project.yml reads SET_LEAK_NAMES.
     identity-guard:
       run: mise run secrets:scan {staged_files}
     # Normalize invisible paste-artifact characters (nbsp, narrow nbsp,
     # zero-width space, BOM) in staged files, then re-stage the fixes so the
     # commit records clean text. See mise-tasks/text/fix-invisible. A Max
     # device's working file holds chunk lengths, so an edit there corrupts it.
-    # CI: none, a fixer that rewrites staged files; nothing to gate.
+    # CI: none, a fixer that rewrites staged files; a CI job would have nothing to fail on.
     normalize-whitespace:
       run: mise run text:fix-invisible {staged_files}
       exclude:
         - "*.amxd"
       stage_fixed: true
     # Logseq reads [[Target|Label]] as one page name and makes a stub page for it.
-    # CI: none, a fixer that rewrites staged files; nothing to gate.
+    # CI: none, a fixer that rewrites staged files; a CI job would have nothing to fail on.
     logseq-wikilink-labels:
       glob: "*.md"
       run: mise run logseq:fix-wikilink-labels {staged_files}
       stage_fixed: true
     # A new page whose name has a space or a % escape gets a different name in
     # Logseq, on disk and in the published URL. Edits to existing pages pass.
-    # CI: none yet, the check is a global task in codekiln's private dotfiles, which this repo's CI cannot read.
+    # CI: none yet, the hook runs a global task in codekiln's private dotfiles, which this repo's CI jobs cannot read.
     logseq-page-names:
       glob: "*.md"
       run: mise run logseq:check-page-names {staged_files}
     # A new <Subject>/Idea/ page must link its subject, so an idea is filed by
     # what it is about. See mise-tasks/logseq/check-idea-subject and
     # [[Logseq/Entity/Idea]].
-    # CI: pre-commit-checks.yml, pages job, with --base.
+    # CI: pre-commit-hooks.yml, pages job, with --base.
     logseq-idea-subject:
       glob: "pages/*___Idea___*.md"
       run: mise run logseq:check-idea-subject {staged_files}
     # A page that shows a keyboard binding links its keys to Key pages, and a
     # Key link points at a Key page that exists. Added lines only. See
     # mise-tasks/logseq/key-links and "Binding notation" on [[Logseq/Entity/Key]].
-    # CI: pre-commit-checks.yml, pages job, with --base.
+    # CI: pre-commit-hooks.yml, pages job, with --base.
     logseq-key-links:
       glob: "{pages,journals}/*.md"
       run: mise run logseq:check-key-links {staged_files}
     # A new My/Pref page whose text addresses AI agents belongs under
     # My/AI/Rule. See mise-tasks/logseq/check-my-pref-audience and [[My/Pref]].
-    # CI: pre-commit-checks.yml, pages job, with --base.
+    # CI: pre-commit-hooks.yml, pages job, with --base.
     logseq-my-pref-audience:
       glob: "pages/My___Pref___*.md"
       run: mise run logseq:check-my-pref-audience {staged_files}
     # Each command here says where CI runs it, or why it can't, because a
     # rebase, --no-verify and a merge on GitHub skip lefthook. See
     # mise-tasks/lefthook/check-ci.
-    # CI: pre-commit-checks.yml, test job.
+    # CI: pre-commit-hooks.yml, test job.
     lefthook-ci:
       glob: "lefthook.yml"
       run: mise run lefthook:check-ci
