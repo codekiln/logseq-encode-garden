@@ -12,6 +12,7 @@ see-also:: [[Decision-Video/Standard/Discussion]], [[Logseq/Entity/Decision/Huma
 		- ### Audience and the ask
 			- Before any storyboard, write one line: "This video asks <audience> to decide <the decision>, and recommends <option>." Every frame must serve that line; a frame that can't be traced to it is cut.
 			- Name what the audience already knows and what they don't. Words the audience wouldn't use stay off the screen and out of the narration.
+			- The ask line and these notes are the video's recipient model, and the cold-viewer check below is its walkthrough, per [[My/AI/Rule/Walk-Through-It-as-the-Recipient-Before-and-After-Building]].
 		- ### Story order: SCQA, outcome by beat 2
 			- The beats follow Situation, Complication, Question, Answer. The Answer comes early: the recommendation and what it gets the viewer are stated by the second beat. Everything after that is evidence for the recommendation and its alternatives.
 			- Check the beat list two ways. Remove every evidence beat: the remaining beats must still state the ask and the recommendation. Remove the ask and recommendation beats: if the video still seems complete, it is a tour, not a decision video.
