@@ -1,0 +1,59 @@
+name: Identity guard
+
+# lefthook's identity-guard hook runs secrets:scan before each commit, but a
+# rebase, a commit made with --no-verify and a merge on GitHub all skip it. The
+# scan job runs Secretlint over the files a pull request changes, with the
+# config secrets:scan builds. codekiln's dotfiles task secrets:ci:sync keeps
+# that config in the IDENTITY_GUARD_SECRETLINTRC secret, because the patterns
+# are private and this repo is public. See
+# [[lefthook/Decision/Run-Page-Names-and-Identity-Guard-in-CI]].
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    env:
+      BASE: origin/${{ github.base_ref }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      # GitHub withholds secrets from a pull request opened from a fork, so the
+      # job fails there rather than pass a scan it could not run.
+      - name: Write the identity-guard config
+        env:
+          CONFIG: ${{ secrets.IDENTITY_GUARD_SECRETLINTRC }}
+        run: |
+          if [ -z "$CONFIG" ]; then
+            echo "::error::The IDENTITY_GUARD_SECRETLINTRC secret is not set; codekiln's dotfiles set it with: mise run secrets:ci:sync"
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/secretlint"
+          printf '%s' "$CONFIG" > "$RUNNER_TEMP/secretlint/.secretlintrc.json"
+      # The rule plugins sit in Secretlint's own folder, where it looks for them.
+      - name: Install Secretlint
+        run: npm install --silent --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/secretlint" secretlint @secretlint/secretlint-rule-pattern @secretlint/secretlint-rule-preset-recommend
+      # The same flags secrets:scan passes for named files: a path is literal,
+      # and a file the pull request adds is scanned even where .gitignore
+      # matches it. Secretlint reports "Not found target files" when the only
+      # changed files are its own control files, which is a clean scan.
+      - name: Scan the files this pull request changes
+        run: |
+          git diff --name-only --diff-filter=d -z "$BASE"...HEAD > "$RUNNER_TEMP/changed"
+          if [ ! -s "$RUNNER_TEMP/changed" ]; then
+            echo "No changed files to scan."
+            exit 0
+          fi
+          status=0
+          out=$(xargs -0 "$RUNNER_TEMP/secretlint/node_modules/.bin/secretlint" \
+            --secretlintrc "$RUNNER_TEMP/secretlint/.secretlintrc.json" \
+            --maskSecrets --no-glob --no-gitignore < "$RUNNER_TEMP/changed" 2>&1) || status=$?
+          if [ "$status" -ne 0 ] && printf '%s' "$out" | grep -q 'Not found target files'; then
+            status=0
+          fi
+          [ -n "$out" ] && printf '%s\n' "$out"
+          exit "$status"
