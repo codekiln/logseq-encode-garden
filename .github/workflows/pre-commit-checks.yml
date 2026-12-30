@@ -1,0 +1,54 @@
+name: Pre-commit checks
+
+# lefthook runs these checks before each commit, but a rebase, a commit made
+# with --no-verify and a merge on GitHub all skip pre-commit. The pages job
+# runs each check with --base over what a pull request adds, so a page that
+# breaks one cannot reach main that way. A check that looks only at added
+# lines or new pages belongs here; each command in lefthook.yml says in a
+# "# CI:" comment where CI runs it, or why it can't.
+on:
+  pull_request:
+    paths:
+      - "pages/**.md"
+      - "journals/**.md"
+      - "mise-tasks/logseq/**"
+      - "mise-tasks/lefthook/**"
+      - "lefthook.yml"
+      - ".github/workflows/pre-commit-checks.yml"
+  push:
+    branches: [main]
+    paths:
+      - "mise-tasks/logseq/**"
+      - "mise-tasks/lefthook/**"
+      - "lefthook.yml"
+      - ".github/workflows/pre-commit-checks.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Test the Key links check
+        run: python3 -m unittest discover -s mise-tasks/logseq/key-links/lib -v
+      - name: Test the new-page listing
+        run: python3 -m unittest discover -s mise-tasks/logseq/new-pages/lib -v
+      - name: Each lefthook command says where CI runs it
+        run: mise-tasks/lefthook/check-ci
+  pages:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    env:
+      BASE: origin/${{ github.base_ref }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Key links on the lines this pull request adds
+        run: python3 mise-tasks/logseq/key-links/lib/check_key_links.py --base "$BASE"
+      - name: New idea pages link their subject
+        run: mise-tasks/logseq/check-idea-subject --base "$BASE"
+      - name: New My/Pref pages don't address agents
+        run: mise-tasks/logseq/check-my-pref-audience --base "$BASE"
