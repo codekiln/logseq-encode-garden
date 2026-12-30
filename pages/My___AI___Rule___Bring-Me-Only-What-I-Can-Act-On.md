@@ -20,7 +20,7 @@ see-also:: [[My/AI/Rule/Bring-Me-a-Decision-With-Zero-Hoops]], [[My/AI/Rule/Hand
 - # How it is checked
 	- `check-pr-ready` in my dotfiles passes a pull request only when all four hold, and otherwise prints a to-do list that says not to name the pull request to me or explain an item away. It takes no reason, waiver or override. Every harness can run it.
 	- `check-pr-ready` runs `find-readiness-edits`, which compares `test/check-pr-ready.sh` and `.github/pr-ready.json` on main where the pull request's branch was made with the same files on the branch, and names each readiness rule deleted or changed and each repository requirement removed.
-	- I want the number of pull requests that come to me as readiness edits to fall to a steady state; if it rises, I rethink this rule. [issue 1204 · tend-dotfiles counts the pull requests that reached codekiln as readiness edits](https://github.com/codekiln/dotfiles/issues/1204) adds that count to each [tend-dotfiles](https://github.com/codekiln/dotfiles/blob/main/.rulesync/skills/tend-dotfiles/SKILL.md) run.
+	- I want the number of pull requests that come to me as readiness edits to fall to a steady state; if it rises, I rethink this rule. [issue 1177 · tend-dotfiles counts the pull requests that came to codekiln as readiness edits](https://github.com/codekiln/dotfiles/issues/1177) adds that count to each [tend-dotfiles](https://github.com/codekiln/dotfiles/blob/main/.rulesync/skills/tend-dotfiles/SKILL.md) run.
 	- `tmux:hand-command` runs it on every `gh pr merge` it is asked to hand me, and opens no pane when it fails.
 	- My global agent rule and the skills that bring me commands and decisions tell every agent to run it before naming a pull request to me.
 - # Where this came from

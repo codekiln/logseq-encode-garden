@@ -1,6 +1,6 @@
 logseq-entity:: [[Logseq/Entity/Decision/Human]]
 status:: decided
-datetime-last-updated-by-ai:: 2026-12-29 19:55 EST
+datetime-last-updated-by-ai:: 2026-12-29 19:35 EST
 asked-by:: `ghi-1140-pr-ready-stale-head`, for `dot-manager`
 requesting-agent-signature:: `AI(harness="Claude Code", model="claude-opus-5-5", search="Bring-Me-Only-Pull-Requests-That-Change-a-Readiness-Rule")`
 date:: [[2026-12-28 Mon]]
@@ -50,5 +50,5 @@ see-also:: [[check-pr-ready]], [[check-pr-ready/Decision/Test-a-Pull-Request-as-
 				- I think this is a sensible decision, but I really don't like how this implies that it's always valid to make a change to a readiness rule or a setting in order to get my attention. I'm going to be upset if agents abuse this loophole to bring more pull requests to my attention. Over time, we should converge on a steady state. If we don't, I'll need to rethink this.
 	- ## Outcome
 		- On 2026-12-28 my agent merged #1156 as [commit 86a7ec3a · only a readiness edit goes to codekiln](https://github.com/codekiln/dotfiles/commit/86a7ec3a). check-pr-ready now runs find-readiness-edits, and a pull request comes to me only when it deletes or changes a readiness rule or removes a repository requirement. My agents merge every other pull request once check-pr-ready prints `READY`.
-		- [issue 1204 · tend-dotfiles counts the pull requests that reached codekiln as readiness edits](https://github.com/codekiln/dotfiles/issues/1204) adds the count that tells me whether this settles.
+		- [issue 1177 · tend-dotfiles counts the pull requests that came to codekiln as readiness edits](https://github.com/codekiln/dotfiles/issues/1177) adds the count that tells me whether this settles.
 		- Whether I would decide the same way again: to fill in once that count has run for a few weeks.
