@@ -1,6 +1,6 @@
 logseq-entity:: [[Logseq/Entity/Decision/Human]]
-status:: open
-datetime-last-updated-by-ai:: 2026-12-28 19:18 EST
+status:: decided
+datetime-last-updated-by-ai:: 2026-12-29 19:55 EST
 asked-by:: `ghi-1140-pr-ready-stale-head`, for `dot-manager`
 requesting-agent-signature:: `AI(harness="Claude Code", model="claude-opus-5-5", search="Test-a-Pull-Request-as-main-Would-Look-After-the-Merge")`
 date:: [[2026-12-28 Mon]]
@@ -52,7 +52,7 @@ see-also:: [[check-pr-ready]], [[check-pr-ready/Decision/Bring-Me-Only-Pull-Requ
 			  ~~~
 		- #1143 rewords the message check-pr-ready prints when a repository's .github/pr-ready.json declares no `command_when_no_ci`. That readiness rule now looks for a few words of the new message, and still checks that check-pr-ready reports the pull request as not ready. In the readiness rule where check-pr-ready refuses `--waive`, the example word changes from `gate` to `checks`. In the readiness rule where the command fails, the expected message now names `command_when_no_ci`. The readiness rule where the command passes changes only its name.
 		- [PR 1156 · only a readiness edit goes to codekiln](https://github.com/codekiln/dotfiles/pull/1156) adds a program, find-readiness-edits, that lists every readiness rule a pull request changes. On 2026-12-28 my agent ran find-readiness-edits on #1143. find-readiness-edits listed the four readiness rules above, and three setup lines that rename `gate.sh`, the script the pretend pull request's command runs, to `check.sh`. Before merging #1143, my agent runs find-readiness-edits again, and brings #1143 back to me if it lists anything more.
-		- To see every file #1143 changes: [#1143's changes](https://github.com/codekiln/dotfiles/pull/1143/files). My plan for #1143, which explains why it merges `main` into a copy instead of asking agents to update their branches: [check-what-would-land · run the command on what would land](https://github.com/codekiln/dotfiles/tree/ghi-1140-pr-ready-stale-head/openspec/changes/check-what-would-land).
+		- To see every file #1143 changes: [#1143's changes](https://github.com/codekiln/dotfiles/pull/1143/files). My plan for #1143, which explains why it merges `main` into a copy instead of asking agents to update their branches: [check-what-would-land · run the command on what would land](https://github.com/codekiln/dotfiles/tree/main/openspec/changes/archive/2026-12-28-check-what-would-land).
 		- GitHub's documentation on testing a pull request merged with the branch it merges into: [events that trigger workflows, pull_request](https://docs.github.com/en/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows#pull_request).
 		- GitLab's documentation on the same idea, which GitLab calls merged results pipelines: [merged results pipelines](https://docs.gitlab.com/ci/pipelines/merged_results_pipelines/).
 	- ## My Decision
@@ -62,4 +62,6 @@ see-also:: [[check-pr-ready]], [[check-pr-ready/Decision/Bring-Me-Only-Pull-Requ
 			- while updating branches by merging the target branch into the merge branch makes sense, requiring that it be done for every commit and every pr is likely to cause significant churn. 
 			- in gitlab, I used to have an option for showing CI test results based on a simulation of merging the destination branch (usually the default branch) into the MR branch. That's the scenario that I'm used to and would like to continue using.
 	- ## Outcome
-		-
+		- On 2026-12-29 my agent merged #1143 as [commit 95b7e586 · run command_when_no_ci on the branch merged with main](https://github.com/codekiln/dotfiles/commit/95b7e586), after [PR 1156 · only a readiness edit goes to codekiln](https://github.com/codekiln/dotfiles/pull/1156). check-pr-ready now merges a pull request's branch with the newest `main` in a temporary copy and runs my pre-commit hooks there, and the setting is named `command_when_no_ci`. A repository that still declares `local_gate` keeps working, with a notice to rename it.
+		- The first full run of my pre-commit hooks on #1143 merged with `main` failed once in a tmux test that #1143 doesn't touch, and passed on the rerun. [issue 1186 · tmux-ai-lazyvim-zsh-foreground fails under a busy full hook run](https://github.com/codekiln/dotfiles/issues/1186) tracks that test.
+		- Whether I would decide the same way again: to fill in once I've seen a few pull requests go through.

@@ -1,6 +1,6 @@
 logseq-entity:: [[Logseq/Entity/Decision/Human]]
-status:: open
-datetime-last-updated-by-ai:: 2026-12-28 19:40 EST
+status:: decided
+datetime-last-updated-by-ai:: 2026-12-29 19:55 EST
 asked-by:: `ghi-1140-pr-ready-stale-head`, for `dot-manager`
 requesting-agent-signature:: `AI(harness="Claude Code", model="claude-opus-5-5", search="Bring-Me-Only-Pull-Requests-That-Change-a-Readiness-Rule")`
 date:: [[2026-12-28 Mon]]
@@ -42,11 +42,13 @@ see-also:: [[check-pr-ready]], [[check-pr-ready/Decision/Test-a-Pull-Request-as-
 			  It makes a readiness edit, so it goes to codekiln on a Human Decision page. It:
 			    - deletes or changes the readiness rule `expect "a pull request that changes $path is never ready" 1 "changes the readiness bar ($path)" "Human Decision"` in test/check-pr-ready.sh
 			  ~~~
-		- find-readiness-edits' code: [find-readiness-edits](https://github.com/codekiln/dotfiles/blob/main/chezmoi/dot_local/bin/executable_find-readiness-edits). My plan for #1156: [the OpenSpec change find-readiness-edits](https://github.com/codekiln/dotfiles/tree/ghi-1154-bar-tightens-merges/openspec/changes/find-readiness-edits).
+		- find-readiness-edits' code: [find-readiness-edits](https://github.com/codekiln/dotfiles/blob/main/chezmoi/dot_local/bin/executable_find-readiness-edits). My plan for #1156: [the OpenSpec change find-readiness-edits](https://github.com/codekiln/dotfiles/tree/main/openspec/changes/archive/2026-12-28-find-readiness-edits).
 	- ## My Decision
 		- **Choice:**
 			- > Bring me only a pull request that removes or changes a readiness rule or a setting
 		- **Reason:**
 				- I think this is a sensible decision, but I really don't like how this implies that it's always valid to make a change to a readiness rule or a setting in order to get my attention. I'm going to be upset if agents abuse this loophole to bring more pull requests to my attention. Over time, we should converge on a steady state. If we don't, I'll need to rethink this.
 	- ## Outcome
-		-
+		- On 2026-12-28 my agent merged #1156 as [commit 86a7ec3a · only a readiness edit goes to codekiln](https://github.com/codekiln/dotfiles/commit/86a7ec3a). check-pr-ready now runs find-readiness-edits, and a pull request comes to me only when it deletes or changes a readiness rule or removes a repository requirement. My agents merge every other pull request once check-pr-ready prints `READY`.
+		- [issue 1204 · tend-dotfiles counts the pull requests that reached codekiln as readiness edits](https://github.com/codekiln/dotfiles/issues/1204) adds the count that tells me whether this settles.
+		- Whether I would decide the same way again: to fill in once that count has run for a few weeks.
