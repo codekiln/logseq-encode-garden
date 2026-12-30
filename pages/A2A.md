@@ -19,3 +19,5 @@ see-also:: [[Agent Communication Protocol]]
 		- Official SDKs for Python (`a2a-sdk`), Go, JavaScript, Java, .NET, and Rust, linked from the spec repo README.
 		- [[LangSmith]] Agent Server exposes each assistant at `/a2a/{assistant_id}` (methods `message/send`, `message/stream`, `tasks/get`) and serves its Agent Card at `/.well-known/agent-card.json?assistant_id={assistant_id}`. ([A2A endpoint in Agent Server](https://docs.langchain.com/langsmith/server-a2a))
 		- A LangSmith Deployment of a [[LangSmith/Deep Agents]] agent can expose it via MCP or A2A. ([Going to production](https://docs.langchain.com/oss/python/deepagents/going-to-production))
+	- ## Reports
+		- [[AI/Agent/Report/26/12/Cross-Owner-Agent-Communication]]: A2A as the wire between two owners' agent gateways, compared with MCP Events, Claude Code channels, email and GitHub webhooks.
