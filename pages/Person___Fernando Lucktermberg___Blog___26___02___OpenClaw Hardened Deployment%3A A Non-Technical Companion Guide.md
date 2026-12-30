@@ -3,6 +3,7 @@ date-created:: [[2026/02/19]]
 created-by:: [[Person/Fernando Lucktermberg]]
 provider:: [[AI Maker]]
 platform:: [[Substack]]
+published-in:: [[Person/Fernando Lucktermberg/Blog]]
 intake-status:: full
 
 - # [OpenClaw Hardened Deployment: A Non-Technical Companion Guide](https://nextkicklabs.substack.com/p/openclaw-hardened-deployment-security-with-ansible)

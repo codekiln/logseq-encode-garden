@@ -1,4 +1,5 @@
 alias:: [[The Latent Space Podcast]]
+part-of:: [[Latent-Space]]
 
 - # The Latent Space Podcast
 	- ## [What is Latent.Space?](https://www.latent.space/about)

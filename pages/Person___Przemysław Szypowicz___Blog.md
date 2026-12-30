@@ -1,4 +1,5 @@
-logseq-entity:: [[Logseq/Entity/Website]], [[Logseq/Entity/Feed/Subscribed]]
+logseq-entity:: [[Logseq/Entity/Publication]], [[Logseq/Entity/Feed/Subscribed]]
+publication-form:: [[Blog]]
 created-by:: [[Person/Przemysław Szypowicz]]
 feed-url:: https://blog.szypowi.cz/index.xml
 

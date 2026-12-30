@@ -1,0 +1,3 @@
+- # Latent Space
+	- In machine learning, a latent space is the space of internal representations a model learns, where inputs the model treats as similar sit close together. A [[Vector/ized]] data object is a point in such a space.
+	- Not to be confused with [[Latent-Space]], the newsletter and podcast for AI engineers.
