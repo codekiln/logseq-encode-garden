@@ -14,7 +14,10 @@ logseq-entity:: [[Logseq/Entity/Definition]]
 		- `created-by::` — maintainer [[Logseq/Entity/Person]] (or company) when clear.
 		- Shared frontmatter conventions live on [[Logseq/Frontmatter]].
 	- ## Page shape
-		- H1: Markdown link to the canonical repository URL (see external-entity conventions on [[Logseq/Frontmatter]]).
+		- H1: Markdown link to the repository’s main URL (see external-entity conventions on [[Logseq/Frontmatter]]). For GitHub, use the exact owner and repository name, not a search result, issue or pull request.
+		- Directly under the H1, before any description, link the repository's distinct website, live app, demo or documentation when known. Label each link by what the reader will open. When the repository has no separate site, the H1 alone is enough.
+		- Show each link once. Use verified URLs rather than guessing a website from the repository name. Keep access credentials and private links out of public gardens.
+		- Apply this page shape to existing Repo pages as well as new ones, including Repo subtypes. Check the links when tending an instance. When a repository and its software project share a page, follow the top-of-page link convention in [[Logseq/Entity/Software/Project]], showing both locations when known.
 		- When hosted on GitHub, include [[GitHub/Star]] with a dated check.
 		- Lean bullets: what the repo is for, notable relationships to other entities.
 	- ## Subtypes
