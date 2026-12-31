@@ -1,6 +1,6 @@
 logseq-entity:: [[Logseq/Entity/Hypothesis]]
-status:: open
-since:: [[Omarchy/Log/26/12/21-Mon]]
+status:: refuted
+since:: [[Omarchy/Log/26/12/31-Thu]]
 fix:: [codekiln/dotfiles#864 · spread timers that fire together at resume from suspend](https://github.com/codekiln/dotfiles/issues/864)
 
 - # Claim
@@ -17,3 +17,4 @@ fix:: [codekiln/dotfiles#864 · spread timers that fire together at resume from 
 - # History
 	- [[2026-12-19 Sat]]: the computer resumed at 04:07; oomd fired at 04:15. Consistent.
 	- [[Omarchy/Log/26/12/21-Mon]]: resume at 05:35:31, six timers within a second, first kill at 05:39:52. Consistent, but the held Neovim was already near its ceiling. Not settled.
+	- [[Omarchy/Log/26/12/31-Thu]]: at 17:49:58 oomd's swap rule ended a heavy job's scope with no resume in the 1 day 22 h 37 min since boot. A burst did come first, but it was the lsg update restarting 42 Neovims from 17:45:18, not timers firing at a resume. Memory available fell from 14.3 to 3.1 GiB across it. Refuted. The narrower claim is [[Omarchy/Hypothesis/An-lsg-Update-Restart-Wave-Uses-Up-Memory]].
