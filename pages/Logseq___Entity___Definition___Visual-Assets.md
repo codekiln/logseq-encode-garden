@@ -4,9 +4,9 @@ see-also:: [[Logseq/Entity/Definition]], [[Logseq/Entity/Asset]], [[Design/Patte
 - # Visual Assets in Entity Definitions
 	- An entity definition may describe how instances look as well as what they contain. The definition is the shared source for the meaning and style of a visual role, such as a namespace icon, a map marker or an illustrative header. A page need not contain an image to be a valid entity.
 	- ## What the definition describes
-		- **Role and meaning:** what the image represents, what distinguishes it from another entity type, and where it appears. A decoration does not communicate information solely through its color, shape or movement.
+		- **Role and meaning:** what the image represents, what distinguishes it from another entity type, and where it appears. Do not use color, shape or movement alone to communicate essential information.
 		- **Style:** a linked garden-wide style guide, applicable constraints such as palette and texture, examples of approved work, and a short reusable image prompt when generation is useful. Keep scene content and each instance’s identity separate from style references.
-		- **File roles:** a original image and distinct derivatives for their actual uses, such as small icon, normal illustration and high-resolution image. The same role has one authoritative file; reuse it rather than creating a fresh variant on each page.
+		- **File roles:** an original image and distinct derivatives for their actual uses, such as small icon, normal illustration and high-resolution image. The same role has one authoritative file; reuse it rather than creating a fresh variant on each page.
 		- **Fallback:** an accessible text name or ordinary icon when an image is absent, unavailable or inappropriate. A small image should stay legible without loading the largest raster.
 	- ## How files relate to pages
 		- A concrete file is an instance of [[Logseq/Entity/Asset]] and follows that definition's namespace and filename mapping. Link the visual source and each size or format from the owning entity page or a shared asset owner. Include alternative text that states the intended meaning.
