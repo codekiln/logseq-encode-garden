@@ -1,3 +1,4 @@
 - My [[AI/Rule]]s
 - Instructions for AI agents go here. My preferences about things in the world, such as tools, writing, dev setups and products, go under [[My/Pref]].
 - A page that mixes the two splits: the preference stays under [[My/Pref]] and the instruction moves here, each linking the other. [[My/Pref/Dev/AI/Harness/Preference-Order]] and [[My/AI/Rule/Check-My-Harness-Usage-Yourself]] are an example.
+- A question about harness usage, such as how much is left, whether a limit is near, or which model a worker should use, starts at [[My/AI/Rule/Check-My-Harness-Usage-Yourself]], published at https://codekiln.github.io/logseq-encode-garden/My/AI/Rule/Check-My-Harness-Usage-Yourself/.
