@@ -12,6 +12,7 @@ see-also:: [[Knowledge/Garden/Idea/Path-Hierarchy-of-Addressable-Objects]], [[Di
 		- A diagram with no one subject sits at `Diagram/<Name>`.
 	- ## Finding and deduplicating
 		- Check `<Subject>/Diagram/`, `Diagram/`, and code fences in the subject's pages that hold the same diagram.
+		- `Diagram/` also holds pages about diagram languages, such as [[Diagram/Mermaid]], which are not instances.
 	- ## Frontmatter
 		- `logseq-entity:: [[Logseq/Entity/Diagram]]` marks an instance.
 		- Shared frontmatter conventions live on [[Logseq/Frontmatter]].
