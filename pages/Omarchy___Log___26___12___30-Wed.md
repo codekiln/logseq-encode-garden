@@ -65,7 +65,27 @@
 		- [[Omarchy/Hypothesis/An-Idle-Fleet-of-12-Stays-Under-3-GB]]: not tested. The agents were working, not idle, and the capture has no Pss total for the fleet.
 		- [[Omarchy/Hypothesis/A-Fleet-Slice-Keeps-oomd-Off-Chrome-and-Terminals]]: not tested. There was no oomd kill. Both kernel kills were in a job's scope under `fleet.slice`, and no Chrome or terminal was ended.
 		- [[Omarchy/Hypothesis/Kills-Come-Only-From-Heavy-Job-Ceilings]]: not tested yet, and consistent. Both kills named a heavy job's own scope, the job peaked at its 900 MiB ceiling and 1 GiB of swap, and no agent, Neovim, terminal, Chrome or tmux server was ended. Its 7-day window closes on 2027-01-06.
+	- ### From the daily numbers
+		- Scored on [[2026-12-31 Thu]] against the register from the day's summary: 288 samples, the whole day awake with no resume. `app.slice` peaked at 0.00% full pressure, and its 95th percentile was 0.00%. No Neovim was held at a prompt in any sample, and the largest Neovim, a worker's, reached 106 MiB. `/tmp` peaked at 120 MiB and swap at 2.4 GiB, and memory available never fell below 15.1 GiB. All 7 checks after an automatic Neovim restart passed. The summary counts 1 kernel kill event, in one throwaway job scope, and oomd ended nothing. No status changed, and no hypothesis was filed.
+		- [[Omarchy/Hypothesis/A-Neovim-Held-at-Press-ENTER-Grows]]: supported. The longest hold was 0 s and the largest Neovim 106 MiB, under the 500 MB the claim names.
+		- [[Omarchy/Hypothesis/A-Messages-UI-Attached-at-Press-ENTER-Spins-Neovim-0-13]]: not tested. No Neovim was held for a UI to attach to.
+		- [[Omarchy/Hypothesis/A-Long-Startup-Notice-Holds-a-Restarted-Neovim]]: supported. All 7 checks after an automatic restart passed, and no Neovim was held in any sample.
+		- [[Omarchy/Hypothesis/A-Failed-Restart-Goes-Unnoticed]]: not tested. No restart failed and no Neovim was held, so the watchdog had nothing to report.
+		- [[Omarchy/Hypothesis/What-Makes-a-Held-Prompt-Grow]]: not tested. No Neovim was held.
+		- [[Omarchy/Hypothesis/No-Neovim-Waits-at-a-Prompt-Over-10-Minutes]]: supported. The day's longest hold was 0 s over 288 samples, under the 10 minutes the claim names.
+		- [[Omarchy/Hypothesis/MemoryHigh-Throttling-Spills-Pressure-Into-app-slice]]: not tested. There was no pressure kill, and `app.slice` peaked at 0.00%.
+		- [[Omarchy/Hypothesis/MemoryMax-Ends-a-Runaway-Inside-Its-Own-Box]]: supported, status unchanged. The one kill the summary counts was the kernel's, in a job's own scope, and oomd ended nothing all day.
+		- [[Omarchy/Hypothesis/Tests-in-tmp-Fill-RAM]]: supported. `/tmp` peaked at 120 MiB, under the 2 GB limit.
+		- [[Omarchy/Hypothesis/Tmux-Server-in-a-Terminal-Scope-Dies-With-It]]: not tested. There was no oomd kill.
+		- [[Omarchy/Hypothesis/oomd-Ends-the-Most-Swapped-Box-First]]: not tested. There was no oomd kill.
+		- [[Omarchy/Hypothesis/avoid-Keeps-Managers-Alive]]: not tested. There was no oomd kill.
+		- [[Omarchy/Hypothesis/Timers-Bunched-at-Resume-Tip-It-Over]]: not tested. There was no resume all day, so the summary has no after-resume peak to compare, and the day's kills were jobs outgrowing their own ceilings, not a timer burst.
+		- [[Omarchy/Hypothesis/Swap-Files-Recover-a-Killed-Neovims-Edits]]: not tested. No Neovim was ended.
+		- [[Omarchy/Hypothesis/An-Idle-Fleet-of-12-Stays-Under-3-GB]]: not tested. The summary still has no fleet total in private memory or Pss.
+		- [[Omarchy/Hypothesis/A-Fleet-Slice-Keeps-oomd-Off-Chrome-and-Terminals]]: not tested. There was no oomd kill.
+		- [[Omarchy/Hypothesis/Kills-Come-Only-From-Heavy-Job-Ceilings]]: not tested yet, and consistent. The summary's one kill was in a throwaway job scope, not an agent's, a Neovim's, a terminal's, Chrome's or the tmux server's. Its 7-day window closes on 2027-01-06.
 	- ### Proposed next
+		- Make the summary count every kill. It counts 1 kernel kill event in one scope, while the captures recorded 4 kernel kills in 3 job scopes at 15:30, 20:16 and 21:41. [[Omarchy/Hypothesis/Kills-Come-Only-From-Heavy-Job-Ceilings]] is to be scored from the daily numbers' kills by scope, so a summary that drops kills could miss the one that refutes it. On [[Omarchy/Log/26/12/28-Mon]] it counted more kills than the captures: [codekiln/dotfiles#874 · sample memory leading indicators every 5 minutes](https://github.com/codekiln/dotfiles/issues/874).
 		- Don't start a job again under the ceiling that just ended it. The plugin browser test was started again 2 s after its first kill with the same 900 MiB, and the kernel ended it 9 s later. The command from [codekiln/dotfiles#1197 · memory budget: Agent scope over its budget](https://github.com/codekiln/dotfiles/issues/1197) could refuse a repeat start of a scope name whose last run ended in `oom-kill` unless the ceiling is raised.
 		- Find out why the capture service keeps failing and restarting. It exited with failure at 21:34:04 and 21:37:54 and had restarted 19 times by 21:38:24. The captures still landed, but a failing service can miss the next one.
 		- Set each heavy job's ceiling from its measured peak, not 1 GB. Both of today's kills were real jobs under a 1 GB ceiling, and a two-job Rust test build filled 1 GB of memory and 1 GB of swap in 15 s. If 1 GB is a default somewhere, [codekiln/dotfiles#1197 · memory budget: Agent scope over its budget](https://github.com/codekiln/dotfiles/issues/1197) is the place to change it.
