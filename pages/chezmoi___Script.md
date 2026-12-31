@@ -17,6 +17,7 @@ tags:: [[chezmoi/Docs]]
 		- Scripts must include a `#!` shebang line. No need to set the executable bit manually.
 		- All scripts must be idempotent, including `run_onchange_` and `run_once_` variants.
 		- A numeric ordering prefix (e.g. `75-`) controls execution order when alphabetical order alone is insufficient.
+		- A `modify_` file is a different kind of script: it reads a target file's current contents and prints the new contents. See [[chezmoi/Modify-Script]].
 	- ## Scripts vs. config hooks
 		- In dry-run mode (`--dry-run`), scripts are **not** executed.
 		- [[chezmoi/Hook]] (the `[hooks]` section in `chezmoi.toml`) is a separate mechanism: hook commands run before/after lifecycle events and **always** execute, even in dry-run mode.
