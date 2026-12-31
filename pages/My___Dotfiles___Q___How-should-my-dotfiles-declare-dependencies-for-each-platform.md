@@ -1,5 +1,5 @@
 logseq-entity:: [[Logseq/Entity/Question]]
-see-also:: [[My/Dotfiles/Process/Adding a New Global Dependency/Idea]]
+see-also:: [[My/Dotfiles/Process/Adding a New Global Dependency/Idea]], [[My/Dotfiles/Dependency-Catalog]]
 
 - # Given my principles, how should [[My/Dotfiles]] declare dependencies once, with a translation for each platform?
 	- Asked [[2026-12-14 Mon]] in [[Omarchy/Log/26/12/14-Mon]], after finding that the Brewfile cannot declare Spotify on [[Omarchy]] ([[Omarchy/Q/Why-cant-my-Brewfile-declare-packages-on-Omarchy]]). Read from the dotfiles at `main` on that day.
@@ -24,4 +24,5 @@ see-also:: [[My/Dotfiles/Process/Adding a New Global Dependency/Idea]]
 			- A single file with entries like `logseq: {brew: …, pacman: …}` would need a custom script to read it on each platform. That is new surface area to maintain in place of two standard formats each platform's own tools already read ([[My/Principle/Simplify/Prefer Standards and Defaults]], [[My/Principle/Simplify/Minimize Surface Area]]).
 			- The names rarely translate one for one: a cask on macOS can be a web app, an AUR package or nothing at all on Omarchy. A mapping file would still need the per-entry reasons that the comments hold.
 			- [[Nix]] with [[Nix/home-manager]] is the fully declarative option across platforms, and the dotfiles retired it in 2026 for mise and brew. Reopening it for GUI apps would bring back a third package manager.
+		- **Later** — [[My/Dotfiles/Dependency-Catalog]] (2026-12-31) keeps this layout and adds the check as a catalog: one table per dependency answering every platform, checked against the Brewfiles and the Omarchy lists in both directions.
 		- **Next** — this answers open question 3 of [[Omarchy/Q/How-should-my-dotfiles-fit-Omarchy]] and would be a dotfiles [[OpenSpec]] change.
