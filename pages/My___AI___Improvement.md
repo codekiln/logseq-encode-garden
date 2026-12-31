@@ -3,6 +3,7 @@ see-also:: [[Logseq/Entity/AI/Improvement]], [[My/AI/Rule]]
 - Each page under this namespace records one change I asked an agent to make to how my agents work. This page is the weekly review: one heading per week, newest first, and one line per improvement. The agent that adds a page adds its line here. [[Logseq/Entity/AI/Improvement]] says how a page is named and shaped.
 - Improvements that affect only my work are logged in my private work garden instead.
 - ## Week of [[2026-12-28 Mon]] (2026-W53)
+	- [[My/AI/Improvement/26/12/31-A-Claude-Agent-Restarts-Its-Message-Listener-Before-Its-Turn-Ends]]: a stop hook asks a Claude agent to restart its message listener before its turn ends, and `msg:list --unheard` names each session with messages waiting and no listener.
 	- [[My/AI/Improvement/26/12/31-Entity-Definitions-Describe-Optional-Visual-Assets]]: entity definitions can describe shared and individual visual roles, with asset ownership, provenance, review and alternatives; agents generate images only when asked or opted in.
 	- [[My/AI/Improvement/26/12/31-Agents-Can-Merge-Only-a-Ready-Pull-Request]]: a hook in Claude Code, Codex, Copilot CLI and Cursor runs `check-pr-ready` when an agent merges a pull request in my repositories, and refuses the merge unless it prints READY.
 	- [[My/AI/Improvement/26/12/31-Repository-and-Project-Pages-Open-With-Links]]: the Repo and Software Project definitions put verified source and website links above the description, and agents check the links when tending instances.
