@@ -1,3 +1,4 @@
 - have some empathy for those with low cognitive threshold for complexity by omitting things that have little value or have a low signal to noise ratio.
 - follow [[Book/The Laws of Simplicity]]
+	- on a screen, follow [[My/Principle/Simplify/Quiet-Surface-With-Discoverable-Depth]]: the surface stays simple, and the deeper controls sit where people already look for them.
 - follow [[Person/Elon Musk/First-Principles Framework/2 - Delete]] and then [[Person/Elon Musk/First-Principles Framework/3 - Simplify]]

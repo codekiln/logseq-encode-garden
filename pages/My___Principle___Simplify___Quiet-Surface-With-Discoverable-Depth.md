@@ -1,0 +1,21 @@
+see-also:: [[Book/The Laws of Simplicity/Law 01 - Reduce]], [[My/AI/Rule/Walk-Through-It-as-the-Recipient-Before-and-After-Building]], [[My/Principle/Simplify/Minimize Surface Area]]
+
+- # A quiet surface with discoverable depth
+	- A screen I build should look simple and beautiful at first sight, and the deeper controls should still be there, in places people already know to look: a right-click, a long-press, the `?` key, or a keyboard shortcut that does the same thing.
+	- The quiet surface spares a first-time visitor from facing every option at once. The discoverable depth spares a returning visitor from hunting for the option they used last week.
+- # What it takes
+	- **The essentials stay in plain view.** The actions most visits need sit on the screen with a label. Only what fewer visits need goes beneath the surface. Nielsen Norman Group calls this progressive disclosure: "Initially, show users only a few of the most important options." and "Offer a larger set of specialized options upon request." ([Progressive Disclosure](https://www.nngroup.com/articles/progressive-disclosure/))
+	- **A context menu is predictable and scoped to what was clicked.** Right-clicking a row shows the actions for that row, and right-clicking empty space shows the actions for the whole view. Every row of the same kind shows the same menu in the same order, so people learn it once.
+	- **Help is one key away.** Pressing `?`, when the cursor is not in a text field, opens the list of shortcuts the current screen offers. A small help button opens the same list, so touch users reach it too. GitHub works this way: "Typing ? on GitHub brings up a dialog box that lists the keyboard shortcuts available for that page." ([Keyboard shortcuts](https://docs.github.com/en/get-started/accessibility/keyboard-shortcuts))
+	- **Every hidden control has a keyboard way in and a touch way in.** A menu that opens on right-click also opens from the keyboard, with the menu key or Shift+F10, and from a long-press on a touch screen. A control that only a mouse can reach is missing for everyone without one. WCAG requires the keyboard half, in success criterion 2.1.1: "All functionality of the content is operable through a keyboard interface". ([Understanding SC 2.1.1: Keyboard](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html))
+- # Where it comes from
+	- John Maeda's first law, [[Book/The Laws of Simplicity/Law 01 - Reduce]], names three ways to reduce a thing without taking away what people need: shrink, hide and embody.
+		- **Shrink** is the quiet surface: the screen shows less than the tool can do, so it feels lighter.
+		- **Hide** is the depth. This principle adds the condition that makes hiding safe: hide a control only where people will look for it, and make it reachable by a key and by a touch gesture.
+		- **Embody** is the beautiful half: care in type, spacing and finish makes the quiet screen read as better, not as a weaker tool.
+	- When I review a design as the person who will use it, per [[My/AI/Rule/Walk-Through-It-as-the-Recipient-Before-and-After-Building]], I ask what can wait behind a click. This page says where that goes so people can still find it.
+- # Example (synthetic)
+	- A task list shows each task's checkbox and title, and an "Add task" field. Nothing else is on the screen.
+	- Right-clicking a task, long-pressing it, or selecting it and pressing Shift+F10 opens the same menu: Rename, Set due date, Move to list, Delete. Right-clicking the empty space below the tasks opens the list's own menu: Sort, Show completed, Rename list.
+	- Pressing `?`, or tapping the small `?` button in the corner, lists the shortcuts: `e` renames the selected task, `d` sets its due date, `m` opens Move to list, and `Delete` deletes it.
+	- A first-time visitor sees three things and adds a task. A returning visitor who wants to move a task right-clicks it, or presses `m`, and finds Move where it was last time.
