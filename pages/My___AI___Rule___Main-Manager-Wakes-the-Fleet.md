@@ -5,6 +5,7 @@ see-also:: [[My/AI/Agent/Fleet]], [[My/AI/Rule/Dev/Workflow/tmux-AI-LazyVim]], [
 	- [[Example]] [[2026-12-29 Tue]]: this page named the main session `gardens`, so encode-manager renamed my `encode` session to `gardens`.
 - [[My Note]] [[2026-12-19 Sat]]
 	- > you are the main manager. process improvement: each computer should have a main manager. one of the main manager's jobs is to reawaken the other managing agents after usage credits come back. on this omarchy, it's the gardens manager. on my work computer it's one that manages my work garden.
+- To learn how much usage is left on a harness, when a limit resets, or which model a worker should use, read [[My/AI/Rule/Check-My-Harness-Usage-Yourself]] first.
 - # How an agent is woken
 	- Send it a message: `SendMessage` to a [[Claude Code]] session, and `mise run msg:send <name> <message>` to a session in any other harness. A message arrives as a new turn and leaves the composer alone.
 	- Never press Enter in its pane with `tmux send-keys`. The composer may hold my unsent text, or Claude Code's dim prompt suggestion, such as "Go ahead and merge once CI is green", and Enter would submit it. Auto mode refuses that keystroke.

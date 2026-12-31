@@ -3,6 +3,14 @@ tags:: [[ChatGPT/Deep-Research]]
 date-created:: [[2026-09-15 Tue]]
 see-also:: [[Claude/Code]], [[Codex/CLI]], [[GitHub/CoPilot/CLI]], [[CursorAI/CLI]], [[CursorAI/Usage-Based Pricing]]
 
+- # Current methods, refreshed [[2026-12-31 Thu]]
+	- The report below is unchanged from [[2026-09-15 Tue]]. The methods agents use now are on [[My/AI/Rule/Check-My-Harness-Usage-Yourself]], published at https://codekiln.github.io/logseq-encode-garden/My/AI/Rule/Check-My-Harness-Usage-Yourself/, and that page is the one kept current.
+	- What was tried on [[2026-12-31 Thu]], and what each primary source said that day:
+		- [[Claude/Code]]: `/usage` in a separate, temporary session worked and used no tokens, and so did [Settings, Usage](https://claude.ai/settings/usage) in the regular signed-in Chrome. [The commands page](https://code.claude.com/docs/en/commands) describes `/usage` as "Show session cost, plan usage limits, and activity stats", with `/cost` and `/stats` as aliases. [The status line page](https://code.claude.com/docs/en/statusline) still lists `rate_limits.five_hour` and `rate_limits.seven_day`, present only for Pro, Max and Ultra subscribers and only after a session's first API response, and adds `rate_limits.spend_limit` behind a Claude apps gateway. The report's private OAuth endpoint wasn't needed.
+		- [[Codex/CLI]]: `account/rateLimits/read` over `codex app-server` worked. [The app-server page](https://learn.chatgpt.com/docs/app-server) now documents it, after `initialize` and `initialized`, with `rateLimitsByLimitId` for each metered bucket, `rateLimitResetCredits` for earned resets, and `account/rateLimitResetCredit/consume` to spend one. Spending a reset is codekiln's decision, never an agent's.
+		- [[CursorAI/CLI]]: the [usage dashboard](https://cursor.com/dashboard/usage) in the regular signed-in Chrome worked. [Cursor's CLI page](https://cursor.com/docs/cli/using) now lists `/usage` as "View credit usage or manage billing", which differs from the forum answer the report cites; it hasn't been tried as a source.
+		- [[GitHub/CoPilot/CLI]]: not re-checked.
+		- An in-app browser showed a different signed-in account, so the regular signed-in Chrome is the one to use.
 - # Autonomous Usage-Quota Discovery for Claude Code, Codex CLI, GitHub Copilot CLI, and Cursor Agent
 	- ## Executive finding
 		- As of September 15, 2026, there is almost already a single command-line tool for this. The strongest match is `aistat`, an open-source Go CLI whose explicit purpose is to report and normalize usage limits for [[Claude/Code]], OpenAI Codex, and [[GitHub/CoPilot/CLI]]. It emits JSON by default, has a human-readable mode, reads the credentials already established by the upstream tools, and normalizes provider-specific quotas into common fields such as `used_percent`, `remaining_percent`, and `resets_at`. It is also explicitly designed for usage-aware agent routing. [^1]
