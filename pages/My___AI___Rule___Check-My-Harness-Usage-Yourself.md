@@ -25,7 +25,8 @@ see-also:: [[My/Pref/Dev/AI/Harness/Preference-Order]], [[My/AI/Continual-Learni
 			  {"method": "initialized", "params": {}}
 			  {"method": "account/rateLimits/read", "id": 1}
 			  ```
-		- Keep each bucket under `rateLimitsByLimitId` by its `limitId`, with `usedPercent`, `windowDurationMins` and `resetsAt`, and the time you read it. Take the window length from the reply, because it varies by plan. The docs don't say which model a bucket meters, so report every bucket by its `limitId` and `limitName`.
+			- Keep the server's input open until the line with `"id": 1` arrives on its output; that line is the reply. Closing the input early can end the server before it answers.
+		- Keep each bucket under `rateLimitsByLimitId` by its `limitId`, with `usedPercent`, `windowDurationMins` and `resetsAt`, and the time you read it. Take the window length from the reply, because it varies by plan. The docs don't say which model a bucket meters, so report every bucket by its `limitId` and `limitName`. When choosing a worker and you can't tell which bucket meters it, go by the bucket closest to its limit.
 		- Fallback: [Codex usage settings](https://chatgpt.com/codex/settings/usage) in my regular Chrome.
 		- Source, read [[2026-12-31 Thu]]: [Codex App Server](https://learn.chatgpt.com/docs/app-server), section "Rate limits (ChatGPT)".
 	- ## [[CursorAI/CLI]]
@@ -37,7 +38,7 @@ see-also:: [[My/Pref/Dev/AI/Harness/Preference-Order]], [[My/AI/Continual-Learni
 		- `gh api /users/<login>/settings/billing/ai_credit/usage`, which needs the `user` token scope; otherwise [GitHub billing settings](https://github.com/settings/billing), then "AI usage" in the side bar, in my regular Chrome. This method was not re-checked on [[2026-12-31 Thu]]; its detail is in [[My/AI/Continual-Learning-Policy]].
 - # Which model a worker uses
 	- Opus for most real work, Sonnet for very easy tasks, and Fable only for exceptional ones. Compare models across harnesses by what each can do and by the quota each has left, read with the methods above.
-	- Keep a reserve for my own interactive work: when the window a worker would draw on is near its limit before it resets, choose a lighter model or another harness. When a harness's reading is unknown, say so, and prefer a harness whose reading you have.
+	- Keep a reserve for my own interactive work: when the window a worker would draw on is above 90% used before it resets, the line [[My/AI/Continual-Learning-Policy]] uses for eval runs, move the worker to another harness whose reading has room. Choose a lighter model instead only when it draws on a separate window. When a harness's reading is unknown, say so, and prefer a harness whose reading you have.
 	- Source: [codekiln/logseq-encode-garden#1138](https://github.com/codekiln/logseq-encode-garden/issues/1138), "Make harness quota discovery reusable across agents and computers", filed [[2026-12-31 Thu]].
 - # Mistakes to avoid
 	- Use my regular signed-in Chrome, never an in-app browser. On [[2026-12-31 Thu]] an in-app browser showed a different signed-in account, so its numbers were someone else's view.
