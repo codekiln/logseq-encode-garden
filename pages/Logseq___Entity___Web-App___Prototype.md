@@ -15,7 +15,7 @@ see-also:: [[My/Tactic/Design/Make Prototypes]], [[Knowledge/Garden/Idea/Path-Hi
 	- ## Finding and deduplicating
 		- Check `<Design>/Prototype/`, `Prototype/`, and page bodies that mention the prototype's URL.
 	- ## Frontmatter
-		- `logseq-entity:: [[Logseq/Entity/Web-App/Prototype]]` marks an instance. Everything else follows [[Logseq/Entity/Web-App]].
+		- Set `logseq-entity:: [[Logseq/Entity/Web-App/Prototype]]` to mark an instance. Everything else follows [[Logseq/Entity/Web-App]].
 	- ## Page shape
 		- **First line** — the design question the prototype answers.
 		- **Result** — once people have tried it, a `## Result` section says what they did with it and what the design keeps or drops.

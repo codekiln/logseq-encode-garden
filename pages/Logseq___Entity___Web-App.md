@@ -18,8 +18,8 @@ see-also:: [[Knowledge/Garden/Idea/Path-Hierarchy-of-Addressable-Objects]], [[UX
 	- ## Finding and deduplicating
 		- Check `<Subject>/Web-App/`, `Web-App/`, the subject's other children, and page bodies that mention the app's URL. Classify the result as existing, similar or new.
 	- ## Frontmatter
-		- `logseq-entity:: [[Logseq/Entity/Web-App]]` marks an instance.
-		- `date-created::` — the day the app first ran, as a journal date link.
+		- Set `logseq-entity:: [[Logseq/Entity/Web-App]]` to mark an instance.
+		- Set `date-created::` to the day the app first ran, as a journal date link.
 		- Shared frontmatter conventions live on [[Logseq/Frontmatter]].
 	- ## Page shape
 		- **H1** — the app's name, linked to where it runs.

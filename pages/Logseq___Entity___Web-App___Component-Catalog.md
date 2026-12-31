@@ -10,7 +10,7 @@ see-also:: [[Knowledge/Garden/Idea/Path-Hierarchy-of-Addressable-Objects]]
 	- ## Naming and placement
 		- The page sits beneath the interface it catalogs, at `<Interface>/Component-Catalog`. An interface with more than one catalog names each: `<Interface>/Component-Catalog/<Name>`.
 	- ## Frontmatter
-		- `logseq-entity:: [[Logseq/Entity/Web-App/Component-Catalog]]` marks an instance. Everything else follows [[Logseq/Entity/Web-App]].
+		- Set `logseq-entity:: [[Logseq/Entity/Web-App/Component-Catalog]]` to mark an instance. Everything else follows [[Logseq/Entity/Web-App]].
 	- ## Page shape
 		- **H1** — links the published catalog.
 		- **Sections** — the catalog's groups of components, each linking its place in the catalog, and the revision of the interface the catalog was built from.
