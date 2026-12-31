@@ -23,5 +23,12 @@ see-also:: [[My/AI/Rule/Prune useless commandments]], [[My/AI/Rule/No Recipe in 
 			- Avoid: "Use a soft link rather than copying the file."
 			- Prefer: "Use a soft link." (Add "copying would drift" only if that foil passes the negation test above.)
 		- Ordinary comparison stays allowed when both sides are live options the reader is choosing between, and the contrast itself is the point.
+	- ## Write a negative only for a mistake the reader is likely to make
+		- Before you write a "never" or a "doesn't", name the reader who would believe the opposite. Keep the negative only when that belief is concrete and likely, or when the negative changes what the reader decides. A negative that denies a belief nobody holds puts that belief in the reader's head.
+		- An "X, not Y" sentence about a Y the reader never raised, as in the contrast frames above, is the same mistake inside one sentence.
+		- [[Example]] [[2026-12-31 Thu]], on a setting two people share:
+			- Before: "This switch changes what both collaborators see. It never changes who can open the site."
+			- Nobody reading about the switch thought it decided who could open the site, so the second sentence answers a question nobody asked.
+			- After: "This switch applies to both collaborators." When the page already makes that plain, leave the sentence out.
 	- ## Plans specifically
 		- Don't add a "won't do" section to a plan unless [[My/AI/Rule/Prune useless commandments]] still leaves something that qualifies under the test above. Default to describing only what will happen.
