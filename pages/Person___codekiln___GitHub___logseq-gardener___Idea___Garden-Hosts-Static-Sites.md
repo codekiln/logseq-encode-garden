@@ -1,4 +1,4 @@
-see-also:: [[Person/codekiln/GitHub/logseq-gardener]], [[Person/codekiln/GitHub/logseq-gardener/Idea/Custom-Block-and-Static-Site-Rendering]], [[Person/codekiln/GitHub/logseq-gardener/Idea/Rust-Desktop-App-with-Neovim-at-a-Block]], [[Cloudflare]]
+see-also:: [[Person/codekiln/GitHub/logseq-gardener]], [[Knowledge/Garden/Idea/Path-Hierarchy-of-Addressable-Objects]], [[Person/codekiln/GitHub/logseq-gardener/Idea/Custom-Block-and-Static-Site-Rendering]], [[Person/codekiln/GitHub/logseq-gardener/Idea/Rust-Desktop-App-with-Neovim-at-a-Block]], [[Cloudflare]]
 
 - # Garden Hosts Static Sites
 	- ## [[My Notes]] [[2026-12-16 Wed]]

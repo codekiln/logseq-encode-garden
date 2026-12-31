@@ -13,6 +13,7 @@ tags:: [[CLI/Tool]]
 		- [[My Note]] [[2026-12-16 Wed]]
 			- In time, I'm hoping that this project can support a standard for logseq flavored markdown. In fact, I think in time, we're probably going to end up creating a different name. And that different name will be the name of a standard for logseq flavored markdown. That's an open standard. And it's an open standard about the meaning of the interpret and parse logseq flavored markdown. Might eventually also want an open standard for a user interface that interacts with that, whether it's a LSP or whether it's like additional things. My main goal is to replace the logseq desktop app and make it highly performant.
 		- The open standard and the new name are still an idea, and nothing about them has been decided.
+		- [[Knowledge/Garden/Idea/Path-Hierarchy-of-Addressable-Objects]] - the garden I want in the long run, a path hierarchy of pages, web apps, prototypes, diagrams and planning tools, and where lsg fits in it.
 	- ## Install
 		- [[mise]] installs the latest release on every machine that [[My/Dotfiles]] sets up, through the line `"github:codekiln/logseq-gardener" = "latest"` in the global mise config ([dotfiles#183 Install Logseq Gardener (lsg) globally with mise](https://github.com/codekiln/dotfiles/issues/183)).
 		- A project that uses lsg writes the same line under `[tools]` in its `mise.toml`, and mise runs the globally installed version there. This garden's `mise.toml` does so.

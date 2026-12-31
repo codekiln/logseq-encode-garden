@@ -1,6 +1,6 @@
 tags:: [[Idea]]
 date-created:: [[2026-12-18 Fri]]
-see-also:: [[Person/codekiln/GitHub/logseq-gardener]], [[W3C/Web-Annotation-Data-Model]], [[hypothes.is]], [[Palimpsest]], [[Judaism/Concept/Layered Interpretation]]
+see-also:: [[Person/codekiln/GitHub/logseq-gardener]], [[Knowledge/Garden/Idea/Path-Hierarchy-of-Addressable-Objects]], [[W3C/Web-Annotation-Data-Model]], [[hypothes.is]], [[Palimpsest]], [[Judaism/Concept/Layered Interpretation]]
 
 - # Comment on a page in a page beside it
 	- In the LazyVim versions of my knowledge gardens, open a page the way Claude opens an artifact, comment on it, and have the comments saved back to the garden in a standard form. The comments live in a page next to the original, and the original page stays unchanged. The comments render as Markdown.
