@@ -28,6 +28,14 @@ tags:: [[My/Dotfiles]]
 			- When: every 15 minutes, and at each apply that changes it; a run a wake sets off is skipped; a start missed while the machine was off runs at boot.
 			- Runs: mise task `lsg:update` on macOS (launchd `com.codekiln.lsg-update`) and Omarchy (systemd `lsg-update.timer`).
 			- Spec: [lsg-update](https://github.com/codekiln/dotfiles/blob/main/openspec/specs/lsg-update/spec.md)
+		- **nightly-cleanup**: Reclaim finished agent work and regenerable caches, or only plan on a machine that hasn't opted in.
+			- When: at 04:00, every day; a run a wake sets off is skipped.
+			- Runs: mise task `cleanup:nightly` on macOS (launchd `com.codekiln.nightly-cleanup`) and Omarchy (systemd `nightly-cleanup.timer`).
+			- Spec: [nightly-cleanup](https://github.com/codekiln/dotfiles/blob/main/openspec/specs/nightly-cleanup/spec.md)
+		- **nightly-cleanup-notice**: Tell each agent session the nightly cleanup starts at 04:00.
+			- When: at 03:30, every day; a run a wake sets off is skipped.
+			- Runs: mise task `cleanup:nightly` on macOS (launchd `com.codekiln.nightly-cleanup-notice`) and Omarchy (systemd `nightly-cleanup-notice.timer`).
+			- Spec: [nightly-cleanup](https://github.com/codekiln/dotfiles/blob/main/openspec/specs/nightly-cleanup/spec.md)
 		- **nvim-watchdog**: Report a Neovim held at a prompt to the main manager.
 			- When: every 5 minutes; a run a wake sets off is skipped.
 			- Runs: mise task `nvim:watchdog` on macOS (launchd `com.codekiln.nvim-watchdog`) and Omarchy (systemd `nvim-watchdog.timer`).
