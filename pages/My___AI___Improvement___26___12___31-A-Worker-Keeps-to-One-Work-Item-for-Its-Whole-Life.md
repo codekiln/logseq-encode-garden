@@ -20,6 +20,6 @@ week:: 2026-W53
 - ## Where it lives
 	- [codekiln/logseq-encode-garden#1120 · a worker keeps to one work item for its whole life](https://github.com/codekiln/logseq-encode-garden/pull/1120): the rule, under "A worker keeps to one work item for its whole life" in [[My/Pref/Dev/Naming/Development-Asset]], with links from [[My/AI/Rule/Tmux/Window/Name-After-the-Work-Item]] and [[My/AI/Rule/Dev/Workflow/Git Worktree PR]].
 	- [codekiln/logseq-encode-garden#1119 · Rule: a worker keeps to one work item for its whole life](https://github.com/codekiln/logseq-encode-garden/issues/1119): the issue that asked for it.
-	- A matching line in the `tmux-ai-lazyvim` skill in my dotfiles follows in a dotfiles pull request.
+	- [codekiln/dotfiles#1290 · link the one-work-item rule from tmux-ai-lazyvim](https://github.com/codekiln/dotfiles/pull/1290): a matching line in the `tmux-ai-lazyvim` skill's "Start a new worker" section, so a manager reads the rule before it starts a worker. It closes [codekiln/dotfiles#1289](https://github.com/codekiln/dotfiles/issues/1289).
 - ## How it is checked
 	- There is no mechanical check yet. A check could compare each worker's branch with its worktree folder and window name and report a mismatch.
