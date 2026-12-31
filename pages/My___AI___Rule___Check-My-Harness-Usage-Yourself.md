@@ -14,13 +14,18 @@ see-also:: [[My/Pref/Dev/AI/Harness/Preference-Order]], [[My/AI/Continual-Learni
 	- None of these methods sends a model request, and none extracts a credential.
 	- ## [[Claude/Code]]
 		- Start a separate, temporary Claude Code session in its own tmux window, wait for the normal prompt, then type `/usage` as a literal slash command and read the panel. Close the session afterward. On [[2026-12-31 Thu]] this worked and used no tokens.
-		- The panel shows the current session's limit, weekly limits including any model-specific window, reset times, and activity stats. It can leave out another model's pool, so a model missing from the panel is unknown, not unused.
+		- The panel shows the current session's limit, weekly limits including any model-specific window, reset times, and activity stats. It can leave out another model's pool, so a model missing from the panel is unknown, not unused. When the panel leaves out the model you need, read that model's pool on the usage page below.
 		- The status line can also show usage: Claude Code sends `rate_limits.five_hour` and `rate_limits.seven_day`, each with `used_percentage` and `resets_at`, to a configured status-line command. The fields appear only for Pro, Max and Ultra subscribers, and only after the session's first API response, so they are as fresh as the last session.
 		- Fallback: [Settings, Usage](https://claude.ai/settings/usage) in my regular Chrome. This also worked on [[2026-12-31 Thu]].
 		- Sources, read [[2026-12-31 Thu]]: [Claude Code docs, commands](https://code.claude.com/docs/en/commands) for `/usage` ("Show session cost, plan usage limits, and activity stats"; `/cost` and `/stats` are aliases), and [Claude Code docs, status line](https://code.claude.com/docs/en/statusline) for the `rate_limits` fields.
 	- ## [[Codex/CLI]]
-		- Run `codex app-server` over stdio, send `initialize`, then the `initialized` notification, then `account/rateLimits/read`. This worked on [[2026-12-31 Thu]].
-		- Keep each bucket under `rateLimitsByLimitId` by its `limitId`, with `usedPercent`, `windowDurationMins` and `resetsAt`, and the time you read it. Take the window length from the reply, because it varies by plan.
+		- Run `codex app-server` over stdio, send `initialize`, then the `initialized` notification, then `account/rateLimits/read`, one JSON object per line. This worked on [[2026-12-31 Thu]].
+			- ```json
+			  {"method": "initialize", "id": 0, "params": {"clientInfo": {"name": "usage-check", "title": "Usage check", "version": "0.1.0"}}}
+			  {"method": "initialized", "params": {}}
+			  {"method": "account/rateLimits/read", "id": 1}
+			  ```
+		- Keep each bucket under `rateLimitsByLimitId` by its `limitId`, with `usedPercent`, `windowDurationMins` and `resetsAt`, and the time you read it. Take the window length from the reply, because it varies by plan. The docs don't say which model a bucket meters, so report every bucket by its `limitId` and `limitName`.
 		- Fallback: [Codex usage settings](https://chatgpt.com/codex/settings/usage) in my regular Chrome.
 		- Source, read [[2026-12-31 Thu]]: [Codex App Server](https://learn.chatgpt.com/docs/app-server), section "Rate limits (ChatGPT)".
 	- ## [[CursorAI/CLI]]
@@ -32,7 +37,7 @@ see-also:: [[My/Pref/Dev/AI/Harness/Preference-Order]], [[My/AI/Continual-Learni
 		- `gh api /users/<login>/settings/billing/ai_credit/usage`, which needs the `user` token scope; otherwise [GitHub billing settings](https://github.com/settings/billing), then "AI usage" in the side bar, in my regular Chrome. This method was not re-checked on [[2026-12-31 Thu]]; its detail is in [[My/AI/Continual-Learning-Policy]].
 - # Which model a worker uses
 	- Opus for most real work, Sonnet for very easy tasks, and Fable only for exceptional ones. Compare models across harnesses by what each can do and by the quota each has left, read with the methods above.
-	- Keep a reserve for my own interactive work. When a harness's reading is unknown, say so, and prefer a harness whose reading you have.
+	- Keep a reserve for my own interactive work: when the window a worker would draw on is near its limit before it resets, choose a lighter model or another harness. When a harness's reading is unknown, say so, and prefer a harness whose reading you have.
 	- Source: [codekiln/logseq-encode-garden#1138](https://github.com/codekiln/logseq-encode-garden/issues/1138), "Make harness quota discovery reusable across agents and computers", filed [[2026-12-31 Thu]].
 - # Mistakes to avoid
 	- Use my regular signed-in Chrome, never an in-app browser. On [[2026-12-31 Thu]] an in-app browser showed a different signed-in account, so its numbers were someone else's view.
@@ -41,7 +46,8 @@ see-also:: [[My/Pref/Dev/AI/Harness/Preference-Order]], [[My/AI/Continual-Learni
 	- Record each reading with its date, source, pool and how fresh it is. Two harnesses that draw on one shared allowance count once.
 	- Readings are private. Never put a percentage, an account ID or what I was working on in this garden, a pull request or a commit.
 - # When it fails
-	- If every method fails, skip eval runs on that harness for the day and say so in the tend summary. Still don't ask me.
+	- If every method fails for a usage question, report the reading as unknown and list the methods you tried and what each returned. Still don't ask me.
+	- For eval runs, skip that harness for the day and say so in the tend summary.
 	- What to read for evals and how is in [[My/AI/Continual-Learning-Policy]], under "How the tend run measures daily usage".
 - # Background
 	- The research behind these methods is [[ChatGPT/Deep-Research/Report/26/09/Autonomous-Usage-Quota-Discovery-for-Claude-Code-Codex-CLI-GitHub-Copilot-CLI-and-Cursor-Agent]], with a section on the methods current as of [[2026-12-31 Thu]].

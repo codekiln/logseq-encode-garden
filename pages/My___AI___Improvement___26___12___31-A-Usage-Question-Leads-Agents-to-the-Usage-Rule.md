@@ -14,7 +14,7 @@ week:: 2026-W53
 	- The class of mistake: knowledge an agent needs is in the garden, but no cue at the point of work leads to it, so the agent improvises.
 - ## Where it lives
 	- [codekiln/logseq-encode-garden#1138](https://github.com/codekiln/logseq-encode-garden/issues/1138), "Make harness quota discovery reusable across agents and computers": the request.
-	- PR_LINK: the page changes.
+	- [codekiln/logseq-encode-garden#1140](https://github.com/codekiln/logseq-encode-garden/pull/1140), "docs(ai): lead usage questions to the usage rule": the page changes.
 	- [codekiln/dotfiles#712](https://github.com/codekiln/dotfiles/issues/712), [#1240](https://github.com/codekiln/dotfiles/issues/1240) and [#1323](https://github.com/codekiln/dotfiles/issues/1323): the skill that sends every harness to the rule page, and private readings shared across computers, owned by dotfiles-manager.
 - ## How it is checked
 	- A Sonnet subagent with no context was asked only "how do I check my Claude Code and Codex usage?". Started in this garden, it listed `pages/` for usage, found the link on [[My/AI/Rule]], read the rule page and answered with the `/usage` and `account/rateLimits/read` methods and the in-app browser warning, in three steps.
