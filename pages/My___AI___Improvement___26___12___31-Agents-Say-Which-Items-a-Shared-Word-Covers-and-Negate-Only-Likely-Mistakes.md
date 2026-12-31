@@ -13,6 +13,7 @@ week:: 2026-W53
 	- Each rule fixes a class of mistake. In the first, the reader has to guess which items in a list a shared word covers. In the second, the writer denies a belief no reader holds. Each page now carries an anonymized before and after.
 - ## Where it lives
 	- [codekiln/logseq-encode-garden#1126 · anti-style examples for shared-modifier scope and unprompted negatives](https://github.com/codekiln/logseq-encode-garden/issues/1126): my request.
+	- [codekiln/logseq-encode-garden#1128 · two examples of words that mislead](https://github.com/codekiln/logseq-encode-garden/pull/1128): the pull request that adds both sections and this page.
 	- [[My/Pref/Writing/Be specific and explicit]], section "Say which items a shared word covers", and [[My/AI/Rule/State the Positive]], section "Write a negative only for a mistake the reader is likely to make".
 	- [[My/AI/Rule/Writing]] lists the new section among the pages to start with.
 - ## How it is checked
