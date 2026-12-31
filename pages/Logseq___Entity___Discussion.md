@@ -7,6 +7,7 @@ logseq-entity:: [[Logseq/Entity/Definition]]
 		- The subject can be any page: an entity definition such as [[Logseq/Entity/Music/Scale]], a principle such as [[My/Principle/Simplify/Prefer Standards and Defaults]], or a preference such as [[My/Pref/Dev/mise/Tasks]]. The subject page may exist only as a logical page, as `Logseq/Entity/Hierarchy` does.
 		- Not an instance: a page about a conversation held somewhere else. A GitHub Discussions thread or a community forum thread is a [[Logseq/Entity/Forum/Post]], even when its path contains `Discussion`, as [[mise/GitHub/Discussion/24/01/Vaults and Secrets Management]] does.
 		- Not an instance: a dated analysis nested under a Discussion page. It is an entry of that Discussion, described below.
+		- Not an instance: comments tied to a revision or a passage of their subject → [[Logseq/Entity/Annotation]].
 	- ## Naming and placement
 		- One Discussion page per subject, at `<Subject>/Discussion`: [[Logseq/Entity/Definition/Discussion]] discusses [[Logseq/Entity/Definition]].
 		- The subject page links its Discussion in `see-also::`.

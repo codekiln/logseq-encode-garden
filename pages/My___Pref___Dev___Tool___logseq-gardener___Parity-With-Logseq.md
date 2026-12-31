@@ -1,4 +1,4 @@
-see-also:: [[Person/codekiln/GitHub/logseq-gardener]], [[My/AI/Rule/Show-a-Checked-Example-Before-Asking-Me-to-Decide]]
+see-also:: [[Person/codekiln/GitHub/logseq-gardener]], [[Knowledge/Garden/Idea/Path-Hierarchy-of-Addressable-Objects]], [[My/AI/Rule/Show-a-Checked-Example-Before-Asking-Me-to-Decide]]
 
 - [[Person/codekiln/GitHub/logseq-gardener]] matches what [[Logseq]] does by default. Where I prefer something different, my preference is a setting I turn on in my dotfiles, through an XDG user config or a per-repo override. It is never the default.
 - # Parity means what Logseq's interface shows
