@@ -14,8 +14,8 @@ week:: 2026-W53
 	- What keeps a worker's window, folder, branch and AI session naming the same work item after launch?
 - ## Answer
 	- A worker keeps to one work item for its whole life.
-		- When it comes across another issue, it files that issue and tells its manager, and the manager starts a new worker for it. It never checks out another item's branch in its own worktree.
-		- When its branch's head has to move, it points its own branch at the new head with `git reset --keep <new head>`. It never makes a new branch.
+		- When it comes across another issue, even a one-line fix, it files that issue and tells its manager, and the manager starts a new worker for it. It never checks out another item's branch in its own worktree.
+		- When its branch's head has to move, it points the branch checked out in its worktree at the new head, never a new branch: `git reset --keep <new head>` when the new head already holds its commits, `git rebase <new head>` when its own commits still have to move.
 	- The class of mistake: an agent changes what one of its named assets refers to after launch, so the names that should point at one piece of work point at two. Both incidents are instances of it; neither is named in the rule except as its why.
 - ## Where it lives
 	- [codekiln/logseq-encode-garden#1120 · a worker keeps to one work item for its whole life](https://github.com/codekiln/logseq-encode-garden/pull/1120): the rule, under "A worker keeps to one work item for its whole life" in [[My/Pref/Dev/Naming/Development-Asset]], with links from [[My/AI/Rule/Tmux/Window/Name-After-the-Work-Item]] and [[My/AI/Rule/Dev/Workflow/Git Worktree PR]].
