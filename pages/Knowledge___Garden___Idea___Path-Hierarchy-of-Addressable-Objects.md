@@ -1,5 +1,5 @@
 date-created:: [[2026-12-31 Thu]]
-see-also:: [[Knowledge/Garden]], [[Person/codekiln/GitHub/logseq-gardener]], [[My/Pref/Dev/Tool/logseq-gardener/Parity-With-Logseq]], [[My/Principle/Referential-Transparency]], [[W3C/Web-Annotation-Data-Model]], [[UX/Pattern/Feature-Flag-Control]]
+see-also:: [[Knowledge/Garden]], [[Logseq/Entity/Garden]], [[Person/codekiln/GitHub/logseq-gardener]], [[My/Pref/Dev/Tool/logseq-gardener/Parity-With-Logseq]], [[My/Principle/Referential-Transparency]], [[W3C/Web-Annotation-Data-Model]], [[UX/Pattern/Feature-Flag-Control]]
 
 - # Path Hierarchy of Addressable Objects
 	- More and more of what I make to think with is something other than a page of Markdown: a small web app that tries an idea, a clickable prototype of a screen, a diagram with more in it than a Mermaid code fence holds, a board for planning a project. Each of these lives outside my gardens today, at a URL unrelated to the page that talks about it. When someone comments on one, the comment lands in a chat or a hosting service, and my garden never sees it.
