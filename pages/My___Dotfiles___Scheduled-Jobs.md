@@ -16,6 +16,10 @@ tags:: [[My/Dotfiles]]
 			- When: every 5 minutes, from :02; a run a wake sets off is skipped.
 			- Runs: mise task `fleet:record` on macOS (launchd `com.codekiln.fleet-record`) and Omarchy (systemd `fleet-record.timer`).
 			- Spec: [fleet-restore](https://github.com/codekiln/dotfiles/blob/main/openspec/specs/fleet-restore/spec.md)
+		- **fleet-watch**: Tell the main manager of a new fleet finding and write this host's health record.
+			- When: every 30 minutes, from :10; a run a wake sets off is skipped.
+			- Runs: mise task `fleet:watch` on macOS (launchd `com.codekiln.fleet-watch`) and Omarchy (systemd `fleet-watch.timer`).
+			- Spec: [fleet-watch](https://github.com/codekiln/dotfiles/blob/main/openspec/specs/fleet-watch/spec.md)
 		- **garden-proxies-tend**: Tell each garden's managing agent about pages behind the pages they proxy.
 			- When: at 09:40, Monday to Friday; a run a wake sets off waits 300 seconds; a start missed while the machine was off runs at boot.
 			- Runs: mise task `garden:proxies:tend` on macOS (launchd `com.codekiln.garden-proxies-tend`) and Omarchy (systemd `garden-proxies-tend.timer`).
