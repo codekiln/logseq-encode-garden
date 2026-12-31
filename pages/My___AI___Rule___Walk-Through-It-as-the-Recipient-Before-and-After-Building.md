@@ -1,4 +1,4 @@
-see-also:: [[Decision-Video/Standard]], [[My/AI/Rule/Bring-Me-a-Decision-With-Zero-Hoops]], [[My/AI/Rule/How to Communicate Effectively With Me/Attempt to Hold a Space of Empathy for the Capabilities of Humans]], [[My/AI/Rule/Fix-the-Class-Not-the-Instance]]
+see-also:: [[Decision-Video/Standard]], [[My/AI/Rule/Bring-Me-a-Decision-With-Zero-Hoops]], [[My/AI/Rule/How to Communicate Effectively With Me/Attempt to Hold a Space of Empathy for the Capabilities of Humans]], [[My/AI/Rule/Fix-the-Class-Not-the-Instance]], [[My/Principle/Simplify/Quiet-Surface-With-Discoverable-Depth]]
 
 - Anything an agent makes for a person to read or use, such as a page, a screen, a program, a message, a report or a video, gets two reviews from that person's side: one before it is designed and one after the real thing exists. Each review ends in findings the agent acts on, or in a written reason it found none.
 - The person is the recipient: me, or someone I send the work to.

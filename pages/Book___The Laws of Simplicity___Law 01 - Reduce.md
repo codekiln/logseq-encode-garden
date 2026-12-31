@@ -12,6 +12,12 @@
 			- The minimal version would have only a Play button.
 			- But then you lose the ability to revisit a scene or pause for a break.
 		- The simplification challenge is finding the irreducible core: what must stay, and what can go?
+	- ## SHE: Shrink, Hide, Embody
+		- When you can't remove a feature, the book offers three ways to make it feel lighter.
+		- **Shrink**: a smaller, lighter object seems simpler, and people expect less from it.
+		- **Hide**: move the complexity out of sight, as a remote control does with the buttons people seldom press under a sliding panel.
+			- Hiding only works when people can find what was hidden. [[My/Principle/Simplify/Quiet-Surface-With-Discoverable-Depth]] says where to put it on a screen: behind a right-click, a long-press, the `?` key or a shortcut.
+		- **Embody**: as an object shrinks and hides its features, build in a sense of quality, through its materials or how it is presented, so it reads as better, not lesser.
 	- ## How to apply it
 		- Start from maximum reduction, then add back only what is essential.
 		- Ask of every feature, button, or step: "does removing this break the core use case?"
