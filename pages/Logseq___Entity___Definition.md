@@ -26,6 +26,8 @@ see-also:: [[Logseq/Entity/Definition/Discussion]]
 			- relationships to other types
 			- examples
 		- Keep shared conventions on [[Logseq/Frontmatter]] and [[Logseq/Pref]] rather than repeating them on each type page.
+	- ## Optional visual assets
+		- An entity definition may describe the meaning, style and file roles of images used by instances. Follow [[Logseq/Entity/Definition/Visual-Assets]] for the shared conventions; ordinary tending does not require image generation.
 	- ## Companion tasks
 		- `entity-tasks::` declares the [[Logseq/Entity/Mise/Task]] reference pages needed to work with instances of this entity. The property is a comma-separated list of wikilinks in the definition's frontmatter; an absent property declares no companion tasks.
 		- [[Logseq/Entity/Proxy/Page/mise/Task/sync]] follows an instance's `logseq-entity::` links, imports its entity definitions, and follows each definition's `entity-tasks::` links. Task references declare their executable files and required task dependencies through the companion-file contract on [[Logseq/Entity/Mise/Task]].
