@@ -3,6 +3,7 @@ see-also:: [[Logseq/Entity/AI/Improvement]], [[My/AI/Rule]]
 - Each page under this namespace records one change I asked an agent to make to how my agents work. This page is the weekly review: one heading per week, newest first, and one line per improvement. The agent that adds a page adds its line here. [[Logseq/Entity/AI/Improvement]] says how a page is named and shaped.
 - Improvements that affect only my work are logged in my private work garden instead.
 - ## Week of [[2026-12-28 Mon]] (2026-W53)
+	- [[My/AI/Improvement/26/12/31-A-Worker-Keeps-to-One-Work-Item-for-Its-Whole-Life]]: a worker's window, worktree folder, branch and AI session stay on its one work item; another issue goes to a new worker, and a branch whose head must move is reset to it, never replaced.
 	- [[My/AI/Improvement/26/12/30-Agents-Hand-Off-Their-Work-Before-the-Nightly-Cleanup]]: every agent learns that the nightly cleanup runs at 04:00, gets a message at 03:30, and pushes, logs its handoff and removes its merged worktree before then.
 	- [[My/AI/Improvement/26/12/30-Managers-Hear-When-the-tmux-Server-Is-Older-Than-the-Installed-tmux]]: a manager's tend run warns when the running tmux server is older than the installed tmux, with the restart steps, and `fleet:restore` brings back only the windows that should come back after a crash, with a reason for each it leaves out.
 	- [[My/AI/Improvement/26/12/30-Every-Harness-Reviews-Work-From-Its-Recipients-Side]]: a skill in every harness walks a person's result as that person, with a reviewer who didn't build it.

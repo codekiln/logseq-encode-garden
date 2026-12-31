@@ -29,6 +29,14 @@ see-also:: [[My/Principle/Referential-Transparency]], [[My/Pref/Dev/Naming/Devel
 		- `claude --name ghi-580-one-neovim-per-window`
 		- branch `ghi-580-one-neovim-per-window`, worktree `worktrees/ghi-580-one-neovim-per-window`
 	- The pull request opened from that branch is `ghpr-581` when a link or a reply names it. Work that starts from a pull request, such as answering its review, takes the `ghpr-` name.
+	- ## A worker keeps to one work item for its whole life
+		- Once a worker launches, its window, worktree folder, branch and AI session name stay on the one work item they name until the worker ends.
+		- When the worker comes across another issue, even one a one-line fix would close, it files that issue and tells its manager, and the manager starts a new worker for it. The worker never checks out another item's branch in its own worktree.
+		- When its branch's head has to move, the worker keeps the branch checked out in its worktree and points it at the new head. It never makes a new branch.
+			- When the new head already holds the worker's commits, such as a pull request head someone else rebased, the worker runs `git fetch` and points its branch there with `git reset --keep <new head>`.
+			- When the worker's own commits still have to move, it runs `git rebase <new head>` on that branch.
+			- When either command refuses because of uncommitted changes, the worker commits them first.
+		- Why: on [[2026-12-31 Thu]], two of my workers split their names apart. A worker in ghi-173's worktree took on issue 233 on a branch named for 233, and a reviewer told to rebase made a new branch at the rebased head. In both, the window, the folder, the branch and the AI session named different things, and I couldn't rename any of them without breaking the running agent or its pull request.
 - # Where this is heading
 	- A name is a URI centered on a human reader: said aloud, typed from a phone, or written into the garden and published, it points at the same thing.
 	- A garden of my AI chats would name each chat page the same way as the session that held it.
