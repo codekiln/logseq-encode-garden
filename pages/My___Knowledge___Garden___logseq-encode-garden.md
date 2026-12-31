@@ -1,3 +1,4 @@
+logseq-entity:: [[Logseq/Entity/Garden]]
 see-also:: [[My/AI/Agent/Ask My Agent Anything About Me]], [[My/AI/Agent/Chief of Staff]]
 
 - # logseq-encode-garden - My public coding / technology (and some music) knowedge garden
