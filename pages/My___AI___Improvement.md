@@ -4,6 +4,7 @@ see-also:: [[Logseq/Entity/AI/Improvement]], [[My/AI/Rule]]
 - Improvements that affect only my work are logged in my private work garden instead.
 - ## Week of [[2026-12-28 Mon]] (2026-W53)
 	- [[My/AI/Improvement/26/12/31-Entity-Definitions-Describe-Optional-Visual-Assets]]: entity definitions can describe shared and individual visual roles, with asset ownership, provenance, review and alternatives; agents generate images only when asked or opted in.
+	- [[My/AI/Improvement/26/12/31-Agents-Can-Merge-Only-a-Ready-Pull-Request]]: a hook in Claude Code, Codex, Copilot CLI and Cursor runs `check-pr-ready` when an agent merges a pull request in my repositories, and refuses the merge unless it prints READY.
 	- [[My/AI/Improvement/26/12/31-Repository-and-Project-Pages-Open-With-Links]]: the Repo and Software Project definitions put verified source and website links above the description, and agents check the links when tending instances.
 	- [[My/AI/Improvement/26/12/31-A-Worker-Keeps-to-One-Work-Item-for-Its-Whole-Life]]: a worker's window, worktree folder, branch and AI session stay on its one work item; another issue goes to a new worker, and a branch whose head must move is reset to it, never replaced.
 	- [[My/AI/Improvement/26/12/30-Agents-Hand-Off-Their-Work-Before-the-Nightly-Cleanup]]: every agent learns that the nightly cleanup runs at 04:00, gets a message at 03:30, and pushes, logs its handoff and removes its merged worktree before then.
