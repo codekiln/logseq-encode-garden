@@ -44,6 +44,10 @@ tags:: [[My/Dotfiles]]
 			- When: every 15 minutes, from :05; a run a wake sets off is skipped.
 			- Runs: mise task `tmux:reap-workers` on macOS (launchd `com.codekiln.tmux-reap-workers`) and Omarchy (systemd `tmux-reap-workers.timer`).
 			- Spec: [tmux-reap-workers](https://github.com/codekiln/dotfiles/blob/main/openspec/specs/tmux-reap-workers/spec.md)
+		- **usage-collect**: Read each AI harness's remaining usage and reset times into the private usage log.
+			- When: every 15 minutes, from :11; a run a wake sets off is skipped.
+			- Runs: mise task `usage:collect` on macOS (launchd `com.codekiln.usage-collect`) and Omarchy (systemd `usage-collect.timer`).
+			- Spec: [usage-allowance](https://github.com/codekiln/dotfiles/blob/main/openspec/specs/usage-allowance/spec.md)
 	- ### On one platform, with the reason
 		- **backup-worktrees**: Keep temporary Git worktrees out of machine backups.
 			- When: at 03:15, every day; a run a wake sets off waits 300 seconds; a start missed while the machine was off runs at boot.
