@@ -1,0 +1,24 @@
+logseq-entity:: [[Logseq/Entity/Definition]]
+
+- # Earbuds
+	- In this garden, **Earbuds** pages model one model of earbuds or in-ear headphones: the drivers, the sensors, the battery and the case that charges them.
+	- ## What counts as an instance
+		- A named model from a named maker, wireless or wired, sold with or without a charging case.
+		- Not this type: over-ear headphones, a case or ear hook sold on its own, which is a [[Logseq/Entity/Hardware/Accessory]], or a speaker, which is a [[Logseq/Entity/Hardware/Audio/Speaker]].
+	- ## Naming
+		- `Maker/<Model>`, following the creator-namespace rule on [[Logseq/Pref/Page/Name]]: [[Apple/AirPods-Pro-3]].
+		- Search the maker's namespace before creating a page.
+	- ## Frontmatter
+		- The page carries `logseq-entity:: [[Logseq/Entity/Hardware/Earbuds]]`.
+		- `vendor-url::` — the maker's page for the model.
+		- Shared frontmatter conventions live on [[Logseq/Frontmatter]].
+	- ## Page shape
+		- H1 is the model name as the maker writes it.
+		- **Audio and Sensors** — as the maker's specification page lists them.
+		- **Battery** — each figure with the condition the maker attaches to it.
+		- **Case and Connectivity** — the case, how it charges, and the wireless standard.
+		- **In the Box** — as the maker lists it.
+		- **Accessories** — a link to each [[Logseq/Entity/Hardware/Accessory]] page made for the model.
+		- Figures come from the maker's own specification page.
+	- ## Examples in this garden
+		- [[Apple/AirPods-Pro-3]].
