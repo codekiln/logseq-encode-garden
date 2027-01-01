@@ -1,0 +1,21 @@
+logseq-entity:: [[Logseq/Entity/Definition]]
+
+- # Accessory
+	- In this garden, **Accessory** pages model one add-on product made to go with another device: a protective case, a cover, or an ear hook.
+	- ## What counts as an instance
+		- A named product, as its packaging or its maker names it, that is sold separately from the device it is meant for.
+		- Not this type: a cable, which is a [[Logseq/Entity/Hardware/Cable]], or a device that changes what a connector offers, which is a [[Logseq/Entity/Hardware/Adapter]].
+	- ## Naming
+		- `Maker/Accessory/<Product Name>`, following the creator-namespace rule on [[Logseq/Pref/Page/Name]]: [[KeyBudz/Accessory/GripTips-S20]].
+		- Search the maker's namespace and the target device's page before creating a page.
+	- ## Frontmatter
+		- The page carries `logseq-entity:: [[Logseq/Entity/Hardware/Accessory]]`.
+		- `intended-for::` — a link to the device's page.
+		- Shared frontmatter conventions live on [[Logseq/Frontmatter]].
+	- ## Page shape
+		- H1 is the product name as the packaging writes it.
+		- One sentence on what it is and the device it is intended for.
+		- **Compatibility** — what a primary source confirms. Say when it does not.
+		- **Source** — a maker or vendor page, only when one was verified.
+	- ## Examples in this garden
+		- [[CHULEAG/Accessory/AirPods-Pro-3-Leather-(Red)-Case]], [[KeyBudz/Accessory/GripTips-S20]].
