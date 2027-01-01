@@ -83,3 +83,4 @@ github-link:: https://github.com/codekiln/logseq-encode-garden/blob/main/pages/M
 	- ## Log
 		- What a day as chief here taught, one page per day at `My/AI/Agent/Chief of Staff/Log/YY/MM/DD Ddd`. The next entry is a new page at that path under its own date.
 		- {{namespace My/AI/Agent/Chief of Staff/Log}}
+		- Log pages from [[2027-01-01 Fri]] on take hyphenated names, per [[My/Principle/Referential-Transparency]], so they sit under [[My/AI/Agent/Chief-of-Staff/Log]]: [[My/AI/Agent/Chief-of-Staff/Log/27/01/01-Fri]] is the first.
