@@ -16,6 +16,10 @@ tags:: [[My/Dotfiles]]
 			- When: every 5 minutes, from :02; a run a wake sets off is skipped.
 			- Runs: mise task `fleet:record` on macOS (launchd `com.codekiln.fleet-record`) and Omarchy (systemd `fleet-record.timer`).
 			- Spec: [fleet-restore](https://github.com/codekiln/dotfiles/blob/main/openspec/specs/fleet-restore/spec.md)
+		- **fleet-supervise**: Publish this computer's health record and supervise the computers assigned to it.
+			- When: every 30 minutes, from :13; a run a wake sets off is skipped.
+			- Runs: mise task `fleet:health-publish` on macOS (launchd `com.codekiln.fleet-supervise`) and Omarchy (systemd `fleet-supervise.timer`).
+			- Spec: [fleet-supervision](https://github.com/codekiln/dotfiles/blob/main/openspec/specs/fleet-supervision/spec.md)
 		- **fleet-watch**: Tell the main manager of a new fleet finding and write this host's health record.
 			- When: every 30 minutes, from :10; a run a wake sets off is skipped.
 			- Runs: mise task `fleet:watch` on macOS (launchd `com.codekiln.fleet-watch`) and Omarchy (systemd `fleet-watch.timer`).
