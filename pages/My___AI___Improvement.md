@@ -4,6 +4,7 @@ see-also:: [[Logseq/Entity/AI/Improvement]], [[My/AI/Rule]]
 - Improvements that affect only my work are logged in my private work garden instead.
 - ## Week of [[2026-12-28 Mon]] (2026-W53)
 	- [[My/AI/Improvement/27/01/01-Agents-Omit-a-Closing-Reassurance-That-Adds-No-Information]]: an agent ends a paragraph on the last fact the reader needs and drops a closing reassurance, such as "nothing was deleted", that nobody asked for
+	- [[My/AI/Improvement/27/01/01-A-Garden-in-One-Repository-Has-One-Standard-Page]]: a garden that lives in one repository has one standard page in its creator's namespace, carrying both the Garden and Repo types.
 	- [[My/AI/Improvement/26/12/31-Another-Computer-Notices-When-a-Computer-Stops]]: my Omarchy desktop and my MacBook read each other's health record from dotfiles-history, restart a stopped `fleet:watch` on their own, and tell me the rest one line at a time with the command to run.
 	- [[My/AI/Improvement/26/12/31-Agents-Read-Every-Harness-Usage-With-One-Command]]: a timer collects every harness's usage readings, `mise run usage:report` shows what each has left and when it resets, and `--pool-state` tells a launcher whether a new worker's pools have room.
 	- [[My/AI/Improvement/26/12/31-Workers-Run-the-Model-Tier-Their-Task-Needs]]: a worker started with no model runs my standard tier and its log says why; the exceptional tier and any unlisted model need a written reason, and the `choose-a-worker-model` skill tells managers in every harness how to pick.
