@@ -1,6 +1,6 @@
 logseq-entity:: [[Logseq/Entity/Decision/Human]]
-status:: open
-datetime-last-updated-by-ai:: 2027-01-01 01:33 EST
+status:: decided
+datetime-last-updated-by-ai:: 2027-01-01 05:29 EST
 asked-by:: `ghi-1264-portable-hooks`, for `dotfiles-manager`
 requesting-agent-signature:: `AI(harness="Claude Code", model="claude-opus-5-5", search="Let-Its-Own-Test-Compare-a-Run-Count-as-a-Number")`
 date:: [[2027-01-01 Fri]]
@@ -39,7 +39,7 @@ see-also:: [[check-pr-ready]], [[check-pr-ready/Glossary]], [[check-pr-ready/Dec
 		- The readiness run of #1349 on my Mac, 01:10 to 01:31 on 2027-01-01, passed every hook but one, including check-pr-ready's own test. The one failure was the garden's list of scheduled jobs, which another agent owns. Its other to-do item was this readiness edit.
 		- #1349 also extends the hook that checks my tests for macOS-only failures, [test/check-tests-portable-syntax.sh](https://github.com/codekiln/dotfiles/blob/ghi-1264-wc-padding/test/check-tests-portable-syntax.sh), so it refuses any test that compares raw `wc` output as text. No other test had the pattern. The hook came from [PR 1335 · refuse GNU-only tool spellings in tests](https://github.com/codekiln/dotfiles/pull/1335), part of [issue 1264 · pre-commit hooks that fail on main on macOS](https://github.com/codekiln/dotfiles/issues/1264).
 	- ## My Decision
-		- **Choice:**
-		- **Reason:**
+		- **Choice:** approve-edit (2027-01-01 05:29 EST, codekiln's words): "I decide that that change is fine (though I didn't re-read it, it sounds like agents are just asking me if they can change the conditional check syntax)."
+		- **Reason:** codekiln says this is a decision they did not need to see: a change to how a test reads a command's output does not change what the readiness rule requires. They asked that a decision be presented only after a higher model has judged it against their rubric for a high enough return on attention.
 	- ## Outcome
 		-
