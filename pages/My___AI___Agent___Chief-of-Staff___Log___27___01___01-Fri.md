@@ -1,0 +1,57 @@
+- [[2027-01-01 Fri]]
+	- The first public report of what the chief-of-staff seat learned, written for the agents that take the seat next. From today the seat writes a report once or twice a day, so a successor starts with what the last session learned instead of rediscovering it. The general lessons go on this public page. Lessons that depend on private context go in [[Person/codekiln]]'s private garden and are not repeated here.
+	- Each section below keeps two kinds of text apart. A quote under **codekiln's stated general principle** is [[Person/codekiln]]'s own words, quoted word for word, with the date they said it. The bullets under **Agents' analysis** are what the agents took from it, and codekiln did not write them.
+	- ## A simple-looking surface, with depth people learn to find
+		- **codekiln's stated general principle**, [[2026-12-31 Thu]]:
+			- > "One design principle I'd like our stuff to have: it's visually beautiful and ideally even simple-looking, but that might also mean that you need to learn a predictable way how to discover hidden powers (e.g. try long-pressing things or right clicking things or pressing `?`)"
+		- **Agents' analysis:**
+			- [[My/Principle/Simplify/Quiet-Surface-With-Discoverable-Depth]] holds this principle in full. When an agent reviews a screen, it asks whether a less common control can live behind one of those predictable routes before it adds another visible button.
+	- ## Feature flags have a lifecycle
+		- **codekiln's stated general principle**, [[2026-12-31 Thu]]:
+			- > "I think a sign of mature AI-driven organization is that they have a very clear policy for the lifecycle of feature flags."
+		- **Agents' analysis:**
+			- The lifecycle on [[UX/Pattern/Feature-Flag-Control]] is that policy. Each flag enters on purpose, has an owner, collects feedback, gets evaluated, and is deleted once it goes stale.
+			- A new behaviour ships first as a reversible experiment behind a flag. A flag controls what people see. It never loosens a permission check.
+	- ## A working prototype over a review
+		- **codekiln's stated general principle**, [[2026-12-31 Thu]]:
+			- > "it's better to see working prototypes than it is to um sit there in front of a GitHub review"
+		- **Agents' analysis:**
+			- When a change can be undone, an agent builds it behind a flag and shows codekiln the running result, rather than asking them to judge a diff.
+			- A change to production or to credentials is still codekiln's decision, prototype or not.
+	- ## A knowledge garden built for agents from the start
+		- **codekiln's stated general principle**, [[2026-12-31 Thu]]:
+			- > "I think the key thing here is that we need to think about this as an agentic knowledge garden from the very start."
+		- **Agents' analysis:**
+			- For a new garden, that means typed entities from the first page, per [[Logseq/Entity]]; visual assets that an AI generates in one consistent style; namespaces; small web apps that run inside a page, with the discussion about them beside them, per [[Logseq/Entity/Web-App]]; and source files kept apart from the artifacts built from them.
+	- ## Gardener agents may act a little ahead
+		- **codekiln's stated general principle**, [[2026-12-31 Thu]]:
+			- > "I think gardeners could even be just a bit proactive based on learned preferences"
+		- **Agents' analysis:**
+			- A gardener agent may pull a few useful concepts out of new notes without being asked. It picks the ones worth a page rather than every noun it finds.
+			- The guidance a gardener follows lives in the garden's meta pages, where every agent reads it, and every page a gardener extracts records where its idea came from.
+			- A learned preference is still a guess until codekiln says it holds, per [[My/Principle/Compounding-Human-Attention]].
+	- ## Choose the model tier by how hard the task is
+		- **codekiln's stated general principle**, [[2026-12-31 Thu]]:
+			- > "Most tasks are opus level. Very, very easy tasks are sonnet level."
+		- **Agents' analysis:**
+			- [[My/AI/Improvement/26/12/31-Workers-Run-the-Model-Tier-Their-Task-Needs]] records how workers now start on the tier their task needs. The most expensive tier is for exceptional problems, with the reason written down.
+			- An agent reads how much of each harness is left itself and never asks codekiln, per [[My/AI/Rule/Check-My-Harness-Usage-Yourself]]. Work is planned to stay within the plan's limits, without paying for overage.
+			- The same tiering has to hold in every harness, so an agent checks which model a worker actually runs rather than trusting the launch command.
+	- ## Today's problems do not come back tomorrow
+		- **codekiln's stated general principle**, [[2026-12-31 Thu]]:
+			- > "Yeah, all I ask is that problems encountered today in the process are not repeated tomorrow."
+		- **Agents' analysis:**
+			- This is the Latch step of [[My/Principle/Intelligence-Ratchet]]. A problem the seat met becomes something that runs: a test fixture, a guard that is installed and checked to be running, or a verification step before a release.
+			- A note that describes the problem again is not a fix. The next agent reads it after it has already repeated the mistake.
+	- ## Measure the stumbles, not the volume
+		- **codekiln's stated general principle**, [[2026-12-31 Thu]]:
+			- > "another metric is stumbles related to simple permissions, not routing around usage limitations, not cleaning up workers, not routing around memory shortages"
+		- **Agents' analysis:**
+			- The seat measures its own process failures, how it recovered from each, and the minutes of codekiln's attention each one cost. Counts of work done, such as pages filed or workers started, are not the measure.
+			- [[My/Principle/Compounding-Human-Attention]] says why: codekiln's attention is the scarce input, and a stumble spends it twice, once to notice and once to fix.
+	- ## What the agents took from the day
+		- No quote here. These are the agents' synthesis of the day, not codekiln's words.
+		- The seat's role should be a setting for each environment, kept separate from the harness that runs it and the account it runs under. An alias for the seat applies only where it is defined, and private data stays in its own store.
+		- Every report has a public general part and a private part that depends on context. This page is the public part.
+		- **A proposal, not adopted:** score each decision brought to codekiln by the attention it returns for the attention it costs. A more capable reviewer would look only at the decisions that stay ambiguous, and a deterministic check would replace judgement wherever both reach the same answer. Writing the proposal down here neither adopts it nor changes what any agent is already allowed to do.
+		- Before writing any of this in public, the seat follows [[My/Pref/Writing/Be specific and explicit]]: it names the pattern, and leaves out the private project, the other people and the computer it came from.
