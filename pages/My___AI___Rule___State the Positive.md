@@ -30,5 +30,12 @@ see-also:: [[My/AI/Rule/Prune useless commandments]], [[My/AI/Rule/No Recipe in 
 			- Before: "This switch changes what both collaborators see. It never changes who can open the site."
 			- Nobody reading about the switch thought it decided who could open the site, so the second sentence answers a question nobody asked.
 			- After: "This switch applies to both collaborators." When the page already makes that plain, leave the sentence out.
+	- ## Omit a closing reassurance that adds no information
+		- A closing sentence that reassures in absolute negatives, such as "nothing was deleted" or "nothing else changed", adds no information when nobody asked whether anything was deleted or changed. The reader takes it as a sign that something might have been. End the paragraph on the last fact the reader needs.
+		- Keep the reassurance when the reader asked, or when the reader would likely fear the opposite, per the test above.
+		- [[Example]] [[2026-12-31 Thu]], a report on moving pages to a new folder:
+			- Before: "Moved 12 pages into the new folder and updated their links. Nothing was deleted."
+			- Nobody had asked about deletion, so the last sentence answers a question nobody asked.
+			- After: "Moved 12 pages into the new folder and updated their links."
 	- ## Plans specifically
 		- Don't add a "won't do" section to a plan unless [[My/AI/Rule/Prune useless commandments]] still leaves something that qualifies under the test above. Default to describing only what will happen.
