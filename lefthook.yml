@@ -33,13 +33,6 @@ pre-commit:
     logseq-page-names:
       glob: "*.md"
       run: mise run logseq:check-page-names {staged_files}
-    # A new <Subject>/Idea/ page must link its subject, so an idea is filed by
-    # what it is about. See mise-tasks/logseq/check-idea-subject and
-    # [[Logseq/Entity/Idea]].
-    # CI: pre-commit-hooks.yml, pages job, with --base.
-    logseq-idea-subject:
-      glob: "pages/*___Idea___*.md"
-      run: mise run logseq:check-idea-subject {staged_files}
     # A page that shows a keyboard binding links its keys to Key pages, and a
     # Key link points at a Key page that exists. Added lines only. See
     # mise-tasks/logseq/key-links and "Binding notation" on [[Logseq/Entity/Key]].

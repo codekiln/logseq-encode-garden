@@ -1,6 +1,6 @@
 """List the pages a change adds, for checks that hold only for new pages.
 
-A check that passes edits to existing pages, such as logseq:check-idea-subject,
+A check that passes edits to existing pages, such as logseq:check-my-pref-audience,
 needs to know which pages are new. "New" depends on where the check runs:
 
 - Before a commit, a page is new when HEAD does not have it. In a merge it must

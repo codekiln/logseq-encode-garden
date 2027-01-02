@@ -10,8 +10,9 @@ see-also:: [[Idea]], [[Logseq/Pref/Page/Name]]
 		- An idea with no subject page yet goes under the plainest existing namespace for its topic, as in `MacOS/Idea/...` beside `MacOS/How To/...`. Top-level `Idea/<Name>` is for an idea with no subject, such as a name kept for a project not yet chosen.
 	- ## Frontmatter
 		- `date-created::` with the day it was filed.
-		- A link to `[[<Subject>]]` or a page under it, other than sibling ideas, in `see-also::` or the body. The `logseq-idea-subject` pre-commit hook fails a new idea page without one.
+		- A link to `[[<Subject>]]` or a page under it, other than sibling ideas, in `see-also::` or the body.
 	- ## Journal
 		- File the page in the day's journal under `[[Filed]]`, below a heading named for its subject.
 	- ## Why
 		- [[2026-12-28 Mon]]: two ideas, one about a site's secrets and one about a macOS menu-bar app, were filed under `AI/Coding/Idea/26/12/` beside the month's other ideas, because that was the busiest idea namespace that month. I said: "I don't see what these have to do with AI coding. One is about secrets management, and the other is a project I want to create." They were renamed to [[Secret/Management/Idea/26/12/Declare-a-Sites-Secrets-Once-and-Carry-Them-to-Any-Host]] and [[MacOS/Idea/26/12/Insomnia]].
+		- [[2027-01-01 Fri]]: a pre-commit hook that failed a new idea page with no link to its subject was removed. I said: "remove the rule, because it doesn't address the problem directly, which is that some things were miscategorized." An agent that misfiles an idea links the wrong subject too, so the hook never caught a misfiled idea; it only failed ideas filed in the right place, such as `Knowledge/Garden/Idea/Agentic-Knowledge-Garden-Messenger`. See [[My/AI/Improvement/27/01/01-No-Hook-Checks-That-an-Idea-Links-Its-Subject]].

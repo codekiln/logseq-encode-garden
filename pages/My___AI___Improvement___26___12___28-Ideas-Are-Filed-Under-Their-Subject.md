@@ -17,3 +17,4 @@ week:: 2026-W53
 	- `mise-tasks/logseq/check-idea-subject`, run as `logseq-idea-subject` in `lefthook.yml`: the check.
 - ## How it is checked
 	- The `logseq-idea-subject` hook runs on every commit that adds an idea page. `tests/test_check_idea_subject.py` fails today's misfiled page and passes the renamed one, an idea's child page and an edit to an existing idea.
+	- [[2027-01-01 Fri]]: the hook and its test were removed, because they failed correctly filed ideas and missed misfiled ones. See [[My/AI/Improvement/27/01/01-No-Hook-Checks-That-an-Idea-Links-Its-Subject]].
