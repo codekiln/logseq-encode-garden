@@ -3,6 +3,7 @@ see-also:: [[Logseq/Entity/AI/Improvement]], [[My/AI/Rule]]
 - Each page under this namespace records one change I asked an agent to make to how my agents work. This page is the weekly review: one heading per week, newest first, and one line per improvement. The agent that adds a page adds its line here. [[Logseq/Entity/AI/Improvement]] says how a page is named and shaped.
 - Improvements that affect only my work are logged in my private work garden instead.
 - ## Week of [[2026-12-28 Mon]] (2026-W53)
+	- [[My/AI/Improvement/27/01/01-No-Hook-Checks-That-an-Idea-Links-Its-Subject]]: the `logseq-idea-subject` pre-commit hook and its CI step are gone; agents still name an idea for its subject per [[Logseq/Entity/Idea]], with no check behind it.
 	- [[My/AI/Improvement/27/01/01-Agents-Omit-a-Closing-Reassurance-That-Adds-No-Information]]: an agent ends a paragraph on the last fact the reader needs and drops a closing reassurance, such as "nothing was deleted", that nobody asked for
 	- [[My/AI/Improvement/27/01/01-A-Garden-in-One-Repository-Has-One-Standard-Page]]: a garden that lives in one repository has one standard page in its creator's namespace, carrying both the Garden and Repo types.
 	- [[My/AI/Improvement/27/01/01-Workers-Waiting-on-a-Known-Thing-Are-Not-Reported-Idle]]: a worker whose background command still runs reads active, and one waiting on its manager for a test run or a worker slot marks it with `tmux:wait-on --on manager`, so `fleet:watch` stops reporting either as idle.

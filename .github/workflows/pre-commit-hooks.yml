@@ -51,7 +51,5 @@ jobs:
         uses: codekiln/logseq-gardener/.github/actions/check-page-names@v0.0.241
       - name: Key links on the lines this pull request adds
         run: python3 mise-tasks/logseq/key-links/lib/check_key_links.py --base "$BASE"
-      - name: New idea pages link their subject
-        run: mise-tasks/logseq/check-idea-subject --base "$BASE"
       - name: New My/Pref pages don't address agents
         run: mise-tasks/logseq/check-my-pref-audience --base "$BASE"

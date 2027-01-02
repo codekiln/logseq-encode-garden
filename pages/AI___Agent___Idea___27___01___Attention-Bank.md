@@ -1,5 +1,5 @@
 date-created:: [[2027-01-01 Fri]]
-see-also:: [[AI/Agent]], [[Idea/Preferences-That-Earn-Interest]], [[My/Principle/Compounding-Human-Attention]], [[Tool/Dictation]]
+see-also:: [[Idea/Preferences-That-Earn-Interest]], [[My/Principle/Compounding-Human-Attention]], [[Tool/Dictation]]
 
 - # Attention Bank
 	- Attention Bank is a working name for a tool that captures the preferences I reveal while I react to an agent's work, and organizes them so every agent can act on them. Nothing is built yet; this page records the idea.
