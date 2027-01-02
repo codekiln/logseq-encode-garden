@@ -1,0 +1,29 @@
+logseq-entity:: [[Logseq/Entity/Idea]]
+
+- # Agentic Knowledge Garden Messenger
+	- ## The basics of [[Knowledge Gardening]]
+		- ### [[Organization]]
+			- it should use [[Hierarchy]] to form a [[Taxonomy]]
+				- see also [[Knowledge/Garden/Idea/Path-Hierarchy-of-Addressable-Objects]]
+				- this helps humans find their way around, and develop a sense of the contiguous items.
+				- a true taxonomy has a notion of a path of discrete, defined items.
+				- #### logseq does taxonomy and hierarchy well
+					- it's not just nested folders. 
+					- typically folders are just a name that holds contents.
+					- in logseq, a path may be like that; an empty reference creates a folder.
+					- however, in logseq, a path may morph into a page that defines it by creating a page at that location.
+					- the page at a particular path component is a great place to define that spot in the taxonomy.
+		- ### [[Standards]]
+			- it should standardize both what types of knowledge are grown in the garden, and how knowledge is added to the garden.
+				- something like [[My/Entity/System]], where nodes in the hierarchy may carry assignments of entities being modeled, may help in standardizing how knowledge is grown.
+	- ## The role of [[AI/Agent]]s
+		- typically, as of the end of 2026, we still message agents, and our messages tend to float into the ether, never to be seen again by human eyes.
+		- as time goes by, agents will become more like other people.
+		- humans will need a way to see and find what ideas they exchanged with AI personas.
+		- ideally, the AI agents should be instructed in how to categorize messages.
+	- ## The basic types of things that are added to pathed addresses 
+		- Pages
+		- Discussions
+		- Web Applications
+		- Photos
+		- Videos
