@@ -1,0 +1,77 @@
+logseq-entity:: [[Logseq/Entity/YouTube]]
+created-by:: [[Person/Dave-Snowden]]
+date-created:: [[2023-02-23 Thu]]
+logseq-created-time-year:: [[20/2/3]]
+readwise-link:: https://read.readwise.io/read/01mbazzys37bxwwakarzwk7erg
+
+- # [The Cynefin Framework - A Leader's Framework for Decision Making and Action — The Cynefin Company](https://www.youtube.com/watch?v=ogtpxA6brGo)
+	- [[Person/Dave-Snowden]] introduces the five domains of [[Person/Dave-Snowden/Cynefin]] in 12 minutes: disorder at the centre, the two ordered domains, complex, chaotic, and the constraints that tell them apart.
+	- ## [[Video]]
+		- {{video https://www.youtube.com/watch?v=ogtpxA6brGo}}
+			- ### {{youtube-timestamp 45}} Understanding disorder
+				- {{youtube-timestamp 102}}
+					- > And, of course, the fascists love a crisis because then they can be given absolute power to tell everybody else what to do. There's a reality on the cognitive science front that we assess a situation based on how we've already decided to act, which is why an awful lot of Cynefin techniques are about preventing you from having any knowledge of action when you do situational assessment or any opportunity to divide it.
+				- {{youtube-timestamp 141}}
+					- > It's not the same thing as a chaotic system. In a chaotic system, there is no possibility of order. In a disordered system, it may be ordered; you just don't realize it. So that's the criticality of disorder. Order divides into two: obvious and complicated.
+			- ### {{youtube-timestamp 154}} Ordered domains
+				- {{youtube-timestamp 160}}
+					- > Now, in ordered systems, there is a linear relationship between cause and effect. The same thing will happen again, the same way, twice and not by accident, but by the nature of the system.
+					- > The difference between obvious and complicated is that in obvious, everybody can see what the relationship is and nobody disputes it. So, in the United Kingdom, for example, we drive on the left-hand side of the road. In the United States, they drive on the right-hand side of the road. There are historical reasons why this happened, but nobody really disputes it anymore.
+					- > You don't drive on the right in the UK or on the left in the U.S. You accept it's in the, you know, the UK is in the category of countries that drive on the left, so you change your behavior accordingly. So, the decision model is sense, categorize, respond. Which country am I in? Okay, it's the UK; that falls into the category of countries which drive on the left. Right, I'll act: drive on the left. Nice and simple.
+				- {{youtube-timestamp 284}}
+					- > The decision model in a complicated domain is to sense, analyze, respond. So, I gather incoming data, I analyze it, that tells me what to do or tells me who to call in to tell me what to do.
+				- {{youtube-timestamp 298}}
+					- > In an obvious domain, I can apply best practice. There's one right way of doing things. In a complicated domain, I apply good practice. There are different variations dependent a little bit on context, and a major mistake that organizations make is to actually impose best practice in a good practice domain.
+			- ### {{youtube-timestamp 331}} Complex systems and probes
+				- {{youtube-timestamp 380}}
+					- > It may actually require a different approach, a multi-team approach, for example.
+					- > So, ordered systems, obvious and complicated: sense, categorize, respond or sense, analyze, respond; apply best practice or apply good practice. And coming back to our theme of constraints, in an obvious domain, I have rigid or fixed constraints.
+					- > In a complicated domain, I have governing constraints. [The] boundaries are defined, but within the boundaries, within the containment, a greater degree of variation is allowed.
+				- {{youtube-timestamp 416}}
+					- > In the complex world, well, here it's multi-modular. There's no linear relationship between cause and effect.
+					- > I don't know what the right solution is until I act, so the decision model is probe, sense, respond. If I think the situation is complex, and remember the heuristic: the evidence supports conflicting hypotheses that can't be resolved within an acceptable time scale, then I test or search out ideas which are coherent and ideas for action which are coherent, and I run parallel safe-to-fail experiments. And the experiments reveal what's possible.
+					- > In a complex world, everything I do changes the situation, so a diagnostic is an intervention and an intervention is diagnostic.
+				- {{youtube-timestamp 466}}
+					- > The experiments merge, mutate, and change. It's less that one succeeds or one fails, but in combination, they change the space so that things are easier to manage.
+				- {{youtube-timestamp 487}}
+					- > Another way of describing exaptation is radical repurposing. So, for example, I have found many things I can repurpose to open a beer bottle in a hotel bar late at night when I haven't got a proper opener. Repurposing is something human beings are good at.
+					- > In biology, that's called exaptation. So, in a complex world, we generally discover novelty through repurposing existing capability. So, we don't apply best practice or good practice; practice is emergent. It's exaptive.
+			- ### {{youtube-timestamp 521}} Chaotic domain
+				- {{youtube-timestamp 577}}
+					- ![Cynefin framework slide: Complex, Complicated, Chaotic and Obvious around Disorder, with each domain's decision model, constraints and practice](../assets/.remote/logseq-encode-garden/Person___Dave-Snowden___Cynefin___YouTube___23___02___Leaders-Framework-for-Decision-Making___Asset___Frame___577-Cynefin-Framework.png)
+						- The slide on screen while Snowden explains the cliff between order and chaos. Frame from [9:37](https://www.youtube.com/watch?v=ogtpxA6brGo&t=577s), by [[Person/Dave-Snowden]] for The Cynefin Company; the slide is marked "Copyright © 2018 Cognitive Edge Pte Ltd." Asset page: [[Person/Dave-Snowden/Cynefin/YouTube/23/02/Leaders-Framework-for-Decision-Making/Asset/Frame/577-Cynefin-Framework/png]].
+						- The slide's text, domain by domain:
+							- **Complex** — Probe, Sense, Respond; Enabling Constraints; Emergent / Exaptive practice.
+							- **Complicated** — Sense, Analyze, Respond; Governing Constraints; Good practice.
+							- **Chaotic** — Act, Sense, Respond; No Constraints; Novel practice.
+							- **Obvious** — Sense, Categorize, Respond; Rigid (Fixed) Constraints; Best practice.
+							- **Disorder** sits where the curved boundaries meet. A fold at the bottom between Obvious and Chaotic is labelled: boundary between Obvious and Chaos is a "cliff"… the zone of complacency.
+						- Snowden on the cliff: over-constraining a system that can't naturally be constrained pushes it into a zone of complacency and then catastrophic failure, because "it takes very little energy to fall off a cliff but it takes a lot of energy to climb back up it."
+			- ### {{youtube-timestamp 603}} Types of constraints
+				- {{youtube-timestamp 614}}
+					- > An enabling constraint is something like a heuristic, a rule of thumb. Now, this approach revolutionized warfare at the time of Napoleon. He created a very simple heuristic: march to the sound of the guns.
+					- > Until Napoleon, people basically waited for commands, which came from the general who sat on a hill on a horse and sent out runners, or individual commanders took autonomous action and hoped they got away with it. Napoleon created the heuristic, and the heuristic in this context is measurable: march to the sound of the guns.
+					- > That means there was a guiding principle you had to follow, but you knew other people would follow the same principle, so the system had self-organizing capability.
+					- > With the U.S. Marines, they have three: capture the high ground, stay in touch, keep moving.
+				- {{youtube-timestamp 664}}
+					- > Now, these are called enabling constraints, and the way you manage a complex world is by discovering the enabling constraints, which naturally exist within people's day-to-day narratives. Codify them, attach them to teaching stories, and as long as people follow the constraint, the heuristic, then they're allowed to make mistakes because mistakes are inevitable if a situation is complex.
+				- {{youtube-timestamp 725}}
+					- > Cynefin's huge originality is it doesn't seek to replace what went before; it seeks to create boundaries around it and create space for novelty on the other side of those boundaries.
+	- ## Transcript corrections
+	  collapsed:: true
+		- The highlights come from YouTube's automatic captions, which misheard Snowden's accent. Each correction below was checked against a second transcription of the audio, made with Whisper, and against the framework's own terms.
+		- Fixed, with both checks agreeing:
+			- "Kinevin" and "Canadian techniques" → Cynefin. The captions spell the name several ways; the video's title and slides spell it Cynefin.
+			- "acceptation" → exaptation, and "x-adaptive" → exaptive. The slide at 9:37 and the 2025 diagram both say "Exaptive", and Snowden names it as a term from biology.
+			- "a good practice is emergent" → "best practice or good practice; practice is emergent".
+			- "in order systems" → "in ordered systems"; "You accept is. In the k" → "You accept it's in the"; "income in data" → "incoming data".
+			- "an interventionist diagnostic" → "an intervention is diagnostic"; "seem to replace" → "seek to replace"; "ceased to create" → "seeks to create".
+			- "this approach revelation revolutionized" → "this approach revolutionized"; "hope they got away" → "hoped they got away".
+			- Sentence breaks moved where the audio pauses: "divide it. Either way…" and "reveal what's possible. In a complex world, everything I do…"; dropped fillers "um", "yeah" and a repeated "ordered".
+		- Not verified:
+			- "[The] boundaries are defined" — the captions have "I the boundaries", Whisper has "either boundaries". The bracket marks the guess.
+			- "the fascists love a crisis" — Whisper hears "a fascist will have a crisis". The captions' wording is kept.
+			- "divide it" — both transcriptions agree, but "decide it" would fit the sentence better. Kept as heard.
+			- "multi-modular" — both transcriptions agree; Snowden may have said "multi-modal". Kept as heard.
+			- "measurable" — both transcriptions agree; "memorable" would fit the heuristic better. Kept as heard.
+			- "on the other side of those boundaries" — Whisper hears "on the sides of". The captions' wording is kept.

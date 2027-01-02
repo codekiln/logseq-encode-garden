@@ -7,7 +7,7 @@ see-also:: [[Complex]]
 		- Something **complicated** has **many parts, dependencies, or steps**, so it can feel difficult or expensive to work with—but the underlying situation is still **knowable and analyzable** in principle.
 		- With enough **expertise**, time, and decomposition, you can often **trace causes**, **predict outcomes**, and apply a **right answer** or a **good procedure** (even if discovering it was painful).
 	- ## Context
-		- The word is casual English (“this deployment is *complicated*”) and also technical in **sensemaking** frameworks (for example the **Cynefin** framework), where **complicated** names the domain of **known unknowns** resolved by **analysis** and **good practice**, contrasted with **[[Complex]]** situations where cause and effect **emerge** and are clearer **only after the fact**.
+		- The word is casual English (“this deployment is *complicated*”) and also technical in **sensemaking** frameworks (for example the [[Person/Dave-Snowden/Cynefin]] framework), where **complicated** names the domain of **known unknowns** resolved by **analysis** and **good practice**, contrasted with **[[Complex]]** situations where cause and effect **emerge** and are clearer **only after the fact**.
 		- Complicated work can still be **hard**; the distinction is not “easy vs hard” but **decomposability and predictability** of the system’s behavior under study.
 	- ## Key principles
 		- **Decomposition** — Subproblems can be **separated**, owned, and reasoned about with **expert judgment** and **established methods**.

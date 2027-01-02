@@ -7,7 +7,7 @@ see-also:: [[Compli/cat/ed]]
 		- A **complex** situation contains **many interacting parts** whose relationships produce **emergent** behavior: outcomes arise from **how the whole behaves**, not only from summing the parts.
 		- Cause-and-effect is often **opaque beforehand** and becomes clearer **in retrospect** (“hindsight sensemaking”); useful progress usually blends **direction** with **experimentation** and **feedback**, not a single fixed blueprint.
 	- ## Context
-		- The term appears in everyday speech (“this is complex”) and in systems thinking (**complex adaptive systems**), organization theory, and frameworks such as the **Cynefin** framework, where **complex** marks the domain of **novel emergence** and **probe–sense–respond** leadership patterns—contrasted with **[[Compli/cat/ed]]** domains where **analysis** and **expertise** can yield a knowable best approach.
+		- The term appears in everyday speech (“this is complex”) and in systems thinking (**complex adaptive systems**), organization theory, and frameworks such as the [[Person/Dave-Snowden/Cynefin]] framework, where **complex** marks the domain of **novel emergence** and **probe–sense–respond** leadership patterns—contrasted with **[[Compli/cat/ed]]** domains where **analysis** and **expertise** can yield a knowable best approach.
 		- **Complex** does not simply mean “large” or “messy”; a huge but tightly constrained workflow can be **complicated** rather than **complex** in the technical sense.
 	- ## Key principles
 		- **Non-linear coupling** — Small changes can have **disproportionate** effects; effects can **feed back** through multiple pathways.
