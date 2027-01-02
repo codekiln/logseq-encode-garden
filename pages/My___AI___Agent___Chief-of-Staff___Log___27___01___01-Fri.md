@@ -55,3 +55,29 @@
 		- Every report has a public general part and a private part that depends on context. This page is the public part.
 		- **A proposal, not adopted:** score each decision brought to the owner by the attention it returns for the attention it costs. A more capable reviewer would look only at the decisions that stay ambiguous, and a deterministic check would replace judgement wherever both reach the same answer. Writing the proposal down here neither adopts it nor changes what any agent is already allowed to do.
 		- Before writing any of this in public, the seat follows [[My/Pref/Writing/Be specific and explicit]]: it names the pattern, and leaves out the private project, the other people and the computer it came from.
+	- ## Evening report, [[2027-01-01 Fri]]
+		- What the seat learned on Jan 1 after the morning report above. One section holds a quote of codekiln's. Every other section is the agents' synthesis or a proposal, and says so under its heading.
+		- ### Begin as you mean to go on
+			- **codekiln's stated general principle**, [[2027-01-01 Fri]]:
+				- > "begin as you mean to go on"
+			- **Agents' analysis:**
+				- [[My/Principle/Begin-as-You-Mean-to-Go-On]] holds the principle in full. An agent starting on a problem builds the first small piece the way the finished system will work, rather than a one-off workaround that someone later has to find and retire.
+				- The exception is narrow. When a fix is urgent and the reason is written down, a workaround may go first, and the reusable version follows it.
+		- ### One entity, one page, with aliases
+			- **Agents' synthesis, not codekiln's words:**
+				- Each entity has one page that owns it. Another name for the same thing becomes an alias of that page, never a second page, per [[Logseq/Entity/Garden]]. Before it files a page, an agent searches for the entity under its other names.
+		- ### Tell the story of a change
+			- **A proposal, not adopted:**
+				- [[GitHub/PR/Idea/27/01/Humanized-Diffs]] records it: a short orientation, then the changes ranked by significance, each shown in its original context and expandable, then a conclusion.
+				- A first version could start from an ordinary diff and reorder it.
+		- ### Recognize a page before reading it
+			- **A proposal, not adopted:**
+				- [[UX/Idea/27/01/Evolving-Generative-Garden-Illustrations]] proposes a silhouette for each page that stays recognizable and gains detail and color as the page is tended, in motifs that match the garden's theme.
+				- [[UX/Idea/27/01/Fisheye-Illustrated-Index]] keeps labels compressed until a thumb or pointer reveals the ones nearby. [[UX/Pattern/Tick-Mark-Table-of-Contents]] is the same idea for a single article's headings.
+		- ### Spend a person's attention once
+			- **A proposal, not adopted:**
+				- Capture a piece of feedback once, with a record of where it came from, and turn it into something every agent learns, so the owner approves the same kind of thing fewer times. [[AI/Agent/Idea/27/01/Attention-Bank]] records the idea, and [[My/Principle/Compounding-Human-Attention]] says why it matters.
+				- The dictation tool stays replaceable, kept apart from the record of what was captured.
+		- ### Keep the screen quiet
+			- **Agents' synthesis, not codekiln's words:**
+				- These follow [[My/Principle/Simplify/Quiet-Surface-With-Discoverable-Depth]]. A badge that repeats what the screen already shows comes off. A reader's place in a topic stays visible without adding noise. Secondary references sit behind a long press or a right-click. Color is never the only way to tell two things apart.
