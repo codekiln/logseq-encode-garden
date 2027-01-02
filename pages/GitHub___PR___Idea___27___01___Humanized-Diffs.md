@@ -1,5 +1,5 @@
 date-created:: [[2027-01-01 Fri]]
-see-also:: [[GitHub/PR]], [[AI/Agent/Idea/27/01/Attention-Bank]], [[My/Principle/Compounding-Human-Attention]]
+see-also:: [[AI/Agent/Idea/27/01/Attention-Bank]], [[My/Principle/Compounding-Human-Attention]]
 
 - # Humanized Diffs
 	- A **humanized diff** tells the story of a change to a document or a thing, so a person can review it in the order that matters. A typical diff is written for programmers and lists every change in file order. Nothing is built yet; this page records the idea, and the names are tentative.
