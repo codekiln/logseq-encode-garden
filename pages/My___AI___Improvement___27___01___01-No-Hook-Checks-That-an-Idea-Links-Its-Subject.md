@@ -15,7 +15,7 @@ week:: 2026-W53
 	- No. The hook, its script, its test and its CI step are gone. An agent still names an idea for its subject per [[Logseq/Entity/Idea]], which keeps the naming guidance where agents read it before filing.
 	- The class of mistake: a check that tests a stand-in for the problem, here a link, rather than the problem itself, here the wrong subject. Such a check passes the mistake it was meant to catch and fails work filed in the right place.
 - ## Where it lives
-	- The pull request that removes the hook, linked from this page's PR line below.
+	- [codekiln/logseq-encode-garden#1161 Remove the logseq-idea-subject hook](https://github.com/codekiln/logseq-encode-garden/pull/1161): removes the hook, its script, its test and its CI step.
 	- [[Logseq/Entity/Idea]]: the naming guidance, and a Why line with my words.
 	- `lefthook.yml` and `.github/workflows/pre-commit-hooks.yml`: the hook and the CI step removed.
 - ## How it is checked
